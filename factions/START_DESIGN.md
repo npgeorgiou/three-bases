@@ -15,7 +15,7 @@ the end of a round, through the dots of the front rows (summary/04). Judge every
 take a base, hold it, or take it from the enemy?
 
 ## How the work is split
-- First the roster chat: all 20 factions together, with every faction's combos with 7+ others (no cards). It follows
+- First the roster chat: all factions together, with every faction's combos with 7+ others (no cards). It follows
   `START_DESIGN-1-roster.md`, which also lists the stops of the whole process, and skips the steps below.
 - Then one faction per chat (two can run at the same time), the steps below.
 - Kaptain sees two things: the faction's answers to steps 1-6, then the finished faction (exactly 100 cards, the gate
@@ -25,8 +25,8 @@ take a base, hold it, or take it from the enemy?
 
 ## THE THINKING PROCESS (in this order; no step skipped)
 Step 0 (Kaptain, 9 Nov 2026): the faction's place on the roster (`factions/12-roster.txt`) comes
-first. Its identity (what it does), its concepts (kernel and strong concepts first) and synergies, theme, six
-answers, partners, game plan and keywords are decided there, for all 20 factions together, not in the faction's chat
+first. Its identity (what it does), its concepts (kernel and signatures first) and synergies, theme, six
+answers, partners, game plan and keywords are decided there, for all factions together, not in the faction's chat
 (`START_DESIGN-1-roster.md`, steps 6-9).
 Steps 1-6 come from the library, never from memory. Run the queries below on all games (`ask.py all ...` from
 `library/cards_db/`; a faction name used by two games, such as Ironclad, needs the game: `ask.py sts1 lacks Ironclad`),
@@ -67,9 +67,9 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
       discard pile.
    7. Blind spot: what none of its concepts give, on any card. Example: it never draws cards.
 3. **Its identity, concepts and blind spots** (taken from the roster). Its identity: what it does ("can't be broken").
-   Its concepts: one ranked list of 22, its kernel (the effects that do it) first; the kernel and its strong concepts
-   (fit 1/3 or more) are what it is about, its character, not all its cards use: its cards use its list a lot
-   (START_DESIGN-2, "How cards fit together"). Its deck style, the design markers ("many spells", "cheap units",
+   Its concepts: its kernel and its other signature concepts, each with its number of cards out of 100, then the
+   concepts that fit the kernel (`START_DESIGN-1-roster.md`, "The words"). The kernel and signatures are its character;
+   its cards also use its list a lot (START_DESIGN-2, "How cards fit together"). Its deck style, the design markers ("many spells", "cheap units",
    "low curve": what its decks are like) set its cost curve,
    its spell share and its unit numbers. Its blind spot (step 2.7) plus any other things the roster says it never has; its cards never make up for them,
    it plays around them. A blind spot is never one of the two things every faction needs (hold dots, remove enemies),
@@ -118,7 +118,7 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
    The failure this stops: 14 cards of one faction said "round end: I strike the nearest enemy", with different stats.
    No two cards may have the same WHEN + WHAT + ON WHOM, and no WHEN + WHAT may be on more than 3 cards.
 10. **Checks**: START_DESIGN-2 section 2 and START_DESIGN-3 sections 2b-5, then `python3 tools/design_gate.py <letter>` until it prints PASS. Then the faction check
-   (the faction's cards against its concepts in `factions/roster/work/kernel_factions.md`); if it drifted, fix the faction, not the roster. Code only after Kaptain
+   (the faction's cards against its concepts and their cards out of 100, in `factions/roster/work/kernel_factions.md`); if it drifted, fix the faction, not the roster. Code only after Kaptain
    agreed steps 1-6.
 
 Absolute limits (Kaptain): no rarities (Common, Rare, Legendary...); every card is balanced by its cost alone. No

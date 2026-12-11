@@ -32,18 +32,16 @@ groups of decks; a faction has no "extras", only its list of 22.
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
-| 6. The factions, from what they do | the 10 of the trial made (21 Nov 2026); Kaptain checks them | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
+| 6. The factions, from the real factions | to do: the method is agreed (11 Dec 2026), its script is not written | |
 | 7. Combos on this board | to do | |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat, in this order
-1. **Kaptain checks the 10** (`work/kernel_factions.md`); the method stays on 10 factions until he is happy, then 20
-   with a limit of 4-5 factions per concept and 7 partners.
-2. **Kaptain brainstorms factions** with `work/make_faction.py` (one faction from concepts he gives).
-3. **Open with Kaptain**: fit takes the higher of the card number and the deck number, so one wrong card number is
-   enough (Swarms' banish: cards 5.9 times chance with summon, decks 1.1). Tried on 20 Nov 2026: the lower of the two,
-   with decks counted from 2 cards, left 5 of 33 answer picks unbacked against 14 of 38.
+1. Rewrite `work/kernel_factions.py` to step 6 of `START_DESIGN-1-roster.md` (`make_faction.py`, the map and the words
+   of `CLAUDE.md` and `README.txt` follow it), run it, and show Kaptain the factions that remain.
+2. Open: how many cards each concept built outward from the kernel gets; whether partner scoring should be a share of
+   the possible links, since long concept lists win by count; how to leave out concepts only one game has.
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite` yet.
@@ -80,9 +78,10 @@ Only what Kaptain said himself goes here, in his words; Claude's own rules go el
 - No "2+ games" rule for a kernel: "we dont have many moving games, and my game is a moving game" (20 Nov 2026).
 - Claude does the bulk of the work, "so we have something that more or less works" (20 Nov 2026).
 - Step 3 keeps only each real deck's scores; no groups of decks (20 Nov 2026).
-- A faction is one ranked list of 22 concepts: its kernel, then what fits the kernel best; no concepts are added for
-  the seven answers, which are written in design (21 Nov 2026). What a faction is about: its kernel and the concepts
-  that go with it twice as often as chance or more; partners, deck style and its list look only at these (21 Nov 2026).
+- "decks still count, not only for unconnected cards. they show what pelasyers mostly in top decks choose to link";
+  the bar for fit is the stricter one (11 Dec 2026).
+- "groups ahve to emerge naturally": no set number of factions (11 Dec 2026).
+- No approving on the way, make it automated from the real-world data (11 Dec 2026).
 - Removal can be many things: "Steal, swap, exchange with my unit, move my own unit there so it kills it, recall it,
   silence it, putting a bomb that explodes next turn so the back row unit has to use supply to move" (21 Nov 2026).
 - A deck counts for a faction when it holds the faction's concepts together, as a share of its cards; fit counts both

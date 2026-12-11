@@ -63,18 +63,10 @@ is written in that step's chat, from the rules of the step, and its line here is
   `factions/roster-map.html` (page template `work/roster_map_template.html`): the 2-card closeness, its groups and
   their colours, the factions with their deck style.
 
-## Step 6. The factions, from what they do
-- `python3 factions/roster/work/kernel_factions.py` (from the repo, about a minute; needs links.sqlite) ->
-  `work/kernel_factions.md` (for Kaptain: one sheet per faction, every item a list, plain names with nothing in
-  brackets, no numbers: who they are, its identity families, its 22 concepts with [K] on the kernel and [S] on the
-  strong ones, what of it acts on enemy units, its deck style, its partners; then the common concepts in no faction),
-  `work/kernel_factions_summary.json` (the numbers that compare two runs), `work/kernel_factions.tsv` (one row per
-  faction: letter, name, what it does, people, kernel, strong concepts, all 22 concepts, those of what it is about that
-  act on enemy units, design markers, partners; read by `make_faction.py`, the map and steps 7-9) and
-  `work/lists/<letter>.tsv` (rules: `START_DESIGN-1-roster.md` step 6). The identities are `IDENTITIES` in its head
-  (name, what it does, concept-tree headings), the world `WORLD` and the peoples `THEMES` (people, the hidden
-  real-world model); all Claude's. It reads `work/deck_scores.json`, `library/cards_db/roster/concept_links.tsv`,
-  `library/concept_tree.txt` and `work/concepts.tsv`.
+## Step 6. The factions, from the real factions
+- Rules: `START_DESIGN-1-roster.md` step 6. The script reads `work/deck_scores.json` (per real faction its cards per
+  concept, per deck its concepts), `library/cards_db/roster/concept_links.tsv`, `library/concept_tree.txt` and
+  `work/concepts.tsv`.
 - `factions/roster/work/concept_list.py` (its `Library`, used by `kernel_factions.py`) makes each faction's list,
   `work/lists/<letter>.tsv`: every concept with 5+ cards except what the faction is about (kernel and strong
   concepts), its score ((real + 1) / (chance + 1) links with them per game, averaged over the games where both
