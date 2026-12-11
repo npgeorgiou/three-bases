@@ -22,58 +22,41 @@ The Terrace Wardens: island farmers who raise living walls and plant their guard
 ### Added by card links
 
 - Can't attack
+- Hits my own side too
+- Set stats to a number
+- Put into play for free
+- Move my units
 - Destroys itself / temporary unit
 - Stat gain
-- Take less damage
-- Move enemy units
-- Put into play for free
 
 ### Added by decks
 
 - Block points that wear off
-- Make a unit weaker
 - Expensive card
-- Turn an enemy into something weaker
+- Attack more than once
 - Heal every turn
 - Strikes with its defence
-- Damage over time
-- Attach or merge onto a unit
-- Attack more than once
-- Where units can be placed
-- Keep my units alive
-- Ranged attack / long reach
-- Back to hand when it dies or leaves play
-- Swap positions
-- Send an enemy unit back
-- Lifesteal / drain
+- Restore health
 
 ### What of it acts on enemy units
 
 - Can't move
 - Can't attack
-- Move enemy units
-- Make a unit weaker
-- Turn an enemy into something weaker
-- Damage over time
-- Send an enemy unit back
-- Lifesteal / drain
 
 ### Deck style: what its decks are like
 
 - Many spells
-- Many buildings (stay in play, never move)
-- Cheap units
-- Weak for its cost
-- Lasts more than it hits
-- Plain cards (little text)
+- High curve
+- Expensive spells
+- Fragile for its cost
 
 ### Partners
 
-- Devours
-- Burns from afar
-- Grows and changes shape
 - Spends the dead
-- Meets you head on
+- Bleeds to win
+- Devours
+- Strikes at once
+- Poisons slowly
 
 ## Spends the dead
 
@@ -98,30 +81,20 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Excess damage carries on
 - My unit fights a chosen enemy
 - A unit levels up on the board
-- Repeat or double triggers
 - Back to hand when it dies or leaves play
 - Bring back dead units
 - Stat gain
+- Temporary bonus
 - Damage to many at once
-- Attack right away
-- Discard my own cards
-- Put into play for free
-- Improve cards in hand or deck
-- Position and space
 - Gain resources
 - Can't attack
 
 ### Added by decks
 
-- Cards cost less
-- Set a cost to a fixed number
 - Hidden and revealed information
+- Repeat or double triggers
 - More or faster base resource
-- Make a unit weaker
-- Reuse my cards
-- Stat loss
-- Upgrade a card
-- Any damage kills
+- Cards cost less
 
 ### What of it acts on enemy units
 
@@ -131,27 +104,23 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - My unit fights a chosen enemy
 - Damage to many at once
 - Can't attack
-- Make a unit weaker
-- Stat loss
-- Any damage kills
 
 ### Deck style: what its decks are like
 
 - Many spells
 - Many buildings (stay in play, never move)
-- High curve
-- Cheap units
 - Expensive spells
 - Few big units
+- Weak for its cost
 - Mostly summoned units
 
 ### Partners
 
-- Devours
+- Burns from afar
 - Grows and changes shape
-- Meets you head on
 - Strikes at once
-- Bleeds to win
+- Meets you head on
+- Holds the ground
 
 ## Poisons slowly
 
@@ -172,48 +141,43 @@ The Reed Stalkers: marsh hunters who dip every blade and wait.
 
 ### Added by card links
 
-- Deal damage
-- Small repeatable damage
+- Return my unit from the board to hand
+- Bring back dead units
 - Sacrifice my own units
-- Block points that wear off
 
 ### Added by decks
 
 - Attack the opponent's hand
-- Row-wide lasting effects
 - My spells and abilities get stronger
+- Steal from the opponent
 - Terrain / board features
 - Clog the opponent's board
-- Better or chosen cards
 - Give my units or cards to the opponent
-- Swap or replace hands or decks
 - Lifesteal / drain
-- Cheat death
-- Copy cards or units
-- Set a cost to a fixed number
+- Damage to several separate targets
 
 ### What of it acts on enemy units
 
 - Damage over time
 - Make a unit weaker
 - Damage to many at once
-- Deal damage
-- Small repeatable damage
 - Attack the opponent's hand
+- Steal from the opponent
 - Clog the opponent's board
 - Lifesteal / drain
+- Damage to several separate targets
 
 ### Deck style: what its decks are like
 
-- Many spells
+- nothing stands out
 
 ### Partners
 
-- Spends the dead
 - Meets you head on
+- Strikes at once
 - Holds the ground
-- More than you can answer
-- Burns from afar
+- Shelters and mends
+- Bleeds to win
 
 ## Meets you head on
 
@@ -235,54 +199,37 @@ The Oathbound of the White Steps: duelling orders who never refuse a challenge.
 ### Added by card links
 
 - Make a unit stronger
+- Improve cards in hand or deck
 - Attach or merge onto a unit
-- Return my unit from the board to hand
-- Summon units / tokens
-- Temporary bonus
+- Destroys itself / temporary unit
+- Set stats to a number
+- Double or multiply stats
 - Attack gain
-- Repeat or double triggers
+- A unit levels up on the board
 
 ### Added by decks
 
 - More or faster base resource
 - Any damage kills
-- Can't act at all
 - Create new cards
-- Junk cards into a deck or hand
-- Set stats to a number
-- Stealth / hidden until it acts
-- Upgrade a card
-- Copy cards or units
-- Act the turn it arrives
-- Strikes with its defence
-- Taunt
 - Transform my card into another
-- Ready a used unit again
-- Banish / exile
-- Attack more than once
-- Where units can be placed
 
 ### What of it acts on enemy units
 
 - My unit fights a chosen enemy
 - Any damage kills
-- Can't act at all
-- Junk cards into a deck or hand
-- Banish / exile
 
 ### Deck style: what its decks are like
 
-- Many spells
-- Cheap units
 - Mostly units played from hand
 
 ### Partners
 
 - Spends the dead
+- Shelters and mends
 - Grows and changes shape
-- Devours
-- Burns from afar
-- Holds the ground
+- Strikes at once
+- Poisons slowly
 
 ## Burns from afar
 
@@ -305,27 +252,19 @@ The Deep Bell: an old order inside the mountain that winds clockwork guns for ye
 
 - Send an enemy unit back
 - Extra turns or actions
-- Attack more than once
-- Swap positions
 - Can't attack
-- A unit levels up on the board
-- Move my units
-- Bring back dead units
-- Double or multiply stats
-- Summon units / tokens
+- Attack more than once
+- Cards cost less
+- Take less damage
+- Position and space
+- Transform my card into another
 
 ### Added by decks
 
 - Attack set to 0
 - Banish / exile
+- Damage over time
 - Steal from the opponent
-- Strike back when attacked
-- Attack the opponent's hand
-- Restore health
-- Can't move
-- Damage to several separate targets
-- My spells and abilities get stronger
-- Ready a used unit again
 
 ### What of it acts on enemy units
 
@@ -336,25 +275,21 @@ The Deep Bell: an old order inside the mountain that winds clockwork guns for ye
 - Can't attack
 - Attack set to 0
 - Banish / exile
+- Damage over time
 - Steal from the opponent
-- Attack the opponent's hand
-- Can't move
-- Damage to several separate targets
 
 ### Deck style: what its decks are like
 
 - Many spells
 - Many buildings (stay in play, never move)
-- Few big units
-- Mostly summoned units
 
 ### Partners
 
-- Holds the ground
 - Spends the dead
-- Devours
 - Grows and changes shape
-- Meets you head on
+- Strikes at once
+- Bleeds to win
+- Holds the ground
 
 ## More than you can answer
 
@@ -375,63 +310,50 @@ The Echo Choir: masked singers whose songs come back doubled, again and again, u
 
 ### Added by card links
 
-- Attack gain
 - Expensive card
-- A unit levels up on the board
-- Move my units
 
 ### Added by decks
 
-- Better or chosen cards
 - Make the opponent's cards cost more
+- Cards cost less
 - Alternative costs
 - Give my units or cards to the opponent
 - Draw cards
-- Swap or replace hands or decks
-- Where units can be placed
-- Keep my units alive
 - Reuse my cards
 - Change the game's rules
 - Look at cards and pick
-- Taunt
 - Search the deck for a card
-- Banish / exile
-- Send an enemy unit back
-- Cards cost less
-- Any damage kills
-- My spells and abilities get stronger
-- Steal from the opponent
 - Board wipe
-- Can't move
+- Send an enemy unit back
+- Attack the opponent's hand
+- Where units can be placed
+- Keep my units alive
+- My spells and abilities get stronger
+- Clog the opponent's board
 
 ### What of it acts on enemy units
 
 - Silence
 - Junk cards into a deck or hand
 - Make the opponent's cards cost more
-- Banish / exile
-- Send an enemy unit back
-- Any damage kills
-- Steal from the opponent
 - Board wipe
-- Can't move
+- Send an enemy unit back
+- Attack the opponent's hand
+- Clog the opponent's board
 
 ### Deck style: what its decks are like
 
 - Many spells
-- High curve
-- Weak for its cost
-- Fragile for its cost
-- Hits more than it lasts
+- Few big units
 - Mostly units played from hand
 
 ### Partners
 
-- Devours
 - Bleeds to win
 - Grows and changes shape
 - Spends the dead
-- Poisons slowly
+- Sends you back
+- Shelters and mends
 
 ## Devours
 
@@ -452,61 +374,40 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
 ### Added by card links
 
-- Small repeatable damage
-- My unit fights a chosen enemy
+- Defence gain
 - Return my unit from the board to hand
-- Extra turns or actions
-- Temporary bonus
+- Make a unit stronger
+- Damage to many at once
+- Improve cards in hand or deck
 
 ### Added by decks
 
 - Board wipe
-- Damage over time
 - Restore health
-- Mark a target for later hits
-- Mill the opponent's deck
-- Attack set to 0
-- Cheat death
-- Make the opponent's cards cost more
-- Hits my own side too
-- Create new cards
-- Hidden and revealed information
-- Junk cards into a deck or hand
-- Look at cards and pick
-- Clog the opponent's board
-- Cards cost less
-- Act the turn it arrives
-- Attach or merge onto a unit
-- Keep my units alive
-- Back to hand when it dies or leaves play
-- Change the game's rules
-- Destroys itself / temporary unit
+- Expensive card
+- Search the deck for a card
 
 ### What of it acts on enemy units
 
 - Banish / exile
-- Small repeatable damage
-- My unit fights a chosen enemy
+- Damage to many at once
 - Board wipe
-- Damage over time
-- Mark a target for later hits
-- Mill the opponent's deck
-- Attack set to 0
-- Make the opponent's cards cost more
-- Junk cards into a deck or hand
-- Clog the opponent's board
 
 ### Deck style: what its decks are like
 
-- nothing stands out
+- Many spells
+- High curve
+- Expensive units
+- Expensive spells
+- Few big units
 
 ### Partners
 
-- Holds the ground
 - Spends the dead
-- Bleeds to win
-- Grows and changes shape
 - Strikes at once
+- Bleeds to win
+- Shelters and mends
+- Holds the ground
 
 ## Bleeds to win
 
@@ -527,53 +428,46 @@ The Salt Reavers: storm-river raiders who cut themselves before a fight and bind
 
 ### Added by card links
 
-- Act the turn it arrives
-- Improve cards in hand or deck
+- Destroy outright
 - Gain resources
 - Silence
-- Defence gain
-- Destroy outright
-- Heal every turn
-- Repeat or double triggers
+- Swap positions
+- Transform my card into another
 - Attack right away
-- Make a unit stronger
+- Grows again and again
+- Move enemy units
+- A unit levels up on the board
 
 ### Added by decks
 
 - Cheat death
-- Strike back when attacked
-- Grows again and again
-- Fill my own discard pile
-- Transform my card into another
-- Expensive card
 - Row-wide lasting effects
-- Set stats to a number
+- Damage over time
+- Discard my own cards
+- Back to hand when it dies or leaves play
 - Terrain / board features
 
 ### What of it acts on enemy units
 
 - Small repeatable damage
 - Damage to many at once
-- Silence
 - Destroy outright
+- Silence
+- Move enemy units
+- Damage over time
 
 ### Deck style: what its decks are like
 
 - Many spells
-- High curve
-- Expensive units
-- Expensive spells
 - Few big units
-- Fragile for its cost
-- Mostly summoned units
 
 ### Partners
 
 - Strikes at once
+- Shelters and mends
+- Holds the ground
 - Devours
-- Spends the dead
 - More than you can answer
-- Burns from afar
 
 ## Grows and changes shape
 
@@ -594,50 +488,39 @@ The Cinderkin: scaled folk of the smoking islands who shed their skin and rise l
 
 ### Added by card links
 
-- Move enemy units
 - Hits my own side too
 - Move my units
 - Sacrifice my own units
-- Destroys itself / temporary unit
-- Double or multiply stats
-- Make a unit stronger
-- Take less damage
-- Deal damage
+- Summon units / tokens
+- Return my unit from the board to hand
+- Back to hand when it dies or leaves play
 
 ### Added by decks
 
-- Destroy outright
-- Can't move
+- Copy cards or units
+- Set a cost to a fixed number
 - Ranged attack / long reach
 - Absorb one hit
 - Ready a used unit again
-- Can't attack
-- Set a cost to a fixed number
-- Disrupt the opponent's plans
-- Immune / can't be targeted
-- Mill the opponent's deck
+- Set stats to a number
 
 ### What of it acts on enemy units
 
-- Move enemy units
-- Deal damage
-- Destroy outright
-- Can't move
-- Can't attack
-- Disrupt the opponent's plans
-- Mill the opponent's deck
+- nothing: design must give it a way
 
 ### Deck style: what its decks are like
 
-- Many spells
+- Expensive spells
+- Weak for its cost
+- Mostly summoned units
 
 ### Partners
 
 - Spends the dead
-- Devours
+- Shelters and mends
+- Strikes at once
 - Meets you head on
 - Burns from afar
-- Holds the ground
 
 ## Sends you back
 
@@ -660,13 +543,16 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 
 - Damage to many at once
 - Position and space
+- Deal damage
+- Move enemy units
+- Move my units
 
 ### Added by decks
 
 - Can't attack
 - Disrupt the opponent's plans
-- Block points that wear off
-- Mark a target for later hits
+- Where units can be placed
+- More or faster base resource
 
 ### What of it acts on enemy units
 
@@ -674,21 +560,23 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 - Silence
 - Can't act at all
 - Damage to many at once
+- Deal damage
+- Move enemy units
 - Can't attack
 - Disrupt the opponent's plans
-- Mark a target for later hits
 
 ### Deck style: what its decks are like
 
-- nothing stands out
+- Many spells
+- Few big units
 
 ### Partners
 
-- Strikes at once
-- More than you can answer
-- Grows and changes shape
+- Shelters and mends
 - Spends the dead
-- Burns from afar
+- Meets you head on
+- Bleeds to win
+- Poisons slowly
 
 ## Strikes at once
 
@@ -709,62 +597,53 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 
 ### Added by card links
 
+- Clog the opponent's board
 - Deal damage
 - Take less damage
-- Defence gain
-- Put into play for free
-- Extra turns or actions
 - Move enemy units
 - Grows again and again
-- Temporary bonus
-- Damage over time
+- Small repeatable damage
+- Block points that wear off
+- Destroy outright
+- Put into play for free
+- Repeat or double triggers
+- Double or multiply stats
+- Make a unit stronger
 
 ### Added by decks
 
-- Clog the opponent's board
 - Damage to several separate targets
 - Stat loss
-- Board wipe
-- Alternative costs
-- Can't act at all
-- Draw cards
-- Excess damage carries on
-- Turn an enemy into something weaker
-- Change the game's rules
-- Fill my own discard pile
-- Silence
-- Search the deck for a card
-- More or faster base resource
-- Hidden and revealed information
+- Attach or merge onto a unit
 - Heal every turn
+- Destroys itself / temporary unit
 
 ### What of it acts on enemy units
 
 - Damage to many at once
 - Steal from the opponent
+- Clog the opponent's board
 - Deal damage
 - Move enemy units
-- Damage over time
-- Clog the opponent's board
+- Small repeatable damage
+- Destroy outright
 - Damage to several separate targets
 - Stat loss
-- Board wipe
-- Can't act at all
-- Excess damage carries on
-- Turn an enemy into something weaker
-- Silence
 
 ### Deck style: what its decks are like
 
-- Strong for its cost
+- Many spells
+- Expensive spells
+- Few big units
+- Mostly summoned units
 
 ### Partners
 
-- Bleeds to win
 - Spends the dead
+- Bleeds to win
+- Shelters and mends
+- Grows and changes shape
 - Devours
-- Burns from afar
-- Meets you head on
 
 ## Shelters and mends
 
@@ -785,34 +664,46 @@ The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilg
 
 ### Added by card links
 
-- Discard my own cards
+- Put into play for free
+- Position and space
+- Stat gain
+- Summon units / tokens
+- Extra turns or actions
+- My unit fights a chosen enemy
+- Small repeatable damage
+- Gain resources
+- Bring back dead units
 
 ### Added by decks
 
-- Copy cards or units
+- Discard my own cards
 - Immune / can't be targeted
 - Lifesteal / drain
-- Attack set to 0
-- Swap positions
+- Take less damage
+- Stat loss
+- Where units can be placed
+- Heal every turn
 
 ### What of it acts on enemy units
 
 - Excess damage carries on
 - Silence
+- My unit fights a chosen enemy
+- Small repeatable damage
 - Lifesteal / drain
-- Attack set to 0
+- Stat loss
 
 ### Deck style: what its decks are like
 
-- nothing stands out
+- Mostly summoned units
 
 ### Partners
 
-- Spends the dead
-- Devours
-- More than you can answer
+- Meets you head on
+- Grows and changes shape
 - Strikes at once
-- Holds the ground
+- Spends the dead
+- Bleeds to win
 
 ## Concepts no faction has
 
@@ -824,4 +715,16 @@ Because it links with at most 1 of any faction's 6 kernel concepts:
 
 - Ignore armour or defence
 - Switch stances or forms
+
+Because it links with under half of the concepts of every faction it could join:
+
+- Better or chosen cards
+- Strike back when attacked
+- Swap or replace hands or decks
+- Mark a target for later hits
+- Mill the opponent's deck
+- Turn an enemy into something weaker
+- Fill my own discard pile
+- Stealth / hidden until it acts
+- Upgrade a card
 

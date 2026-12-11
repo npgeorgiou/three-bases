@@ -13,7 +13,7 @@
    in alphabetical order, goes to the faction it fits best that does not have it yet. Fit: the share of the faction's
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
    real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
-   only to a faction whose kernel has CUT+ concepts linked with it. A faction has no cap; a concept is in at most ROUNDS
+   only to a faction whose kernel has CUT+ concepts linked with it and where its fit is MIN_FIT or more. A faction has no cap; a concept is in at most ROUNDS
    factions. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
    with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
    its reason.
@@ -33,7 +33,7 @@ ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, FULL = 5, 1.5, 6, 8  # KERNEL: Kaptain; the rest Claude's
 MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.5, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
-ROUNDS, CUT = 3, 2  # Kaptain
+ROUNDS, CUT, MIN_FIT = 3, 2, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
@@ -132,7 +132,7 @@ def link(a, b):
 def place(fac):
     """step 6.4: ROUNDS rounds; in each, every concept (alphabetical) goes to the faction it fits best that does not have it
     yet. Fit: the share of the faction's current concepts linked with it, its kernel counting KERNEL_COUNTS times (ties by
-    the score). Cut: linked with CUT+ of the faction's kernel. A faction with 'frozen' takes nothing. A faction never takes a
+    the score). Cut: linked with CUT+ of the faction's kernel, and a fit of MIN_FIT or more. A faction with 'frozen' takes nothing. A faction never takes a
     concept that would make it share more than SHARE_MAX of the smaller one's concepts with a faction that has it; the
     concept then goes to its next best faction. -> per faction (added mostly by card links, added mostly by decks, concept -> fit)."""
     n = len(fac)
@@ -150,7 +150,7 @@ def place(fac):
     for rnd in range(ROUNDS):
         for c in pool:
             cands = sorted(((fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and cut(c, i)), reverse=True)
-            ok = next(((f, -i) for f, i in cands if shares_ok(c, -i)), None)
+            ok = next(((f, -i) for f, i in cands if f >= MIN_FIT and shares_ok(c, -i)), None)
             if not ok: continue
             f, i = ok
             have[i].append(c); fits[i][c] = f
@@ -158,7 +158,9 @@ def place(fac):
     for c in pool:
         if any(c in h for h in have): continue
         best = max(sum(link(c, q) > 0 for q in x['kernel']) for x in fac)
+        half = any(fit(c, i) >= MIN_FIT for i in range(n) if cut(c, i))
         HOMELESS[c] = (f'it links with at most {best} of any faction\'s 6 kernel concepts' if best < CUT
+                       else 'it links with under half of the concepts of every faction it could join' if not half
                        else 'every faction it fits shares too many concepts with another')
     out = []
     for i, x in enumerate(fac):

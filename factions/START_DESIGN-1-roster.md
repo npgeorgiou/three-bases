@@ -164,8 +164,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       signatures and of kernel concepts with the ones already chosen, so the factions are strong and different.
    4. **The other concepts, placed one by one** (Kaptain): 3 rounds; in each round every usable concept that is not a
       trigger or a condition goes, one at a time in alphabetical order, to the faction it fits best that does not have
-      it yet. It goes only to a faction whose kernel has at least 2 concepts card or deck linked with it (the cut). A
-      placed concept counts at once in the fit of the next. So a concept is in at most 3 factions, and a faction has no
+      it yet. It goes only to a faction whose kernel has at least 2 concepts card or deck linked with it and where its fit
+      is at least a half (Kaptain), so a set stays tight as it grows. A placed concept counts at once in the fit of the next. So a concept is in at most 3 factions, and a faction has no
       cap. Triggers and conditions come later, from the faction's list; "attack right away" and "act the turn it
       arrives" are neither. A faction never takes a concept that would make it share more than 3 tenths of the smaller
       one's concepts with a faction that has it (Kaptain); the concept then goes to its next best faction. A concept no
