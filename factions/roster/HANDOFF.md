@@ -28,23 +28,18 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
-| 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
-| 7. Combos on this board | done: all 66 pairs rated, 3 factions short | `combos.tsv` |
+| 6. The factions, from the real factions | done: 12 factions (Targon in, Watcher out) | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
+| 7. Combos on this board | done: all 66 pairs rated, Devours one partner short | `combos.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 6 partners of three factions, then step 8
+## Work for the next chat: step 6 partner of Devours, then step 8
 Step 7 rated all 66 pairs of factions (`combos.tsv`; rule in `work/combo_rate.py`). The partner pairs are marked `partner`.
-A rating is the real card links of the library plus Claude's reasoning about the board; no game was played. Only concepts with a card count out of 100 (kernel and signatures) are counted, not the 10 added concepts. The test column is filled by playtests.
-Three factions have only 4 partners rated STRONG or OK. Their weak partner pair, and what the other pairs offer:
-- The faction that toughens and roots its units: its weak partner is the one that grows and changes shape. Two other pairs are good: with the one that strikes at once (OK) and with the one that puts cards into play for free (STRONG).
-- The faction that draws, discards and poisons: its weak partner is the one that burns from afar. Three other pairs are OK: with the one that meets you head on, the one that bleeds to win, the one that strikes at once.
-- The faction that shifts its stance: its weak partner is the one that grows and changes shape. It has only 4 good pairs among all 11 other factions, so it needs a change to its concepts.
-Also WEAK: the pairs of the one that spends the dead with the one that devours, the one that devours with the one that bleeds to win, and the one that devours with the one that grows and changes shape.
-Step 6's partner rule counts links, not combos; the partners of these three are chosen again from the rated pairs.
+A rating is the real card links of the library plus Claude's reasoning about the board; no game was played. Kernel, signature and added concepts all count; a link counts when real cards show it in 2 or more games. The test column is filled by playtests.
+Every faction has 5 partners rated STRONG or OK except Devours (4): its partner "Spends the dead" is WEAK. Pairs of Devours rated STRONG or OK that are not its partners: with "Poisons slowly", "Burns from afar", "Strikes at once", "Grows and changes shape".
+Step 6's partner rule counts links, not combos; the partners of Devours are chosen again from the rated pairs.
 Then step 8 (game plan, then keywords).
 The gaps step 6 left:
-- 4 added concepts link with only 0 or 1 of their faction's 6 kernel concepts.
 - No faction is about milling the enemy's deck; cancelling the enemy's plays and raising the enemy's costs are only
   added concepts.
 - Partner strength counts links, so a faction with a long concept list has more partners; whether it should be a share
@@ -86,8 +81,6 @@ What a faction is
   disrupting the enemy's plans stay in the roster.
 - The factions' peoples come from one new world, never a real one; a hidden real-world model is fine. The faction page
   is one plain sheet per faction; numbers go to a separate page.
-- Kaptain's list holds deck archetypes (what a deck tries to do) as a reference only. Combo, Control-Combo and Extra
-  Turns are off it (other archetypes make their own combos); Cycling is part of Wheels; Discard / 8-Rack stays on it.
 
 The roster and its steps
 - 12 factions; each has 5 partners. A partner needs real library links between the two factions' concepts.

@@ -32,7 +32,6 @@ def rows():
                         if mk and p > q: mk = ''  # the file gives the share for its first concept only
                         out.append((float(r['cards'] or 0), p, q, r, mk))
             for sc, p, q, r, mk in sorted(out, key=lambda t: (-t[0], t[1], t[2])):
-                if p not in sa or q not in sb: continue  # a side with no card count (an added concept) is not rated
                 pc = (str(sa[p]) + ('K' if p in ka else '')) if p in sa else 'added'
                 qc = (str(sb[q]) + ('K' if q in kb else '')) if q in sb else 'added'
                 result.append(dict(zip(COLS, [a + b, str(partners[a].get(b) or partners[b].get(a) or ''), plain.get(p, p), pc, plain.get(q, q), qc, r['cards'] or ('rare' + r['rare']), r['games'], r['level'], mk, r['texts'].split(' | ')[0]])))

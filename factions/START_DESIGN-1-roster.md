@@ -44,9 +44,6 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   "makes your units die: the other card brings them back (in 7 of 10 games, 3.1 times chance)".
 - **Design marker**: what a set of decks is like as a whole, read from their cards' type, cost, stats and text
   against their game's decks ("many spells", "cheap units", "low curve"; step 3). Never a concept.
-- **Deck archetype**: what one deck tries to do, from Kaptain's list (`roster/archetypes_kaptain.txt`,
-  `roster/deck_archetypes.tsv`: Madness, Storm, Reanimator...). A reference only: factions, partners and combos are
-  never built from it.
 - **Keyword** (in industry words, a mechanic): a word on many cards that stands for one rule (Magic's Exploit,
   Hearthstone's Overload).
 - **The seven answers**: how a faction wins, removes a front unit, MAINLY removes back-row units, MAINLY acts between
@@ -159,7 +156,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       chance or more). Card drawing, creating, copying and searching, spells, repeats, stealing, silencing and every
       way of disrupting the enemy's plans each count as one more link, so these play styles stay in the roster
       (Kaptain). The most cards above normal break a tie.
-   3. **Which factions stay**: a real faction with fewer than 6 signatures is no faction (Claude's); its concepts still
+   3. **Which factions stay**: Slay the Spire's Watcher is no faction (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's); its concepts still
       reach other factions through point 4. Of two that share half or more of their signatures, the one with more cards
       above normal in its kernel stays. Then 12 factions are kept (Kaptain), chosen one at a time:
       the strongest first, then each time the one with the most cards above normal minus its biggest share of

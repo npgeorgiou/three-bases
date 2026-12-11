@@ -33,6 +33,7 @@ ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, ADD, MAX_ADDED, FULL = 5, 1.5, 6, 10, 3, 8  # KERNEL, MAX_ADDED: Kaptain; the rest Claude's
 MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.5, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
+EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
@@ -40,9 +41,9 @@ NAMED = {  # per real faction: (name, what it does, its people in Veyl, the real
     ('runeterra', 'Demacia'): ('Meets you head on',
         'toughens and shields its units, takes extra turns, and sends them at chosen enemies at once',
         'The Oathbound of the White Steps: duelling orders who never refuse a challenge', 'the knightly orders of Burgundy'),
-    ('sts1', 'Watcher'): ('Shifts its stance',
-        'changes stance, builds up supply and picks its cards until the huge ones come out',
-        'The Still Monks of Anu: hermits who sit for years between one breath of calm and one of fury', 'the warrior monks of Mount Hiei'),
+    ('runeterra', 'Targon'): ('Shelters and mends',
+        'shields and heals its units, makes them tougher, picks its cards and silences enemy units',
+        'The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded', 'the Delphic priesthood'),
     ('runeterra', 'Shadow Isles'): ('Spends the dead',
         'kills its own units, summons and copies units, and wipes the board',
         'The Returning Tide: drowned sailors the sea sends back to the shore every dawn', 'the embalmers of ancient Egypt'),
@@ -173,6 +174,7 @@ def real_factions():
     """the real factions that stay, in the order they stayed (steps 1-3)"""
     all_ = []
     for f in D['factions']:
+        if (f['game'], f['faction']) in EXCLUDED: continue
         above = signatures(f)
         if len(above) < KERNEL: continue
         tied = lambda k: sum(linked(p, q) or in_decks.get(frozenset((p, q)), 0) >= DECK_LINK for p, q in itertools.combinations(k, 2))
