@@ -38,8 +38,8 @@ groups of decks; a faction has no "extras", only its list of 22.
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat, in this order
-1. Rewrite `work/kernel_factions.py` to step 6 of `START_DESIGN-1-roster.md` (`make_faction.py`, the map and the words
-   of `CLAUDE.md` and `README.txt` follow it), run it, and show Kaptain the factions that remain.
+1. Rewrite `work/kernel_factions.py` to step 6 of `START_DESIGN-1-roster.md` (`make_faction.py` and the
+   map follow it), run it, and show Kaptain the factions that remain.
 2. Open: how many cards each concept built outward from the kernel gets; whether partner scoring should be a share of
    the possible links, since long concept lists win by count; how to leave out concepts only one game has.
 

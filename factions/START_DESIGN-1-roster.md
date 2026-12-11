@@ -194,7 +194,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    9. **Partners**: for every two factions, the strong card links between what each is about, plus 3 for each kernel
       concept of one that the other's decks hold 1.5x+ (Claude's). A faction's partners are its strongest pairs (7+
       each, 5 when there are about 10 factions; Kaptain).
-   10. **Checks**: every faction has two concepts real cards link (a synergy), or it is dropped (Claude's).
+   10. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
    **Kaptain agrees the factions**, seeing per faction its name, people, kernel, signatures with their cards out of 100,
    the concepts that fit the kernel, what of it acts on enemy units, deck style and partners.
 7. **Combos on this board.** For every two partners, Claude rates the combo with numbers on the board: STRONG (both
