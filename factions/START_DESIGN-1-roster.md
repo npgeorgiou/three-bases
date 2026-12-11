@@ -26,13 +26,13 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
 - **Kernel**: up to 6 signature concepts, those with the most cards above what the game's share would give. It is what
   the faction does; nothing added later replaces them.
 - **Card score, deck score**: how well two concepts go together, each 0 to 1 on a log scale where 8 times chance is 1:
-  one from how many times chance real cards link them, one from how many times chance real decks hold both. Decks
-  always count: they show what players of top decks choose to put together.
-- **Fit**: the average of the card score and the deck score. A concept fits a kernel when its average fit to the
-  kernel's concepts is 0.5 or more (Kaptain chose this bar): both at about 3 times chance, or one alone at 8 times.
+  one from how many times chance real cards link them, one from how many times chance real decks of one game hold both
+  (each game alone, then averaged). Decks always count: they show what players of top decks choose to put together.
+- **Fit**: how well a concept goes with everything a faction has so far: its card score (on a card turn) or its deck
+  score (on a deck turn), averaged over those concepts.
 - **Identity**: what the faction does, in plain words, read from its kernel.
 - **Partner**: another faction it combines with: real library links between what the two factions are about
-  (signatures and the concepts that fit the kernel), or one's decks holding the other's kernel (support: decks that
+  (signatures and the added concepts), or one's decks holding the other's kernel (support: decks that
   buff also protect). How each combo plays is written at step 7.
 - **The faction's list**: every concept of the library (usable, helpers and out) except what it is about, each with its
   score for how strongly it links with it.
@@ -72,7 +72,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   command that prints the texts of cards it did not name (a search over texts): such a search spent 10 texts at once
   on 20 Nov 2026.
 - A faction is built from two kinds of proof at once: card links (how its cards work through each other) and real
-  decks (what is played with it although no card links them: removal, protection). Fit takes the higher of the two.
+  decks (what is played with it although no card links them: removal, protection). Card links and decks take turns when concepts are added.
 - A concept several factions want is never dropped: it goes to the faction it fits best, and the others take their
   next best.
 - A card's concept is judged with the rules of its keywords, not its printed text alone (Monster Train's Offering plays
@@ -169,7 +169,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    or more by 10 or more decks, found by Louvain); with no faction ticked each dot has its group's colour, the groups
    are listed on the right, and a concept in no group (grey) sits beside the 3 grouped concepts real decks hold with it most, or, when no
    decks do, the 3 real cards link it with most, or else beside its parents and children in the concept tree, or the concepts that share a parent with it. Ticking factions lights their
-   kernel (big dots), the other concepts it is about (middle) and the rest of their list (small), draws in the faction's colour the
+   kernel (big dots) and the other concepts it is about (middle), draws in the faction's colour the
    strong card links between what it is about, and shows its deck style (its design markers).
 6. **The factions, from the real factions** (by script, with nothing to approve on the way; one sheet per faction for
    Kaptain). Every tie is broken by the concept key in alphabetical order, so every run gives the same result. In order:
@@ -180,8 +180,12 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    3. **Which factions stay**: a real faction with fewer than 6 signatures is no faction (Claude's); its concepts still
       reach other factions through point 4. Of two that share half or more of their signatures, the one with more cards
       above normal in its kernel stays. The number of factions is what remains; it is never set beforehand.
-   4. **Outward from the kernel**: the rest of the 100 cards is built from all ten games, from the concepts that fit the
-      kernel (fit 0.5 or more).
+   4. **Outward from the kernel**: 10 concepts (Claude's number) are added from all ten games, one at a time, card
+      links and decks taking turns, card links first. Each is the one that fits best with everything the faction has by
+      then: its signatures and the concepts already added. Never a trigger or a condition (those come later, from the
+      faction's list); "attack right away" and "act the turn it arrives" are neither. A drawback only for a faction
+      that is about spending its own side. A concept is added to at most 3 factions, the ones it fits best; the others
+      take their next best.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A
@@ -196,7 +200,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       each, 5 when there are about 10 factions; Kaptain).
    10. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
    **Kaptain agrees the factions**, seeing per faction its name, people, kernel, signatures with their cards out of 100,
-   the concepts that fit the kernel, what of it acts on enemy units, deck style and partners.
+   the concepts added by card links and by decks, what of it acts on enemy units, deck style and partners.
 7. **Combos on this board.** For every two partners, Claude rates the combo with numbers on the board: STRONG (both
    halves on many cards, helps take or hold a base, the enemy's one action between can't easily stop it), OK (real but
    breakable), WEAK, NONE, AGAINST. Partners = STRONG or OK; every faction has 7+ (5 among 10); one short goes back to

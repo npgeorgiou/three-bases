@@ -68,7 +68,7 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
    7. Blind spot: what none of its concepts give, on any card. Example: it never draws cards.
 3. **Its identity, concepts and blind spots** (taken from the roster). Its identity: what it does ("can't be broken").
    Its concepts: its kernel and its other signature concepts, each with its number of cards out of 100, then the
-   concepts that fit the kernel (`START_DESIGN-1-roster.md`, "The words"). The kernel and signatures are its character;
+   added concepts (`START_DESIGN-1-roster.md`, "The words"). The kernel and signatures are its character;
    its cards also use its list a lot (START_DESIGN-2, "How cards fit together"). Its deck style, the design markers ("many spells", "cheap units",
    "low curve": what its decks are like) set its cost curve,
    its spell share and its unit numbers. Its blind spot (step 2.7) plus any other things the roster says it never has; its cards never make up for them,

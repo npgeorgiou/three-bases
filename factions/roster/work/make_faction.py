@@ -1,14 +1,14 @@
 """One faction from the concepts Kaptain gives, made the way step 6 makes the roster's factions (kernel_factions.py).
 python3 factions/roster/work/make_faction.py "armour" "heal" ["<concept>" ...] [--name "Can't be broken"] [--alone]
-  (from the repo, about a minute) -> factions/roster/work/made/<name>.md, one faction sheet like kernel_factions.md.
+  (from the repo, about half a minute) -> factions/roster/work/made/<name>.md, one faction sheet like kernel_factions.md.
 A concept is named by its key or by words of its plain name.
 1. Its kernel: the concepts given.
-2. Its concepts: every other usable concept ranked by its fit to the kernel, filling the faction to 22 with the kernel.
-3. What it is about: the kernel and its strong concepts (fit 1/3 or more); its decks, deck style and what of it acts on
-   enemy units come from these.
-4. With the roster (the default): a concept already in 3 of the roster's factions (work/kernel_factions.tsv) is not
-   taken, and the page shows its strongest partners (strong card links between what it is about and what each roster
-   faction is about) and the factions it shares most concepts with. With --alone, the roster is not looked at."""
+2. What it is about: the kernel and the concepts added to it, card links and decks taking turns; its decks, deck style
+   and what of it acts on enemy units come from these.
+   With the roster, a concept already added to 3 of its factions is not added.
+3. With the roster (the default): the page shows its strongest partners (strong card links between what it is about and
+   what each roster faction is about) and the factions it shares most concepts with. With --alone, the roster is not
+   looked at."""
 import collections, csv, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,21 +33,20 @@ def find(word):
 kernel = list(dict.fromkeys(find(w) for w in words))
 name = NAME or ' + '.join(K.name(c) for c in kernel)
 roster = [] if ALONE else list(csv.DictReader(open(os.path.join(HERE, 'kernel_factions.tsv'), encoding='utf-8'), delimiter='\t'))
-held = collections.Counter(c for f in roster for c in f['concepts'].split(','))
-fit = {c: v for c, v in K.fit_to(kernel).items() if held[c] < K.MAX_SHARE}
-concepts = kernel + sorted(fit, key=lambda c: (-fit[c], c))[:K.LIST - len(kernel)]
-mine = K.about(kernel, concepts, fit)
+held = collections.Counter(c for f in roster for c in f['added'].split(','))
+bycards, bydecks, _ = K.grow(kernel, [c for c, n in held.items() if n >= K.MAX_ADDED])
+mine = kernel + bycards + bydecks
 partner_names, shares = [], []
 if roster:
     rows = []
     for f in roster:
-        theirs = f['kernel'].split(',') + [c for c in f['strong'].split(',') if c]
+        theirs = [s.split(':')[0] for s in f['signatures'].split(',')] + [c for c in f['added'].split(',') if c]
         links = sum(K.linked(a, b) for a in mine for b in theirs if a not in theirs and b not in mine)
-        rows.append((links, len(set(concepts) & set(f['concepts'].split(','))), f['name']))
-    partner_names = [n for l, s, n in sorted(rows, reverse=True)[:K.PARTNERS] if l]
+        rows.append((links, len(set(mine) & set(theirs)), f['name']))
+    partner_names = [n for l, s, n in sorted(rows, reverse=True)[:5 if len(roster) < 15 else 7] if l]
     shares = [n for l, s, n in sorted(rows, key=lambda t: (-t[1], t[2])) if s][:3]
-page = [K.KEY, ''] + K.sheet(name, '', '', [], kernel, mine[len(kernel):], concepts, [c for c in mine if c in K.hurts],
-                              K.markers_of(K.kernel_decks(mine)), partner_names)
+page = K.sheet(name, '', '', [('Kernel', [K.name(c) for c in kernel]), ('Added by card links', [K.name(c) for c in bycards]), ('Added by decks', [K.name(c) for c in bydecks])],
+               [c for c in mine if c in K.hurts], K.markers_of(K.kernel_decks(mine)), partner_names)
 page += (['### Shares most concepts with', ''] + [f'- {n}' for n in shares] + ['']) if roster else ['Made alone: the roster was not looked at.', '']
 os.makedirs(os.path.join(HERE, 'made'), exist_ok=True)
 out = os.path.join(HERE, 'made', re.sub(r'[^\w]+', '_', name.lower()).strip('_') + '.md')

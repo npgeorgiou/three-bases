@@ -1,51 +1,116 @@
 # The factions
 
-The world: Veyl, a world of drowned continents, floating islands and storm-rivers, where ten peoples fight over the three Wells that still give water.
+The world: Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three Wells that still give water.
 
-[K] marks a kernel concept, [S] a strong one: it goes with the kernel twice as often as chance or more.
+## Drilled and armoured
 
-## Can't be broken
-
-Its units do not die.
+Makes its units stronger and harder to hurt, and they act the turn they arrive.
 
 ### Who they are
 
-The Shellwardens of Kesh: a coastal people who grow living coral over their bodies and hold the tide-gates; they do not fall.
+The Gate Guilds of Orrun: bridge builders who strap on plate and march in drilled ranks between the islands.
 
-### Identity: its families of the concept tree
+### Kernel
 
-- Keep my units alive
-- Restore health
-- Defence gain
+- Attack gain: 55 of 100 cards
+- Defence gain: 55 of 100 cards
+- Act the turn it arrives: 27 of 100 cards
+- Absorb one hit: 8 of 100 cards
+- Take less damage: 8 of 100 cards
+- My spells and abilities get stronger: 5 of 100 cards
 
-### Concepts
+### Its other signatures
 
-- [K] Take less damage
-- [K] Restore health
-- [K] Absorb one hit
-- [K] Heal every turn
-- [K] Defence gain
-- [K] Block points that wear off
-- [S] Stats matter
-- [S] Damaged unit matters
-- [S] Help from nearby allies
-- [S] Taunt
-- [S] Quests / objectives with rewards
-- [S] Make a unit stronger
-- [S] Strikes with its defence
-- [S] When life or health is restored
-- [S] Temporary bonus
-- [S] A unit levels up on the board
-- [S] Immune / can't be targeted
-- [S] Neighbours matter
-- When an enemy arrives
-- My unit fights a chosen enemy
-- Extra turns or actions
-- Excess damage carries on
+- Copy cards or units: 7 of 100 cards
+- Reuse my cards: 5 of 100 cards
+- Improve cards in hand or deck: 4 of 100 cards
+- Stat loss: 3 of 100 cards
+- Repeat or double triggers: 3 of 100 cards
+
+### Added by card links
+
+- Put into play for free
+- Expensive card
+- Can't move
+- Draw cards
+- Cards cost less
+
+### Added by decks
+
+- Create new cards
+- Any damage kills
+- Taunt
+- Ready a used unit again
+- Set a cost to a fixed number
 
 ### What of it acts on enemy units
 
-- nothing: design must give it a way
+- Stat loss
+- Can't move
+- Any damage kills
+
+### Deck style: what its decks are like
+
+- High curve
+
+### Partners
+
+- Strikes at once
+- Bleeds to win
+- Kills brutally
+- Poisons slowly
+- Devours
+- Sends you back
+- Grows and changes shape
+
+## Meets you head on
+
+Toughens its units and sends them into the enemy, more than once.
+
+### Who they are
+
+The Oathbound of the White Steps: duelling orders who never refuse a challenge.
+
+### Kernel
+
+- Defence gain: 34 of 100 cards
+- Take less damage: 18 of 100 cards
+- Extra turns or actions: 12 of 100 cards
+- Attack more than once: 10 of 100 cards
+- My unit fights a chosen enemy: 8 of 100 cards
+- Temporary bonus: 12 of 100 cards
+
+### Its other signatures
+
+- Absorb one hit: 9 of 100 cards
+- Grows again and again: 12 of 100 cards
+- Attack right away: 9 of 100 cards
+- Strikes with its defence: 4 of 100 cards
+- My spells and abilities get stronger: 3 of 100 cards
+- Banish / exile: 3 of 100 cards
+
+### Added by card links
+
+- Double or multiply stats
+- Attack gain
+- Stat gain
+- Summon units / tokens
+- Set stats to a number
+
+### Added by decks
+
+- Mark a target for later hits
+- Heal every turn
+- Attach or merge onto a unit
+- Stat loss
+- Where units can be placed
+
+### What of it acts on enemy units
+
+- My unit fights a chosen enemy
+- Banish / exile
+- Mark a target for later hits
+- Stat loss
 
 ### Deck style: what its decks are like
 
@@ -53,534 +118,963 @@ The Shellwardens of Kesh: a coastal people who grow living coral over their bodi
 
 ### Partners
 
-- Comes back
-- Kills brutally
-- Grows
-- Eats its own
-- Moves
+- Takes what is yours
+- Churns through cards
+- Strikes at once
+- Bleeds to win
+- Poisons slowly
+- Sends you back
+- Burns from afar
 
-## Kills brutally
+## Outlasts and crushes
 
-Removes enemy units, many and hard.
+Fields big, tough units that hit whole groups and drain the strength of others.
 
 ### Who they are
 
-The Ashen Hunt: riders on burn-scarred lizards who sweep the dune seas and leave nothing standing.
+The Rimefolk: herders of the frozen continents who move slowly, wrapped in layers of hide and ice.
 
-### Identity: its families of the concept tree
+### Kernel
 
-- Remove an enemy unit
-- Deal damage
+- Expensive card: 27 of 100 cards
+- Defence gain: 27 of 100 cards
+- Excess damage carries on: 16 of 100 cards
+- Attack set to 0: 10 of 100 cards
+- Stat loss: 11 of 100 cards
+- Damage to many at once: 10 of 100 cards
 
-### Concepts
+### Its other signatures
 
-- [K] Destroy outright
-- [K] Deal damage
-- [K] Banish / exile
-- [K] Damage to many at once
-- [K] Send an enemy unit back
-- [K] Small repeatable damage
-- [S] Counts deaths
-- [S] When another unit dies
-- [S] Return my unit from the board to hand
-- [S] Bring back dead units
-- [S] Attack right away
-- [S] Damaged unit matters
-- [S] Move enemy units
-- [S] Attack set to 0
-- [S] Steal from the opponent
-- [S] A unit levels up on the board
-- [S] Summon units / tokens
-- [S] Move my units
-- Clog the opponent's board
-- Swap positions
-- Hits my own side too
+- Heal every turn: 7 of 100 cards
+- Improve cards in hand or deck: 7 of 100 cards
+- More or faster base resource: 5 of 100 cards
+- Banish / exile: 3 of 100 cards
+- Set stats to a number: 3 of 100 cards
+
+### Added by card links
+
+- Temporary bonus
+- Summon units / tokens
+- Repeat or double triggers
+- Position and space
+- Strikes with its defence
+
+### Added by decks
+
+- Steal from the opponent
+- Board wipe
+- Mark a target for later hits
+- My spells and abilities get stronger
 - Damage to several separate targets
 
 ### What of it acts on enemy units
 
-- Destroy outright
-- Deal damage
-- Banish / exile
-- Damage to many at once
-- Send an enemy unit back
-- Small repeatable damage
-- Move enemy units
-- Attack set to 0
-- Steal from the opponent
-
-### Deck style: what its decks are like
-
-- Many spells
-- Few big units
-- Mostly summoned units
-
-### Partners
-
-- Grows
-- Comes back
-- Can't be broken
-- Swarms
-- Moves
-
-## Messes you up
-
-Breaks the enemy's units and plans.
-
-### Who they are
-
-The Whisper Choir: masked singers whose songs unknit memory, break oaths and turn warriors against their orders.
-
-### Identity: its families of the concept tree
-
-- Disrupt the opponent's plans
-- Stop an enemy unit from acting
-- Make a unit weaker
-- Steal from the opponent
-
-### Concepts
-
-- [K] Silence
-- [K] Stat loss
-- [K] Junk cards into a deck or hand
-- [K] Attack the opponent's hand
-- [K] Make a unit weaker
-- [K] Can't act at all
-- [S] Give my units or cards to the opponent
-- [S] Send an enemy unit back
-- [S] Move my units
-- [S] Move enemy units
-- [S] Stacking keywords / counters
-- Steal from the opponent
-- Change the game's rules
-- Make the opponent's cards cost more
-- Where units can be placed
-- Swap or replace hands or decks
-- When an enemy arrives
-- Deal damage
-- Look at cards and pick
-- Create new cards
-- Swap positions
-- Block points that wear off
-
-### What of it acts on enemy units
-
-- Silence
-- Stat loss
-- Junk cards into a deck or hand
-- Attack the opponent's hand
-- Make a unit weaker
-- Can't act at all
-- Send an enemy unit back
-- Move enemy units
-
-### Deck style: what its decks are like
-
-- Many spells
-- Mostly units played from hand
-
-### Partners
-
-- Comes back
-- Eats its own
-- Can't be broken
-- Kills brutally
-- Swarms
-
-## Moves
-
-Wins by where its units and his stand.
-
-### Who they are
-
-The Drift Clans: sky-raft nomads who ride the winds between floating islands and shove their foes off the edges.
-
-### Identity: its families of the concept tree
-
-- Position and space
-
-### Concepts
-
-- [K] Where units can be placed
-- [K] Move my units
-- [K] Move enemy units
-- [K] Terrain / board features
-- [K] Position and space
-- [K] Swap positions
-- [S] Neighbours matter
-- [S] Damage to many at once
-- [S] Change the game's rules
-- [S] Attack right away
-- [S] Ready a used unit again
-- [S] Deal damage
-- [S] Can't attack
-- [S] Steal from the opponent
-- [S] Give my units or cards to the opponent
-- Silence
-- Board wipe
-- Can't act at all
-- Having a card in play or hand
-- Aura
-- Mill the opponent's deck
-- Stat loss
-
-### What of it acts on enemy units
-
-- Move enemy units
-- Damage to many at once
-- Deal damage
-- Can't attack
-- Steal from the opponent
-
-### Deck style: what its decks are like
-
-- Many spells
-- Few big units
-
-### Partners
-
-- Eats its own
-- Comes back
-- Swarms
-- Can't be broken
-- Kills brutally
-
-## Thrives on spells
-
-Spells that get stronger, cheaper and more of them.
-
-### Who they are
-
-The Lantern Scribes: scholars who write with ink distilled from starlight; every word they write makes the next one brighter.
-
-### Identity: its families of the concept tree
-
-- My spells and abilities get stronger
-- Get more cards
-- Cards cost less
-- Set a cost to a fixed number
-- When a spell is played
-
-### Concepts
-
-- [K] When a spell is played
-- [K] Draw cards
-- [K] Create new cards
-- [K] Cards cost less
-- [K] Set a cost to a fixed number
-- [K] My spells and abilities get stronger
-- [S] Put into play for free
-- [S] Expensive card
-- [S] Hand size matters
-- [S] Send an enemy unit back
-- [S] Enough spells played
-- [S] Turn an enemy into something weaker
-- Cost matters
-- Ready a used unit again
-- Alternative costs
-- When a card is drawn
-- Copy cards or units
-- Fill my own discard pile
-- Reuse my cards
-- Order of my plays matters
-- Upgrade a card
-- Junk cards into a deck or hand
-
-### What of it acts on enemy units
-
-- Send an enemy unit back
-- Turn an enemy into something weaker
-
-### Deck style: what its decks are like
-
-- Many spells
-- High curve
-- Expensive units
-- Few big units
-- Mostly units played from hand
-
-### Partners
-
-- Kills brutally
-- Grows
-- Comes back
-- Moves
-- Waits
-
-## Waits
-
-Gets bigger every round, clears the board, then plays huge cards.
-
-### Who they are
-
-The Deep Bell: an old order inside the mountain that winds a vast clockwork for years, then rings the bell that flattens the valley.
-
-### Identity: its families of the concept tree
-
-- More or faster base resource
-- Gain resources
-- Expensive card
-- Board wipe
-- Look at cards and pick
-
-### Concepts
-
-- [K] Search the deck for a card
-- [K] Gain resources
-- [K] More or faster base resource
-- [K] Look at cards and pick
-- [K] Expensive card
-- [S] Enough spells played
-- [S] Disrupt the opponent's plans
-- [S] Cost matters
-- [S] Order of my plays matters
-- [S] Countdown
-- [S] Cards cost less
-- [S] Hidden and revealed information
-- [S] My spells and abilities get stronger
-- Deck contents matter
-- When a spell is played
-- Heal every turn
-- Set a cost to a fixed number
-- When an enemy arrives
-- Keep my units alive
-- Board wipe
-- Attack set to 0
-- Hand size matters
-
-### What of it acts on enemy units
-
-- Disrupt the opponent's plans
-
-### Deck style: what its decks are like
-
-- High curve
-- Expensive units
-- Few big units
-
-### Partners
-
-- Comes back
-- Kills brutally
-- Grows
-- Thrives on spells
-- Eats its own
-
-## Swarms
-
-Fills the board with many units that hit at once.
-
-### Who they are
-
-The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests and cover the ground at once.
-
-### Identity: its families of the concept tree
-
-- Summon units / tokens
-- Copy cards or units
-- Put into play for free
-- Act the turn it arrives
-- Attack gain
-
-### Concepts
-
-- [K] Summon units / tokens
-- [K] Put into play for free
-- [K] Act the turn it arrives
-- [K] Copy cards or units
-- [S] When I play another card
-- [S] Destroys itself / temporary unit
-- [S] Variety matters
-- [S] Draw cards
-- [S] Grows with what happened this game
-- [S] Banish / exile
-- [S] Cost matters
-- [S] When a spell is played
-- Give my units or cards to the opponent
-- Repeat or double triggers
-- Sacrifice my own units
-- Countdown
-- Any damage kills
-- Alternative costs
-- Make a unit stronger
-- Order of my plays matters
-- Create new cards
-- Where units can be placed
-
-### What of it acts on enemy units
-
-- Banish / exile
-
-### Deck style: what its decks are like
-
-- Low curve
-- Cheap units
-- Mostly summoned units
-
-### Partners
-
-- Grows
-- Kills brutally
-- Moves
-- Can't be broken
-- Comes back
-
-## Grows
-
-Its units get bigger and bigger.
-
-### Who they are
-
-The Rootborn: walking tree-giants who swell with every season they survive.
-
-### Identity: its families of the concept tree
-
-- Make a unit stronger
-- Improve cards in hand or deck
-
-### Concepts
-
-- [K] Make a unit stronger
-- [K] Improve cards in hand or deck
-- [K] Double or multiply stats
-- [K] Temporary bonus
-- [K] Strikes with its defence
-- [K] Set stats to a number
-- [S] Help from nearby allies
-- [S] Defence gain
-- [S] Stats matter
-- [S] Extra turns or actions
-- [S] Attack gain
-- [S] Stat gain
-- [S] Attack right away
-- [S] Excess damage carries on
-- [S] My unit fights a chosen enemy
-- [S] Stacking keywords / counters
-- [S] Expensive card
-- [S] Attack more than once
-- Neighbours matter
-- Take less damage
-- Absorb one hit
-- Can't move
-
-### What of it acts on enemy units
-
 - Excess damage carries on
-- My unit fights a chosen enemy
+- Attack set to 0
+- Stat loss
+- Damage to many at once
+- Banish / exile
+- Steal from the opponent
+- Board wipe
+- Mark a target for later hits
+- Damage to several separate targets
 
 ### Deck style: what its decks are like
 
-- Weak for its cost
+- Many spells
+- High curve
+- Expensive units
+- Expensive spells
+- Few big units
+- Mostly summoned units
 
 ### Partners
 
-- Eats its own
-- Comes back
+- Bleeds to win
+- Poisons slowly
+- Churns through cards
+- Burns from afar
 - Kills brutally
-- Can't be broken
-- Swarms
+- Sends you back
+- Grows and changes shape
 
-## Comes back
+## Shifts its stance
 
-What it loses returns.
+Changes stance, builds up supply and picks its cards until the huge ones come out.
+
+### Who they are
+
+The Still Monks of Anu: hermits who sit for years between one breath of calm and one of fury.
+
+### Kernel
+
+- Switch stances or forms: 21 of 100 cards
+- Expensive card: 26 of 100 cards
+- Create new cards: 21 of 100 cards
+- More or faster base resource: 20 of 100 cards
+- Look at cards and pick: 7 of 100 cards
+- Reuse my cards: 6 of 100 cards
+
+### Its other signatures
+
+- Better or chosen cards: 7 of 100 cards
+
+### Added by card links
+
+- Put into play for free
+- Gain resources
+- Cards cost less
+- Copy cards or units
+- Heal every turn
+
+### Added by decks
+
+- Hidden and revealed information
+- Alternative costs
+- Junk cards into a deck or hand
+- Make the opponent's cards cost more
+- Search the deck for a card
+
+### What of it acts on enemy units
+
+- Junk cards into a deck or hand
+- Make the opponent's cards cost more
+
+### Deck style: what its decks are like
+
+- Many spells
+- High curve
+- Expensive units
+- Few big units
+
+### Partners
+
+- Sends you back
+- Kills brutally
+- Meets you head on
+- Poisons slowly
+- Devours
+- Strikes at once
+- Spends the dead
+
+## Spends the dead
+
+Kills its own units, brings them back and destroys yours.
 
 ### Who they are
 
 The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 
-### Identity: its families of the concept tree
+### Kernel
 
-- Bring back dead units
-- Return my unit to hand
-- Reuse my cards
+- Sacrifice my own units: 20 of 100 cards
+- Destroy outright: 13 of 100 cards
+- Summon units / tokens: 20 of 100 cards
+- Bring back dead units: 9 of 100 cards
+- Destroys itself / temporary unit: 15 of 100 cards
+- Stat loss: 6 of 100 cards
 
-### Concepts
+### Its other signatures
 
-- [K] Bring back dead units
-- [K] Return my unit from the board to hand
-- [K] Reuse my cards
-- [K] Back to hand when it dies or leaves play
-- [S] Sacrifice my own units
-- [S] Attach or merge onto a unit
-- [S] Countdown
-- [S] Put into play for free
-- [S] When another unit leaves play
-- [S] Destroy outright
-- [S] Destroys itself / temporary unit
-- [S] Board wipe
-- [S] Hits my own side too
-- [S] Top or bottom of the deck matters
-- [S] Discard my own cards
-- [S] Grows with what happened this game
-- [S] Stacking keywords / counters
-- [S] Extra turns or actions
-- [S] When I play another card
-- [S] Absorb one hit
-- [S] Damage to many at once
-- [S] Stealth / hidden until it acts
+- Copy cards or units: 7 of 100 cards
+- Board wipe: 4 of 100 cards
+- Fill my own discard pile: 3 of 100 cards
+- Make a unit stronger: 3 of 100 cards
+- Set stats to a number: 3 of 100 cards
+
+### Added by card links
+
+- Temporary bonus
+- Repeat or double triggers
+- Hits my own side too
+- Defence gain
+- Take less damage
+
+### Added by decks
+
+- Cheat death
+- Attach or merge onto a unit
+- Back to hand when it dies or leaves play
+- Stealth / hidden until it acts
+- Absorb one hit
 
 ### What of it acts on enemy units
 
 - Destroy outright
+- Stat loss
 - Board wipe
-- Damage to many at once
 
 ### Deck style: what its decks are like
 
 - Many spells
-- Few big units
+- Mostly summoned units
 
 ### Partners
 
-- Grows
+- Poisons slowly
+- Burns from afar
+- Sends you back
+- Takes what is yours
+- Bleeds to win
+- Churns through cards
+- A thousand small cuts
+
+## Grows and changes shape
+
+Makes its units bigger for good, changes what they are and keeps them from dying.
+
+### Who they are
+
+The Cinderkin: scaled folk of the smoking islands who shed their skin and rise larger.
+
+### Kernel
+
+- Attack gain: 32 of 100 cards
+- Defence gain: 17 of 100 cards
+- Transform my card into another: 13 of 100 cards
+- Grows again and again: 11 of 100 cards
+- Position and space: 10 of 100 cards
+- Cheat death: 8 of 100 cards
+
+### Its other signatures
+
+- Damage to many at once: 12 of 100 cards
+- Attack right away: 8 of 100 cards
+
+### Added by card links
+
+- Bring back dead units
+- Extra turns or actions
+- Destroy outright
+- Small repeatable damage
+- Attack more than once
+
+### Added by decks
+
+- Gain resources
+- Alternative costs
+- Immune / can't be targeted
+- Look at cards and pick
+- Hidden and revealed information
+
+### What of it acts on enemy units
+
+- Damage to many at once
+- Destroy outright
+- Small repeatable damage
+
+### Deck style: what its decks are like
+
+- nothing stands out
+
+### Partners
+
 - Can't be broken
+- A thousand small cuts
+- Churns through cards
+- Takes what is yours
+- Outlasts and crushes
+- Drilled and armoured
+- Spends the dead
+
+## Bleeds to win
+
+Hurts everything, its own units too, with many small hits, and heals.
+
+### Who they are
+
+The Salt Reavers: storm-river raiders who cut themselves before a fight and bind the wounds after.
+
+### Kernel
+
+- Hits my own side too: 26 of 100 cards
+- Small repeatable damage: 22 of 100 cards
+- Restore health: 8 of 100 cards
+- Damage to many at once: 9 of 100 cards
+- Discard my own cards: 5 of 100 cards
+- Row-wide lasting effects: 7 of 100 cards
+
+### Its other signatures
+
+- Bring back dead units: 4 of 100 cards
+- Block points that wear off: 6 of 100 cards
+
+### Added by card links
+
+- Move enemy units
+- Attack right away
+- A unit levels up on the board
+- Extra turns or actions
+- Deal damage
+
+### Added by decks
+
+- Cheat death
+- Immune / can't be targeted
+- Attack more than once
+- Strikes with its defence
+- Stat loss
+
+### What of it acts on enemy units
+
+- Small repeatable damage
+- Damage to many at once
+- Move enemy units
+- Deal damage
+- Stat loss
+
+### Deck style: what its decks are like
+
+- nothing stands out
+
+### Partners
+
+- Outlasts and crushes
+- Can't be broken
+- A thousand small cuts
+- Devours
+- Drilled and armoured
+- Spends the dead
+- Calls and remakes
+
+## Poisons slowly
+
+Draws and discards cards, and weakens and wears down your units.
+
+### Who they are
+
+The Reed Stalkers: marsh hunters who dip every blade and wait.
+
+### Kernel
+
+- Draw cards: 22 of 100 cards
+- Discard my own cards: 13 of 100 cards
+- Damage over time: 11 of 100 cards
+- Make a unit weaker: 14 of 100 cards
+- Attack more than once: 8 of 100 cards
+- Damage to many at once: 10 of 100 cards
+
+### Its other signatures
+
+- nothing
+
+### Added by card links
+
+- Return my unit from the board to hand
+- Deal damage
+- Move enemy units
+- Move my units
+- Attack right away
+
+### Added by decks
+
+- Lifesteal / drain
+- Row-wide lasting effects
+- Stat gain
+- Damage to several separate targets
+- Steal from the opponent
+
+### What of it acts on enemy units
+
+- Damage over time
+- Make a unit weaker
+- Damage to many at once
+- Deal damage
+- Move enemy units
+- Lifesteal / drain
+- Damage to several separate targets
+- Steal from the opponent
+
+### Deck style: what its decks are like
+
+- Many spells
+
+### Partners
+
+- Spends the dead
+- Devours
+- Outlasts and crushes
 - Kills brutally
-- Moves
-- Waits
+- Calls and remakes
+- Drilled and armoured
+- Meets you head on
 
-## Eats its own
+## Can't be broken
 
-Kills and spends its own units and cards for power.
+Shields and heals its units and stops yours.
+
+### Who they are
+
+The Shellwardens of Kesh: a coastal people who grow living coral over their bodies and hold the tide-gates.
+
+### Kernel
+
+- Defence gain: 29 of 100 cards
+- Look at cards and pick: 12 of 100 cards
+- Can't act at all: 10 of 100 cards
+- Excess damage carries on: 13 of 100 cards
+- Absorb one hit: 10 of 100 cards
+- Restore health: 5 of 100 cards
+
+### Its other signatures
+
+- Improve cards in hand or deck: 8 of 100 cards
+- Switch stances or forms: 2 of 100 cards
+- Silence: 2 of 100 cards
+- Banish / exile: 2 of 100 cards
+
+### Added by card links
+
+- Return my unit from the board to hand
+- Double or multiply stats
+- Make a unit stronger
+- Gain resources
+- Expensive card
+
+### Added by decks
+
+- Hidden and revealed information
+- More or faster base resource
+- Take less damage
+- Can't attack
+- My unit fights a chosen enemy
+
+### What of it acts on enemy units
+
+- Can't act at all
+- Excess damage carries on
+- Silence
+- Banish / exile
+- Can't attack
+- My unit fights a chosen enemy
+
+### Deck style: what its decks are like
+
+- High curve
+- Expensive units
+- Expensive spells
+- Few big units
+- Mostly units played from hand
+
+### Partners
+
+- Strikes at once
+- Bleeds to win
+- Grows and changes shape
+- Burns from afar
+- Takes what is yours
+- Calls and remakes
+- Spends the dead
+
+## Burns from afar
+
+Damages your units from a distance, one or many at a time.
+
+### Who they are
+
+The Deep Bell: an old order inside the mountain that winds clockwork guns for years, then flattens the valley.
+
+### Kernel
+
+- Damage to many at once: 18 of 100 cards
+- Small repeatable damage: 11 of 100 cards
+- Expensive card: 19 of 100 cards
+- Deal damage: 7 of 100 cards
+- Cards cost less: 12 of 100 cards
+- Ranged attack / long reach: 7 of 100 cards
+
+### Its other signatures
+
+- Improve cards in hand or deck: 8 of 100 cards
+- Attack right away: 7 of 100 cards
+
+### Added by card links
+
+- Extra turns or actions
+- A unit levels up on the board
+- Attack more than once
+- Bring back dead units
+- Move my units
+
+### Added by decks
+
+- Damage to several separate targets
+- My spells and abilities get stronger
+- Switch stances or forms
+- Lifesteal / drain
+- Make a unit weaker
+
+### What of it acts on enemy units
+
+- Damage to many at once
+- Small repeatable damage
+- Deal damage
+- Damage to several separate targets
+- Lifesteal / drain
+- Make a unit weaker
+
+### Deck style: what its decks are like
+
+- Many spells
+- High curve
+- Few big units
+- Lasts more than it hits
+
+### Partners
+
+- Spends the dead
+- Devours
+- Can't be broken
+- A thousand small cuts
+- Outlasts and crushes
+- Calls and remakes
+- Meets you head on
+
+## Devours
+
+Sacrifices its own units and multiplies the strength of the rest.
 
 ### Who they are
 
 The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
-### Identity: its families of the concept tree
+### Kernel
 
-- Sacrifice my own units
-- Hits my own side too
+- Double or multiply stats: 16 of 100 cards
+- Sacrifice my own units: 17 of 100 cards
+- Row-wide lasting effects: 8 of 100 cards
+- Damage over time: 7 of 100 cards
+- Position and space: 7 of 100 cards
+- Banish / exile: 3 of 100 cards
+
+### Its other signatures
+
+- Bring back dead units: 3 of 100 cards
+
+### Added by card links
+
+- Summon units / tokens
+- Make a unit stronger
+- Temporary bonus
+- Defence gain
+- Attack gain
+
+### Added by decks
+
+- Cheat death
 - Destroys itself / temporary unit
-- Discard my own cards
-
-### Concepts
-
-- [K] Sacrifice my own units
-- [K] Discard my own cards
-- [K] Hits my own side too
-- [K] Destroys itself / temporary unit
-- [S] Bring back dead units
-- [S] When another unit dies
-- [S] Counts deaths
-- [S] Return my unit from the board to hand
-- [S] Cheat death
-- [S] Summon units / tokens
-- [S] Grows with what happened this game
-- [S] Row-wide lasting effects
-- [S] Damaged unit matters
-- [S] A unit levels up on the board
-- [S] Back to hand when it dies or leaves play
-- [S] Swap or replace hands or decks
-- Reuse my cards
-- When a card is discarded
-- Take less damage
-- Grows again and again
-- Stat gain
-- Can't attack
+- Board wipe
+- Destroy outright
+- Hits my own side too
 
 ### What of it acts on enemy units
 
-- nothing: design must give it a way
+- Damage over time
+- Banish / exile
+- Board wipe
+- Destroy outright
+
+### Deck style: what its decks are like
+
+- Many spells
+- Weak for its cost
+- Mostly summoned units
+
+### Partners
+
+- Poisons slowly
+- Takes what is yours
+- Burns from afar
+- Sends you back
+- Bleeds to win
+- A thousand small cuts
+- Drilled and armoured
+
+## Churns through cards
+
+Draws, discards and cheapens cards, and fires off damage.
+
+### Who they are
+
+The Tinkers of Brassreach: inventors who throw away ten designs to finish one.
+
+### Kernel
+
+- Draw cards: 19 of 100 cards
+- Cards cost less: 15 of 100 cards
+- Discard my own cards: 13 of 100 cards
+- Junk cards into a deck or hand: 5 of 100 cards
+- Deal damage: 7 of 100 cards
+- Improve cards in hand or deck: 8 of 100 cards
+
+### Its other signatures
+
+- Reuse my cards: 4 of 100 cards
+- Copy cards or units: 6 of 100 cards
+- Damage to several separate targets: 3 of 100 cards
+
+### Added by card links
+
+- Return my unit from the board to hand
+- Put into play for free
+- Send an enemy unit back
+- Create new cards
+- Sacrifice my own units
+
+### Added by decks
+
+- Swap or replace hands or decks
+- Attack the opponent's hand
+- Make the opponent's cards cost more
+- Look at cards and pick
+- Alternative costs
+
+### What of it acts on enemy units
+
+- Junk cards into a deck or hand
+- Deal damage
+- Damage to several separate targets
+- Send an enemy unit back
+- Attack the opponent's hand
+- Make the opponent's cards cost more
+
+### Deck style: what its decks are like
+
+- Many spells
+
+### Partners
+
+- Kills brutally
+- Meets you head on
+- Outlasts and crushes
+- Spends the dead
+- Grows and changes shape
+- Devours
+- Bleeds to win
+
+## Strikes at once
+
+Summons units that attack the turn they appear, and gives them up freely.
+
+### Who they are
+
+The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests and cover the ground at once.
+
+### Kernel
+
+- Act the turn it arrives: 12 of 100 cards
+- Summon units / tokens: 20 of 100 cards
+- Sacrifice my own units: 8 of 100 cards
+- Attack right away: 9 of 100 cards
+- Attach or merge onto a unit: 5 of 100 cards
+- Damage to many at once: 11 of 100 cards
+
+### Its other signatures
+
+- Steal from the opponent: 5 of 100 cards
+- Move my units: 10 of 100 cards
+
+### Added by card links
+
+- Bring back dead units
+- Small repeatable damage
+- Deal damage
+- Hits my own side too
+- Position and space
+
+### Added by decks
+
+- Change the game's rules
+- Clog the opponent's board
+- Make a unit weaker
+- Destroys itself / temporary unit
+- Send an enemy unit back
+
+### What of it acts on enemy units
+
+- Damage to many at once
+- Steal from the opponent
+- Small repeatable damage
+- Deal damage
+- Clog the opponent's board
+- Make a unit weaker
+- Send an enemy unit back
+
+### Deck style: what its decks are like
+
+- Many spells
+- Few big units
+- Mostly summoned units
+
+### Partners
+
+- Can't be broken
+- Drilled and armoured
+- Kills brutally
+- Meets you head on
+- A thousand small cuts
+- Spends the dead
+- Outlasts and crushes
+
+## Takes what is yours
+
+Copies and steals cards and units, and silences yours.
+
+### Who they are
+
+The Whisper Choir: masked singers whose songs unknit memory, break oaths and turn warriors against their orders.
+
+### Kernel
+
+- Put into play for free: 22 of 100 cards
+- Create new cards: 13 of 100 cards
+- Copy cards or units: 10 of 100 cards
+- Silence: 7 of 100 cards
+- Hidden and revealed information: 7 of 100 cards
+- Steal from the opponent: 5 of 100 cards
+
+### Its other signatures
+
+- Where units can be placed: 5 of 100 cards
+- Look at cards and pick: 5 of 100 cards
+- Repeat or double triggers: 5 of 100 cards
+- Move enemy units: 7 of 100 cards
+- Block points that wear off: 7 of 100 cards
+- Junk cards into a deck or hand: 3 of 100 cards
+- Move my units: 5 of 100 cards
+- Clog the opponent's board: 3 of 100 cards
+- Make a unit weaker: 4 of 100 cards
+- Set stats to a number: 5 of 100 cards
+- Banish / exile: 3 of 100 cards
+
+### Added by card links
+
+- Damage to many at once
+- Small repeatable damage
+- Draw cards
+- Cards cost less
+- Swap positions
+
+### Added by decks
+
+- Change the game's rules
+- Send an enemy unit back
+- Search the deck for a card
+- Attack the opponent's hand
+- Strikes with its defence
+
+### What of it acts on enemy units
+
+- Silence
+- Steal from the opponent
+- Move enemy units
+- Junk cards into a deck or hand
+- Clog the opponent's board
+- Make a unit weaker
+- Banish / exile
+- Damage to many at once
+- Small repeatable damage
+- Send an enemy unit back
+- Attack the opponent's hand
+
+### Deck style: what its decks are like
+
+- Many spells
+- Weak for its cost
+- Mostly units played from hand
+
+### Partners
+
+- Devours
+- Kills brutally
+- Meets you head on
+- A thousand small cuts
+- Spends the dead
+- Can't be broken
+- Calls and remakes
+
+## Sends you back
+
+Returns units to hand, yours and its own, and stops what stays.
+
+### Who they are
+
+The Drift Clans: sky-raft nomads who ride the winds between floating islands and shove their foes off the edges.
+
+### Kernel
+
+- Return my unit from the board to hand: 15 of 100 cards
+- Send an enemy unit back: 6 of 100 cards
+- Silence: 6 of 100 cards
+- Temporary bonus: 10 of 100 cards
+- Copy cards or units: 8 of 100 cards
+- Can't act at all: 6 of 100 cards
+
+### Its other signatures
+
+- Take less damage: 7 of 100 cards
+- Attack right away: 8 of 100 cards
+- Absorb one hit: 7 of 100 cards
+- Swap positions: 3 of 100 cards
+
+### Added by card links
+
+- Move enemy units
+- Move my units
+- Damage to many at once
+- Position and space
+- Draw cards
+
+### Added by decks
+
+- Can't attack
+- Change the game's rules
+- Where units can be placed
+- Disrupt the opponent's plans
+- My unit fights a chosen enemy
+
+### What of it acts on enemy units
+
+- Send an enemy unit back
+- Silence
+- Can't act at all
+- Move enemy units
+- Damage to many at once
+- Can't attack
+- Disrupt the opponent's plans
+- My unit fights a chosen enemy
+
+### Deck style: what its decks are like
+
+- Many spells
+- Few big units
+- Mostly units played from hand
+
+### Partners
+
+- Spends the dead
+- Calls and remakes
+- Devours
+- A thousand small cuts
+- Outlasts and crushes
+- Drilled and armoured
+- Meets you head on
+
+## A thousand small cuts
+
+Pings your units, clutters hands and joins its units together.
+
+### Who they are
+
+The Burrow Peddlers: small folk who carry everything on their backs and nip from every side.
+
+### Kernel
+
+- Small repeatable damage: 21 of 100 cards
+- Look at cards and pick: 7 of 100 cards
+- Back to hand when it dies or leaves play: 6 of 100 cards
+- Attach or merge onto a unit: 8 of 100 cards
+- Deal damage: 6 of 100 cards
+- Junk cards into a deck or hand: 4 of 100 cards
+
+### Its other signatures
+
+- My spells and abilities get stronger: 2 of 100 cards
+- Return my unit from the board to hand: 4 of 100 cards
+- Set stats to a number: 3 of 100 cards
+- Double or multiply stats: 2 of 100 cards
+- Set a cost to a fixed number: 2 of 100 cards
+
+### Added by card links
+
+- My unit fights a chosen enemy
+- Stat gain
+- Defence gain
+- Expensive card
+- Improve cards in hand or deck
+
+### Added by decks
+
+- Stealth / hidden until it acts
+- Turn an enemy into something weaker
+- More or faster base resource
+- Ready a used unit again
+- Attack the opponent's hand
+
+### What of it acts on enemy units
+
+- Small repeatable damage
+- Deal damage
+- Junk cards into a deck or hand
+- My unit fights a chosen enemy
+- Turn an enemy into something weaker
+- Attack the opponent's hand
+
+### Deck style: what its decks are like
+
+- Many spells
+- Few big units
+- Tough for its cost
+- Lasts more than it hits
+- Busy cards (several effects each)
+
+### Partners
+
+- Takes what is yours
+- Bleeds to win
+- Sends you back
+- Strikes at once
+- Grows and changes shape
+- Burns from afar
+- Devours
+
+## Calls and remakes
+
+Calls units out of its deck, sacrifices them and turns them into something else.
+
+### Who they are
+
+The Sand Callers: dune priests who raise their dead kings in new bodies.
+
+### Kernel
+
+- Summon units / tokens: 17 of 100 cards
+- Search the deck for a card: 7 of 100 cards
+- Transform my card into another: 9 of 100 cards
+- Stat loss: 7 of 100 cards
+- Sacrifice my own units: 7 of 100 cards
+- Stealth / hidden until it acts: 3 of 100 cards
+
+### Its other signatures
+
+- Absorb one hit: 6 of 100 cards
+- Upgrade a card: 3 of 100 cards
+- Damage to several separate targets: 2 of 100 cards
+
+### Added by card links
+
+- Back to hand when it dies or leaves play
+- Repeat or double triggers
+- Destroy outright
+- Create new cards
+- Copy cards or units
+
+### Added by decks
+
+- Attach or merge onto a unit
+- Mark a target for later hits
+- Board wipe
+- My spells and abilities get stronger
+- Junk cards into a deck or hand
+
+### What of it acts on enemy units
+
+- Stat loss
+- Damage to several separate targets
+- Destroy outright
+- Mark a target for later hits
+- Board wipe
+- Junk cards into a deck or hand
 
 ### Deck style: what its decks are like
 
@@ -588,19 +1082,73 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
 ### Partners
 
-- Grows
-- Moves
+- Sends you back
+- Bleeds to win
+- Poisons slowly
+- Kills brutally
+- Takes what is yours
 - Can't be broken
-- Comes back
-- Messes you up
+- Burns from afar
 
-## In no faction yet
+## Kills brutally
 
-- Damage over time
-- Transform my card into another
-- Switch stances or forms
-- Lifesteal / drain
-- Mark a target for later hits
-- Counts / thresholds
-- Stats equal to a count
+Kills your units, with hits so hard the rest carries on.
+
+### Who they are
+
+The Ashen Hunt: riders on burn-scarred lizards who sweep the dune seas and leave nothing standing.
+
+### Kernel
+
+- Excess damage carries on: 17 of 100 cards
+- Temporary bonus: 10 of 100 cards
+- Can't act at all: 7 of 100 cards
+- Destroy outright: 6 of 100 cards
+- My unit fights a chosen enemy: 4 of 100 cards
+- Set stats to a number: 3 of 100 cards
+
+### Its other signatures
+
+- Extra turns or actions: 3 of 100 cards
+- Bring back dead units: 2 of 100 cards
+
+### Added by card links
+
+- Double or multiply stats
+- Make a unit stronger
+- Attack right away
+- A unit levels up on the board
+- Attack gain
+
+### Added by decks
+
+- Absorb one hit
+- Take less damage
+- Can't attack
+- Disrupt the opponent's plans
+- More or faster base resource
+
+### What of it acts on enemy units
+
+- Excess damage carries on
+- Can't act at all
+- Destroy outright
+- My unit fights a chosen enemy
+- Can't attack
+- Disrupt the opponent's plans
+
+### Deck style: what its decks are like
+
+- Few big units
+- Mostly units played from hand
+
+### Partners
+
+- Takes what is yours
+- Strikes at once
+- Poisons slowly
+- Churns through cards
+- Outlasts and crushes
+- Drilled and armoured
+- A thousand small cuts
 

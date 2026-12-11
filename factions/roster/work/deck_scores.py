@@ -5,7 +5,8 @@ Run from library/cards_db: python3 ../../factions/roster/work/deck_scores.py  (a
    cost and tough for its cost (above the game's straight line of strength or defence by cost).
 2. Scores: every deck of decks.tsv (all its cards) and every real faction (Monster Train's clans left out, NOT_FACTIONS),
    per concept: its cards with the concept, and the log-odds ratio with a prior (Monroe et al. 2008) against all the
-   cards of its game, as a z-score; STRONG or more: the deck is built on the concept.
+   cards of its game, as a z-score; STRONG or more: the deck is built on the concept. Each real faction and each game
+   also keep how many cards they have.
 3. Design markers: per deck, whether it is in the top or bottom quarter of its game's decks on each number (MARKERS)."""
 import collections, csv, json, os, sqlite3, sys
 import numpy as np
@@ -82,7 +83,8 @@ with open('decks.tsv', encoding='utf-8') as f:
             cnt = sum(cv[i] for i in ids)
             decks.append({'game': p[0], 'name': p[1], 'size': len(ids), 'counts': cnt, 'z': score(cnt, p[0]), 'ids': ids})
 facs = sorted({(g, fa) for g in games if g not in NOT_FACTIONS for fa in x.factions(g)})
-fcount = {(g, fa): sum((cv[i] for i, v in pools[g].items() if fa in v[3]), np.zeros(len(nodes))) for g, fa in facs}
+fcards = {(g, fa): [i for i, v in pools[g].items() if fa in v[3]] for g, fa in facs}
+fcount = {k: sum((cv[i] for i in ids), np.zeros(len(nodes))) for k, ids in fcards.items()}
 
 per_game = collections.Counter(d['game'] for d in decks)
 Z = np.array([d['z'] for d in decks])
@@ -148,7 +150,8 @@ json.dump({'markers': {m[0]: m[1] for m in MARKERS}, 'mark_fit': MARK_FIT, 'node
                       'counts': {nodes[t]: int(v) for t, v in enumerate(d['counts']) if v},
                       'z': {nodes[t]: round(float(v), 2) for t, v in enumerate(d['z']) if v > STRONG},
                       'marks': {k: int(v[n]) for k, v in HASM.items() if v[n] is not None}} for n, d in enumerate(decks)],
-           'factions': [{'game': g, 'faction': fa, 'counts': {nodes[t]: int(v) for t, v in enumerate(fcount[(g, fa)]) if v}} for g, fa in facs],
+           'factions': [{'game': g, 'faction': fa, 'cards': len(fcards[(g, fa)]), 'counts': {nodes[t]: int(v) for t, v in enumerate(fcount[(g, fa)]) if v}} for g, fa in facs],
+           'game_cards': {g: len(pools[g]) for g in games},
            'game_counts': {g: {nodes[t]: int(v) for t, v in enumerate(game_tot[g]) if v} for g in game_tot}},
           open(os.path.join(HERE, 'deck_scores.json'), 'w', encoding='utf-8'))
 print(len(decks), 'decks; unknown deck card names', sum(missing.values()))

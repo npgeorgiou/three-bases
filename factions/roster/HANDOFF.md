@@ -9,11 +9,11 @@ One chat does one step; at its end, mark the step done here and say what it left
 2. The roster: all factions designed together, first 10 as a trial, then 20 (`START_DESIGN-1-roster.md`).
    - Steps 1-4 (done): fix the library's concepts; pick the 131 usable ones; score every real deck (which concepts it
      is built on); count how often real cards link every two concepts. Step 5 is a map page only.
-   - Step 6 (by script, `work/kernel_factions.py`): identity = what the faction does, in plain words, from headings of
-     the concept tree -> kernel = up to 6 of its concepts that most decks are built on -> its concepts = one ranked
-     list of 22, the kernel first, then what fits the kernel best (one concept in at most 3 factions) -> what it is
-     about = kernel + strong concepts (fit 1/3+) -> from those: its decks, deck style, list, partners, what of it acts
-     on enemy units -> its people, from the new world Veyl. Kaptain agrees the factions.
+   - Step 6 (by script, `work/kernel_factions.py`): per real faction its signature concepts, up to 6 of them as the
+     kernel -> factions with 6+ signatures stay, of two alike one -> 10 more concepts, card links and decks
+     taking turns -> what each is
+     about, its decks, deck style, list, partners, what of it acts on enemy units -> names and people from the new
+     world Veyl. Kaptain agrees the factions.
    - Step 7: every two partners' combo rated on this board. Step 8: each faction's game plan, then the keywords of all
      factions as one pool. Step 9, Stop 1: the seven answers written from each faction's concepts, plan and keywords;
      Kaptain agrees the 20.
@@ -21,8 +21,8 @@ One chat does one step; at its end, mark the step done here and say what it left
    ways to play) -> Stop 2, Kaptain agrees -> the cards from the library card by card, the design gate (PASS), the
    faction check, a review -> Stop 3, Kaptain gets it.
 4. Pilot: the first two partner factions play each other -> Stop 4, Kaptain decides whether the rest is built.
-Where it stands: roster step 6, the 10 of the trial, Kaptain checking them. No script picks the seven answers; no
-groups of decks; a faction has no "extras", only its list of 22.
+Where it stands: roster step 6, Kaptain checking the 18 factions. No script picks the seven answers; no groups of
+decks.
 
 ## The steps
 | step | state | what it made |
@@ -32,16 +32,16 @@ groups of decks; a faction has no "extras", only its list of 22.
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
-| 6. The factions, from the real factions | to do: the method is agreed (11 Dec 2026), its script is not written | |
+| 6. The factions, from the real factions | made, Kaptain checking | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos on this board | to do | |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat, in this order
-1. Rewrite `work/kernel_factions.py` to step 6 of `START_DESIGN-1-roster.md` (`make_faction.py` and the
-   map follow it), run it, and show Kaptain the factions that remain.
-2. Open: how many cards each concept built outward from the kernel gets; whether partner scoring should be a share of
-   the possible links, since long concept lists win by count; how to leave out concepts only one game has.
+1. Put Kaptain's changes to the 18 factions of `work/kernel_factions.md` into step 6.
+2. Open: whether partner scoring should be a share of the possible links, since long concept lists win by count; how
+   many cards each added concept gets; how to leave out concepts only one game has; the map
+   (`work/roster_map.py`) puts all games' decks together when it measures which concepts are played together.
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite` yet.
@@ -78,8 +78,12 @@ Only what Kaptain said himself goes here, in his words; Claude's own rules go el
 - No "2+ games" rule for a kernel: "we dont have many moving games, and my game is a moving game" (20 Nov 2026).
 - Claude does the bulk of the work, "so we have something that more or less works" (20 Nov 2026).
 - Step 3 keeps only each real deck's scores; no groups of decks (20 Nov 2026).
-- "decks still count, not only for unconnected cards. they show what pelasyers mostly in top decks choose to link";
-  the bar for fit is the stricter one (11 Dec 2026).
+- "decks still count, not only for unconnected cards. they show what pelasyers mostly in top decks choose to link"
+  (11 Dec 2026).
+- "as a concept gets added, the next concepts that get added should also fit with the already added ones, so the full
+  current set at each step"; card links and decks take turns; the "when" and "every time" concepts are added later;
+  "right away is on" (11 Dec 2026).
+- An added concept goes to at most the 3 factions it fits best (11 Dec 2026).
 - "groups ahve to emerge naturally": no set number of factions (11 Dec 2026).
 - No approving on the way, make it automated from the real-world data (11 Dec 2026).
 - Removal can be many things: "Steal, swap, exchange with my unit, move my own unit there so it kills it, recall it,

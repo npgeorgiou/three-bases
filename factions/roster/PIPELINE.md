@@ -45,7 +45,7 @@ is written in that step's chat, from the rules of the step, and its line here is
 ## Step 3. The real decks' scores
 - `python3 ../../factions/roster/work/deck_scores.py` (from `library/cards_db`, a few seconds) -> `work/deck_scores.json`:
   every real deck's cards per concept, the concepts it is built on (score 1.96+) and its design markers; every real
-  faction's cards per concept; every game's cards per concept. Read by step 6, `make_faction.py` and the map.
+  faction's cards and cards per concept; every game's cards and cards per concept. Read by step 6, `make_faction.py` and the map.
 
 ## Step 4. The links between concepts
 - `python3 roster_links.py links --concepts` (about a minute; every game, those with no factions too) ->
@@ -64,12 +64,14 @@ is written in that step's chat, from the rules of the step, and its line here is
   their colours, the factions with their deck style.
 
 ## Step 6. The factions, from the real factions
-- Rules: `START_DESIGN-1-roster.md` step 6. The script reads `work/deck_scores.json` (per real faction its cards per
-  concept, per deck its concepts), `library/cards_db/roster/concept_links.tsv`, `library/concept_tree.txt` and
-  `work/concepts.tsv`.
+- Rules: `START_DESIGN-1-roster.md` step 6. `python3 factions/roster/work/kernel_factions.py` (about 2 minutes) reads
+  `work/deck_scores.json` (per real faction its cards and cards per concept, per deck its concepts),
+  `library/cards_db/roster/concept_links.tsv`, `library/concept_tree.txt` and `work/concepts.tsv` ->
+  `work/kernel_factions.md` (one sheet per faction), `work/kernel_factions.tsv` (the numbers) and `work/lists/`.
+  The names, what each faction does and their people are in the script (`NAMED`), keyed by real faction.
 - `factions/roster/work/concept_list.py` (its `Library`, used by `kernel_factions.py`) makes each faction's list,
-  `work/lists/<letter>.tsv`: every concept with 5+ cards except what the faction is about (kernel and strong
-  concepts), its score ((real + 1) / (chance + 1) links with them per game, averaged over the games where both
+  `work/lists/<letter>.tsv`: every concept with 5+ cards except what the faction is about (signatures and
+  the added concepts), its score ((real + 1) / (chance + 1) links with them per game, averaged over the games where both
   appear), its `level` and its games, sorted by score. Its `Library` scores any set of concepts in about a second.
 - `python3 factions/roster/work/make_faction.py "<concept>" ["<concept>" ...] [--name ..] [--alone]` (about a minute)
   -> `work/made/<name>.md`: one faction from the kernel given, made the same way, beside the roster unless `--alone`.

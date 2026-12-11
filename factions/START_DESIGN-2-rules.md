@@ -110,7 +110,7 @@ More text: `summary/09-card-design-rules.txt`
 - Keywords (the roster's step 8): its own keyword and the shared ones it carries, each from a synergy; many cards use
   them, the rest of the faction's cards build the ways to play around them.
 - Its concepts (the roster's step 6): its kernel and other signature concepts, each on its number of cards out of
-  100, and the concepts that fit the kernel; its synergies are the links between its concepts, each on several cards;
+  100, and the added concepts; its synergies are the links between its concepts, each on several cards;
   the rest of its list feeds them.
 - The faction's list (the roster's step 6: every other concept of the library, highest score for linking with its
   concepts first) is used A LOT, by most cards: a concept from it makes its own concepts possible, starts them or makes them

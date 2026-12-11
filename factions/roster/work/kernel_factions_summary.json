@@ -1,1 +1,0 @@
-{"kernel cohesion": 0.281, "about cohesion": 0.348, "whole cohesion": 0.297, "strong concepts": [12, 12, 5, 9, 6, 8, 8, 12, 18, 12], "nothing acts on enemy units": ["Can't be broken", "Eats its own"], "common concepts placed": 87, "common concepts": 93, "overlap mean": 0.082, "overlap max": 0.375}
