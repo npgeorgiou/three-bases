@@ -41,7 +41,7 @@ If summary/ and the code disagree, the code wins: tell Kaptain.
 - No hits between lanes. Units change lane only by special moves.
 - Alternating single actions: every card you play gives the enemy one action to answer before your next one. Front-row
   units die easily. A setup of two cards is dead if the first dies before the second arrives.
-- Round end: both players pass in a row. Round-end effects happen when the enemy can no longer answer; carry-over is
+- Round end: both players pass in a row. Round-end effects happen when the enemy can answer nothing more; carry-over is
   filled then.
 - Hand: start 5, redraw up to 3, 2 draws per round (none in round 1), hand limit 10. Decks 30-40 cards, at most 3
   copies. A card is rarely in hand exactly when wanted; a combo of two named cards is rare.
@@ -52,7 +52,7 @@ If summary/ and the code disagree, the code wins: tell Kaptain.
 - What does NOT exist here, so never copy it from other games: hitting the enemy player or hero, instant-speed answers
   on the opponent's turn, mana that grows each turn, unit types/tribes (no "Elf", "Knight"; use card names or keywords),
   graveyards other than the discard pile, attacking another lane.
-- High-level plans (axes, archetypes, ways to play) follow the board too (Kaptain, 5 Nov 2026): players act now; round
+- High-level plans (axes, archetypes, ways to play) follow the board too: players act now; round
   end is something they build FOR, never a style of waiting for it. Every faction must win 2 of 3 lanes, so "stays in one
   lane / spreads over lanes" is no style. Read section 1a before suggesting any axis.
 - A rule not written in summary/ and not in the code does not exist. A card that needs one is marked NEW RULE.
@@ -85,7 +85,7 @@ More text: `summary/09-card-design-rules.txt`
   Example (kind 1): "While the enemy holds this lane's base, the unit facing me is marked. While I hold it, enemies
   placed facing me arrive marked."
 - The two things every faction can do alone: hold dots (units with enough defence for the front row) and remove enemies
-  (its own way, step 2.2). Extra supply and extra draw are strengths a faction may have or lack (Kaptain, 5 Nov 2026):
+  (its own way, step 2.2). Extra supply and extra draw are strengths a faction may have or lack:
   placed units already give supply and every player draws 2 cards a round.
 - Draw, when a faction has it: a plain "draw 1", or a condition the player makes happen with the faction's cards ("Place:
   if an ally died this round, draw 1"; "the first time each round I kill an enemy, draw 1"). Never a condition only the enemy decides (the
@@ -99,7 +99,7 @@ More text: `summary/09-card-design-rules.txt`
   case. Never a bonus from one specific base (bases are random each game).
 - Almost every card has a keyword or text; almost none is only stats.
 - Hooks for two-faction decks (decks will mix 2 factions later): the combos planned on the roster with other factions,
-  and more (Kaptain, 9 Nov 2026: hooks made only from planned overlaps are poor; what else goes in is worked out in the
+  and more (hooks made only from planned overlaps are poor; what else goes in is worked out in the
   roster chat); also a few effects that work with any faction's units.
   Example: a spell that makes a unit's round-end effects happen now works with every faction that has round-end effects.
 

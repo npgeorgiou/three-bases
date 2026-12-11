@@ -8,15 +8,16 @@ factions/START_DESIGN-1-roster.md. Commands: factions/roster/PIPELINE.md.
 
 Principles
 1. A faction comes from one real faction: what that faction does clearly more than its game is the faction's
-   signature, each concept on its share of 100 cards; the biggest are its kernel. The rest is built outward from the
-   kernel across all ten games, from concepts real cards and real top decks put with it.
+   signature, each concept on its share of 100 cards; the 6 real cards and decks link most are its kernel. The rest is
+   built outward from the kernel across all ten games, from concepts real cards and real top decks put with it.
+   There are 12 factions, chosen strong and different.
 2. A faction is strong at what its own concepts do. Its blind spot is what none of its concepts give ("never draws
    cards"). Its seven answers are written in design from its own concepts and the game's things, in any way cards
    allow.
 3. Every faction differs from every other in each of the seven answers, except which of the game's own things it
    cares about most, which factions may share.
 4. Combos are trigger -> payoff between factions: a card of one makes the thing a card of another gains from. Every
-   faction combines well with at least 7 others. Shared keywords are the main source of combos; every faction also
+   faction combines well with 5 others. Shared keywords are the main source of combos; every faction also
    has at least 1 keyword of its own. Each faction's chat adds more hooks.
 5. Each faction, once built, is checked against its concepts; if it
    drifted, the faction is fixed, not the roster.

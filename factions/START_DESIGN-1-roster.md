@@ -4,7 +4,7 @@ Read `factions/START_DESIGN.md` and its parts 2-4 whole first, then `factions/ro
 Kaptain's standing decisions) and this file. Commands of every step: `factions/roster/PIPELINE.md`. Library commands run
 from `library/cards_db/`; first `gunzip -kf links.sqlite.gz` there. The roster writes no cards, no stats and no game code.
 
-Three Bases is a game of combos: decks mix 2 factions, and every faction combines well with at least 7 others (its
+Three Bases is a game of combos: decks mix 2 factions, and every faction combines well with 5 others (its
 partners). Every
 number comes from the library by script; anything with no library source is marked as Claude's. Faction text uses plain
 words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind"), never library names.
@@ -23,13 +23,15 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
 - **Signature concept**: what a real faction does clearly more than its game: a usable concept on 5+ of its cards,
   on at least 1.5 times its game's share (both numbers Claude's). Never a trigger or a condition ("when another unit
   dies"): those are how its cards work. Never a drawback, unless the faction is about spending its own side.
-- **Kernel**: up to 6 signature concepts, those with the most cards above what the game's share would give. It is what
-  the faction does; nothing added later replaces them.
-- **Card score, deck score**: how well two concepts go together, each 0 to 1 on a log scale where 8 times chance is 1:
-  one from how many times chance real cards link them, one from how many times chance real decks of one game hold both
-  (each game alone, then averaged). Decks always count: they show what players of top decks choose to put together.
-- **Fit**: how well a concept goes with everything a faction has so far: its card score (on a card turn) or its deck
-  score (on a deck turn), averaged over those concepts.
+- **Kernel**: 6 signature concepts, the ones real cards or decks link with each other most (play styles count as one
+  more link). It is what the faction does; nothing added later replaces them.
+- **Card link, deck link**: two concepts are card linked when real cards link them at 1.2 times chance or more; deck
+  linked when real decks of one game hold both at 1.2 times chance or more (each game alone, then averaged). Decks
+  always count: they show what players of top decks choose to put together.
+- **Card score, deck score**: how strongly two concepts go together, each 0 to 1 on a log scale where 8 times chance
+  is 1; used only to break ties.
+- **Fit**: how many of the concepts a faction has so far a concept is linked with (card links on a card turn, deck
+  links on a deck turn), the kernel counting 3 times.
 - **Identity**: what the faction does, in plain words, read from its kernel.
 - **Partner**: another faction it combines with: real library links between what the two factions are about
   (signatures and the added concepts), or one's decks holding the other's kernel (support: decks that
@@ -69,11 +71,10 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
 - Scripts, no reading agents. Card texts are read only where a card's rows can't answer: at most 500 cards for the
   whole roster, by a low-cost model, within the budget Kaptain gives each time; logged in `factions/read-cards.tsv`,
   never read twice. A reading agent is told its budget and every card already in `read-cards.tsv`, and never runs a
-  command that prints the texts of cards it did not name (a search over texts): such a search spent 10 texts at once
-  on 20 Nov 2026.
+  command that prints the texts of cards it did not name (a search over texts): it can print many texts at once.
 - A faction is built from two kinds of proof at once: card links (how its cards work through each other) and real
   decks (what is played with it although no card links them: removal, protection). Card links and decks take turns when concepts are added.
-- A concept several factions want is never dropped: it goes to the faction it fits best, and the others take their
+- A concept several factions want is never lost: it goes to the faction it fits best, and the others take their
   next best.
 - A card's concept is judged with the rules of its keywords, not its printed text alone (Monster Train's Offering plays
   the card for free when it is discarded), and with the rows that gave it the concept.
@@ -143,10 +144,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    3. Design markers, per deck. Each is one number per deck against its game's decks: a deck has the marker when
       its number is in the top quarter of its game's decks, its mirror when in the bottom quarter; a set of decks
       carries a marker when its decks have it at least twice as often as their games' decks (both Claude's). The
-      markers, each with its mirror:
-      its number is in the top quarter of its game's decks, its mirror when in the bottom quarter; a group carries a
-      marker when its decks have it at least twice as often as their games' decks (both Claude's). The markers, each
-      with its mirror: many units / many spells (share of units, of spells); many buildings, cards that stay in play
+      markers, each with its mirror: many units / many spells (share of units, of spells); many buildings, cards that stay in play
       and never move (Immobile here; no mirror: almost every deck has few); low curve / high curve (the deck's average
       cost); cheap units / expensive units; cheap spells / expensive spells; few big units / many small units (how many
       units and their cost); strong for its cost / weak for its cost; tough for its cost / fragile for its cost (the
@@ -203,14 +201,14 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       in each game alone, (real links with what it is about + 1) / (links chance gives + 1), averaged over the games
       where both appear.
    9. **Partners**: for every two factions, the strong card links between what each is about, plus 3 for each kernel
-      concept of one that the other's decks hold 1.5x+ (Claude's). A faction's partners are its strongest pairs (7+
-      each, 5 when there are about 10 factions; Kaptain).
+      concept of one that the other's decks hold 1.5x+ (Claude's). A faction's partners are its 5 strongest pairs
+      (Kaptain).
    10. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
    **Kaptain agrees the factions**, seeing per faction its name, people, kernel, signatures with their cards out of 100,
    the concepts added by card links and by decks, what of it acts on enemy units, deck style and partners.
 7. **Combos on this board.** For every two partners, Claude rates the combo with numbers on the board: STRONG (both
    halves on many cards, helps take or hold a base, the enemy's one action between can't easily stop it), OK (real but
-   breakable), WEAK, NONE, AGAINST. Partners = STRONG or OK; every faction has 7+ (5 among 10); one short goes back to
+   breakable), WEAK, NONE, AGAINST. Partners = STRONG or OK; every faction has 5; one short goes back to
    step 6. `roster/combos.tsv` (pair, rating, how it plays, the numbers, a test column that playtests fill).
 8. **Game plan, then keywords** (`roster/plans.tsv`, `roster/keywords.tsv`).
    1. Each faction's game plan: how it takes and holds 2 bases over a few turns with its synergies, walked through on

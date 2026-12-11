@@ -78,8 +78,7 @@ is written in that step's chat, from the rules of the step, and its line here is
 
 ## Step 7. Combos on this board
 - Claude rates every two partners on the board -> `factions/roster/combos.tsv` (pair, STRONG/OK/WEAK/NONE/AGAINST, how
-  it plays, the numbers from step 6, a test column). Every faction needs 7+ partners rated STRONG or OK (5 among the
-  10 of the trial).
+  it plays, the numbers from step 6, a test column). Every faction needs 5 partners rated STRONG or OK.
 
 ## Step 8. Game plan, then keywords
 - Claude -> `factions/roster/plans.tsv` (faction, its game plan turn by turn on the board).

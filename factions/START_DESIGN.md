@@ -15,7 +15,7 @@ the end of a round, through the dots of the front rows (summary/04). Judge every
 take a base, hold it, or take it from the enemy?
 
 ## How the work is split
-- First the roster chat: all factions together, with every faction's combos with 7+ others (no cards). It follows
+- First the roster chat: all factions together, with every faction's combos with 5 others (no cards). It follows
   `START_DESIGN-1-roster.md`, which also lists the stops of the whole process, and skips the steps below.
 - Then one faction per chat (two can run at the same time), the steps below.
 - Kaptain sees two things: the faction's answers to steps 1-6, then the finished faction (exactly 100 cards, the gate
@@ -24,7 +24,7 @@ take a base, hold it, or take it from the enemy?
   line by line.
 
 ## THE THINKING PROCESS (in this order; no step skipped)
-Step 0 (Kaptain, 9 Nov 2026): the faction's place on the roster (`factions/12-roster.txt`) comes
+Step 0: the faction's place on the roster (`factions/12-roster.txt`) comes
 first. Its identity (what it does), its concepts (kernel and signatures first) and synergies, theme, six
 answers, partners, game plan and keywords are decided there, for all factions together, not in the faction's chat
 (`START_DESIGN-1-roster.md`, steps 6-9).
@@ -124,7 +124,7 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
 Absolute limits (Kaptain): no rarities (Common, Rare, Legendary...); every card is balanced by its cost alone. No
 randomness: no coin flips, random targets or random cards.
 
-## NEVER DO (Claude's failures of 4 Nov 2026, why they happened, what stops them; Kaptain judged that work "shit")
+## NEVER DO (each failed once: why it happened and what stops it)
 1. **The engine decided the cards.** Claude coded a few effects first (strike the nearest enemy, round-end damage,
    +strength, kill, wind), then filled 700 cards from them, changing only numbers. Why: Claude makes new things by
    recombining what is nearest in the chat; the effects it had just coded were nearest, so they came out again and

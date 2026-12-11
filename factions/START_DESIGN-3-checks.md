@@ -1,7 +1,7 @@
 # Start design, part 3: lessons, library, player view, before sending
 Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 4, whole).
 
-## 2b. Lessons from Kaptain's critiques (3-4 Nov 2026; each one failed once; sources in `factions/10-outside-design-guides.txt`)
+## 2b. Lessons from Kaptain's critiques (each one failed once; sources in `factions/10-outside-design-guides.txt`)
 **The faction**
 - A thin theme gives no cards. "Clockwork" alone gave only winding; the clock city's guilds, apprentices, spare parts,
   commissions and fear of rust each could have given a different kind of card.
