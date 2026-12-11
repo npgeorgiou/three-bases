@@ -28,7 +28,7 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
-| 6. The factions, from the real factions | done: 12 factions (Targon in, Watcher out) | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
+| 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos on this board | done: all 66 pairs rated, Devours one partner short | `combos.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
