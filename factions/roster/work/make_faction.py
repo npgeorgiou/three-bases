@@ -3,10 +3,10 @@ python3 factions/roster/work/make_faction.py "armour" "heal" ["<concept>" ...] [
   (from the repo, about half a minute) -> factions/roster/work/made/<name>.md, one faction sheet like kernel_factions.md.
 A concept is named by its key or by words of its plain name.
 1. Its kernel: the concepts given.
-2. What it is about: the kernel and the concepts added to it, card links and decks taking turns; its decks, deck style
+2. What it is about: the kernel and the concepts placed in it; its decks, deck style
    and what of it acts on enemy units come from these.
-   With the roster (placed the way step 6 places them, concept by concept), a concept already added to 3 of its factions is
-   not added, and it shares at most 3 tenths of the smaller faction's concepts with each of them.
+   Its other concepts are placed the way step 6 places them; with the roster, the roster's factions keep their concepts
+   and the new faction shares at most 3 tenths of the smaller faction's concepts with each of them.
 3. With the roster (the default): the page shows its strongest partners (strong card links between what it is about and
    what each roster faction is about) and the factions it shares most concepts with. With --alone, the roster is not
    looked at."""
@@ -34,15 +34,14 @@ def find(word):
 kernel = list(dict.fromkeys(find(w) for w in words))
 name = NAME or ' + '.join(K.name(c) for c in kernel)
 roster = [] if ALONE else list(csv.DictReader(open(os.path.join(HERE, 'kernel_factions.tsv'), encoding='utf-8'), delimiter='\t'))
-sigs = lambda f: {c.split(':')[0]: int(c.split(':')[1]) for c in f['signatures'].split(',')}
-others = [{'sigs': sigs(f), 'frozen': ([c for c in f['added'].split(',') if c], [])} for f in roster]
-bycards, bydecks, fits = K.place(others + [{'sigs': {c: 0 for c in kernel}}])[-1]
+others = [{'kernel': f['kernel'].split(','), 'frozen': [c for c in f['added'].split(',') if c]} for f in roster]
+bycards, bydecks, fits = K.place(others + [{'kernel': kernel}])[-1]
 mine = kernel + bycards + bydecks
 partner_names, shares = [], []
 if roster:
     rows = []
     for f in roster:
-        theirs = [s.split(':')[0] for s in f['signatures'].split(',')] + [c for c in f['added'].split(',') if c]
+        theirs = f['kernel'].split(',') + [c for c in f['added'].split(',') if c]
         links = sum(K.linked(a, b) for a in mine for b in theirs if a not in theirs and b not in mine)
         rows.append((links, len(set(mine) & set(theirs)), f['name']))
     partner_names = [n for l, s, n in sorted(rows, reverse=True)[:5 if len(roster) < 15 else 7] if l]

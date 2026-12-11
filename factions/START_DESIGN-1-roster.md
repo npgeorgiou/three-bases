@@ -24,17 +24,18 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   on at least 1.5 times its game's share (both numbers Claude's). Never a trigger or a condition ("when another unit
   dies"): those are how its cards work. Never a drawback, unless the faction is about spending its own side.
 - **Kernel**: 6 signature concepts, the ones real cards or decks link with each other most (play styles count as one
-  more link). It is what the faction does; nothing added later replaces them.
+  more link). It is what the faction does; nothing placed later replaces them. Its other signatures are placed like every
+  other concept (step 6.4).
 - **Card link, deck link**: two concepts are card linked when real cards link them at 1.2 times chance or more; deck
   linked when real decks of one game hold both at 1.2 times chance or more (each game alone, then averaged). Decks
   always count: they show what players of top decks choose to put together.
 - **Card score, deck score**: how strongly two concepts go together, each 0 to 1 on a log scale where 8 times chance
   is 1; used only to break ties.
-- **Fit**: how many of the concepts a faction has so far a concept is linked with (card links on a card turn, deck
-  links on a deck turn), the kernel counting 3 times.
+- **Fit**: the share of the concepts a faction has at that moment that a concept is card or deck linked with, the kernel
+  counting 3 times. A share, so a faction does not pull concepts just by being big.
 - **Identity**: what the faction does, in plain words, read from its kernel.
 - **Partner**: another faction it combines with: real library links between what the two factions are about
-  (signatures and the added concepts), or one's decks holding the other's kernel (support: decks that
+  (its kernel and the concepts placed in it), or one's decks holding the other's kernel (support: decks that
   buff also protect). How each combo plays is written at step 7.
 - **The faction's list**: every concept of the library (usable, helpers and out) except what it is about, each with its
   score for how strongly it links with it.
@@ -161,15 +162,14 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       above normal in its kernel stays. Then 12 factions are kept (Kaptain), chosen one at a time:
       the strongest first, then each time the one with the most cards above normal minus its biggest share of
       signatures and of kernel concepts with the ones already chosen, so the factions are strong and different.
-   4. **Outward from the kernel, concept by concept**: 10 concepts (Claude's number) are added to each faction, 5 by card
-      links and 5 by decks, placed in rounds, card links first. A round goes through every concept that no faction has
-      yet, then the others, and gives each to the faction it fits best at that moment among the factions that still
-      have room (Kaptain: every concept is looked at and none is lost). Fit is how many of the faction's concepts (its
-      kernel counting 3 times) real cards link it with (card round) or real decks of one game hold it with (deck round).
-      Never a trigger or a condition (those come later, from the faction's list); "attack right away" and "act the turn
-      it arrives" are neither. A drawback only for a faction that is about spending its own side. A concept goes to at
-      most 3 factions. A faction never takes a concept that would make it share more than 3 tenths of the smaller
-      faction's concepts with another faction (Kaptain). A concept no faction has is listed in the sheet with its reason.
+   4. **The other concepts, placed one by one** (Kaptain): 3 rounds; in each round every usable concept that is not a
+      trigger or a condition goes, one at a time in alphabetical order, to the faction it fits best that does not have
+      it yet. It goes only to a faction whose kernel has at least 2 concepts card or deck linked with it (the cut). A
+      placed concept counts at once in the fit of the next. So a concept is in at most 3 factions, and a faction has no
+      cap. Triggers and conditions come later, from the faction's list; "attack right away" and "act the turn it
+      arrives" are neither. Then, while two factions share more than 3 tenths of the smaller one's concepts, the shared
+      placed concept with the weakest fit leaves the faction it fits less (Kaptain). A concept no faction has is listed
+      in the sheet with its reason.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A
@@ -184,7 +184,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       (Kaptain).
    10. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
    **Kaptain agrees the factions**, seeing per faction its name, people, kernel, signatures with their cards out of 100,
-   the concepts added by card links and by decks, what of it acts on enemy units, deck style and partners.
+   the concepts placed in it, what of it acts on enemy units, deck style and partners.
 7. **Combos on this board.** For every two partners, Claude rates the combo with numbers on the board: STRONG (both
    halves on many cards, helps take or hold a base, the enemy's one action between can't easily stop it), OK (real but
    breakable), WEAK, NONE, AGAINST. Partners = STRONG or OK; every faction has 5; one short goes back to

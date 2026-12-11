@@ -44,8 +44,8 @@ wait for his OK; it writes links.sqlite.gz too). A step is made again when what 
   `work/kernel_factions.md` (one sheet per faction), `work/kernel_factions.tsv` (the numbers) and `work/lists/`.
   The names, what each faction does and their people are in the script (`NAMED`), keyed by real faction.
 - `factions/roster/work/concept_list.py` (its `Library`, used by `kernel_factions.py`) makes each faction's list,
-  `work/lists/<letter>.tsv`: every concept with 5+ cards except what the faction is about (signatures and
-  the added concepts), its score ((real + 1) / (chance + 1) links with them per game, averaged over the games where both
+  `work/lists/<letter>.tsv`: every concept with 5+ cards except what the faction is about (its kernel and
+  the concepts placed in it), its score ((real + 1) / (chance + 1) links with them per game, averaged over the games where both
   appear), its `level` and its games, sorted by score. Its `Library` scores any set of concepts in about a second.
 - `python3 factions/roster/work/make_faction.py "<concept>" ["<concept>" ...] [--name ..] [--alone]` (about a minute)
   -> `work/made/<name>.md`: one faction from the kernel given, made the same way, beside the roster unless `--alone`.

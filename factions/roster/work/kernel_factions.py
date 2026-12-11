@@ -4,21 +4,19 @@
    its own side (SPENDS, Claude's reading: sacrifice or discard is one of its signatures).
 2. Kernel: the KERNEL of its signatures that real cards or decks link with each other most (pairs linked 1.2 times
    chance or more), each concept of STYLE counting as one more link, the most cards above what the game's share would
-   give breaking a tie.
+   give breaking a tie. The kernel is the faction's start; its other signatures are placed like every other concept.
 3. Which stay: KERNEL signatures or more; of two that share half or more of the shorter signature list (Claude's
    reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays. Then KEEP factions are
    chosen one at a time: the strongest first, then each time the one with the most cards above normal (against the
    strongest's) minus its biggest share of signatures and of kernel concepts with the ones already chosen.
-4. Added concepts, concept by concept: ADD per faction (half by card links, half by real decks), placed in rounds, card links
-   first. In a round, every concept that no faction has yet goes first, each to the faction it fits best at that moment: the
-   faction with the most of its concepts linked with it, its kernel counting KERNEL_COUNTS times (a link: real cards link them
-   1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more; ties by the score below), among the
-   factions that still have room. Never a trigger or a condition (those come later, from the faction's list); a drawback only
-   for a faction that spends its own side. A concept goes to at most MAX_ADDED factions. A faction never takes a concept that
-   would make it share more than SHARE_MAX of the concepts of the smaller faction with another. A concept no faction has gets
-   its reason in the sheet. A score is the average over what the faction has of how many times chance real cards link the two,
-   or real decks of one game hold both (each game alone, then averaged), on a log scale where FULL times chance is 1.
-   What a faction is about: its signatures and the added concepts.
+4. Placing the other concepts (place): ROUNDS rounds; in each, every usable concept that is not a trigger or a condition,
+   in alphabetical order, goes to the faction it fits best that does not have it yet. Fit: the share of the faction's
+   current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
+   real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
+   only to a faction whose kernel has CUT+ concepts linked with it. A faction has no cap; a concept is in at most ROUNDS
+   factions. Then, while two factions share more than SHARE_MAX of the smaller one's concepts, the shared added concept
+   with the weakest fit leaves the faction it fits less. A concept no faction has is listed with its reason.
+   What a faction is about: its kernel and the concepts placed in it.
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
 design markers (the decks whose cards with what it is about make up DECK_SHARE times their game's average share or
 more), its list (concept_list.Library -> lists/<letter>.tsv), the check that real cards link two of its concepts, and
@@ -32,10 +30,11 @@ import collections, csv, glob, itertools, json, math, os, re, string, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
-SIG_CARDS, SIG_LIFT, KERNEL, ADD, MAX_ADDED, FULL = 5, 1.5, 6, 10, 3, 8  # KERNEL, MAX_ADDED: Kaptain; the rest Claude's
+SIG_CARDS, SIG_LIFT, KERNEL, FULL = 5, 1.5, 6, 8  # KERNEL: Kaptain; the rest Claude's
 MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.5, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
-EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
+ROUNDS, CUT = 3, 2  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
+EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
 NAMED = {  # per real faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's
@@ -125,52 +124,50 @@ WHEN = {c for c in usable if facet.get(c) in ('trigger', 'condition')}
 def over_half(a, b):
     return len(a & b) > SHARE_MAX * min(len(a), len(b))
 HOMELESS = {}  # concept -> why no faction has it (written by place)
+def link(a, b):
+    """real cards link them 1.2 times chance or more (1), or real decks of one game hold both 1.2 times chance or more (2), or both (3)"""
+    k = frozenset((a, b))
+    return (together.get(k, 0) >= 1.2) + 2 * (in_decks.get(k, 0) >= DECK_LINK)
 def place(fac):
-    """step 4: the concepts added to the factions, concept by concept (never faction by faction). Each round is one kind of
-    link (card links in round 1, decks in round 2, and so on) and goes through every concept that no faction has yet, then
-    the rest: a concept goes to the faction it fits best at that moment (fit: how many of the faction's concepts, its kernel
-    counting KERNEL_COUNTS times, link with it) that still has room (ADD / 2 added by each kind of link), does not take a concept it is barred from
-    and would not share more than SHARE_MAX of the smaller faction's concepts with another. A concept goes to at most MAX_ADDED
-    factions. A faction with 'frozen' = (added by card links, added by decks) keeps them and takes nothing.
-    -> per faction (added by card links, added by decks, concept -> its fit when taken). Concepts no faction has are in HOMELESS."""
-    n, room = len(fac), ADD // 2
-    kinds = [[list(x.get('frozen', ([], []))[0]), list(x.get('frozen', ([], []))[1])] for x in fac]
-    have = [list(x['sigs']) + kinds[i][0] + kinds[i][1] for i, x in enumerate(fac)]
+    """step 6.4: ROUNDS rounds; in each, every concept (alphabetical) goes to the faction it fits best that does not have it
+    yet. Fit: the share of the faction's current concepts linked with it, its kernel counting KERNEL_COUNTS times (ties by
+    the score). Cut: linked with CUT+ of the faction's kernel. A faction with 'frozen' takes nothing. Then, while two factions
+    share more than SHARE_MAX of the smaller one's concepts, the shared added concept with the weakest fit leaves the
+    faction it fits less. -> per faction (added mostly by card links, added mostly by decks, concept -> fit)."""
+    n = len(fac)
+    have = [list(x['kernel']) + list(x.get('frozen', [])) for x in fac]
     fits = [{} for _ in fac]
-    takers = collections.Counter(c for h, x in zip(have, fac) for c in h if c not in x['sigs'])
     pool = sorted(usable - WHEN)
-    def fit(c, i, pairs, th):
+    def fit(c, i):
         w = [KERNEL_COUNTS if k < KERNEL else 1 for k in range(len(have[i]))]
-        return (sum(wk * (pairs.get(frozenset((c, q)), 0) >= th) for wk, q in zip(w, have[i])) / sum(w)
-                + sum(wk * score(pairs.get(frozenset((c, q)), 0)) for wk, q in zip(w, have[i])) / sum(w) / 1000)
-    def barred(c, i):
-        return c in drawbacks and not (SPENDS & set(have[i]) and c in SPENT)
-    def allowed(c, i, kind):
-        if 'frozen' in fac[i] or c in have[i] or barred(c, i) or len(kinds[i][kind]) >= room: return False
-        mine = set(have[i]) | {c}
-        return not any(c in have[j] and over_half(mine, set(have[j])) for j in range(n) if j != i)
-    idle = 0
-    for rnd in range(4 * ADD):
-        kind = rnd % 2
-        pairs, th = (together, in_decks)[kind], (1.2 if kind == 0 else DECK_LINK)
-        order = sorted((c for c in pool if takers[c] < MAX_ADDED), key=lambda c: (takers[c] > 0, c))
-        placed = 0
-        for c in order:
-            if takers[c] >= MAX_ADDED: continue
-            cands = [(fit(c, i, pairs, th), -i) for i in range(n) if allowed(c, i, kind)]
-            cands = [t for t in cands if t[0] > 0]
+        return (sum(wk * (link(c, q) > 0) for wk, q in zip(w, have[i])) / sum(w)
+                + sum(wk * max(score(together.get(frozenset((c, q)), 0)), score(in_decks.get(frozenset((c, q)), 0))) for wk, q in zip(w, have[i])) / sum(w) / 1000)
+    def cut(c, i): return sum(link(c, q) > 0 for q in fac[i]['kernel']) >= CUT
+    for rnd in range(ROUNDS):
+        for c in pool:
+            cands = [(fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and cut(c, i)]
             if not cands: continue
             f, i = max(cands); i = -i
-            kinds[i][kind].append(c); have[i].append(c); fits[i][c] = f; takers[c] += 1; placed += 1
-        idle = idle + 1 if not placed else 0
-        if idle >= 2: break
+            have[i].append(c); fits[i][c] = f
+    while True:  # SHARE_MAX
+        sets = [set(h) for h in have]
+        over = [(a, b) for a in range(n) for b in range(a + 1, n) if over_half(sets[a], sets[b])]
+        moves = [(fits[i][c], c, i) for a, b in over for c in sets[a] & sets[b] for i in (a, b) if c in fits[i]]
+        if not moves: break
+        _, c, i = min(moves)
+        have[i].remove(c); del fits[i][c]
     HOMELESS.clear()
     for c in pool:
-        if takers[c] or any(c in x['sigs'] for x in fac): continue
-        if all(barred(c, i) for i in range(n)): HOMELESS[c] = 'it hurts the faction that plays it, and no faction is about spending its own side'
-        elif not any(fit(c, i, together, 1.2) > 0 or fit(c, i, in_decks, DECK_LINK) > 0 for i in range(n)): HOMELESS[c] = 'real cards and real decks link it with none of the factions\' concepts'
-        else: HOMELESS[c] = 'every faction it links with is full or would share too many concepts'
-    return [(kinds[i][0], kinds[i][1], fits[i]) for i in range(n)]
+        if any(c in h for h in have): continue
+        best = max(sum(link(c, q) > 0 for q in x['kernel']) for x in fac)
+        HOMELESS[c] = (f'it links with at most {best} of any faction\'s 6 kernel concepts' if best < CUT
+                       else 'every faction it fits shares too many concepts with another')
+    out = []
+    for i, x in enumerate(fac):
+        added = [c for c in have[i] if c in fits[i]]
+        cards = lambda c: sum(link(c, q) & 1 for q in have[i]) >= sum(link(c, q) >> 1 for q in have[i])
+        out.append(([c for c in added if cards(c)], [c for c in added if not cards(c)], fits[i]))
+    return out
 grow_all = place
 def linked(a, b): return a != b and frozenset((a, b)) in strong
 def synergy(cs): return any(linked(a, b) for a in cs for b in cs)
@@ -271,7 +268,7 @@ def run():
     fac = list(stay)
     while True:
         for x, (bycards, bydecks, _) in zip(fac, grow_all(fac)):
-            x['bycards'], x['bydecks'], x['about'] = bycards, bydecks, list(x['sigs']) + bycards + bydecks
+            x['bycards'], x['bydecks'], x['about'] = bycards, bydecks, list(x['kernel']) + bycards + bydecks
         alone = [x for x in fac if not synergy(x['about'])]  # step 10
         if not alone: break
         for x in alone: print('no synergy:', x['source'])
@@ -301,7 +298,7 @@ def run():
         w.write('letter\tname\tsource\tdoes\ttheme\tkernel\tsignatures\tadded\tenemy\tdecks\tmarkers\tpartners\n')
         for i, x in enumerate(fac):
             w.write('\t'.join([x['letter'], x['name'], ': '.join(x['source']), x['does'], x['theme'], ','.join(x['kernel']),
-                               ','.join(f'{c}:{n}' for c, n in x['sigs'].items()), ','.join(x['bycards'] + x['bydecks']), ','.join(x['enemy']),
+                               ','.join(f'{c}:{x["sigs"][c]}' for c in x['kernel']), ','.join(x['bycards'] + x['bydecks']), ','.join(x['enemy']),
                                str(x['ndecks']), ','.join(f'{k}:{v}' for k, v in x['markers'].items()),
                                ','.join(f"{fac[j]['letter']}:{strengths[(i, j)]}" for j in partners[i])]) + '\n')
     page = ['# The factions', '', f'The world: {WORLD}.', '']
@@ -309,7 +306,6 @@ def run():
         cards = lambda c: f"{name(c)}: {x['sigs'][c]} of 100 cards"
         page += sheet(x['name'], x['does'], x['theme'],
                       [('Kernel', [cards(c) for c in x['kernel']]),
-                       ('Its other signatures', [cards(c) for c in x['sigs'] if c not in x['kernel']]),
                        ('Added by card links', [name(c) for c in x['bycards']]),
                        ('Added by decks', [name(c) for c in x['bydecks']])],
                       x['enemy'], x['markers'], [fac[j]['name'] for j in partners[i]])

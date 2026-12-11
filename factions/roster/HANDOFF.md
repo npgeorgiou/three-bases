@@ -10,7 +10,7 @@ One chat does one step; at its end, mark the step done here and say what it left
    - Steps 1-4: fix the library's concepts; pick the 131 usable ones; score every real deck (which concepts it is
      built on); count how often real cards link every two concepts. Step 5 is a map page only.
    - Step 6, by script (`work/kernel_factions.py`): each real faction's signature concepts, the 6 most linked as its
-     kernel; the 12 strongest and most different factions; 10 concepts added to each; its decks, deck style, list,
+     kernel; the 12 strongest and most different factions; every other concept placed in the factions it fits best; its decks, deck style, list,
      partners, what of it acts on enemy units; names and people from the world Veyl.
    - Step 7: every two partners' combo rated on this board. Step 8: each faction's game plan, then the keywords of all
      factions as one pool. Step 9, Stop 1: the seven answers written from each faction's concepts, plan and keywords;
@@ -29,23 +29,22 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
-| 7. Combos on this board | done: all 66 pairs rated, Bleeds to win one partner short | `combos.tsv` |
+| 7. Combos on this board | done: all 66 pairs rated, 4 factions short of 5 partners | `combos.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 6 partner of Bleeds to win, then step 8
-Step 7 rated all 66 pairs of factions (`combos.tsv`; rule in `work/combo_rate.py`). The partner pairs are marked `partner`.
-A rating is the real card links of the library only; how each combo plays on the board is walked through in step 8. Kernel, signature and added concepts all count; a link counts when real cards show it in 2 or more games. The test column is filled by playtests.
-Step 6 places the added concepts concept by concept (`work/kernel_factions.py`, `place`); the concepts no faction has are listed at the end of `work/kernel_factions.md`.
-Every faction has 5 partners rated STRONG or OK except Bleeds to win (4): its partner "More than you can answer" is WEAK. Its other good pairs: with "Sends you back", "Shelters and mends", "Devours", "Poisons slowly", "Holds the ground".
-Step 6's partner rule counts links, not combos; the partners of Bleeds to win are chosen again from the rated pairs.
-Then step 8 (game plan, then keywords).
-The gaps step 6 left:
-- No faction is about milling the enemy's deck; cancelling the enemy's plays is only an added concept.
-- Partner strength counts links, so a faction with a long concept list has more partners; whether it should be a share
-  of the possible links is not decided.
-- How many cards each added concept gets is decided in each faction's chat.
-- "Can't attack" and "Give my units or cards to the opponent" are drawbacks, so no faction has them; step 2 calls "my units that can't attack" usable.
+## Work for the next chat: partners from the combo ratings, then step 8
+Step 6 places every concept one by one (`work/kernel_factions.py`, `place`): 97 of the 100 usable concepts that are not
+triggers or conditions are in a faction; every placed concept links with at least 2 of its faction's kernel; the 3 left
+out are listed at the end of `work/kernel_factions.md`. Factions have 11 to 23 concepts.
+Step 7 rated all 66 pairs (`combos.tsv`; rule in `work/combo_rate.py`): the real card links of the library only, kernel and
+placed concepts, links seen in 2+ games; how each combo plays on the board is walked through in step 8.
+Step 6 picks partners by counting links, so 4 factions have fewer than 5 partners rated STRONG or OK: Poisons slowly 4,
+Burns from afar 3, Devours 4, Shelters and mends 4. Each has 7 or more pairs rated STRONG or OK with other factions.
+Next: the partners are the 5 best-rated pairs of each faction (step 6.9 and `kernel_factions.py` read `combos.tsv`), then step 8.
+Open:
+- No faction is about milling the enemy's deck.
+- How many cards each placed concept gets is decided in each faction's chat.
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite`.
