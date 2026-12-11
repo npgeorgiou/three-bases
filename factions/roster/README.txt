@@ -3,9 +3,7 @@ HANDOFF.md      where the roster stands, step by step, and Kaptain's standing de
 PIPELINE.md     the commands of every step and what each makes
 archetypes_kaptain.txt  Kaptain's list of deck archetypes (a reference only)
 deck_archetypes.tsv  the deck archetypes' parts and the concepts that can do each (a reference only); deck_archetypes.md the same in plain words
-work/           suspects.tsv, concept_games.py, tag_check.py, tag_read_input.py, tag_read_sum.py, tag_split.py
-                (step 1: concepts counted only in some games, per concept and game where its rows act, the tag check);
-                concept_catch.py and concept_verdicts.tsv (step 2: the kinds, with reasons);
+work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, with reasons);
                 deck_scores.py (step 3: the real decks' scores);
                 make_faction.py (one faction from concepts Kaptain gives, the way step 6 makes them; made/: its outputs);
                 roster_map.py and roster_map_template.html (step 5: the map page);

@@ -91,29 +91,10 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   one mixed deck shows whether the combo fires. **Stop 4: Kaptain decides whether the rest is built.**
 
 ## Steps 1-9, in this order (each uses only what the steps before made)
-1. **Fix the library's concepts.** The suspects: every concept counted only in some games (`roster/work/suspects.tsv`),
-   and every concept whose cards link to quite different concepts in one game than in the others (by script). For
-   each: if its cards in the other games do something else, split the concept by what the rows already say (on a unit
-   on the board or on a card in hand; on an enemy or on my own unit; on the player or on a unit; the main supply or a
-   side resource), by a fix script with test cases (`library/cards_db/START_DATABASE.md`); if it is the same, no game
-   limit. A game whose player is a unit on the board (Duelyst's General; a rule in its `game_rules.jsonl`) gives its
-   player rows both concepts. Rows that can't tell: read, within the 500. A concept that only says what kind of record
-   a card is (an "ability" record) is a library error and is removed. A rule of a game that no card text says
-   (Runeterra: up to 3 unspent mana is kept as spell mana) is a record in its `game_rules.jsonl`, with its source, on
-   the cards it concerns.
-   Then the tags of every usable concept. A script groups each concept's cards by what put the tag on them (the row's
-   action or test, whose side, when it fires, from where; or the general rule and the row that set it off) and marks a
-   group suspect when it acts on the wrong side (it helps the enemy) or matches what the concept's definition gives to
-   another concept ("counts what is on the board now" is "Counts / thresholds", not "Grows with what happened this
-   game"). Kaptain sees how many cards that means first. A low-cost model reads 5 cards of each suspect family (one concept, one action or test, one reason; spread over
-   the games), given the
-   card's text, its keywords' rules from its game, the cards it names or makes, the rows that gave the tag and the
-   concept's definition with the concepts it is not; per card it answers right, wrong (should be X) or unsure, with one
-   line why. 4 or 5 wrong the same way: the group is fixed by one rule for all its cards, with test cases. 4 or 5
-   right: it stays. Mixed: the script splits the group by one more detail and 5 cards of each half are read (the 4 of 5
-   is Claude's). "Return my unit to hand" is split into smaller concepts by what its rows say (from the board, when it
-   dies or leaves play, from the discard pile), and the reading gives the rows that lack whose unit or from where.
-   Then `check_all.py <any game>` (about 14 minutes; with no game it reloads nothing) and `links.py` (about 6) are rebuilt, Kaptain's OK first.
+1. **The library's concepts** are fixed: a concept that means two things in different games is a library error, split
+   in `flat.py` derive with test cases (`library/cards_db/START_DATABASE.md`), never limited to some games in a list.
+   A rule of a game that no card text says is a record in its `game_rules.jsonl`. After a library change, `check_all.py`
+   and `links.py` are rebuilt (`roster/PIPELINE.md`), Kaptain's OK first, and steps 2-6 are made again.
 2. **The usable concepts** (`work/concept_catch.py` -> `work/concepts.tsv`, `work/concepts.md`). Every concept with
    5+ real cards, with its card count (`card_count`) and its games, sorted into three kinds
    (`work/concept_verdicts.tsv`: kind and reason, each marked Kaptain's or Claude's; a concept not in it is usable):

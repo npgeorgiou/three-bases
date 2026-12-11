@@ -80,7 +80,6 @@ What a faction is
   is one plain sheet per faction; numbers go to a separate page.
 - Kaptain's list holds deck archetypes (what a deck tries to do) as a reference only. Combo, Control-Combo and Extra
   Turns are off it (other archetypes make their own combos); Cycling is part of Wheels; Discard / 8-Rack stays on it.
-- Cards tagged with the wrong concept are examined and fixed; "Return my unit to hand" is split into smaller concepts.
 
 The roster and its steps
 - 12 factions; each has 5 partners. A partner needs real library links between the two factions' concepts.
