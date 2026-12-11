@@ -51,8 +51,7 @@ wait for his OK; it writes links.sqlite.gz too). A step is made again when what 
   -> `work/made/<name>.md`: one faction from the kernel given, made the same way, beside the roster unless `--alone`.
 
 ## Step 7. Combos on this board
-- `python3 factions/roster/work/combo_numbers.py` (a second) -> `work/combo_numbers.tsv`: for every two factions the strong card links between what each is about, with each side's cards out of 100.
-- `python3 factions/roster/work/combo_rate.py` -> `combos.tsv` (pair, STRONG/OK/WEAK/NONE/AGAINST, the numbers, how it plays, a test column
+- `python3 factions/roster/work/combo_rate.py` (reads the links from `work/combo_numbers.py`, which writes no file) -> `combos.tsv`: every two factions (pair, partner or not, STRONG/OK/WEAK/NONE/AGAINST, the numbers, how it plays, a test column
   playtests fill). The rule is in its header; each pair's text is Claude's. Every faction needs 5 partners rated STRONG or OK.
 
 ## Step 8. Game plan, then keywords

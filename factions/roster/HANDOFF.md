@@ -29,16 +29,18 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
-| 7. Combos on this board | done: 38 partner pairs rated, 3 factions short | `combos.tsv`, `work/combo_numbers.tsv` |
+| 7. Combos on this board | done: all 66 pairs rated, 3 factions short | `combos.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 6 partners of A, B and D, then step 8
-Step 7 rated the 38 pairs of the partner lists (`combos.tsv`: 10 more pairs are not rated; rule in `work/combo_rate.py`).
-A, B and D have only 4 partners rated STRONG or OK; the pair that fails is A-J, B-J, D-F. Replacements already rated:
-- A: A-L is STRONG, A-K is OK. D: D-K, D-E and D-H are OK. B: no pair is OK or better (its best, B-K and B-H, are WEAK).
-Also WEAK, and so not a partner of either faction: C-G, G-H, G-J. Every other faction keeps 5 or more (C 7, E 6, F 5, G 6, H 5, I 6, J 5, K 5, L 7).
-Step 6's partner rule counts links, not combos; the partners of A, B and D are chosen again from the rated pairs.
+## Work for the next chat: step 6 partners of three factions, then step 8
+Step 7 rated all 66 pairs of factions (`combos.tsv`; rule in `work/combo_rate.py`). The partner pairs are marked `partner`.
+Three factions have only 4 partners rated STRONG or OK. Their weak partner pair, and what the other pairs offer:
+- The faction that toughens and roots its units: its weak partner is the one that grows and changes shape. Two other pairs are good: with the one that strikes at once (OK) and with the one that puts cards into play for free (STRONG).
+- The faction that draws, discards and poisons: its weak partner is the one that burns from afar. Three other pairs are OK: with the one that meets you head on, the one that bleeds to win, the one that strikes at once.
+- The faction that shifts its stance: its weak partner is the one that grows and changes shape. It has only 4 good pairs among all 11 other factions, so it needs a change to its concepts.
+Also WEAK: the pairs of the one that spends the dead with the one that devours, the one that devours with the one that bleeds to win, and the one that devours with the one that grows and changes shape.
+Step 6's partner rule counts links, not combos; the partners of these three are chosen again from the rated pairs.
 Then step 8 (game plan, then keywords).
 The gaps step 6 left:
 - 4 added concepts link with only 0 or 1 of their faction's 6 kernel concepts.

@@ -1,4 +1,4 @@
-"""step 7: rates every two factions' combo on this board -> ../combos.tsv. Needs combo_numbers.tsv (python3 combo_numbers.py).
+"""step 7: rates every two factions' combo on this board -> ../combos.tsv. Reads the links from combo_numbers.py.
 Numbers (Claude's rule): from the strong card links between what the two factions are about, both sides counted in cards out of 100:
   S = links that set off or feed (1 each) + links that only make a card stronger (0.5 if 3+ times chance, else 0.25);
   B = links whose two sides are each on 10+ cards.
@@ -8,7 +8,8 @@ a setup of two cards the enemy can break with its one action, a half on few card
 python3 factions/roster/work/combo_rate.py"""
 import csv, collections, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-rows = list(csv.DictReader(open(os.path.join(HERE, 'combo_numbers.tsv')), delimiter='\t'))
+import combo_numbers
+rows = combo_numbers.rows()
 fac = {r['letter']: r for r in csv.DictReader(open(os.path.join(HERE, 'kernel_factions.tsv')), delimiter='\t')}
 def n(s): return int(s.rstrip('K')) if s != 'added' else 0
 def sc(r): x = r['cards_x_chance']; return float(x) if x[0] != 'r' else float(x[4:])
@@ -54,6 +55,16 @@ HOW = {  # pair: how it plays (Claude's, from the strongest links)
  'HL': 'H\'s many small hits meet L\'s free plays and its moving of enemy units into the line of damage (8 times chance).',
  'JK': 'K sacrifices a J unit that cheats death and it comes back (11 times chance); K\'s summons get J\'s strength and defence gain.',
  'JL': 'J\'s strength and defence gain go on the units L puts into play for free (2.4 times chance); L moves enemy units into the line of J\'s units that act at once.',
+ 'CE': 'C\'s units that die come back and strike right away with E (3.5 times chance); C\'s sacrifices and E\'s damage reduction and shields keep the rest of the row alive.',
+ 'CL': 'C\'s board wipe or kill and L\'s moving of enemy units (5 times chance): L pulls an enemy next to the wipe; L plays C\'s summoners for free.',
+ 'FG': 'F\'s damage kills units and G brings its own back (5.8 times chance); F\'s ranged hits clear the line; F\'s damage over time pairs with G\'s.',
+ 'FH': 'Both hurt every unit; F\'s ranged hits reach the back row while H\'s hits that hurt its own side clear the front; F\'s cards cost less to play more of them.',
+ 'FJ': 'F\'s expensive cards and strikes meet J\'s growing units that cheat death and transform; F\'s damage kills a J unit that comes back.',
+ 'GI': 'G multiplies the strength of a unit and I sends a unit home to play again (2.2 times chance); I replays G\'s banished or sacrificed units.',
+ 'HK': 'H brings back a unit that K sacrificed (16 times chance, the strongest link of any pair); H\'s many small hits and K\'s steal; K moves units into H\'s line of hits.',
+ 'IK': 'I sends K\'s units home and plays them again, so K\'s arrival effects fire twice (3 times chance); I\'s return of a unit attaches it again.',
+ 'IL': 'I sends a unit home and L puts it back into play for free (7.8 times chance), so its Place effect fires again without paying; L creates cards I then replays.',
+ 'KL': 'K\'s sacrifices and L\'s repeats and copies: a K unit dies and L repeats its death effect (2.6 times chance); K\'s summons feed L\'s banish.',
  'AK': 'K summons units and A makes them tougher as they arrive; K moves units that A has made tough; K\'s units that act at once strike with A\'s gain already on them.',
  'AL': 'L puts units into play for free so A\'s Place effects (defence and strength gain, terrain) go off without paying; L\'s copies repeat them.',
  'DE': 'D\'s area damage and E\'s extra turn: D strikes, E\'s unit acts again before the enemy answers; D\'s damage clears the line for E\'s attack at once.',
@@ -72,8 +83,8 @@ for pr, rs in sorted(by.items()):
     listed = rs[0]['strength']
     top = max(both, key=lambda r: (sc(r) * min(n(r['p_cards']), n(r['q_cards'])) ** 0.5), default=None)
     topt = f"{top['p_concept']} ({top['p_cards']}) -> {top['q_concept']} ({top['q_cards']}), {top['cards_x_chance']} times chance, {top['games']} games" if top else ''
-    out.append((pr, 'partner' if listed else 'candidate', rate, round(S, 1), B, topt, HOW.get(pr, '')))
-keep = [o for o in out if o[1] == 'partner' or o[0] in ('AK', 'AL', 'DE', 'DH', 'DK')]
+    out.append((pr, 'partner' if listed else 'other', rate, round(S, 1), B, topt, HOW.get(pr, '')))
+keep = out
 with open(os.path.join(HERE, '..', 'combos.tsv'), 'w', encoding='utf-8') as w:
     w.write('pair\tpartner\trating\tlinks\tbig_links\tstrongest_link\thow_it_plays\tlowered\ttest\n')
     for o in keep: w.write('\t'.join(map(str, o[:6])) + '\t' + o[6] + '\t' + LOWER.get(o[0], '') + '\t\n')
@@ -82,5 +93,7 @@ for o in keep:
     if o[1] == 'partner':
         for f in o[0]: cnt[f].append(o[2])
 for f in sorted(cnt): print(f, sum(r in ('STRONG', 'OK') for r in cnt[f]), 'of', len(cnt[f]), 'rated STRONG/OK')
+allc = collections.defaultdict(list)
 for o in out:
-    if o[1] == 'candidate' and o[2] != 'WEAK' and any(f in 'ABD' for f in o[0]): print('candidate', o[:5])
+    for f in o[0]: allc[f].append((o[2], o[0], o[1]))
+for f in sorted(allc): print(f, 'STRONG/OK:', ' '.join(p + ('*' if t == 'partner' else '') for r_, p, t in sorted(allc[f]) if r_ in ('STRONG', 'OK')))
