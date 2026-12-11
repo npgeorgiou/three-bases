@@ -3,6 +3,27 @@ Read this, then `factions/START_DESIGN-1-roster.md` (the steps, their rules and 
 on. Clone with the library (`git sparse-checkout disable`); `gunzip -kf links.sqlite.gz` in `library/cards_db`.
 One chat does one step; at its end, mark the step done here and say what it left for the next.
 
+## The whole process, in short
+1. The library (done): every card of 10 real card games written as concepts (what it does), plus the links between
+   cards (a card that kills with a card that gains when units die).
+2. The roster: all factions designed together, first 10 as a trial, then 20 (`START_DESIGN-1-roster.md`).
+   - Steps 1-4 (done): fix the library's concepts; pick the 131 usable ones; score every real deck (which concepts it
+     is built on); count how often real cards link every two concepts. Step 5 is a map page only.
+   - Step 6 (by script, `work/kernel_factions.py`): identity = what the faction does, in plain words, from headings of
+     the concept tree -> kernel = up to 6 of its concepts that most decks are built on -> its concepts = one ranked
+     list of 22, the kernel first, then what fits the kernel best (one concept in at most 3 factions) -> what it is
+     about = kernel + strong concepts (fit 1/3+) -> from those: its decks, deck style, list, partners, what of it acts
+     on enemy units -> its people, from the new world Veyl. Kaptain agrees the factions.
+   - Step 7: every two partners' combo rated on this board. Step 8: each faction's game plan, then the keywords of all
+     factions as one pool. Step 9, Stop 1: the seven answers written from each faction's concepts, plan and keywords;
+     Kaptain agrees the 20.
+3. Per faction, one chat each (`START_DESIGN.md`): steps 1-6 (name, answers, concepts, how it differs, synergies, 3
+   ways to play) -> Stop 2, Kaptain agrees -> the cards from the library card by card, the design gate (PASS), the
+   faction check, a review -> Stop 3, Kaptain gets it.
+4. Pilot: the first two partner factions play each other -> Stop 4, Kaptain decides whether the rest is built.
+Where it stands: roster step 6, the 10 of the trial, Kaptain checking them. No script picks the seven answers; no
+groups of decks; a faction has no "extras", only its list of 22.
+
 ## The steps
 | step | state | what it made |
 |---|---|---|
