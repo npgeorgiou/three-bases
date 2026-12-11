@@ -167,9 +167,9 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       it yet. It goes only to a faction whose kernel has at least 2 concepts card or deck linked with it (the cut). A
       placed concept counts at once in the fit of the next. So a concept is in at most 3 factions, and a faction has no
       cap. Triggers and conditions come later, from the faction's list; "attack right away" and "act the turn it
-      arrives" are neither. Then, while two factions share more than 3 tenths of the smaller one's concepts, the shared
-      placed concept with the weakest fit leaves the faction it fits less (Kaptain). A concept no faction has is listed
-      in the sheet with its reason.
+      arrives" are neither. A faction never takes a concept that would make it share more than 3 tenths of the smaller
+      one's concepts with a faction that has it (Kaptain); the concept then goes to its next best faction. A concept no
+      faction has is listed in the sheet with its reason.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A

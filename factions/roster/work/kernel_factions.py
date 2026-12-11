@@ -14,8 +14,9 @@
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
    real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
    only to a faction whose kernel has CUT+ concepts linked with it. A faction has no cap; a concept is in at most ROUNDS
-   factions. Then, while two factions share more than SHARE_MAX of the smaller one's concepts, the shared added concept
-   with the weakest fit leaves the faction it fits less. A concept no faction has is listed with its reason.
+   factions. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
+   with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
+   its reason.
    What a faction is about: its kernel and the concepts placed in it.
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
 design markers (the decks whose cards with what it is about make up DECK_SHARE times their game's average share or
@@ -131,9 +132,9 @@ def link(a, b):
 def place(fac):
     """step 6.4: ROUNDS rounds; in each, every concept (alphabetical) goes to the faction it fits best that does not have it
     yet. Fit: the share of the faction's current concepts linked with it, its kernel counting KERNEL_COUNTS times (ties by
-    the score). Cut: linked with CUT+ of the faction's kernel. A faction with 'frozen' takes nothing. Then, while two factions
-    share more than SHARE_MAX of the smaller one's concepts, the shared added concept with the weakest fit leaves the
-    faction it fits less. -> per faction (added mostly by card links, added mostly by decks, concept -> fit)."""
+    the score). Cut: linked with CUT+ of the faction's kernel. A faction with 'frozen' takes nothing. A faction never takes a
+    concept that would make it share more than SHARE_MAX of the smaller one's concepts with a faction that has it; the
+    concept then goes to its next best faction. -> per faction (added mostly by card links, added mostly by decks, concept -> fit)."""
     n = len(fac)
     have = [list(x['kernel']) + list(x.get('frozen', [])) for x in fac]
     fits = [{} for _ in fac]
@@ -143,19 +144,16 @@ def place(fac):
         return (sum(wk * (link(c, q) > 0) for wk, q in zip(w, have[i])) / sum(w)
                 + sum(wk * max(score(together.get(frozenset((c, q)), 0)), score(in_decks.get(frozenset((c, q)), 0))) for wk, q in zip(w, have[i])) / sum(w) / 1000)
     def cut(c, i): return sum(link(c, q) > 0 for q in fac[i]['kernel']) >= CUT
+    def shares_ok(c, i):
+        mine = set(have[i]) | {c}
+        return not any(c in have[j] and over_half(mine, set(have[j])) for j in range(n) if j != i)
     for rnd in range(ROUNDS):
         for c in pool:
-            cands = [(fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and cut(c, i)]
-            if not cands: continue
-            f, i = max(cands); i = -i
+            cands = sorted(((fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and cut(c, i)), reverse=True)
+            ok = next(((f, -i) for f, i in cands if shares_ok(c, -i)), None)
+            if not ok: continue
+            f, i = ok
             have[i].append(c); fits[i][c] = f
-    while True:  # SHARE_MAX
-        sets = [set(h) for h in have]
-        over = [(a, b) for a in range(n) for b in range(a + 1, n) if over_half(sets[a], sets[b])]
-        moves = [(fits[i][c], c, i) for a, b in over for c in sets[a] & sets[b] for i in (a, b) if c in fits[i]]
-        if not moves: break
-        _, c, i = min(moves)
-        have[i].remove(c); del fits[i][c]
     HOMELESS.clear()
     for c in pool:
         if any(c in h for h in have): continue

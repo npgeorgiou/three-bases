@@ -36,11 +36,12 @@ One chat does one step; at its end, mark the step done here and say what it left
 ## Work for the next chat: partners from the combo ratings, then step 8
 Step 6 places every concept one by one (`work/kernel_factions.py`, `place`): 97 of the 100 usable concepts that are not
 triggers or conditions are in a faction; every placed concept links with at least 2 of its faction's kernel; the 3 left
-out are listed at the end of `work/kernel_factions.md`. Factions have 11 to 23 concepts.
+out are listed at the end of `work/kernel_factions.md`. Factions have 12 to 32 concepts.
 Step 7 rated all 66 pairs (`combos.tsv`; rule in `work/combo_rate.py`): the real card links of the library only, kernel and
 placed concepts, links seen in 2+ games; how each combo plays on the board is walked through in step 8.
-Step 6 picks partners by counting links, so 4 factions have fewer than 5 partners rated STRONG or OK: Poisons slowly 4,
-Burns from afar 3, Devours 4, Shelters and mends 4. Each has 7 or more pairs rated STRONG or OK with other factions.
+Step 6 picks partners by counting links, so 3 factions have fewer than 5 partners rated STRONG or OK: Poisons slowly 3,
+Bleeds to win 3, Sends you back 4. Step 7 counts only links between concepts the two factions do not share, so shared
+concepts, one way factions combine, are not in the rating yet.
 Next: the partners are the 5 best-rated pairs of each faction (step 6.9 and `kernel_factions.py` read `combos.tsv`), then step 8.
 Open:
 - No faction is about milling the enemy's deck.
