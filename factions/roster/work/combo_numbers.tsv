@@ -1,0 +1,547 @@
+pair	strength	p_concept	p_cards	q_concept	q_cards	cards_x_chance	games	level	p_to_q	text
+AC	60	Attack gain	42K	Destroys itself / temporary unit	15K	2.6	5	3	0.82	stronger: more health
+AC	60	Attack gain	42K	Make a unit stronger	3	2.34	6	3	0.95	stronger: more health
+AC	60	Improve cards in hand or deck	7K	Make a unit stronger	3	2.09	5	3		stronger: more health
+AC	60	Attack gain	42K	Sacrifice my own units	20K	1.97	8	3	0.48	stronger: more health
+AC	60	Attack gain	42K	Summon units / tokens	20K	1.96	7	3	0.2	waits: puts your units into play
+AC	60	Attack gain	42K	Bring back dead units	9	1.89	5	3	0.11	waits: puts your units into play
+AC	60	Improve cards in hand or deck	7K	Sacrifice my own units	20K	1.66	5	3	0.52	waits: kills it for its death effect
+AC	60	Attack gain	42K	Board wipe	4K	1.26	7	3	0.6	stronger: raises my units to the power it counts
+AC	60	Improve cards in hand or deck	7K	Destroy outright	13K	1.25	5	3		waits: kills it for its death effect
+AC	60	Improve cards in hand or deck	7K	Destroys itself / temporary unit	15K	1.21	4	3	0.96	stronger: more health
+AC	60	Improve cards in hand or deck	7K	Bring back dead units	9	1.2	3	3	0.2	waits: brings it back: its summon effect goes off
+AG	54	Defence gain	49K	Double or multiply stats	16K	7.42	5	3	0.82	stronger: more health
+AG	54	Attack gain	42K	Double or multiply stats	16K	6.61	6	3	0.79	stronger: more health
+AG	54	Improve cards in hand or deck	7K	Double or multiply stats	16K	5.28	5	3	0.95	stronger: more health
+AG	54	Defence gain	49K	Sacrifice my own units	17K	2.53	7	3	0.46	stronger: more health
+AG	54	Attack gain	42K	Sacrifice my own units	17K	1.97	8	3	0.48	stronger: more health
+AG	54	Attack gain	42K	Bring back dead units	3K	1.89	5	3	0.11	waits: puts your units into play
+AG	54	Defence gain	49K	Position and space	7K	1.71	6	3	0.3	stronger: can give it more power and health
+AG	54	Defence gain	49K	Bring back dead units	3K	1.68	4	3	0.08	waits: brings it back: its summon effect goes off
+AG	54	Improve cards in hand or deck	7K	Sacrifice my own units	17K	1.66	5	3	0.52	waits: kills it for its death effect
+AG	54	Terrain / board features	22K	Position and space	7K	1.43	4	3		type: changes the land
+AG	54	Attack gain	42K	Position and space	7K	1.4	7	3	0.28	stronger: more power
+AG	54	Improve cards in hand or deck	7K	Bring back dead units	3K	1.2	3	3	0.2	waits: brings it back: its summon effect goes off
+AG	54	Can't move	17K	Double or multiply stats	16K	rare3.7	1	2.43	0.0	stronger: can give it more health
+AH	52	Attack gain	42K	Bring back dead units	4K	1.89	5	3	0.11	waits: puts your units into play
+AH	52	Defence gain	49K	Bring back dead units	4K	1.68	4	3	0.08	waits: brings it back: its summon effect goes off
+AH	52	Attack gain	42K	Block points that wear off	6K	1.66	2	3	0.62	type: changes its stats for its effect
+AH	52	Terrain / board features	22K	Hits my own side too	26K	1.42	3	2.75		waits: leaves weak units for its kill
+AH	52	Attack gain	42K	Restore health	8K	1.41	5	3	0.67	stronger: more health
+AH	52	Attack gain	42K	Hits my own side too	26K	1.38	8	3	0.2	type: makes your units die
+AH	52	Defence gain	49K	Restore health	8K	1.37	4	3	0.88	stronger: more health
+AH	52	Improve cards in hand or deck	7K	Hits my own side too	26K	1.28	5	3		waits: kills it for its death effect
+AH	52	Terrain / board features	22K	Damage to many at once	9K	1.28	3	3		waits: leaves weak units for its kill
+AH	52	Defence gain	49K	Hits my own side too	26K	1.26	7	3	0.17	type: makes your units die
+AH	52	Improve cards in hand or deck	7K	Bring back dead units	4K	1.2	3	3	0.2	waits: brings it back: its summon effect goes off
+AH	52	Taunt	17K	Block points that wear off	6K	rare10.88	1	2.54		stronger: keeps it alive in the fights it takes on
+AI	64	Improve cards in hand or deck	7K	Return my unit from the board to hand	15K	4.41	3	3	0.06	waits: returns it to hand: its Play or summon effect goes off again
+AI	64	Improve cards in hand or deck	7K	Send an enemy unit back	6K	3.4	2	2.88		waits: returns it to hand: its Play or summon effect goes off again
+AI	64	Defence gain	49K	Return my unit from the board to hand	15K	2.71	3	3	0.15	waits: returns it to hand: its Play or summon effect goes off again
+AI	64	Defence gain	49K	Take less damage	7	2.28	3	3		type: changes its stats for its effect
+AI	64	Improve cards in hand or deck	7K	Attack right away	8	2.27	3	3		waits: makes it strike for its effect
+AI	64	Attack gain	42K	Attack right away	8	1.92	5	3	0.65	stronger: more health
+AI	64	Attack gain	42K	Return my unit from the board to hand	15K	1.9	4	3	0.11	waits: returns it to hand: its Play or summon effect goes off again
+AI	64	Defence gain	49K	Attack right away	8	1.89	4	3		stronger: more health
+AI	64	Improve cards in hand or deck	7K	Take less damage	7	1.51	1	2.73		type: changes its stats for its effect
+AI	64	Attack gain	42K	Take less damage	7	1.36	3	3	0.72	type: changes its stats for its effect
+AI	64	Defence gain	49K	Absorb one hit	7	1.24	3	3	0.77	type: changes its stats for its effect
+AI	64	Taunt	17K	Absorb one hit	7	rare14.07	3	3		stronger: keeps it alive in the fights it takes on
+AI	64	Terrain / board features	22K	Return my unit from the board to hand	15K	rare3.26	2	2.32		waits: returns it to hand: its Play or summon effect goes off again (when in its lane)
+AJ	53	Terrain / board features	22K	Position and space	10K	1.43	4	3		type: changes the land
+AJ	53	Terrain / board features	22K	Damage to many at once	12	1.28	3	3		waits: leaves weak units for its kill
+AK		Defence gain	49K	Sacrifice my own units	8K	2.53	7	3	0.46	stronger: more health
+AK		Defence gain	49K	Move my units	10K	2.39	6	3	0.19	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+AK		Improve cards in hand or deck	7K	Attack right away	9	2.27	3	3		waits: makes it strike for its effect
+AK		Attack gain	42K	Move my units	10K	2.2	8	3	0.13	type: {A} moves your units, and {B} acts on units in its lane
+AK		Defence gain	49K	Summon units / tokens	20K	2.1	6	3	0.27	waits: puts your units into play
+AK		Attack gain	42K	Sacrifice my own units	8K	1.97	8	3	0.48	stronger: more health
+AK		Attack gain	42K	Summon units / tokens	20K	1.96	7	3	0.2	waits: puts your units into play
+AK		Attack gain	42K	Attack right away	9	1.92	5	3	0.65	stronger: more health
+AK		Defence gain	49K	Attack right away	9	1.89	4	3		stronger: more health
+AK		Improve cards in hand or deck	7K	Sacrifice my own units	8K	1.66	5	3	0.52	waits: kills it for its death effect
+AK		Terrain / board features	22K	Move my units	10K	1.48	4	3		waits: moves it for its effect
+AK		Terrain / board features	22K	Damage to many at once	11K	1.28	3	3		waits: leaves weak units for its kill
+AL		Defence gain	49K	Hidden and revealed information	7	3.29	2	3	0.99	stronger: more power
+AL		Attack gain	42K	Hidden and revealed information	7	3.2	2	3	0.99	stronger: more power
+AL		Attack gain	42K	Put into play for free	22K	2.4	5	3	0.05	waits: plays it: its effect goes off
+AL		Defence gain	49K	Move my units	5	2.39	6	3	0.19	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+AL		Terrain / board features	22K	Move enemy units	7	2.23	4	3		moves: moves my units or land forward: they reach enemy ground
+AL		Attack gain	42K	Move my units	5	2.2	8	3	0.13	type: {A} moves your units, and {B} acts on units in its lane
+AL		Defence gain	49K	Put into play for free	22K	2.19	4	3	0.05	waits: plays it: its effect goes off
+AL		Improve cards in hand or deck	7K	Put into play for free	22K	2.04	3	3		waits: plays it: its effect goes off
+AL		Defence gain	49K	Move enemy units	7	1.77	5	3	0.04	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+AL		Attack gain	42K	Block points that wear off	7	1.66	2	3	0.62	type: changes its stats for its effect
+AL		Attack gain	42K	Move enemy units	7	1.55	7	3	0.08	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+AL		Improve cards in hand or deck	7K	Repeat or double triggers	5K	1.5	3	3	0.09	repeats: repeats its On Reveal effects
+AL		Terrain / board features	22K	Move my units	5	1.48	4	3		waits: moves it for its effect
+AL		Can't move	17K	Clog the opponent's board	3	rare5.12	1	1.48		type: {A} puts enemy units there, and {B} acts on units in its lane
+AL		Terrain / board features	22K	Put into play for free	22K	rare3.84	1	1.9		waits: plays it: its effect goes off
+BC	64	Create new cards	21K	Copy cards or units	7K	3.07	6	3		waits: puts it into play: its summon effect goes off
+BC	64	Reuse my cards	6K	Sacrifice my own units	20K	2.65	4	3	0.06	waits: kills it for its death effect
+BC	64	Reuse my cards	6K	Bring back dead units	9	2.15	3	2.86	0.32	waits: plays it: its effect goes off
+BC	64	Reuse my cards	6K	Destroys itself / temporary unit	15K	2.14	3	2.67	0.08	type: dies by its own effect: {B} Reforms them
+BC	64	More or faster base resource	20K	Destroy outright	13K	1.81	7	3	0.11	waits: kills it for its death effect
+BC	64	More or faster base resource	20K	Sacrifice my own units	20K	1.67	4	3	0.06	waits: kills it for its death effect
+BC	64	Look at cards and pick	7K	Bring back dead units	9	1.57	2	2.4		waits: plays it: its effect goes off
+BC	64	Create new cards	21K	Sacrifice my own units	20K	1.54	6	3	0.05	waits: kills it for its death effect
+BC	64	Expensive card	26K	Copy cards or units	7K	1.46	4	3		waits: is a spell whose playing sets off its effect
+BC	64	Create new cards	21K	Bring back dead units	9	1.32	3	3	0.02	waits: brings it back: its summon effect goes off
+BG	65	Reuse my cards	6K	Sacrifice my own units	17K	2.65	4	3	0.06	waits: kills it for its death effect
+BG	65	Reuse my cards	6K	Bring back dead units	3K	2.15	3	2.86	0.32	waits: plays it: its effect goes off
+BG	65	Look at cards and pick	7K	Bring back dead units	3K	1.57	2	2.4		waits: plays it: its effect goes off
+BG	65	Create new cards	21K	Sacrifice my own units	17K	1.54	6	3	0.05	waits: kills it for its death effect
+BG	65	Create new cards	21K	Bring back dead units	3K	1.32	3	3	0.02	waits: brings it back: its summon effect goes off
+BG	65	Expensive card	26K	Double or multiply stats	16K	1.29	4	3	0.26	stronger: turns the Power it grows into Power
+BI	62	Look at cards and pick	7K	Return my unit from the board to hand	15K	18.2	1	3		waits: returns it to hand: its Play or summon effect goes off again
+BI	62	Create new cards	21K	Return my unit from the board to hand	15K	4.44	3	3	0.0	waits: returns it to hand: its Play or summon effect goes off again
+BI	62	Create new cards	21K	Send an enemy unit back	6K	3.59	2	3		waits: returns it to hand: its Play or summon effect goes off again
+BI	62	Create new cards	21K	Copy cards or units	8K	3.07	6	3		waits: puts it into play: its summon effect goes off
+BI	62	Expensive card	26K	Copy cards or units	8K	1.46	4	3		waits: is a spell whose playing sets off its effect
+BI	62	Reuse my cards	6K	Send an enemy unit back	6K	rare13.08	2	2.57		waits: returns it to hand: its Play or summon effect goes off again
+BJ	62	More or faster base resource	20K	Attack right away	8K	1.65	4	3		waits: makes units strike
+BJ	62	More or faster base resource	20K	Transform my card into another	13	1.5	3	3	0.96	type: lets you gain mana
+BJ	62	Expensive card	26K	Attack gain	32K	1.23	6	3		waits: is a spell whose playing sets off its effect
+BL	59	Expensive card	26K	Repeat or double triggers	5K	8.06	6	3	0.16	repeats: repeats its effects
+BL	59	Reuse my cards	6K	Put into play for free	22K	5.31	3	3		waits: plays it: its effect goes off
+BL	59	More or faster base resource	20K	Put into play for free	22K	2.19	3	2.76	0.29	type: is played
+BL	59	Expensive card	26K	Junk cards into a deck or hand	3K	2.15	1	3	1.0	waits: is a spell whose playing sets off its effect
+BL	59	Expensive card	26K	Copy cards or units	10K	1.46	4	3		waits: is a spell whose playing sets off its effect
+BL	59	Reuse my cards	6K	Move my units	5	1.2	5	2.91		type: {A} moves {B}, and {B} acts on units in the back row
+CD	63	Copy cards or units	7K	Draw cards	22K	3.19	6	3	0.63	waits: puts it into play: its summon effect goes off
+CD	63	Make a unit stronger	3	Attack more than once	8K	2.5	3	3	0.19	keyword: gives it Scout, which it passes to its allies
+CD	63	Summon units / tokens	20K	Damage over time	11K	2.42	3	3		type: {A} puts your units there, and {B} acts on units in its target's row
+CD	63	Sacrifice my own units	20K	Attack more than once	8K	2.13	1	2.79		waits: makes your units die
+CD	63	Summon units / tokens	20K	Damage to many at once	10K	1.6	7	3		waits: kills it for its death effect
+CD	63	Destroy outright	13K	Damage to many at once	10K	1.58	6	3		type: damages enemy units or players: {B} kills them
+CD	63	Sacrifice my own units	20K	Draw cards	22K	1.57	5	3		waits: kills it for its death effect
+CD	63	Summon units / tokens	20K	Attack more than once	8K	1.49	2	3		waits: puts your units into play
+CD	63	Make a unit stronger	3	Damage to many at once	10K	1.47	4	3		waits: kills it for its death effect
+CD	63	Copy cards or units	7K	Discard my own cards	13K	1.39	2	3	0.06	waits: makes you discard cards
+CD	63	Sacrifice my own units	20K	Damage to many at once	10K	1.38	7	3		waits: kills it for its death effect
+CD	63	Set stats to a number	3	Attack more than once	8K	1.22	1	2.41		type: helps it hit the enemy player
+CD	63	Destroys itself / temporary unit	15K	Discard my own cards	13K	1.21	2	2.91		waits: makes you discard cards
+CD	63	Summon units / tokens	20K	Discard my own cards	13K	1.21	3	3		waits: makes you discard cards
+CF	94	Bring back dead units	9	Damage to many at once	18K	5.78	5	3		type: makes your units die: {B} brings them back
+CF	94	Destroy outright	13K	Attack right away	7K	4.56	3	3		clears: clears its line of fire
+CF	94	Bring back dead units	9	Attack right away	7K	3.48	2	3		type: makes your units die: {B} brings them back
+CF	94	Bring back dead units	9	Small repeatable damage	11K	3.29	4	3		type: makes your units die: {B} brings them back
+CF	94	Bring back dead units	9	Deal damage	7K	2.99	4	3		type: makes your units die: {B} brings them back
+CF	94	Set stats to a number	3	Improve cards in hand or deck	8K	2.52	3	3		stronger: more health
+CF	94	Make a unit stronger	3	Improve cards in hand or deck	8K	2.09	5	3	0.01	stronger: more health
+CF	94	Fill my own discard pile	3	Deal damage	7K	2.08	1	3		waits: kills it for its death effect
+CF	94	Make a unit stronger	3	Attack right away	7K	1.96	1	3		waits: makes units attack
+CF	94	Summon units / tokens	20K	Deal damage	7K	1.77	7	3		waits: kills it for its death effect
+CF	94	Destroy outright	13K	Small repeatable damage	11K	1.72	5	3	0.35	type: damages enemy units or players: {B} kills them
+CF	94	Sacrifice my own units	20K	Improve cards in hand or deck	8K	1.66	5	3		waits: kills it for its death effect
+CF	94	Summon units / tokens	20K	Damage to many at once	18K	1.6	7	3		waits: kills it for its death effect
+CF	94	Destroy outright	13K	Damage to many at once	18K	1.58	6	3		type: damages enemy units or players: {B} kills them
+CF	94	Destroys itself / temporary unit	15K	Attack right away	7K	1.49	1	3		waits: makes it strike for its effect
+CF	94	Make a unit stronger	3	Damage to many at once	18K	1.47	4	3		waits: kills it for its death effect
+CF	94	Copy cards or units	7K	Expensive card	19	1.46	4	3	0.0	waits: is a spell whose playing sets off its effect
+CF	94	Destroy outright	13K	Deal damage	7K	1.39	6	3		waits: damages units or players (for the ability it gives)
+CF	94	Sacrifice my own units	20K	Damage to many at once	18K	1.38	7	3		waits: kills it for its death effect
+CF	94	Sacrifice my own units	20K	Deal damage	7K	1.32	6	3		waits: kills it for its death effect
+CF	94	Summon units / tokens	20K	Attack right away	7K	1.29	3	3		waits: another attack
+CF	94	Fill my own discard pile	3	Attack right away	7K	1.27	1	2.56		waits: kills it for its death effect
+CF	94	Summon units / tokens	20K	Small repeatable damage	11K	1.27	6	3		waits: puts your units into play
+CF	94	Destroy outright	13K	Improve cards in hand or deck	8K	1.25	5	3	0.53	waits: kills it for its death effect
+CF	94	Destroys itself / temporary unit	15K	Improve cards in hand or deck	8K	1.21	4	3		stronger: more health
+CF	94	Bring back dead units	9	Improve cards in hand or deck	8K	1.2	3	3		waits: brings it back: its summon effect goes off
+CF	94	Board wipe	4K	Ranged attack / long reach	7K	rare16.03	1	2.51	1.0	clears: clears its line of fire
+CG	66	Make a unit stronger	3	Double or multiply stats	16K	6.9	3	3	0.0	stronger: more health
+CG	66	Summon units / tokens	20K	Banish / exile	3K	5.93	4	3		type: puts units into play
+CG	66	Set stats to a number	3	Double or multiply stats	16K	4.19	2	3	0.0	stronger: more health
+CG	66	Summon units / tokens	20K	Damage over time	7	2.42	3	3		type: {A} puts your units there, and {B} acts on units in its target's row
+CG	66	Board wipe	4K	Position and space	7K	2.03	7	3	0.28	type: {A} puts your units there, and {B} acts on units next to it
+CG	66	Summon units / tokens	20K	Position and space	7K	1.79	7	3		type: {A} puts your units there, and {B} acts on units in its lane
+CG	66	Make a unit stronger	3	Position and space	7K	1.72	6	3	0.29	waits: kills it for its death effect
+CG	66	Summon units / tokens	20K	Row-wide lasting effects	8K	1.45	1	3		type: {A} puts your units there, and {B} acts on units in its row
+CG	66	Destroy outright	13K	Banish / exile	3K	1.37	1	2.53		type: makes enemy units die: {B} Banishes them
+CG	66	Destroy outright	13K	Position and space	7K	1.31	7	3	0.41	waits: kills it for its death effect
+CI	86	Make a unit stronger	3	Absorb one hit	7	8.88	2	3	0.02	keyword: gives it Barrier, which it passes to its allies
+CI	86	Make a unit stronger	3	Take less damage	7	5.0	1	3	0.01	keyword: gives it Tough, which it passes to its allies
+CI	86	Destroy outright	13K	Attack right away	8	4.56	3	3		clears: clears its line of fire
+CI	86	Bring back dead units	9	Attack right away	8	3.48	2	3		type: makes your units die: {B} brings them back
+CI	86	Sacrifice my own units	20K	Take less damage	7	3.34	1	2.79		type: makes your units die
+CI	86	Stat loss	6	Swap positions	3K	2.41	2	2.75	0.0	type: {A} moves {B}, and {B} acts on units in its lane
+CI	86	Summon units / tokens	20K	Send an enemy unit back	6K	2.25	2	3		waits: returns it to hand: its Play or summon effect goes off again
+CI	86	Summon units / tokens	20K	Can't act at all	6K	2.04	4	3		type: {A} puts your units there, and {B} acts on units around its target
+CI	86	Make a unit stronger	3	Attack right away	8	1.96	1	3		waits: makes units attack
+CI	86	Bring back dead units	9	Absorb one hit	7	1.72	3	3	0.99	waits: puts your units into play
+CI	86	Summon units / tokens	20K	Take less damage	7	1.71	3	2.81		waits: more health or protection: survives damage
+CI	86	Summon units / tokens	20K	Absorb one hit	7	1.68	5	3		waits: puts your units into play
+CI	86	Destroys itself / temporary unit	15K	Attack right away	8	1.49	1	3		waits: makes it strike for its effect
+CI	86	Destroys itself / temporary unit	15K	Take less damage	7	1.33	2	2.59		type: dies by its own effect
+CI	86	Sacrifice my own units	20K	Swap positions	3K	1.3	2	2.48	0.0	type: {A} moves your units, and {B} acts on units in its lane
+CI	86	Summon units / tokens	20K	Attack right away	8	1.29	3	3		waits: another attack
+CI	86	Fill my own discard pile	3	Attack right away	8	1.27	1	2.56		waits: kills it for its death effect
+CI	86	Bring back dead units	9	Swap positions	3K	1.23	2	2.43	1.0	waits: brings it back: its summon effect goes off
+CI	86	Fill my own discard pile	3	Send an enemy unit back	6K	rare3.72	1	1.9		waits: returns it to hand: its Play or summon effect goes off again
+CJ	76	Destroy outright	13K	Attack right away	8K	4.56	3	3		clears: clears its line of fire
+CJ	76	Destroys itself / temporary unit	15K	Attack gain	32K	2.6	5	3		stronger: more health
+CJ	76	Set stats to a number	3	Attack gain	32K	2.52	6	3		stronger: more power
+CJ	76	Destroys itself / temporary unit	15K	Grows again and again	11K	2.27	5	3		waits: dies by its own effect
+CJ	76	Board wipe	4K	Position and space	10K	2.03	7	3	0.28	type: {A} puts your units there, and {B} acts on units next to it
+CJ	76	Sacrifice my own units	20K	Attack gain	32K	1.97	8	3		stronger: more health
+CJ	76	Summon units / tokens	20K	Transform my card into another	13	1.97	4	3	0.94	type: {A} puts your units there, and {B} acts on units next to it
+CJ	76	Sacrifice my own units	20K	Position and space	10K	1.96	8	3		waits: kills it for its death effect
+CJ	76	Summon units / tokens	20K	Attack gain	32K	1.96	7	3		waits: puts your units into play
+CJ	76	Summon units / tokens	20K	Position and space	10K	1.79	7	3		type: {A} puts your units there, and {B} acts on units in its lane
+CJ	76	Sacrifice my own units	20K	Grows again and again	11K	1.74	7	3		type: makes your units die
+CJ	76	Sacrifice my own units	20K	Transform my card into another	13	1.61	6	3	1.0	waits: kills it for its death effect
+CJ	76	Summon units / tokens	20K	Damage to many at once	12	1.6	7	3		waits: kills it for its death effect
+CJ	76	Destroy outright	13K	Damage to many at once	12	1.58	6	3		type: damages enemy units or players: {B} kills them
+CJ	76	Destroys itself / temporary unit	15K	Attack right away	8K	1.49	1	3		waits: makes it strike for its effect
+CJ	76	Summon units / tokens	20K	Grows again and again	11K	1.49	7	3		type: puts your units into play
+CJ	76	Destroys itself / temporary unit	15K	Position and space	10K	1.45	6	3		type: {A} puts your units there, and {B} acts on units in its lane
+CJ	76	Sacrifice my own units	20K	Damage to many at once	12	1.38	7	3		waits: kills it for its death effect
+CJ	76	Destroy outright	13K	Position and space	10K	1.31	7	3	0.41	waits: kills it for its death effect
+CJ	76	Summon units / tokens	20K	Attack right away	8K	1.29	3	3		waits: another attack
+CJ	76	Fill my own discard pile	3	Attack right away	8K	1.27	1	2.56		waits: kills it for its death effect
+CJ	76	Board wipe	4K	Attack gain	32K	1.26	7	3		stronger: raises my units to the power it counts
+CJ	76	Copy cards or units	7K	Attack gain	32K	1.21	7	3		waits: puts it into play: its summon effect goes off
+CK	87	Bring back dead units	9	Damage to many at once	11K	5.78	5	3		type: makes your units die: {B} brings them back
+CK	87	Destroy outright	13K	Attack right away	9	4.56	3	3		clears: clears its line of fire
+CK	87	Bring back dead units	9	Attach or merge onto a unit	5	3.54	2	3		waits: brings it back: its summon effect goes off
+CK	87	Bring back dead units	9	Attack right away	9	3.48	2	3		type: makes your units die: {B} brings them back
+CK	87	Board wipe	4K	Move my units	10K	2.84	6	3	0.05	type: {A} moves units, and {B} acts on units next to it
+CK	87	Stat loss	6	Move my units	10K	2.65	3	3		type: {A} moves {B}, and {B} acts on units in its lane
+CK	87	Destroys itself / temporary unit	15K	Move my units	10K	2.34	4	3		type: {A} moves your units, and {B} acts on units in its lane
+CK	87	Destroy outright	13K	Move my units	10K	1.78	6	3	0.06	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+CK	87	Destroy outright	13K	Damage to many at once	11K	1.58	6	3		type: damages enemy units or players: {B} kills them
+CK	87	Destroys itself / temporary unit	15K	Attack right away	9	1.49	1	3		waits: makes it strike for its effect
+CK	87	Bring back dead units	9	Act the turn it arrives	12K	1.38	2	2.54		waits: plays it: its effect goes off
+CK	87	Copy cards or units	7K	Attach or merge onto a unit	5	1.33	2	3	0.59	waits: puts it into play: its summon effect goes off
+CK	87	Fill my own discard pile	3	Attack right away	9	1.27	1	2.56		waits: kills it for its death effect
+DE		Damage to many at once	10K	Extra turns or actions	12K	5.89	1	3	0.0	waits: makes it attack for its effect
+DE		Damage to many at once	10K	Attack right away	9K	5.05	4	3	0.41	clears: clears its line of fire
+DE		Discard my own cards	13K	Absorb one hit	9K	3.63	1	2.93	1.0	type: makes you discard cards
+DE		Damage to many at once	10K	Take less damage	18K	1.75	2	2.88	1.0	waits: damages it for its effect
+DF	62	Discard my own cards	13K	Small repeatable damage	11K	2.01	2	3.0	0.1	type: damages enemy units or players
+DF	62	Draw cards	22K	Cards cost less	12	1.34	3	3		cheaper: makes you draw cards
+DG	60	Attack more than once	8K	Double or multiply stats	16K	2.56	1	2.71	0.61	type: helps it hit the enemy player
+DG	60	Attack more than once	8K	Sacrifice my own units	17K	2.13	1	2.79	0.0	waits: makes your units die
+DG	60	Damage to many at once	10K	Position and space	7K	2.09	6	3	0.3	type: {A} moves units, and {B} acts on units in a line from it
+DG	60	Draw cards	22K	Sacrifice my own units	17K	1.57	5	3	0.0	waits: kills it for its death effect
+DG	60	Damage to many at once	10K	Sacrifice my own units	17K	1.38	7	3	0.27	waits: kills it for its death effect
+DG	60	Make a unit weaker	14K	Row-wide lasting effects	8K	rare5.21	1	1.95	0.0	type: makes enemy units get Rain
+DH		Attack more than once	8K	Hits my own side too	26K	2.51	2	3		waits: makes your units die
+DH		Attack more than once	8K	Small repeatable damage	22K	2.43	2	3	0.1	type: damages the enemy player
+DH		Draw cards	22K	Hits my own side too	26K	1.88	5	3	0.0	waits: kills it for its death effect
+DH		Make a unit weaker	14K	Row-wide lasting effects	7	rare5.21	1	1.95	0.0	type: makes enemy units get Rain
+DI	61	Discard my own cards	13K	Return my unit from the board to hand	15K	8.0	2	3	0.0	waits: returns it to hand: its Play or summon effect goes off again
+DI	61	Attack more than once	8K	Attack right away	8	6.63	2	3		type: another attack
+DI	61	Attack more than once	8K	Return my unit from the board to hand	15K	4.67	2	3	0.09	waits: returns it to hand: its Play or summon effect goes off again
+DI	61	Discard my own cards	13K	Absorb one hit	7	3.63	1	2.93	1.0	type: makes you discard cards
+DI	61	Attack more than once	8K	Temporary bonus	10	1.45	3	3	0.29	type: changes its stats for its effect
+DI	61	Discard my own cards	13K	Copy cards or units	8K	1.39	2	3		waits: makes you discard cards
+DI	61	Make a unit weaker	14K	Send an enemy unit back	6K	rare5.97	1	2.18		waits: returns it to hand: its Play or summon effect goes off again
+DI	61	Discard my own cards	13K	Send an enemy unit back	6K	rare7.75	1	2.6		waits: returns it to hand: its Play or summon effect goes off again
+DK		Make a unit weaker	14K	Move my units	10K	2.75	2	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+DK		Damage over time	11K	Move my units	10K	2.54	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+DK		Damage over time	11K	Summon units / tokens	20K	2.42	3	3	0.06	type: {A} puts your units there, and {B} acts on units in its target's row
+DK		Draw cards	22K	Move my units	10K	1.96	5	3	0.31	waits: makes you draw cards
+DK		Draw cards	22K	Sacrifice my own units	8K	1.57	5	3	0.0	waits: kills it for its death effect
+DK		Discard my own cards	13K	Summon units / tokens	20K	1.21	3	3	0.81	waits: makes you discard cards
+DL	57	Damage to many at once	10K	Move enemy units	7	8.23	6	3	0.01	type: {A} moves units, and {B} acts on units in a line from it
+DL	57	Draw cards	22K	Put into play for free	22K	6.21	5	3	0.18	waits: plays it: its effect goes off
+DL	57	Damage to many at once	10K	Move my units	5	4.86	7	3	0.02	type: {A} moves units, and {B} acts on units in a line from it
+DL	57	Damage over time	11K	Move enemy units	7	3.43	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+DL	57	Draw cards	22K	Copy cards or units	10K	3.19	6	3		waits: puts it into play: its summon effect goes off
+DL	57	Damage over time	11K	Move my units	5	2.54	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+DL	57	Discard my own cards	13K	Put into play for free	22K	2.54	2	3	0.0	waits: plays it: its effect goes off
+DL	57	Draw cards	22K	Move my units	5	1.96	5	3	0.31	waits: makes you draw cards
+DL	57	Damage over time	11K	Put into play for free	22K	1.87	3	3	0.0	waits: plays it: its effect goes off
+DL	57	Damage to many at once	10K	Silence	7K	1.63	2	2.73	1.0	type: damages enemy units or players
+DL	57	Discard my own cards	13K	Repeat or double triggers	5K	1.63	2	3	0.0	repeats: repeats its On Reveal effects
+DL	57	Draw cards	22K	Repeat or double triggers	5K	1.6	5	3	0.1	repeats: repeats its On Reveal effects
+DL	57	Discard my own cards	13K	Copy cards or units	10K	1.39	2	3		waits: makes you discard cards
+DL	57	Damage to many at once	10K	Block points that wear off	7	1.35	2	3	0.75	type: damages it for its effect
+DL	57	Attack more than once	8K	Set stats to a number	5	1.22	1	2.41	0.73	type: helps it hit the enemy player
+DL	57	Damage to many at once	10K	Put into play for free	22K	1.2	5	3	0.17	waits: plays it: its effect goes off
+DL	57	Attack more than once	8K	Move enemy units	7	rare3.34	2	2.2		type: {A} moves your units, and {B} acts on units base or behind your leader
+EF	72	My spells and abilities get stronger	3	Expensive card	19	3.03	3	3		type: is a spell it needs played for its count
+EF	72	My unit fights a chosen enemy	8K	Improve cards in hand or deck	8K	2.35	3	3	0.54	waits: makes it strike for its effect
+EF	72	Temporary bonus	12	Expensive card	19	2.01	3	3		waits: is a spell whose playing sets off its effect
+EF	72	Grows again and again	12	Expensive card	19	1.98	5	3		type: is a spell it needs played for its count
+EF	72	Take less damage	18K	Damage to many at once	18K	1.75	2	2.88		waits: damages it for its effect
+EF	72	Take less damage	18K	Small repeatable damage	11K	1.6	1	2.94	0.63	waits: more health or protection: survives damage
+EF	72	Take less damage	18K	Improve cards in hand or deck	8K	1.51	1	2.73	0.0	type: changes its stats for its effect
+EF	72	My unit fights a chosen enemy	8K	Small repeatable damage	11K	1.49	2	3	0.12	stronger: its damage gets 1 more
+EF	72	My spells and abilities get stronger	3	Deal damage	7K	1.29	4	3		waits: damages enemy units or players
+EF	72	My spells and abilities get stronger	3	Damage to many at once	18K	1.28	3	2.88		waits: damages enemy units or players
+EF	72	Grows again and again	12	Damage to many at once	18K	1.27	6	3		waits: makes units die
+EF	72	Banish / exile	3	Ranged attack / long reach	7K	rare19.38	1	2.2	1.0	clears: clears its line of fire
+EG	75	Temporary bonus	12	Double or multiply stats	16K	16.14	3	3		stronger: more health
+EG	75	Defence gain	34K	Double or multiply stats	16K	7.42	5	3	0.82	stronger: more health
+EG	75	Take less damage	18K	Sacrifice my own units	17K	3.34	1	2.79	0.0	type: makes your units die
+EG	75	Temporary bonus	12	Bring back dead units	3K	2.9	2	3		waits: puts your units into play
+EG	75	Attack more than once	10	Double or multiply stats	16K	2.56	1	2.71	0.61	type: helps it hit the enemy player
+EG	75	Defence gain	34K	Sacrifice my own units	17K	2.53	7	3	0.46	stronger: more health
+EG	75	Extra turns or actions	12K	Double or multiply stats	16K	2.49	1	2.95	1.0	type: helps it hit the enemy player
+EG	75	Extra turns or actions	12K	Bring back dead units	3K	2.36	1	2.89	0.66	waits: brings it back: its summon effect goes off
+EG	75	Grows again and again	12	Double or multiply stats	16K	2.25	6	3	0.13	stronger: turns the Power it grows into Power
+EG	75	Attack more than once	10	Sacrifice my own units	17K	2.13	1	2.79	0.0	waits: makes your units die
+EG	75	Grows again and again	12	Bring back dead units	3K	1.76	4	3	0.0	type: puts your units into play
+EG	75	Temporary bonus	12	Sacrifice my own units	17K	1.76	3	3		stronger: more health
+EG	75	Grows again and again	12	Sacrifice my own units	17K	1.74	7	3	0.04	type: makes your units die
+EG	75	Absorb one hit	9K	Bring back dead units	3K	1.72	3	3		waits: puts your units into play
+EG	75	Defence gain	34K	Position and space	7K	1.71	6	3	0.3	stronger: can give it more power and health
+EG	75	Defence gain	34K	Bring back dead units	3K	1.68	4	3	0.08	waits: brings it back: its summon effect goes off
+EG	75	Absorb one hit	9K	Position and space	7K	1.25	5	3		type: {A} moves units, and {B} acts on units next to it
+EG	75	Attack more than once	10	Damage over time	7	rare4.3	1	1.7		waits: makes enemy units die
+EG	75	Strikes with its defence	4	Double or multiply stats	16K	rare8.23	2	2.66		stronger: more power
+EH	77	Extra turns or actions	12K	Damage to many at once	9K	5.89	1	3		waits: makes it attack for its effect
+EH	77	Absorb one hit	9K	Discard my own cards	5	3.63	1	2.93		type: makes you discard cards
+EH	77	Extra turns or actions	12K	Small repeatable damage	22K	3.52	1	3	1.0	waits: makes it attack for its effect
+EH	77	Take less damage	18K	Hits my own side too	26K	3.08	2	3	0.0	waits: damages it for its effect
+EH	77	Temporary bonus	12	Bring back dead units	4K	2.9	2	3		waits: puts your units into play
+EH	77	Attack more than once	10	Hits my own side too	26K	2.51	2	3		waits: makes your units die
+EH	77	Attack more than once	10	Small repeatable damage	22K	2.43	2	3	0.1	type: damages the enemy player
+EH	77	Extra turns or actions	12K	Bring back dead units	4K	2.36	1	2.89	0.66	waits: brings it back: its summon effect goes off
+EH	77	Grows again and again	12	Discard my own cards	5	1.8	3	3		type: makes you discard cards
+EH	77	Grows again and again	12	Bring back dead units	4K	1.76	4	3	0.0	type: puts your units into play
+EH	77	Take less damage	18K	Damage to many at once	9K	1.75	2	2.88		waits: damages it for its effect
+EH	77	Extra turns or actions	12K	Restore health	8K	1.75	1	2.72	1.0	waits: makes it attack for its effect
+EH	77	Grows again and again	12	Hits my own side too	26K	1.75	7	3		waits: damages it without killing it, for its effect
+EH	77	Absorb one hit	9K	Bring back dead units	4K	1.72	3	3		waits: puts your units into play
+EH	77	Defence gain	34K	Bring back dead units	4K	1.68	4	3	0.08	waits: brings it back: its summon effect goes off
+EH	77	Take less damage	18K	Small repeatable damage	22K	1.6	1	2.94	0.63	waits: more health or protection: survives damage
+EH	77	My unit fights a chosen enemy	8K	Small repeatable damage	22K	1.49	2	3	0.12	stronger: its damage gets 1 more
+EH	77	Defence gain	34K	Restore health	8K	1.37	4	3	0.88	stronger: more health
+EH	77	Grows again and again	12	Restore health	8K	1.32	3	3		waits: more health or protection: survives damage
+EH	77	My spells and abilities get stronger	3	Damage to many at once	9K	1.28	3	2.88		waits: damages enemy units or players
+EH	77	Grows again and again	12	Damage to many at once	9K	1.27	6	3		waits: makes units die
+EH	77	Defence gain	34K	Hits my own side too	26K	1.26	7	3	0.17	type: makes your units die
+EH	77	Attack more than once	10	Damage to many at once	9K	1.24	3	2.82		waits: makes your units die
+EJ	79	Extra turns or actions	12K	Damage to many at once	12	5.89	1	3		waits: makes it attack for its effect
+EJ	79	My unit fights a chosen enemy	8K	Position and space	10K	3.28	3	3	0.01	type: {A} puts your units there, and {B} acts on units around it
+EJ	79	Attack more than once	10	Transform my card into another	13	2.57	2	3	0.98	levels: helps it hit the enemy player (levels it up)
+EJ	79	Extra turns or actions	12K	Transform my card into another	13	2.45	2	3	1.0	levels: helps it hit the enemy player (levels it up)
+EJ	79	Banish / exile	3	Position and space	10K	2.09	4	3	0.18	waits: puts your units into play
+EJ	79	Take less damage	18K	Damage to many at once	12	1.75	2	2.88		waits: damages it for its effect
+EJ	79	My spells and abilities get stronger	3	Damage to many at once	12	1.28	3	2.88		waits: damages enemy units or players
+EJ	79	Absorb one hit	9K	Position and space	10K	1.25	5	3		type: {A} moves units, and {B} acts on units next to it
+EJ	79	Attack more than once	10	Damage to many at once	12	1.24	3	2.82		waits: makes your units die
+EK	91	Extra turns or actions	12K	Damage to many at once	11K	5.89	1	3		waits: makes it attack for its effect
+EK	91	My unit fights a chosen enemy	8K	Attach or merge onto a unit	5	3.45	1	3	0.0	type: equips your units: {B} strikes them
+EK	91	Take less damage	18K	Sacrifice my own units	8K	3.34	1	2.79	0.0	type: makes your units die
+EK	91	Take less damage	18K	Move my units	10K	2.58	2	3	0.01	type: {A} moves units, and {B} acts on units next to it
+EK	91	Defence gain	34K	Sacrifice my own units	8K	2.53	7	3	0.46	stronger: more health
+EK	91	Defence gain	34K	Move my units	10K	2.39	6	3	0.19	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+EK	91	Grows again and again	12	Move my units	10K	1.95	8	3		waits: moves it for its effect
+EK	91	Temporary bonus	12	Move my units	10K	1.88	5	3		stronger: more health
+EK	91	Absorb one hit	9K	Attach or merge onto a unit	5	1.79	1	2.96		type: targets your cards
+EK	91	Temporary bonus	12	Sacrifice my own units	8K	1.76	3	3		stronger: more health
+EK	91	Take less damage	18K	Damage to many at once	11K	1.75	2	2.88		waits: damages it for its effect
+EK	91	Grows again and again	12	Sacrifice my own units	8K	1.74	7	3	0.04	type: makes your units die
+EK	91	Temporary bonus	12	Attach or merge onto a unit	5	1.39	1	3		stronger: more health
+EK	91	My unit fights a chosen enemy	8K	Sacrifice my own units	8K	1.28	1	2.9	0.0	type: targets it for its effect
+EK	91	My spells and abilities get stronger	3	Damage to many at once	11K	1.28	3	2.88		waits: damages enemy units or players
+EK	91	Grows again and again	12	Damage to many at once	11K	1.27	6	3		waits: makes units die
+EL	84	Temporary bonus	12	Set stats to a number	5	7.12	2	3		stronger: more power
+EL	84	Attack right away	9K	Move enemy units	7	5.12	5	3	0.02	type: {A} moves enemy units, and {B} acts on units next to a card it picks
+EL	84	Extra turns or actions	12K	Set stats to a number	5	3.52	1	3	1.0	waits: makes it attack for its effect
+EL	84	Defence gain	34K	Hidden and revealed information	7	3.29	2	3	0.99	stronger: more power
+EL	84	Attack right away	9K	Move my units	5	3.24	6	3	0.46	type: {A} moves enemy units, and {B} acts on units next to a card it picks
+EL	84	Take less damage	18K	Move enemy units	7	3.03	1	3	0.0	type: {A} moves units, and {B} acts on units next to it
+EL	84	Defence gain	34K	Set stats to a number	5	2.64	5	3	0.9	stronger: more health
+EL	84	Take less damage	18K	Move my units	5	2.58	2	3	0.01	type: {A} moves units, and {B} acts on units next to it
+EL	84	My unit fights a chosen enemy	8K	Junk cards into a deck or hand	3K	2.43	1	2.91	1.0	waits: makes it strike for its effect
+EL	84	Defence gain	34K	Move my units	5	2.39	6	3	0.19	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+EL	84	Defence gain	34K	Put into play for free	22K	2.19	4	3	0.05	waits: plays it: its effect goes off
+EL	84	Grows again and again	12	Move my units	5	1.95	8	3		waits: moves it for its effect
+EL	84	Temporary bonus	12	Move my units	5	1.88	5	3		stronger: more health
+EL	84	Extra turns or actions	12K	Create new cards	13K	1.82	1	3	1.0	waits: makes it attack for its effect
+EL	84	Attack right away	9K	Steal from the opponent	5	1.78	1	2.57	1.0	type: helps it hit the enemy player
+EL	84	Defence gain	34K	Move enemy units	7	1.77	5	3	0.04	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+EL	84	Absorb one hit	9K	Move enemy units	7	1.75	3	3		type: {A} moves units, and {B} acts on units next to it
+EL	84	Attack right away	9K	Junk cards into a deck or hand	3K	1.64	1	3	1.0	waits: makes it strike for its effect
+EL	84	Grows again and again	12	Move enemy units	7	1.62	7	3		type: {A} moves enemy units, and {B} acts on units in its lane
+EL	84	Temporary bonus	12	Move enemy units	7	1.62	4	2.9		type: {A} moves your units, and {B} acts on units next to a card it picks
+EL	84	Absorb one hit	9K	Put into play for free	22K	1.52	2	3		waits: is played
+EL	84	My unit fights a chosen enemy	8K	Create new cards	13K	1.46	1	3	1.0	waits: makes it strike for its effect
+EL	84	Grows again and again	12	Put into play for free	22K	1.43	5	3		waits: is played
+EL	84	Defence gain	34K	Copy cards or units	10K	1.38	5	3		waits: puts it into play: its summon effect goes off
+EL	84	Attack more than once	10	Set stats to a number	5	1.22	1	2.41	0.73	type: helps it hit the enemy player
+EL	84	Take less damage	18K	Hidden and revealed information	7	rare3.45	1	1.6	1.0	keyword: gives it Tough, which it counts
+EL	84	My unit fights a chosen enemy	8K	Move enemy units	7	rare7.86	2	2.45	0.0	type: {A} moves enemy units, and {B} acts on units first in front of it
+EL	84	My unit fights a chosen enemy	8K	Silence	7K	rare3.13	1	1.6	0.0	type: targets it for its effect
+EL	84	Attack more than once	10	Move enemy units	7	rare3.34	2	2.2		type: {A} moves your units, and {B} acts on units base or behind your leader
+EL	84	Attack more than once	10	Steal from the opponent	5	rare5.99	1	2.48	1.0	type: helps it hit the enemy player
+EL	84	Absorb one hit	9K	Hidden and revealed information	7	rare3.19	1	2.36		keyword: gives it Barrier, which it counts
+FI	64	Deal damage	7K	Return my unit from the board to hand	15K	5.96	3	3	0.32	waits: returns it to hand: its Play or summon effect goes off again
+FI	64	Improve cards in hand or deck	8K	Return my unit from the board to hand	15K	4.41	3	3	0.06	waits: returns it to hand: its Play or summon effect goes off again
+FI	64	Cards cost less	12	Return my unit from the board to hand	15K	3.02	3	3	0.0	waits: returns it to hand: its Play or summon effect goes off again
+FI	64	Deal damage	7K	Swap positions	3K	2.85	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+FI	64	Expensive card	19	Temporary bonus	10	2.01	3	3	0.88	waits: is a spell whose playing sets off its effect
+FI	64	Deal damage	7K	Silence	6K	1.87	3	3	0.86	type: damages enemy units or players
+FI	64	Small repeatable damage	11K	Swap positions	3K	1.74	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+FI	64	Cards cost less	12	Copy cards or units	8K	1.71	3	3		type: creates cards: more different cards to play
+FI	64	Small repeatable damage	11K	Take less damage	7	1.6	1	2.94		waits: more health or protection: survives damage
+FI	64	Improve cards in hand or deck	8K	Take less damage	7	1.51	1	2.73		type: changes its stats for its effect
+FI	64	Expensive card	19	Copy cards or units	8K	1.46	4	3		waits: is a spell whose playing sets off its effect
+FI	64	Small repeatable damage	11K	Silence	6K	1.3	2	2.82	0.74	type: damages enemy units or players
+FK	66	Small repeatable damage	11K	Steal from the opponent	5K	5.82	2	3	1.0	type: damages the enemy player
+FK	66	Small repeatable damage	11K	Move my units	10K	2.06	7	3		type: {A} moves units, and {B} acts on units in a line from it
+FK	66	Improve cards in hand or deck	8K	Sacrifice my own units	8K	1.66	5	3	0.52	waits: kills it for its death effect
+FK	66	Ranged attack / long reach	7K	Move my units	10K	1.64	2	2.76		moves: moves it without using its move
+FK	66	Cards cost less	12	Sacrifice my own units	8K	1.32	4	3	0.0	cheaper: makes your units die
+FK	66	Small repeatable damage	11K	Summon units / tokens	20K	1.27	6	3	0.57	waits: puts your units into play
+FL	70	Damage to many at once	18K	Move enemy units	7	8.23	6	3	0.01	type: {A} moves units, and {B} acts on units in a line from it
+FL	70	Deal damage	7K	Move enemy units	7	5.9	7	3	0.01	type: {A} moves units, and {B} acts on units in a line from it
+FL	70	Small repeatable damage	11K	Steal from the opponent	5	5.82	2	3	1.0	type: damages the enemy player
+FL	70	Attack right away	7K	Move enemy units	7	5.12	5	3	0.02	type: {A} moves enemy units, and {B} acts on units next to a card it picks
+FL	70	Damage to many at once	18K	Move my units	5	4.86	7	3	0.02	type: {A} moves units, and {B} acts on units in a line from it
+FL	70	Damage to many at once	18K	Clog the opponent's board	3	3.97	2	2.92	0.46	type: damages enemy units or players
+FL	70	Deal damage	7K	Move my units	5	3.69	8	3	0.01	type: {A} moves units, and {B} acts on units in a line from it
+FL	70	Attack right away	7K	Move my units	5	3.24	6	3	0.46	type: {A} moves enemy units, and {B} acts on units next to a card it picks
+FL	70	Small repeatable damage	11K	Move enemy units	7	2.95	6	3		type: {A} moves units, and {B} acts on units in a line from it
+FL	70	Small repeatable damage	11K	Put into play for free	22K	2.87	4	3		waits: is played
+FL	70	Improve cards in hand or deck	8K	Set stats to a number	5	2.52	3	3	0.92	stronger: more health
+FL	70	Deal damage	7K	Steal from the opponent	5	2.29	2	3	1.0	type: damages the enemy player
+FL	70	Deal damage	7K	Put into play for free	22K	2.23	5	3	0.16	waits: plays it: its effect goes off
+FL	70	Deal damage	7K	Clog the opponent's board	3	2.22	2	3		type: damages enemy units or players
+FL	70	Expensive card	19	Junk cards into a deck or hand	3K	2.15	1	3	1.0	waits: is a spell whose playing sets off its effect
+FL	70	Deal damage	7K	Make a unit weaker	4	2.08	4	3	0.03	stronger: removes their Block: its damage gets through
+FL	70	Small repeatable damage	11K	Move my units	5	2.06	7	3		type: {A} moves units, and {B} acts on units in a line from it
+FL	70	Improve cards in hand or deck	8K	Put into play for free	22K	2.04	3	3		waits: plays it: its effect goes off
+FL	70	Deal damage	7K	Silence	7K	1.87	3	3	0.86	type: damages enemy units or players
+FL	70	Attack right away	7K	Steal from the opponent	5	1.78	1	2.57	1.0	type: helps it hit the enemy player
+FL	70	Attack right away	7K	Junk cards into a deck or hand	3K	1.64	1	3	1.0	waits: makes it strike for its effect
+FL	70	Ranged attack / long reach	7K	Move my units	5	1.64	2	2.76		moves: moves it without using its move
+FL	70	Damage to many at once	18K	Silence	7K	1.63	2	2.73	1.0	type: damages enemy units or players
+FL	70	Small repeatable damage	11K	Block points that wear off	7	1.63	1	3		type: gives it Armor for its effect
+FL	70	Expensive card	19	Copy cards or units	10K	1.46	4	3		waits: is a spell whose playing sets off its effect
+FL	70	Expensive card	19	Look at cards and pick	5	1.4	3	3	0.94	waits: is a unit whose playing sets off its effect
+FL	70	Damage to many at once	18K	Block points that wear off	7	1.35	2	3	0.75	type: damages it for its effect
+FL	70	Small repeatable damage	11K	Clog the opponent's board	3	1.3	2	2.66		type: damages enemy units or players
+FL	70	Small repeatable damage	11K	Silence	7K	1.3	2	2.82	0.74	type: damages enemy units or players
+FL	70	Damage to many at once	18K	Put into play for free	22K	1.2	5	3	0.17	waits: plays it: its effect goes off
+FL	70	Small repeatable damage	11K	Where units can be placed	5	rare3.15	1	2.04	0.0	type: has Spying
+FL	70	Ranged attack / long reach	7K	Banish / exile	3	rare19.38	1	2.2		clears: clears its line of fire
+GH	67	Double or multiply stats	16K	Restore health	8K	2.48	2	2.79		stronger: more health
+GH	67	Position and space	7K	Damage to many at once	9K	2.09	6	3		type: {A} moves units, and {B} acts on units in a line from it
+GH	67	Position and space	7K	Hits my own side too	26K	1.7	8	3		waits: kills it for its death effect
+GH	67	Sacrifice my own units	17K	Restore health	8K	1.47	3	3		waits: kills it for its death effect
+GH	67	Sacrifice my own units	17K	Damage to many at once	9K	1.38	7	3		waits: kills it for its death effect
+GJ	70	Sacrifice my own units	17K	Defence gain	17K	2.53	7	3		stronger: more health
+GJ	70	Sacrifice my own units	17K	Attack gain	32K	1.97	8	3		stronger: more health
+GJ	70	Sacrifice my own units	17K	Grows again and again	11K	1.74	7	3		type: makes your units die
+GJ	70	Sacrifice my own units	17K	Transform my card into another	13	1.61	6	3	1.0	waits: kills it for its death effect
+GJ	70	Sacrifice my own units	17K	Damage to many at once	12	1.38	7	3		waits: kills it for its death effect
+GK	62	Banish / exile	3K	Summon units / tokens	20K	5.93	4	3	0.08	type: puts units into play
+GK	62	Bring back dead units	3K	Damage to many at once	11K	5.78	5	3		type: makes your units die: {B} brings them back
+GK	62	Bring back dead units	3K	Attach or merge onto a unit	5	3.54	2	3		waits: brings it back: its summon effect goes off
+GK	62	Damage over time	7	Move my units	10K	2.54	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+GK	62	Damage over time	7	Summon units / tokens	20K	2.42	3	3	0.06	type: {A} puts your units there, and {B} acts on units in its target's row
+GK	62	Double or multiply stats	16K	Move my units	10K	2.41	4	3		waits: moves it for its effect
+GK	62	Double or multiply stats	16K	Attach or merge onto a unit	5	1.54	2	2.96		stronger: more health
+GK	62	Row-wide lasting effects	8K	Summon units / tokens	20K	1.45	1	3	0.11	type: {A} puts your units there, and {B} acts on units in its row
+GK	62	Bring back dead units	3K	Act the turn it arrives	12K	1.38	2	2.54		waits: plays it: its effect goes off
+GL	61	Position and space	7K	Move enemy units	7	4.38	8	3		type: {A} moves units, and {B} acts on units in a line from it
+GL	61	Double or multiply stats	16K	Set stats to a number	5	4.19	2	3		stronger: more health
+GL	61	Position and space	7K	Move my units	5	3.7	8	3		type: {A} moves units, and {B} acts on units in a line from it
+GL	61	Damage over time	7	Move enemy units	7	3.43	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+GL	61	Bring back dead units	3K	Set stats to a number	5	3.13	4	3	0.95	waits: puts your units into play
+GL	61	Bring back dead units	3K	Repeat or double triggers	5K	3.06	3	3		repeats: repeats its On Reveal effects
+GL	61	Sacrifice my own units	17K	Repeat or double triggers	5K	2.64	3	3		repeats: repeats its On Reveal effects
+GL	61	Damage over time	7	Move my units	5	2.54	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+GL	61	Double or multiply stats	16K	Move my units	5	2.41	4	3		waits: moves it for its effect
+GL	61	Sacrifice my own units	17K	Clog the opponent's board	3	2.25	3	2.76		waits: kills it for its death effect
+GL	61	Sacrifice my own units	17K	Copy cards or units	10K	1.85	4	3		waits: kills it for its death effect
+GL	61	Bring back dead units	3K	Block points that wear off	7	1.66	1	2.85		waits: plays it: its effect goes off
+GL	61	Sacrifice my own units	17K	Steal from the opponent	5	1.66	1	2.36	1.0	waits: kills it for its death effect
+GL	61	Bring back dead units	3K	Look at cards and pick	5	1.57	2	2.4	1.0	waits: plays it: its effect goes off
+GL	61	Sacrifice my own units	17K	Create new cards	13K	1.54	6	3		waits: kills it for its death effect
+GL	61	Position and space	7K	Steal from the opponent	5	1.5	6	3	0.98	type: {A} moves units, and {B} acts on units in a line from it
+GL	61	Sacrifice my own units	17K	Move my units	5	1.39	4	3		type: {A} moves your units, and {B} acts on units in its lane
+GL	61	Bring back dead units	3K	Create new cards	13K	1.32	3	3		waits: brings it back: its summon effect goes off
+GL	61	Position and space	7K	Silence	7K	1.2	4	3	0.95	type: {A} moves enemy units, and {B} acts on units in its lane
+GL	61	Double or multiply stats	16K	Hidden and revealed information	7	rare4.25	2	2.32		stronger: more power
+HI	77	Discard my own cards	5	Return my unit from the board to hand	15K	8.0	2	3	0.0	waits: returns it to hand: its Play or summon effect goes off again
+HI	77	Restore health	8K	Return my unit from the board to hand	15K	4.15	2	3	0.06	waits: returns it to hand: its Play or summon effect goes off again
+HI	77	Discard my own cards	5	Absorb one hit	7	3.63	1	2.93	1.0	type: makes you discard cards
+HI	77	Hits my own side too	26K	Return my unit from the board to hand	15K	3.47	4	3	0.07	waits: returns it to hand: its Play or summon effect goes off again
+HI	77	Bring back dead units	4K	Return my unit from the board to hand	15K	3.12	4	3		waits: returns it to hand: its Play or summon effect goes off again
+HI	77	Hits my own side too	26K	Take less damage	7	3.08	2	3		waits: damages it for its effect
+HI	77	Bring back dead units	4K	Temporary bonus	10	2.9	2	3	0.83	waits: puts your units into play
+HI	77	Small repeatable damage	22K	Swap positions	3K	1.74	4	3	0.0	type: {A} moves units, and {B} acts on units in a line from it
+HI	77	Bring back dead units	4K	Absorb one hit	7	1.72	3	3	0.99	waits: puts your units into play
+HI	77	Small repeatable damage	22K	Take less damage	7	1.6	1	2.94		waits: more health or protection: survives damage
+HI	77	Hits my own side too	26K	Swap positions	3K	1.52	4	2.83	0.0	type: {A} moves units, and {B} acts on units in a line from it
+HI	77	Discard my own cards	5	Copy cards or units	8K	1.39	2	3		waits: makes you discard cards
+HI	77	Small repeatable damage	22K	Silence	6K	1.3	2	2.82	0.74	type: damages enemy units or players
+HI	77	Bring back dead units	4K	Swap positions	3K	1.23	2	2.43	1.0	waits: brings it back: its summon effect goes off
+HI	77	Discard my own cards	5	Send an enemy unit back	6K	rare7.75	1	2.6		waits: returns it to hand: its Play or summon effect goes off again
+HJ	66	Hits my own side too	26K	Cheat death	8K	5.6	6	3		waits: kills it for its death effect
+HJ	66	Row-wide lasting effects	7	Position and space	10K	2.07	1	3		moves: moves an enemy unit into the row it hits
+HJ	66	Discard my own cards	5	Grows again and again	11K	1.8	3	3	1.0	type: makes you discard cards
+HJ	66	Small repeatable damage	22K	Transform my card into another	13	1.78	3	3	1.0	levels: damages the enemy player (levels it up)
+HJ	66	Hits my own side too	26K	Grows again and again	11K	1.75	7	3	0.99	waits: damages it without killing it, for its effect
+HJ	66	Hits my own side too	26K	Position and space	10K	1.7	8	3	0.38	waits: kills it for its death effect
+HJ	66	Block points that wear off	6K	Attack gain	32K	1.66	2	3		type: changes its stats for its effect
+HJ	66	Hits my own side too	26K	Transform my card into another	13	1.55	6	3	1.0	levels: damages it for its effect (levels it up)
+HJ	66	Hits my own side too	26K	Attack gain	32K	1.38	8	3		type: makes your units die
+HJ	66	Small repeatable damage	22K	Position and space	10K	1.38	6	3	0.23	type: {A} moves units, and {B} acts on units in a line from it
+HJ	66	Small repeatable damage	22K	Cheat death	8K	1.37	5	2.9		waits: kills it for its death effect
+HJ	66	Hits my own side too	26K	Defence gain	17K	1.26	7	3		type: makes your units die
+HL	76	Damage to many at once	9K	Move enemy units	7	8.23	6	3	0.01	type: {A} moves units, and {B} acts on units in a line from it
+HL	76	Small repeatable damage	22K	Steal from the opponent	5	5.82	2	3	1.0	type: damages the enemy player
+HL	76	Damage to many at once	9K	Move my units	5	4.86	7	3	0.02	type: {A} moves units, and {B} acts on units in a line from it
+HL	76	Damage to many at once	9K	Clog the opponent's board	3	3.97	2	2.92	0.46	type: damages enemy units or players
+HL	76	Hits my own side too	26K	Move enemy units	7	3.91	6	3		type: {A} moves units, and {B} acts on units in a line from it
+HL	76	Bring back dead units	4K	Repeat or double triggers	5K	3.06	3	3		repeats: repeats its On Reveal effects
+HL	76	Small repeatable damage	22K	Move enemy units	7	2.95	6	3		type: {A} moves units, and {B} acts on units in a line from it
+HL	76	Small repeatable damage	22K	Put into play for free	22K	2.87	4	3		waits: is played
+HL	76	Discard my own cards	5	Put into play for free	22K	2.54	2	3	0.0	waits: plays it: its effect goes off
+HL	76	Hits my own side too	26K	Clog the opponent's board	3	2.49	3	2.95		waits: kills it for its death effect
+HL	76	Hits my own side too	26K	Repeat or double triggers	5K	2.2	4	3	0.62	type: makes units die
+HL	76	Hits my own side too	26K	Move my units	5	2.14	6	3	0.02	type: {A} moves units, and {B} acts on units in a line from it
+HL	76	Small repeatable damage	22K	Move my units	5	2.06	7	3		type: {A} moves units, and {B} acts on units in a line from it
+HL	76	Damage to many at once	9K	Silence	7K	1.63	2	2.73	1.0	type: damages enemy units or players
+HL	76	Discard my own cards	5	Repeat or double triggers	5K	1.63	2	3	0.0	repeats: repeats its On Reveal effects
+HL	76	Bring back dead units	4K	Look at cards and pick	5	1.57	2	2.4	1.0	waits: plays it: its effect goes off
+HL	76	Discard my own cards	5	Copy cards or units	10K	1.39	2	3		waits: makes you discard cards
+HL	76	Bring back dead units	4K	Create new cards	13K	1.32	3	3		waits: brings it back: its summon effect goes off
+HL	76	Small repeatable damage	22K	Clog the opponent's board	3	1.3	2	2.66		type: damages enemy units or players
+HL	76	Small repeatable damage	22K	Silence	7K	1.3	2	2.82	0.74	type: damages enemy units or players
+HL	76	Damage to many at once	9K	Put into play for free	22K	1.2	5	3	0.17	waits: plays it: its effect goes off
+HL	76	Small repeatable damage	22K	Where units can be placed	5	rare3.15	1	2.04	0.0	type: has Spying
+JK	68	Cheat death	8K	Sacrifice my own units	8K	10.86	6	3	0.03	waits: kills it for its death effect
+JK	68	Defence gain	17K	Sacrifice my own units	8K	2.53	7	3	0.46	stronger: more health
+JK	68	Defence gain	17K	Summon units / tokens	20K	2.1	6	3	0.27	waits: puts your units into play
+JK	68	Attack gain	32K	Sacrifice my own units	8K	1.97	8	3	0.48	stronger: more health
+JK	68	Transform my card into another	13	Summon units / tokens	20K	1.97	4	3		type: {A} puts your units there, and {B} acts on units next to it
+JK	68	Attack gain	32K	Summon units / tokens	20K	1.96	7	3	0.2	waits: puts your units into play
+JK	68	Grows again and again	11K	Sacrifice my own units	8K	1.74	7	3	0.04	type: makes your units die
+JK	68	Transform my card into another	13	Sacrifice my own units	8K	1.61	6	3		waits: kills it for its death effect
+JK	68	Grows again and again	11K	Summon units / tokens	20K	1.49	7	3	0.07	type: puts your units into play
+JL	81	Damage to many at once	12	Move enemy units	7	8.23	6	3	0.01	type: {A} moves units, and {B} acts on units in a line from it
+JL	81	Attack right away	8K	Move enemy units	7	5.12	5	3	0.02	type: {A} moves enemy units, and {B} acts on units next to a card it picks
+JL	81	Position and space	10K	Move enemy units	7	4.38	8	3		type: {A} moves units, and {B} acts on units in a line from it
+JL	81	Damage to many at once	12	Clog the opponent's board	3	3.97	2	2.92	0.46	type: damages enemy units or players
+JL	81	Defence gain	17K	Hidden and revealed information	7	3.29	2	3	0.99	stronger: more power
+JL	81	Attack gain	32K	Hidden and revealed information	7	3.2	2	3	0.99	stronger: more power
+JL	81	Defence gain	17K	Set stats to a number	5	2.64	5	3	0.9	stronger: more health
+JL	81	Attack gain	32K	Set stats to a number	5	2.52	6	3	0.86	stronger: more power
+JL	81	Attack gain	32K	Put into play for free	22K	2.4	5	3	0.05	waits: plays it: its effect goes off
+JL	81	Position and space	10K	Put into play for free	22K	2.32	5	3		waits: plays it: its effect goes off
+JL	81	Defence gain	17K	Put into play for free	22K	2.19	4	3	0.05	waits: plays it: its effect goes off
+JL	81	Position and space	10K	Banish / exile	3	2.09	4	3		waits: puts your units into play
+JL	81	Attack right away	8K	Steal from the opponent	5	1.78	1	2.57	1.0	type: helps it hit the enemy player
+JL	81	Defence gain	17K	Move enemy units	7	1.77	5	3	0.04	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+JL	81	Transform my card into another	13	Repeat or double triggers	5K	1.73	2	2.85		repeats: repeats its On Reveal effects
+JL	81	Attack gain	32K	Block points that wear off	7	1.66	2	3	0.62	type: changes its stats for its effect
+JL	81	Attack right away	8K	Junk cards into a deck or hand	3K	1.64	1	3	1.0	waits: makes it strike for its effect
+JL	81	Damage to many at once	12	Silence	7K	1.63	2	2.73	1.0	type: damages enemy units or players
+JL	81	Grows again and again	11K	Move enemy units	7	1.62	7	3		type: {A} moves enemy units, and {B} acts on units in its lane
+JL	81	Attack gain	32K	Move enemy units	7	1.55	7	3	0.08	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
+JL	81	Position and space	10K	Steal from the opponent	5	1.5	6	3	0.98	type: {A} moves units, and {B} acts on units in a line from it
+JL	81	Grows again and again	11K	Put into play for free	22K	1.43	5	3		waits: is played
+JL	81	Defence gain	17K	Copy cards or units	10K	1.38	5	3		waits: puts it into play: its summon effect goes off
+JL	81	Damage to many at once	12	Block points that wear off	7	1.35	2	3	0.75	type: damages it for its effect
+JL	81	Attack gain	32K	Copy cards or units	10K	1.21	7	3	0.19	waits: puts it into play: its summon effect goes off
+JL	81	Damage to many at once	12	Put into play for free	22K	1.2	5	3	0.17	waits: plays it: its effect goes off
+JL	81	Position and space	10K	Silence	7K	1.2	4	3	0.95	type: {A} moves enemy units, and {B} acts on units in its lane

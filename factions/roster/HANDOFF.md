@@ -29,13 +29,18 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
-| 7. Combos on this board | next | |
+| 7. Combos on this board | done: 38 partner pairs rated, 3 factions short | `combos.tsv`, `work/combo_numbers.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 7
-Rate the combo of every two partners (5 partners per faction, in `work/kernel_factions.tsv`). Step 6 leaves these gaps
-for steps 7 and 8:
+## Work for the next chat: step 6 partners of A, B and D, then step 8
+Step 7 rated the 38 pairs of the partner lists (`combos.tsv`: 10 more pairs are not rated; rule in `work/combo_rate.py`).
+A, B and D have only 4 partners rated STRONG or OK; the pair that fails is A-J, B-J, D-F. Replacements already rated:
+- A: A-L is STRONG, A-K is OK. D: D-K, D-E and D-H are OK. B: no pair is OK or better (its best, B-K and B-H, are WEAK).
+Also WEAK, and so not a partner of either faction: C-G, G-H, G-J. Every other faction keeps 5 or more (C 7, E 6, F 5, G 6, H 5, I 6, J 5, K 5, L 7).
+Step 6's partner rule counts links, not combos; the partners of A, B and D are chosen again from the rated pairs.
+Then step 8 (game plan, then keywords).
+The gaps step 6 left:
 - 4 added concepts link with only 0 or 1 of their faction's 6 kernel concepts.
 - No faction is about milling the enemy's deck; cancelling the enemy's plays and raising the enemy's costs are only
   added concepts.
