@@ -29,22 +29,23 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
-| 7. Combos on this board | done: all 66 pairs rated, Devours one partner short | `combos.tsv` |
+| 7. Combos on this board | done: all 66 pairs rated, Bleeds to win one partner short | `combos.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 6 partner of Devours, then step 8
+## Work for the next chat: step 6 partner of Bleeds to win, then step 8
 Step 7 rated all 66 pairs of factions (`combos.tsv`; rule in `work/combo_rate.py`). The partner pairs are marked `partner`.
-A rating is the real card links of the library plus Claude's reasoning about the board; no game was played. Kernel, signature and added concepts all count; a link counts when real cards show it in 2 or more games. The test column is filled by playtests.
-Every faction has 5 partners rated STRONG or OK except Devours (4): its partner "Spends the dead" is WEAK. Pairs of Devours rated STRONG or OK that are not its partners: with "Poisons slowly", "Burns from afar", "Strikes at once", "Grows and changes shape".
-Step 6's partner rule counts links, not combos; the partners of Devours are chosen again from the rated pairs.
+A rating is the real card links of the library only; how each combo plays on the board is walked through in step 8. Kernel, signature and added concepts all count; a link counts when real cards show it in 2 or more games. The test column is filled by playtests.
+Step 6 places the added concepts concept by concept (`work/kernel_factions.py`, `place`); the concepts no faction has are listed at the end of `work/kernel_factions.md`.
+Every faction has 5 partners rated STRONG or OK except Bleeds to win (4): its partner "More than you can answer" is WEAK. Its other good pairs: with "Sends you back", "Shelters and mends", "Devours", "Poisons slowly", "Holds the ground".
+Step 6's partner rule counts links, not combos; the partners of Bleeds to win are chosen again from the rated pairs.
 Then step 8 (game plan, then keywords).
 The gaps step 6 left:
-- No faction is about milling the enemy's deck; cancelling the enemy's plays and raising the enemy's costs are only
-  added concepts.
+- No faction is about milling the enemy's deck; cancelling the enemy's plays is only an added concept.
 - Partner strength counts links, so a faction with a long concept list has more partners; whether it should be a share
   of the possible links is not decided.
 - How many cards each added concept gets is decided in each faction's chat.
+- "Can't attack" and "Give my units or cards to the opponent" are drawbacks, so no faction has them; step 2 calls "my units that can't attack" usable.
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite`.

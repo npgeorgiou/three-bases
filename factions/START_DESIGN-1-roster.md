@@ -161,14 +161,15 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       above normal in its kernel stays. Then 12 factions are kept (Kaptain), chosen one at a time:
       the strongest first, then each time the one with the most cards above normal minus its biggest share of
       signatures and of kernel concepts with the ones already chosen, so the factions are strong and different.
-   4. **Outward from the kernel**: 10 concepts (Claude's number) are added from all ten games, one at a time, card
-      links and decks taking turns, card links first. Each is the one that fits best with everything the faction has by
-      then: its signatures and the concepts already added, its kernel counting 3 times (Kaptain); fit is how many of
-      them real cards link it with (card turn) or real decks of one game hold it with (deck turn), then the score. Never a trigger or a condition (those come later, from the
-      faction's list); "attack right away" and "act the turn it arrives" are neither. A drawback only for a faction
-      that is about spending its own side. A concept is added to at most 3 factions, the ones it fits best; the others
-      take their next best. Two factions share at most 3 tenths of the concepts of the smaller one (Kaptain): while a pair shares
-      more, the shared added concept with the lowest score is taken from its faction, which takes its next best.
+   4. **Outward from the kernel, concept by concept**: 10 concepts (Claude's number) are added to each faction, 5 by card
+      links and 5 by decks, placed in rounds, card links first. A round goes through every concept that no faction has
+      yet, then the others, and gives each to the faction it fits best at that moment among the factions that still
+      have room (Kaptain: every concept is looked at and none is lost). Fit is how many of the faction's concepts (its
+      kernel counting 3 times) real cards link it with (card round) or real decks of one game hold it with (deck round).
+      Never a trigger or a condition (those come later, from the faction's list); "attack right away" and "act the turn
+      it arrives" are neither. A drawback only for a faction that is about spending its own side. A concept goes to at
+      most 3 factions. A faction never takes a concept that would make it share more than 3 tenths of the smaller
+      faction's concepts with another faction (Kaptain). A concept no faction has is listed in the sheet with its reason.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A
