@@ -56,7 +56,7 @@ How to ask: part 4, `START_DESIGN-4-asking.md`. Run from `library/cards_db/`.
 - Reading cards = opening a card's text. Lines from `ask.py` output (a card's rows: when -> what -> on whom) are not
   reading and are free. At most 100 card texts per faction, for its keywords (the roster's step 8) and its ways to play (steps 6-7) together;
   the key cards of the closest real factions' ways first (`ask.py all ways` shows what each key card does). First
-  look up `factions/read-cards.tsv`: a card listed there is never read again, its line says which way it showed. Every
+  look up `factions/read-cards.tsv` (made with the first card read): a card listed there is never read again, its line says which way it showed. Every
   card read gets a line there (game, card, faction it was read for, the way it showed). When a card's text shows
   something its database rows or links get wrong or leave out, the database or the link script is fixed in the same
   chat, with a test case for that card and every card with the same error (`library/cards_db/START_DATABASE.md`).

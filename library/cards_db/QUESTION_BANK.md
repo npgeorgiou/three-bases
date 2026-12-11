@@ -5,7 +5,7 @@ target the part needs: `[mine]`, `[enemy]` (whose cards), `[on=unit|spell|card]`
 `[zone=hand|deck|deck_top]`, `[lasts=permanent|now]`, `[amount=2]`. Concepts do not hold these yet: read the cards' rows
 or texts to tell, until LINKS_PLAN.md step 4 adds the missing concepts. `A -> B` means the answer must show lines from A
 to B; `!X` is something to look for that works against the plan. Answers take the shape of factions/START_DESIGN-4-asking.md "What
-Kaptain wants". Sources: Kaptain's five questions (K), the 20 archetypes of library/realworld/archetypes.txt (A), mechanic
+Kaptain wants". Sources: Kaptain's five questions (K), 20 deck archetypes (A), mechanic
 pairs and trades from the concept tree (M, T), and published design practice: Wizards' mechanical colour pie and
 faction-design columns, Felix Moll's set-up and pay-off archetypes (Game Developer) (C, I, V).
 
@@ -50,7 +50,7 @@ faction-design columns, Felix Moll's set-up and pay-off archetypes (Game Develop
   transform; copy[on=spell]; combo_sequence. Links: what is combined -> the spell made. Expect almost no game does it
   as written: say the closest ones and that it is new ground.
 
-## A. Archetype factions ("How to make a <archetype> faction?"; parts from realworld.ARCHETYPE plus these)
+## A. Archetype factions ("How to make a <archetype> faction?")
 - A1 swarm: summon[amount>=2]; generate_cards[on=unit]; board_presence cond; aoe buffs (stat_gain[pick=all]). Links: makers ->
   count_payoff. !board_limit.
 - A2 sacrifice: sacrifice; death_trigger; other_death_trigger; revive; summon[cheap]. Links: summon -> sacrifice (fodder),

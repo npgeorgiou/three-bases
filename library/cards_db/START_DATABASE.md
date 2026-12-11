@@ -94,7 +94,7 @@ both required, all output read: `links_audit.py <game>` (every reason of the who
 
 **C. After any change to lines, and whenever Kaptain says check:** "Fixing errors" (Part 2) (dump before and after, read
 every gone and new reason group); `deck_audit.py <game>` for each game whose lines changed, read whole, with every level-up line
-of every deck against both cards; `realworld.py` for all games (no case that held may break). After a change to the deck pages:
+of every deck against both cards. After a change to the deck pages:
 `network_page.py`, load network.html in the browser (Playwright, every deck, no script errors, one hover and click on a line),
 push, give network.html to Kaptain.
 
@@ -151,7 +151,6 @@ pair that must or must not count for two concepts.
   keyword given to a space is on the unit there and on the space itself (refs.py; Rain -> Rioghan the Undying, n706); a
   card moved only inside a pile puts no unit where another card acts by place (network.py pile_movers; lk397, lk399-lk402).
   Runeterra's Flow is "2+ spells or skills played last round" on every Flow card (fixes/runeterra/v65.py; wc39, n705).
-  The probes' cards, readings and fixes: checks/roster_probe/.
 - Lines: links.sqlite rows per game (counts change with every rebuild; `status.py`). The next case ids are n710, lk403, wc75.
 - Known gaps with no fix planned: Runeterra Anaakca's "follower or non-champion Darkin" has no OR filter; "if it
   survived" for one step of a card (Blood for Blood, Heroic Charge) has no form; 89 cards say "instead" with no OR or IF
@@ -494,11 +493,9 @@ Each chat writes only its own game's files (read/, input/, second/, fixes/<game>
   records); one that still fails after the fix round is deleted, no note.
 
 ### 4. The last checks
-1. Real-world cases: `realworld.py <game>`; each miss goes into the fix round as a MISSED cause; one still failing after it
-   is deleted, no note.
-2. Design questions: `design_questions.py`; read the new game's answers that find no card or look thin or odd, and trace each
+1. Design questions: `design_questions.py`; read the new game's answers that find no card or look thin or odd, and trace each
    to its cause, fixed for all games.
-3. Kaptain checks the deck networks page (network_page.py) in plain words: does a line make sense to a player. No check files
+2. Kaptain checks the deck networks page (network_page.py) in plain words: does a line make sense to a player. No check files
    are written for him. Every point he raises goes into `deck_read_<game>.md` as a family ("## F<n> <name>" with "Root
    cause:", "Same error elsewhere:" (counts per game) and "Fix:" lines; `run.py` fails without them: review_check.py) and is
    fixed as "Fixing errors" says. Once he approves the game, its open items move to LINKS_PLAN.md "Open" or "State" and the
@@ -510,7 +507,7 @@ decks, combos, network); game_rules.jsonl written; audit_text.py and audit_links
 nothing unexplained; the keyword -> concept list checked twice and shown to Kaptain; 0 open word flags; no proposal need shared
 by cards with different texts; stubs only names nothing defines; `ask.py all compare <its main concepts>` shows its cards next to
 the other games'; every guide deck explained; 20 decks found; the line check done (`links_audit.py` and `deck_audit.py`, all
-output read) and its causes fixed; realworld misses and odd design answers traced; "State" says it; everything pushed. After
+output read) and its causes fixed; odd design answers traced; "State" says it; everything pushed. After
 Kaptain's approval, add a few approved records to BRIEF.md "Game words: <game>" as worked examples.
 
 ## Fixing errors: by cause, never by example (read before touching any point Kaptain raises)
@@ -549,7 +546,7 @@ Do all points in one pass, in this order:
    `cases/run.py` lists them; rewrite each as strict (a card-list deck with no other line, "Swap Mech, Flame Shielding", expect
    none) or keep the reason said by a positive case (ntb6 keeps ntb4).
 8. Also run `audit_links.py` (10: what the old library's tags say a card does that its rows lack: leads, not truth),
-   `realworld.py`, `design_questions.py`: a thin or odd answer is an error to trace.
+   `design_questions.py`: a thin or odd answer is an error to trace.
 9. Report per family: the cause, data or script, what it did in every game (counts), the fix, what is still open and which lines
    you are not sure of (with the texts). Say honestly what was fixed only for the named cards; never "done" when only counts pass.
 Line labels: a reason says why both cards belong together, with both names where "it" is unclear: "Combat Mech moves units, and
@@ -572,8 +569,8 @@ their text. D = `checks/<game>/`. After each step: write PROGRESS.md, commit and
 3. **Line readers.** One agent per piece, all started at once in the background: checks/LINE_READER_JOB.md + the piece path
    + the findings path D/lr_<n>.md.
 4. **Meanwhile, by script only.** Deck cases from "Deck pairs" (step 2.5: `line` rows of cases/network.tsv); the "Combos" of
-   library/games/<game>.md into cases/combos.tsv; `realworld.py <game>`; `cases/run.py <game>`. Every miss (a failing combo,
-   deck or real-world case) is written by script into D/lr_misses.md as "N. MISSED CAUSE: <the case's why>. Wrong examples:
+   library/games/<game>.md into cases/combos.tsv; `cases/run.py <game>`. Every miss (a failing combo or
+   deck) is written by script into D/lr_misses.md as "N. MISSED CAUSE: <the case's why>. Wrong examples:
    A -> B. Right examples: none." No one traces them now.
 5. **Verifiers.** `causes.py D/lr_*.md --out D/vp.md`; `audit_pieces.py split D/vp.md` (cut at causes); one verifier per piece,
    all at once: checks/LINE_VERIFIER_JOB.md + the piece path + the verdict path D/vv_<n>.md. A verifier never overrules a
@@ -605,7 +602,7 @@ their text. D = `checks/<game>/`. After each step: write PROGRESS.md, commit and
    pass on connections.py or on a line from the enabler to the payoff (cases/run.py line_of). Every wrong gone or new group is a new cause: steps 5-8 once more, at
    most twice in all; what is still wrong and touches many lines then goes to "Open work", the rest is dropped. Must-not cases that `cases/run.py` lists as stale are
    rewritten as strict. Cases that still fail and guide cases Kaptain rejects are deleted, no note (rule 8).
-9. **The last checks** (Part 2 step 4): `realworld.py <game>` again; `design_questions.py` read by one agent (thin or odd
+9. **The last checks** (Part 2 step 4): `design_questions.py` read by one agent (thin or odd
    answers of the new game, as causes in the reader format, then steps 5-8 for them).
 10. **Done** (Part 2 step 5): "State" and "Open work" updated; `git rm -r D` (the work files stay in git history only);
    pushed; Kaptain checks the deck page (network_page.py).

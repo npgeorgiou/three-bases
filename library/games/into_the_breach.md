@@ -166,23 +166,6 @@ regeneration|regeneration|\bregenerat
 # single-use weapons (no concept for once per battle).
 ```
 
-## Cases
-The real-world cases, one per line, tab-separated: `type  a  b  why  source` (see `realworld/RESEARCH.md`). Read by `realworld.py`, `realworld_report.py`, `realworld_why.py` and `learn_recipes.py`.
-
-```tsv
-signature	Science	swap	swap	https://intothebreach.fandom.com/wiki/Weapons?oldid=3699
-signature	Science	shield	shields	https://intothebreach.fandom.com/wiki/Weapons?oldid=3699
-archetype	Science	positional	utility: pull, push, swap	https://intothebreach.fandom.com/wiki/Weapons?oldid=3699
-splash	Prime	shield	only Spartan Shield	https://intothebreach.fandom.com/wiki/Weapons?oldid=3699
-splash	Brute	shield	Phase Cannon, Grappling Hook	https://intothebreach.fandom.com/wiki/Weapons?oldid=3699
-combo	Electric Whip	Grappling Hook	the Hook pulls Vek next to each other for the Whip's chain	https://www.giantbomb.com/profile/majormitch/blog/thoughts-on-into-the-breachs-squads/116986/
-combo	Smog Mech	Rocket Mech	Smog Mech spreads Smoke, Rocket Mech's Storm Generator makes Smoke deal damage	https://www.thegamer.com/into-the-breach-best-most-powerful-mech-squads-teams/
-combo	Smog Mech	Exchange Mech	the Exchange Mech swaps a Vek into the Smoke	https://www.thegamer.com/into-the-breach-best-most-powerful-mech-squads-teams/
-combo	Kai Miller	Arachnoid Injector	Kai's boost secures the kill, the kill creates a spider	https://www.reddit.com/r/IntoTheBreach/comments/155pe9u/most_op_combos/
-combo	Combat Mech	Laser Mech	pushes line the Vek up for the piercing beam	https://steamcommunity.com/app/590380/discussions/0/1694914736001439741/
-combo	Judo Mech	Laser Mech	tosses line the Vek up for the piercing beam	https://steamcommunity.com/app/590380/discussions/0/1694914736001439741/
-```
-
 ## Notes from the patterns check
 Patterns check, 26 Oct 2026 (key wrong 70.5 → 53.3, missed 36.2 → 13.7 per 100 on the corrected key; cases below).
 - Damage types (Kaptain's rules, tree v3): `multi_target_attack` = several separately named targets (the player chooses them, or one chosen plus a fixed one); `aoe_damage` = damage reaching several units without choosing each (around the target, a row, all); `random_target` = a random target. Every Into the Breach weapon with a fixed pattern (beams, lines, two projectiles, adjacent tiles) is `aoe_damage` plus `area_templates` (a named shape) and/or `adjacency` (neighbours); chained or bounced damage (Electric Whip, Ricochet Rocket) is `damage` only. A weapon that only pushes the neighbours (Artemis Artillery) is `damage` plus `adjacency`.

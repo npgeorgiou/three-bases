@@ -126,33 +126,6 @@ of [3]; codes in cards_db/supplement/duelyst_deck_codes.tsv). The authors' plans
   and Sun Wisps thin the deck so the Riftwalkers come back.
 - Ciphyron Build (forum: DeathsAdvocate's master thread): Build cards protected by Ciphyron's defensive tools.
 
-## Cases
-The real-world cases, one per line, tab-separated: `type  a  b  why  source` (see `realworld/RESEARCH.md`). Read by `realworld.py`, `realworld_report.py`, `realworld_why.py` and `learn_recipes.py`.
-
-```tsv
-signature	Lyonar Kingdoms	taunt	Provoke	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Lyonar Kingdoms	adjacency	Zeal	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Lyonar Kingdoms	heal	healing	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Songhai Empire	movement	displacement, extended movement	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Songhai Empire	ranged	ranged attacks	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Songhai Empire	flanking	Backstab	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Songhai Empire	on_spell	spell synergies	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Vetruvian Imperium	self_destruct	short-lived Dervishes	https://store.steampowered.com/app/2004320/Duelyst_II/
-splash	Vetruvian Imperium	buff	buffs (Lyonar's specialty; Vetruvian's own buffs are the artifacts on the General)	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Abyssian Host	other_death_trigger	Deathwatch	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Abyssian Host	terrain	Shadow Creep	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Abyssian Host	summon	Wraithlings	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Abyssian Host	board_presence	strong in numbers	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Magmar Aspects	permanent_growth	Grow	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Magmar Aspects	transform	Rebirth	https://store.steampowered.com/app/2004320/Duelyst_II/
-signature	Vanar Kindred	territory_trigger	Infiltrate	https://store.steampowered.com/app/2004320/Duelyst_II/
-archetype	Lyonar Kingdoms	sustain	healing, war of attrition	https://store.steampowered.com/app/2004320/Duelyst_II/
-archetype	Songhai Empire	spellslinger	spell synergies and damage combos	https://store.steampowered.com/app/2004320/Duelyst_II/
-archetype	Abyssian Host	swarm	Wraithlings in numbers	https://store.steampowered.com/app/2004320/Duelyst_II/
-archetype	Abyssian Host	sacrifice	profiting from death	https://store.steampowered.com/app/2004320/Duelyst_II/
-archetype	Magmar Aspects	scaling	Grow	https://store.steampowered.com/app/2004320/Duelyst_II/
-```
-
 ## Notes from the patterns check
 - Artifacts (category item) are deck cards equipped on the General: `merge_attach`, not `items_consumables`. What an artifact
   gives the General is `buff` (and stat_gain or the keyword where it says so).

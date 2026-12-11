@@ -75,8 +75,7 @@ Example answers: QUERIES.md. Kaptain's standing questions with their current ans
   decks, not single cards. Decks are a small sample of a faction: never the
   only check that mechanics fit together.
 - Curious: at least three unexpected concepts that could serve the same outcome; one game where the mechanic is rare or
-  done oddly; the older 21-game library (`../three-bases-library.sqlite`) as leads; archetypes and known combos in
-  `../realworld/`.
+  done oddly; the older 21-game library (`../three-bases-library.sqlite`) as leads.
 - Translate: turn each way into Three Bases rules (lanes, dots, round end, no active abilities, counters very sparingly) and say what
   had to change.
 - Board and rules check, before any card is suggested: read summary/ sections 03-08 and 10

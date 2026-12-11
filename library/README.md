@@ -8,7 +8,6 @@ the cards' own texts, written as rows (what each card does, when, to whom), the 
 |---|---|
 | `cards_db/` | The card database: every card of 8 games as rows, the networks of their decks, and the questions (`ask.py`). Start with `cards_db/START_DATABASE.md` (changing it) or `../factions/START_DESIGN.md` (using it: designs and questions; part 4 is how to ask). |
 | `three-bases-library.sqlite` | The earlier library: card texts of 17 games (`entities`, the card database reads them) and their tags from text patterns (`entity_concepts`, `entity_links`, `trigger_effect`). The tags are leads for an import (`audit_links.py` 10), not answers. |
-| `realworld/` | How the real-world cases are made (RESEARCH.md), the archetypes, and known combos from other sources. The cases themselves are in `games/<game>.md`; `cards_db/realworld.py` checks them. |
 | `design_questions/` | Kaptain's design questions asked of every game, with their answers (`cards_db/design_questions.py`). |
 | `games/<game>.md` | Each game's rules, terms, keywords and mechanics with the wording to look for, and the pages they come from. Read before importing a game. |
 | `game_patterns/<game>.txt` | Each game's wording rules (regexes) for its mechanics. A help when reading a new game's cards. |
@@ -46,4 +45,4 @@ game has 10 or fewer (`--texts` for all). Each game counts the same in rankings,
 - Concepts do not say whose card or which cards an effect aims at (my cost rise vs the enemy's; copying my card vs an
   enemy's): LINKS_PLAN.md step 4.
 - Faction answers work only where the game has factions (Into the Breach squads, Slay the Spire characters count as factions).
-- Real-world cases: 238 of 261 hold (`cards_db/realworld.py`).
+

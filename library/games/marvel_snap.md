@@ -83,30 +83,3 @@ power doubling (Shuri)|stat_multiply|\bdouble (its|the) power\b
 take from the opponent's deck|steal|\bopponent's deck\b
 # term: Ongoing and On Reveal are card text words; the sources name On Reveal for Wong and Odin (highgroundgaming).
 ```
-
-## Cases
-The real-world cases, one per line, tab-separated: `type  a  b  why  source` (see `realworld/RESEARCH.md`). Read by `realworld.py`, `realworld_report.py`, `realworld_why.py` and `learn_recipes.py`.
-
-```tsv
-combo	M.O.D.O.K.	Hela	discard, then Hela brings them back	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Morbius	Swarm	Morbius grows per discard	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Morbius	Apocalypse	Morbius grows per discard	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Wong	Odin	Wong doubles Odin's On Reveal	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Ironheart	Odin	Odin repeats the power boost	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Black Panther	Odin	Odin repeats the power boost	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Storm	White Tiger	places cards in the flooded location	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Storm	Doctor Doom	places cards in the flooded location	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Brood	Wolfsbane	Wolfsbane gains power as the fourth card	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Moon Girl	Devil Dinosaur	doubled hand boosts Devil Dinosaur	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Professor X	Devil Dinosaur	named together	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Shuri	Typhoid Mary	Shuri doubles the next card's power	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Shuri	Red Skull	Shuri doubles the next card's power	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Zero	Titania	removes the drawback	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Zero	Ebony Maw	removes the drawback	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Sauron	Ebony Maw	removes the drawback	https://www.highgroundgaming.com/marvel-snap-best-decks/
-combo	Carnage	Nova	buff all cards on the board	https://www.pocketgamer.com/marvel-snap/best-decks/
-combo	Ant Man	Angela	points in the third location	https://www.pocketgamer.com/marvel-snap/best-decks/
-combo	Doctor Octopus	Mojo	+6 when the spot is empty	https://www.pocketgamer.com/marvel-snap/best-decks/
-combo	Wave	Death	the deck is built around the two	https://www.pocketgamer.com/marvel-snap/best-decks/
-combo	The Collector	Moon Girl	Collector buffs, Moon Girl copies	https://www.pocketgamer.com/marvel-snap/best-decks/
-```

@@ -134,42 +134,6 @@ land alteration (create, transform, move, destroy or take lands)|terrain|\b(crea
 # Not checked: harvesting (a creature on a well collects faeria; "whenever this harvests" has no trigger concept).
 ```
 
-## Cases
-The real-world cases, one per line, tab-separated: `type  a  b  why  source` (see `realworld/RESEARCH.md`). Read by `realworld.py`, `realworld_report.py`, `realworld_why.py` and `learn_recipes.py`.
-
-```tsv
-signature	Blue	kw:Jump	mobility, jump	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Blue	polymorph	transforming creatures and shrinking big creatures (Frogify, the Phantasms)	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Blue	terrain	turning lands into lakes, moving lands	https://boards.faeria.com/t/board-and-colour-a-state-of-the-game-analysis/2586
-signature	Green	taunt	Taunt	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Green	buff	many buffs	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Green	terrain	forests	https://boards.faeria.com/t/board-and-colour-a-state-of-the-game-analysis/2586
-signature	Red	damage	damaging events	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Red	direct_damage	burn	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Red	ranged	ranged creatures	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Yellow	haste	rush and haste	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Yellow	kw:Flying	flight	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Yellow	sacrifice	sacrificing creatures	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Yellow	life_payment	sacrificing health	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-signature	Yellow	on_spell	cards buffed by events	https://boards.faeria.com/t/color-identity-color-matchups-fighting-unfavorable-matchups/5292
-archetype	Yellow	aggro_tempo	Yellow Rush	https://www.faeria.com/the-hub/guide/42-deck-archetypes
-archetype	Yellow	spellslinger	Blue Yellow Events	https://www.faeria.com/the-hub/guide/42-deck-archetypes
-archetype	Blue	spellslinger	Blue Yellow Events	https://www.faeria.com/the-hub/guide/42-deck-archetypes
-archetype	Red	burn	Red Yellow Burn	https://www.faeria.com/the-hub/guide/42-deck-archetypes
-archetype	Green	sacrifice	Green and Yellow sacrifice	https://www.faeria.com/the-hub/guide/42-deck-archetypes
-combo	Feed the Forest	Oakling	destroying Oakling triggers its Last Words (+5/+5 to a green creature in hand) and gains faeria	https://www.faeria.com/the-hub/guide/13-how-to-build-a-green-deck
-combo	Feed the Forest	Ruunin, the Relentless	each death returns Ruunin bigger; Feed the Forest turns her Life into faeria	https://www.faeria.com/the-hub/deck/1720-illusion-of-failed-ruunin
-combo	Feed the Forest	Tarum, the Forest World	destroying Tarum gains 15 faeria and its Last Words fills the world with forests	https://www.faeria.com/the-hub/article/23-aquablad-s-card-review-time-of-legends
-combo	Gabrian Enchantment	Oak Father	Oak Father's Life, grown by forests, becomes its Attack	https://www.faeria.com/the-hub/article/23-aquablad-s-card-review-time-of-legends
-combo	Doomsday	Soul Eater	Doomsday destroys every creature; each friendly death grows Soul Eater in hand	https://www.faeria.com/the-hub/guide/337-how-to-play-a-393-393-soul-eater
-combo	Doomgate, Door to Oblivion	Annoying Gnat	sacrificing the Gnat draws a card; its Last Words summons it again	https://www.faeria.com/the-hub/deck/2486-so-annoying
-combo	Ruby Yak	Famine	Famine damages every Yak; Ruby Yak hits the opponent once for each damaged Yak	https://www.faeria.com/the-hub/deck/4206-ruby-yak-otk-combo
-combo	Ulani's Medallion	Ruby Yak	the Medallion turns your other creatures into copies of Ruby Yak	https://www.faeria.com/the-hub/guide/344-exodia-yak
-combo	Rain of Fish	Ulani's Medallion	Rain of Fish fills the board with creatures for the Medallion to copy into Ruby Yaks	https://www.faeria.com/the-hub/guide/344-exodia-yak
-combo	Ruunin, the Relentless	Shaytan Monstrosity	each time Ruunin dies, Monstrosity drains her Attack; she returns bigger	https://www.faeria.com/the-hub/deck/1852-monstrosity-feeds-on-ruunin
-combo	Earthcraft	Three Wishes	Earthcraft turns your lands into the colours Three Wishes needs (2 of each)	https://www.faeria.com/the-hub/guide/140-deck-pilot-three-wishes
-```
-
 ## Notes from the patterns check
 Patterns check, 26 Oct 2026 (Claude, decisions by Kaptain). Counts are from the answer key (what the card text shows).
 - Flying, Jump and Aquatic are movement, not evasion and not terrain: Faeria has no blocking, and terrain here is land alteration

@@ -179,32 +179,3 @@ burnout|self_destruct|\bburnout\b
 eggs|transform|\b(hatch|shell \d)
 harvest|other_death_trigger|\bharvest\b
 ```
-
-## Cases
-The real-world cases, one per line, tab-separated: `type  a  b  why  source` (see `realworld/RESEARCH.md`). Read by `realworld.py`, `realworld_report.py`, `realworld_why.py` and `learn_recipes.py`.
-
-```tsv
-signature	Hellhorned	multi_attack	Multistrike	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-signature	Hellhorned	temporary_buff	Rage	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-signature	Hellhorned	tribal	Imps	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-signature	Hellhorned	generate_cards	Imp Parade (Shardtail Queen's upgrade path) adds Imps to hand; Kaptain 31 Oct	https://progameguides.com/monster-train/best-builds-in-monster-train/
-signature	Awoken	aoe_damage	Sweep	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-signature	Awoken	tank	giant minions that protect others	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-signature	Stygian Guard	damage_over_time	Frostbite	https://progameguides.com/monster-train/best-builds-in-monster-train/
-signature	Umbra	sacrifice	buffing units by killing other units	https://indiecator.org/2021/07/12/monster-train-my-favourite-clans/
-signature	Umbra	stat_gain	eating Morsels for their buffs	https://progameguides.com/monster-train/best-builds-in-monster-train/
-signature	Melting Remnant	death_trigger	minions with death abilities	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-signature	Melting Remnant	recycle	Reform returns a dead unit to hand (back to hand is not revive, Kaptain 26 Oct)	https://progameguides.com/monster-train/best-builds-in-monster-train/
-signature	Melting Remnant	self_destruct	Burnout	https://progameguides.com/monster-train/best-builds-in-monster-train/
-signature	Melting Remnant	other_death_trigger	Harvest	https://indiecator.org/2021/07/12/monster-train-my-favourite-clans/
-archetype	Hellhorned	aggro_tempo	glass-cannon offence	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-archetype	Hellhorned	tribal	Imp build	https://progameguides.com/monster-train/best-builds-in-monster-train/
-archetype	Stygian Guard	spellslinger	powerful spells	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-archetype	Stygian Guard	poison_attrition	Frostbite	https://progameguides.com/monster-train/best-builds-in-monster-train/
-archetype	Umbra	sacrifice	killing units to buff others	https://indiecator.org/2021/07/12/monster-train-my-favourite-clans/
-archetype	Melting Remnant	sacrifice	wanting minions to die	https://progameguides.com/monster-train/best-clans-in-monster-train-ranked/
-combo	Molded	Rector Flicker	returns the fallen Flicker by Reform	https://progameguides.com/monster-train/best-builds-in-monster-train/
-combo	Crushing Demise	Rector Flicker	Flicker upgrades on each death	https://progameguides.com/monster-train/best-builds-in-monster-train/
-combo	Cannibalize	Penumbra	Morsels for Penumbra to Gorge on	https://progameguides.com/monster-train/best-builds-in-monster-train/
-combo	Morselmaker	Penumbra	Morsels for Penumbra	https://progameguides.com/monster-train/best-builds-in-monster-train/
-```
