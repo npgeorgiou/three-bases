@@ -33,14 +33,13 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: Kaptain agrees the factions and partners, then step 8
+## Work for the next chat: step 8 (Kaptain agreed the 12 factions and their partners)
 Step 6 (`work/kernel_factions.md`): 12 factions of 15 to 23 concepts; 88 of the 100 usable concepts that are not
 triggers or conditions are in a faction, the 12 left out are listed with their reason at the end of the sheet.
 Step 7 (`combos.tsv`): every faction has 5 partners rated STRONG or OK.
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.
-- No faction is about milling the enemy's deck.
 - How many cards each placed concept gets is decided in each faction's chat.
 
 ## What the next steps find in the files
