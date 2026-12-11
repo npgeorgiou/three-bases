@@ -2,7 +2,9 @@
 1. Signatures: per real faction, the usable concepts on SIG_CARDS+ of its cards at SIG_LIFT+ times its game's share,
    each with its number of cards out of 100. Never a trigger or a condition; a drawback only for a faction that spends
    its own side (SPENDS, Claude's reading: sacrifice or discard is one of its signatures).
-2. Kernel: its up to KERNEL signatures with the most cards above what the game's share would give.
+2. Kernel: the KERNEL of its signatures that real cards or decks link with each other most (pairs linked 1.2 times
+   chance or more), each concept of STYLE counting as one more link, the most cards above what the game's share would
+   give breaking a tie.
 3. Which stay: KERNEL signatures or more; of two that share half or more of the shorter signature list (Claude's
    reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays. Then KEEP factions are
    chosen one at a time: the strongest first, then each time the one with the most cards above normal (against the
@@ -25,7 +27,7 @@ Names, what each does and their people are Claude's (NAMED, WORLD). Every tie is
 alphabetical order.
 python3 factions/roster/work/kernel_factions.py (from the repo, about a minute; needs links.sqlite) -> kernel_factions.md
 (one sheet per faction), kernel_factions.tsv (the numbers; read by make_faction.py and the map) and lists/."""
-import collections, csv, glob, json, math, os, re, string, sys
+import collections, csv, glob, itertools, json, math, os, re, string, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
@@ -35,60 +37,42 @@ SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fir
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
 NAMED = {  # per real faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's
-    ('gwent', 'Northern Realms'): ('Drilled and armoured',
-        'makes its units stronger and harder to hurt, and they act the turn they arrive',
-        'The Gate Guilds of Orrun: bridge builders who strap on plate and march in drilled ranks between the islands', 'the city militias of medieval Flanders'),
     ('runeterra', 'Demacia'): ('Meets you head on',
-        'toughens its units and sends them into the enemy, more than once',
+        'toughens and shields its units, takes extra turns, and sends them at chosen enemies at once',
         'The Oathbound of the White Steps: duelling orders who never refuse a challenge', 'the knightly orders of Burgundy'),
-    ('runeterra', 'Freljord'): ('Outlasts and crushes',
-        'fields big, tough units that hit whole groups and drain the strength of others',
-        'The Rimefolk: herders of the frozen continents who move slowly, wrapped in layers of hide and ice', 'the Sami and Norse of the far north'),
     ('sts1', 'Watcher'): ('Shifts its stance',
         'changes stance, builds up supply and picks its cards until the huge ones come out',
         'The Still Monks of Anu: hermits who sit for years between one breath of calm and one of fury', 'the warrior monks of Mount Hiei'),
     ('runeterra', 'Shadow Isles'): ('Spends the dead',
-        'kills its own units, brings them back and destroys yours',
+        'kills its own units, summons and copies units, and wipes the board',
         'The Returning Tide: drowned sailors the sea sends back to the shore every dawn', 'the embalmers of ancient Egypt'),
     ('duelyst', 'Magmar Aspects'): ('Grows and changes shape',
-        'makes its units bigger for good, changes what they are and keeps them from dying',
+        'makes its units bigger for good, keeps them from dying and has them act at once',
         'The Cinderkin: scaled folk of the smoking islands who shed their skin and rise larger', 'the Aztec eagle and jaguar warriors'),
     ('gwent', 'Skellige'): ('Bleeds to win',
-        'hurts everything, its own units too, with many small hits, and heals',
+        'hurts everything, its own units too, with many small hits, heals and brings the dead back',
         'The Salt Reavers: storm-river raiders who cut themselves before a fight and bind the wounds after', 'the Norse raiders'),
     ('sts1', 'Silent'): ('Poisons slowly',
         'draws and discards cards, and weakens and wears down your units',
         'The Reed Stalkers: marsh hunters who dip every blade and wait', 'the blowpipe hunters of Borneo'),
-    ('runeterra', 'Targon'): ("Can't be broken",
-        'shields and heals its units and stops yours',
-        'The Shellwardens of Kesh: a coastal people who grow living coral over their bodies and hold the tide-gates', 'the defenders of the walls of Constantinople'),
     ('faeria', 'Red'): ('Burns from afar',
         'damages your units from a distance, one or many at a time',
         'The Deep Bell: an old order inside the mountain that winds clockwork guns for years, then flattens the valley', 'World War I artillery'),
     ('gwent', 'Monster'): ('Devours',
-        'sacrifices its own units and multiplies the strength of the rest',
+        'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
         'The Ember Cult: fire-worshippers who feed their own to the furnace for power', 'the sacrifice priests of Tenochtitlan'),
-    ('runeterra', 'Piltover & Zaun'): ('Churns through cards',
-        'draws, discards and cheapens cards, and fires off damage',
-        'The Tinkers of Brassreach: inventors who throw away ten designs to finish one', 'the workshops of Renaissance Florence'),
     ('duelyst', 'Vetruvian Imperium'): ('Strikes at once',
-        'summons units that attack the turn they appear, and gives them up freely',
+        'summons units that act the turn they appear, gives them up freely, steals and moves units',
         'The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests and cover the ground at once', 'the Zulu regiments'),
-    ('gwent', 'Nilfgaard'): ('Takes what is yours',
-        'copies and steals cards and units, and silences yours',
-        'The Whisper Choir: masked singers whose songs unknit memory, break oaths and turn warriors against their orders', 'the spies and poisoners of the Venetian Council of Ten'),
+    ('gwent', 'Nilfgaard'): ('More than you can answer',
+        'puts cards into play for free, creates and copies cards, repeats effects, silences yours and clogs your hand with junk',
+        'The Echo Choir: masked singers whose songs come back doubled, again and again, until the hall is full and no other voice is heard', 'the chant guilds of the cathedral towns'),
+    ('faeria', 'Green'): ('Holds the ground',
+        'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
+        'The Terrace Wardens: island farmers who raise living walls and plant their guards on them like crops', 'the hill-fort builders of Iron Age Britain'),
     ('runeterra', 'Ionia'): ('Sends you back',
-        'returns units to hand, yours and its own, and stops what stays',
+        'returns units to hand, yours and its own, silences, copies and swaps places',
         'The Drift Clans: sky-raft nomads who ride the winds between floating islands and shove their foes off the edges', 'the Comanche horse raiders'),
-    ('runeterra', 'Bandle City'): ('A thousand small cuts',
-        'pings your units, clutters hands and joins its units together',
-        'The Burrow Peddlers: small folk who carry everything on their backs and nip from every side', 'the guerrillas of the Spanish hills'),
-    ('runeterra', 'Shurima'): ('Calls and remakes',
-        'calls units out of its deck, sacrifices them and turns them into something else',
-        'The Sand Callers: dune priests who raise their dead kings in new bodies', 'the temple builders of Mesopotamia'),
-    ('runeterra', 'Noxus'): ('Kills brutally',
-        'kills your units, with hits so hard the rest carries on',
-        'The Ashen Hunt: riders on burn-scarred lizards who sweep the dune seas and leave nothing standing', 'the Mongol tumens'),
 }
 D = json.load(open(os.path.join(HERE, 'deck_scores.json'), encoding='utf-8'))
 plain, decks, UNIT = dict(D['plain']), D['decks'], set(D['unit'])
@@ -106,6 +90,8 @@ def under(x):
             if k not in out and any(p in out for p in ps): out.add(k); grew = True
     return out
 drawbacks, hurts = under('drawback'), under('hurts_enemy')
+# the play styles Kaptain wants kept: drawing, creating, copying and searching cards, spells, repeats, stealing, silencing, disrupting
+STYLE = ({'draw', 'generate_cards', 'copy', 'tutor', 'spell_power', 'repeat_trigger', 'steal', 'silence'} | under('disruption')) & usable
 strong, together = {}, {}
 for r in csv.DictReader(open(os.path.join(ROOT, 'library/cards_db/roster/concept_links.tsv'), encoding='utf-8'), delimiter='\t'):
     cards, rare, level = float(r['cards'] or 0), float(r['rare'] or 0), float(r['level'] or 0)
@@ -189,9 +175,12 @@ def real_factions():
     for f in D['factions']:
         above = signatures(f)
         if len(above) < KERNEL: continue
-        kernel = sorted(above, key=lambda c: (-above[c], c))[:KERNEL]
+        tied = lambda k: sum(linked(p, q) or in_decks.get(frozenset((p, q)), 0) >= DECK_LINK for p, q in itertools.combinations(k, 2))
+        kernel = list(max(itertools.combinations(sorted(above), KERNEL), key=lambda k: (tied(k) + sum(c in STYLE for c in k), sum(above[c] for c in k), k)))
+        kernel.sort(key=lambda c: (-above[c], c))
+        rest = sorted((c for c in above if c not in kernel), key=lambda c: (-above[c], c))
         all_.append({'source': (f['game'], f['faction']), 'kernel': kernel,
-                     'sigs': {c: round(100 * f['counts'][c] / f['cards']) for c in sorted(above, key=lambda c: (-above[c], c))},
+                     'sigs': {c: round(100 * f['counts'][c] / f['cards']) for c in kernel + rest},
                      'above': 100 * sum(above[c] for c in kernel) / f['cards']})
     stay, dropped = [], []
     for x in sorted(all_, key=lambda x: (-x['above'], x['source'])):

@@ -176,7 +176,10 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    1. **Signatures**: for each real faction of the library (Monster Train's clans are not measured), its signature
       concepts, each with its number of cards out of 100: the real faction's own share. One real faction gives one
       faction; real factions are never merged into groups.
-   2. **Kernel**: its up to 6 signatures with the most cards above normal.
+   2. **Kernel**: the 6 of its signatures that real cards or decks link with each other most (pairs linked 1.2 times
+      chance or more). Card drawing, creating, copying and searching, spells, repeats, stealing, silencing and every
+      way of disrupting the enemy's plans each count as one more link, so these play styles stay in the roster
+      (Kaptain). The most cards above normal break a tie.
    3. **Which factions stay**: a real faction with fewer than 6 signatures is no faction (Claude's); its concepts still
       reach other factions through point 4. Of two that share half or more of their signatures, the one with more cards
       above normal in its kernel stays. Then 12 factions are kept (Kaptain), chosen one at a time:
