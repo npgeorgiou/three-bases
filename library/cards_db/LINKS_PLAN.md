@@ -48,7 +48,7 @@ and links.sqlite stores the line as `link.site`. To change a line:
 Moved to START_DATABASE.md "The line check" (one start file for every change to the database).
 
 ## Open (seen, not fixed)
-- Into the Breach: pilots have no lines. Kaptain (31 Oct 2026): a pilot is like an item a mech carries; it can move to any mech,
+- Into the Breach: pilots have no lines. Kaptain: a pilot is like an item a mech carries; it can move to any mech,
   and a mech can have none. So a pilot's effect on its mech can link to the weapons a mech carries (Bethany Jones' starting
   Shield keeps Cryo-Launcher's freeze off; Isaac Jones' extra Reset Turn feeds Adam).
 - Into the Breach: Repair Field counts any heal as a repair; Gana acts once at deploy, yet weapons get lines that move units
@@ -57,7 +57,7 @@ Moved to START_DATABASE.md "The line check" (one start file for every change to 
 - Faeria (asked Kaptain): Shifting Tide -> Oasis Explorer (moving a land does not change land counts by the text); Gabrian
   Archon has Charge 2, so it "moves into place" for Wavecrash Colossus like the Jump frogs of Battle Toads.
 - Slay the Spire: Through Violence (made by Reach Heaven) is not in the library; add it to supplement_sts1.py when a source is
-  reachable (wiki.gg and fandom were not, 30 Oct 2026).
+  reachable (wiki.gg and fandom were not).
 - Inscryption: The Moon's "pull small creatures into its orbit" states no place; written as Squirrels moving bordering (unsure).
 
 ## Next: the line table for design questions

@@ -329,7 +329,7 @@ Disable, Push, Pull, Command, Drain, ...) define the words; cards use the values
 
 ## Game words: Monster Train
 Monster Train has no Keywords field: describe everything the text says. Its glossary keywords (Armor, Rage, Burnout, Consume,
-Extract, ...) define the words; cards use the values below. Mapping decided by Claude from the game's wiki (28 Oct 2026).
+Extract, ...) define the words; cards use the values below. Mapping decided by Claude from the game's wiki.
 - Board. The train has floors (lanes) with the Pyre Room on top; on each floor both sides stand in a line and the front units
   fight first. "On this floor" = position same_lane (of omitted = the card itself, or the floor a spell is cast on); "the
   front (enemy) unit" = position front_of_lane; "to the back" = back_of_lane; "the Pyre Room" = top_lane; "the bottom floor"
@@ -615,7 +615,7 @@ that carries it (pick self); a pilot's "Mech" = the mech it pilots (pick self). 
   (3 Reactor Cores): Increases damage by 2.") are optional: the base weapon is one ability with no COND; each upgrade is its
   own ability with the base weapon's event and COND `{"test": "upgraded", "n": <its place, 1 or 2>}`, holding only what the
   upgrade adds ("+2 Damage" = damage amount 2 more on the same target, "Gain Shield" = give_keyword Energy Shield on self).
-- From the check of 20 cards (30 Oct 2026): "Increases area hit by 1 tile" = increase_effect on self, params area 1. "Shield
+- From the check of 20 cards: "Increases area hit by 1 tile" = increase_effect on self, params area 1. "Shield
   adjacent ally or Building" = every adjacent one (pick all; no choice word, nothing is chosen). Flying over mountains or
   units is no place to stand: write only the tiles it may stop on. "3 tiles in a row" means what the card's own prose says
   (Burrowers: the tile in front and its two sides; Hornet Leader: three tiles ahead).
@@ -627,7 +627,7 @@ that carries it (pick self); a pilot's "Mech" = the mech it pilots (pick self). 
   passive as cards of their own. A mech's record holds only its own keywords (Flying, Massive, Natural Armor); its weapon's
   and passive's rows are on the weapon and passive cards, read from their own texts.
 - A mech has 2 slots: it carries 2 weapons at most (a passive such as Storm Generator takes a slot too). Its starting
-  weapon fills one; the other is its starting passive or one extra weapon, never two extra (Kaptain, 30 Oct 2026). A
+  weapon fills one; the other is its starting passive or one extra weapon, never two extra. A
   starting weapon may be swapped for another. In a deck, each mech comes first and what it carries
   right after it ("Jet Mech, Aerial Bombs, Force Amp, Rocket Mech, ..."); the network draws "Jet Mech carries Aerial Bombs".
   A build whose source does not say which mech carries an item, and no free slot decides it, is not used.
@@ -668,7 +668,7 @@ a turn is shared, so it is a round. Sources: library/games/marvel_snap.md "The g
   copy. "Switch sides" = donate (my card) or steal (an enemy card). Return to hand = return_to_hand. Shuffle a card back into the deck =
   shuffle_into_deck; shuffle a new card in ("shuffle 3 Rocks into your deck") = create, zone deck (normalize N25). Draw = draw. "Can't be destroyed" = cant, params event dies. "Can't be played here" = cant, params
   event played, "to" the lane.
-- Values added for Marvel Snap (5 Nov 2026). Front-row / back-row cards = position front_row / back_row; "the middle
+- Values added for Marvel Snap. Front-row / back-row cards = position front_row / back_row; "the middle
   location" = middle_lane; "the leftmost / rightmost location" = edge_lane; "the location it moved from" = previous_lane;
   "a full location" = state full on the lane; "moved this turn" = state moved_this_round; "cards with no abilities" =
   state no_abilities; "copy / steal / replace its text", "has the Ongoing effects of" = copy_text, "on" the card that gets
@@ -677,7 +677,7 @@ a turn is shared, so it is a round. Sources: library/games/marvel_snap.md "The g
   winning_lane]}`; "Power here" / "your Power at this location" = AMOUNT `{"x": "lane_power", "of": {"kind": "position",
   "side": "mine", "with": [same_lane]}}`. "If you
   played a card here last turn" = event_count span last_round. "The last card you played" = test last_card.
-- State stolen_power (5 Nov 2026): "have stolen Power" = cards that took Power from another card; not a plain buff.
+- State stolen_power: "have stolen Power" = cards that took Power from another card; not a plain buff.
 
 ## Game words: Gwent
 Gwent has no Keywords field: describe everything the text says. A keyword alone in the text ("Zeal.", "Doomed.", "Veil.",
@@ -685,10 +685,10 @@ Gwent has no Keywords field: describe everything the text says. A keyword alone 
 amount for its number: the card gets the keyword and inherits its record. Except "Profit 3": that is played, mana_gain 3 on the Coins (below). Units are kind unit; specials (spells,
 stratagems) kind spell; artifacts kind landmark (they stand in a row); a leader ability is kind leader_ability (its Order is
 the player's, used as a turn; "This ability adds 15 provisions..." is a deckbuilding remark: no effect). Sources:
-library/games/gwent.md "The game's rules (from sources)"; the keyword entries (input keywords.jsonl). Mapping by Claude (5 Nov 2026).
+library/games/gwent.md "The game's rules (from sources)"; the keyword entries (input keywords.jsonl). Mapping by Claude.
 - Growing numbers "[N]": on a Patience card it is the card's Patience value, `{"x": "stat", "attr": "keyword_amount", "of":
   {"pick": "self"}}`; "[N]. Increase this value by M for each X" is N plus the count of X (event_count, times M), N left out
-  when 0 (fixes/gwent/v77.py, 6 Nov 2026).
+  when 0 (fixes/gwent/v77.py).
 - Power is the one stat: attr / param strength (score and health at once). "Boost by 3" = stat_change params strength 3,
   permanent; "damage by 3" = damage params amount 3; "set its power to 5" = stat_set strength 5; "base power" = attr
   base_power; "increase / decrease its base power by 3" = base_change params strength ±3. "Heal", "Reset", "Purify",
@@ -752,5 +752,5 @@ library/games/gwent.md "The game's rules (from sources)"; the keyword entries (i
   origin op not val own.
 - Added 6 Nov 2026: Scenario "Progress" = act stage_advance (on the Scenario); "Sort your deck by provision cost" = act
   reorder_deck, params attr cost; "worship Dagon" = act worship, card the worshipped card.
-- One form (normalize N35, 6 Nov 2026, all games): the card a summon or create makes is the field "card", never a card
+- One form (normalize N35, all games): the card a summon or create makes is the field "card", never a card
   filter on "on" ("Summon Old Speartip" = act summon, card Old Speartip).

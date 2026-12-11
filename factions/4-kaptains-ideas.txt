@@ -1,5 +1,5 @@
 ==================================================================
-4. KAPTAIN'S IDEAS (11 Oct 2026, written while reading Runeterra's Noxus and Faeria's red cards)
+4. KAPTAIN'S IDEAS (written while reading Runeterra's Noxus and Faeria's red cards)
 ==================================================================
 - unit: Deal double damage to large units (more than 1 cell)
 - Keyword: only units with 3 or more strength can hit me
@@ -45,7 +45,7 @@ Ideas for a bigger change of rules (under discussion):
 - R2. Owning a dot also gives +1 supply.
 - Planned: each base offers a different bonus to the side that holds it.
 
-More ideas (Kaptain, 3 Nov 2026):
+More ideas:
 - A Ranged unit or spell with ricochet damage: hit a unit in a back row, then the damage bounces to the enemy in front of it.
 - A cannon-like unit that fires PROJECTILES, placed by the player in cells adjacent to it, at the enemy camp. Firing is an action that costs supply, not automatic (Claude's reading: like the Ogre Thrower's throw, it replaces the attack and costs what an attack costs). PROJECTILE is a keyword mostly of that faction but not only, so 2-faction decks can mix it.
 - Spells that create other, more powerful spells in the deck.
@@ -55,7 +55,3 @@ More ideas (Kaptain, 3 Nov 2026):
 - Spells paid in one lane and cast in another: EXTREMELY rare. Paid in one lane and cast in ALL lanes: very rare.
 - The most fitting faction: a spell that cancels the enemy's last action ("back in time").
 - Immobile buildings (pyramid, totem, obelisk...) that give benefits or react to what happens in their lane. Many factions can have one.
-
-PLANNED FACTIONS (Kaptain, before the roster; moved from the README 14 Nov 2026: ideas for the roster's themes and mechanics)
-THE ROTBORN: decay is transformation, not destruction ("Nothing dies. It becomes something else."). Mold, mushrooms, moss, swollen roots, decaying flesh, and rats (growth, spread, disease); magic of blight, fungal growth, regeneration, decomposition; spore priests, plague beasts, corpse-fungi, rot giants. Twist: their diseases can heal ecosystems and restore dead soil. Leaving remains behind is its main thing (AGREED, 10 Oct 2026): its units leave remains (e.g. Fungal Corpses: 0|0, Immobile, destroyed by any damage, holding dots) that its other cards feed on, sprout from or spread through; what remains do is to be designed. Moldering Pilgrim (2 - 2|2, leaves a Fungal Corpse) may return here. Has Blight too, so it synergises with the Exanimati.
-Other planned factions: a defence-heavy one, a supply-heavy one, one that mostly lowers defence, a precise one that fine-tunes (its X effects let the player choose exactly how much supply to spend), possibly a cold/ice one, and one whose units are all Immobile (Kaptain's idea). Items (cards attached to units; Kaptain's idea) are in Part 7.

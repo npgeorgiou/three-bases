@@ -1,4 +1,4 @@
-# Improving the lab's network (handover, 5 Nov 2026)
+# Improving the lab's network (handover)
 
 For the chat that improves the AI lab's learning network. Kaptain's goal: a network that plays well with **any new or
 changed card**, ideally also with new keywords and abilities, because cards change all the time during testing and the
@@ -22,11 +22,11 @@ before coding (CLAUDE.md), and keep every speed or AI check to about a minute.
   inputs, hidden sizes). Learning runs in several workers that share gradients; lessons are also learned mirrored (lanes 1
   and 3 swapped, `F3_MIRROR`); the size check trains bigger copies alongside (`net3Grow`).
 - Speed: about 9-12 ms per move playing alone (scoring every legal move once), 0.1-0.2 ms per position.
-- Result so far (Kaptain, 5 Nov 2026): stuck at about 50% against the Benchmark (depth 1). The earlier lab reached 70% after
+- Result so far: stuck at about 50% against the Benchmark (depth 1). The earlier lab reached 70% after
   100,000 games, but on 2 factions with one deck each, a card dictionary, and the earlier, weaker Benchmark: not the same
   test. Units and hand cards were all checked visible to the network (no unknown card keys).
 
-## Checks (5 Nov 2026, headless, about a minute each)
+## Checks (headless, about a minute each)
 - Learning arithmetic: correct (40 of 40 weights match a slow plain calculation).
 - Copying the Benchmark's score: after 25 s of learning, the network agrees with the Benchmark's score (who is ahead)
   on 90% of positions it never saw. So it can see the board well enough; the inputs are not the main problem.
@@ -65,8 +65,8 @@ before coding (CLAUDE.md), and keep every speed or AI check to about a minute.
   33 40. 30% was ahead in every test from 1,000 games on. Since then every AI learns 30% from the next position, and
   the inputs (version 8) also show what changed on a unit in play and this round's deaths and spells per side.
 
-## Next steps (Claude's suggestions of 5 Nov 2026, evening; not agreed yet)
-**How to work on them (Kaptain, 5 Nov 2026):** take them one at a time. Before any work on a step, describe it to
+## Next steps (Claude's suggestions; not agreed yet)
+**How to work on them:** take them one at a time. Before any work on a step, describe it to
 Kaptain in detail, in plain words with a card example (what changes, why, what it costs, how it is tested), and
 wait until he agrees. Step 1 is Kaptain's (he runs those tests in the lab).
 State: with 30% next-move lessons and the unit-state inputs (version 8) it wins 65-70% against the Benchmark.

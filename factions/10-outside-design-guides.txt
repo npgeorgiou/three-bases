@@ -1,5 +1,5 @@
 ==================================================================
-10. WHAT OUTSIDE DESIGN GUIDES TEACH (3 Nov 2026; Claude's reading, after Kaptain's critique of the five new factions)
+10. WHAT OUTSIDE DESIGN GUIDES TEACH (Claude's reading)
 ==================================================================
 Each guide: what it says (in short), whether it helps Three Bases, and what it means here. The rules taken from it are in
 factions/START_DESIGN.md section 2b. Ideas marked "Claude's" are not from the guide.

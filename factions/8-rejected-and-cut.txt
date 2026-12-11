@@ -1,5 +1,5 @@
 ==================================================================
 8. REJECTED AND CUT (don't reintroduce without asking)
 ==================================================================
-- Blight as an area of cells that spreads. Buildings; units entering the base; 9×5 battlegrounds with centre-cell control; capture only by killing; geometry-matching targeting. Exhume. Moving and attacking in one turn (10 Oct 2026).
-- Dropped (11 Oct 2026, Kaptain): Tempo (passing and the crown; Hoard moved to Treasury) and Veiled (hidden units; the game has no hidden information beyond unplayed cards; seeing enemy cards moved to Thieves). Collision with the camp's edge rejected; collisions are between units only.
+- Blight as an area of cells that spreads. Buildings; units entering the base; 9×5 battlegrounds with centre-cell control; capture only by killing; geometry-matching targeting. Exhume. Moving and attacking in one turn.
+- Rejected: Tempo (passing and the crown; Hoard moved to Treasury) and Veiled (hidden units; the game has no hidden information beyond unplayed cards; seeing enemy cards moved to Thieves). Collision with the camp's edge rejected; collisions are between units only.

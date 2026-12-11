@@ -13,8 +13,8 @@ START_DESIGN-3-checks.md           81  its part 3: Kaptain's checks, self-critiq
 START_DESIGN-4-asking.md          109  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
 LESSONS.md                         16  lessons for future factions from building, playtesting and AI-testing (one entry per lesson)
 read-cards.tsv                     99  every library card read for a design, with the way it showed (never read one twice)
-4-kaptains-ideas.txt                61  4. KAPTAIN'S IDEAS (11 Oct 2026, written while reading Runeterra's Noxus and Faeria's red 
-7-ideas-kept-for-later.txt          15  7. IDEAS KEPT FOR LATER (moved from summary/, 12 Oct 2026)
+4-kaptains-ideas.txt                61  4. KAPTAIN'S IDEAS (written while reading Runeterra's Noxus and Faeria's red 
+7-ideas-kept-for-later.txt          15  7. IDEAS KEPT FOR LATER (moved from summary/)
 8-rejected-and-cut.txt               5  8. REJECTED AND CUT (don't reintroduce without asking)
 10-outside-design-guides.txt        79  10. What outside design guides teach (Hearthstone, Rosewater, Slay the Spire...) and what they mean here
 12-roster.txt             23  12. The roster: designing 12 factions together; its principles

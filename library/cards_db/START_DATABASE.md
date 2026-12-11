@@ -21,7 +21,7 @@ first and wait. Never invent rules or mechanics; mark suggestions as yours.
 1. **Fix the cause, never the example.** Every error Kaptain finds is one sample of a family: name the wrong thinking in one
    sentence, find every place it lives (all games, all rules, the readings, the questions), fix it once ("Fixing
    errors", Part 2).
-2. **Every fix gets test cases** (31 Oct 2026): one `cases/network.tsv` row per point Kaptain made and per similar error found,
+2. **Every fix gets test cases**: one `cases/network.tsv` row per point Kaptain made and per similar error found,
    `line` or `none`, only for lines checked against both cards. A fix without cases comes back broken.
 3. **Dump all lines before and after** (`PYTHONHASHSEED=0 python3 dump_lines.py`: without the seed a reason's wording can
    change between runs; the before dump is made from the code as it is just before the change, never an older dump file) and read EVERY gone and new reason group in every game.
@@ -40,7 +40,7 @@ first and wait. Never invent rules or mechanics; mark suggestions as yours.
    counts as a summon, play or trigger effect only if the game's glossary (vocab.tsv) says it goes off then (Gwent's Zeal: no; L27).
 6. **A check is done only when all its output was read.** Never sample less, skip a game or hand over because the output is
    long: cut it into pieces and give them to agents (Part 2 "How an import runs"). Say plainly what was not checked; a passing count is not a check.
-7. **Reading costs Kaptain's tokens** (7 Nov 2026): start no agent that reads card texts or line diffs unless he asked for that
+7. **Reading costs Kaptain's tokens**: start no agent that reads card texts or line diffs unless he asked for that
    reading; say what it would read and ask first. A linking fix works on the stored rows and never reads cards again; a misreading
    family is fixed by a text rule over the stored texts (fixes/<game>/vNN.py), not by rereading. Give an agent one small job, never
    a whole family plus readings. Rank problems by how many lines they touch, biggest first.
@@ -105,8 +105,8 @@ pair that must or must not count for two concepts.
 
 **The game itself** has its own: tools/build.py, tools/simtest.js, tools/smoke.js (CLAUDE.md).
 
-## State (7 Nov 2026)
-- All 10 games imported and checked; Kaptain counts them DONE (9 Nov 2026). He does not check deck pages.
+## State
+- All 10 games imported and checked; Kaptain counts them DONE. He does not check deck pages.
 - Decks (19 Nov 2026, 3027 in decks.tsv): Marvel Snap, Runeterra, Gwent and Faeria 500 each; Duelyst and Stormbound 300;
   Slay the Spire 314, Monster Train 45, Into the Breach 44, Inscryption 26. Picked by `checks/decks500/build.py`: top-rated
   first, then variety (faction, average cost, key cards: champions, leader, general, archetype); no two decks of a game
@@ -138,7 +138,7 @@ pair that must or must not count for two concepts.
   from its own health or armour are strikes_with_defence (Formidable); doubled or halved, or raised by its own stat, is
   stat_multiply; set to a count is variable_stats; set to a number or another unit's stat is stat_fixed; on an enemy
   stat_loss.
-- Timing a concept fix for Kaptain (17 Nov 2026): baseline `check_all.py --no-load` 8 min, `dump_lines.py`
+- Timing a concept fix for Kaptain: baseline `check_all.py --no-load` 8 min, `dump_lines.py`
   about 10 min each (before and after), `check_all.py` 14 min, `links.py` 6 min: about an hour per round in all. Say
   the whole hour before starting, and look for a smaller way first.
 - A "can" row (a card may do what is normally forbidden) takes its concept by what it allows (18 Nov 2026, Kaptain;
@@ -158,7 +158,7 @@ pair that must or must not count for two concepts.
   in their rows (not checked); Adaptive Mutation's stat swap has no line; Monster Train has no full decks as text (ask Kaptain);
   Monster Train's Olde Magic record lists the wiki's choices with no numbers; Stormbound's Fort of Ebonrock has no ability.
 
-## Choosing the next game (Kaptain, 3 Nov 2026)
+## Choosing the next game
 Judge only data quality, never how much the game looks like Three Bases (ideas come from any game). For each game: cards
 complete, with codes, tokens and every form; keyword definitions from the game's own source (not "Claude's summary" or
 "inference"); rules from the game's own pages; real decks from players; combos named by players. Check the library entries
@@ -166,7 +166,7 @@ and the repo's sources first, then the online sources, and say which parts were 
 Data quality means what helps the rows and the lines: fields that already say what a card does (its triggers, keywords with
 values, the cards it creates or names), card wording written to a fixed template, every keyword's exact rule from the
 game's own rulebook, and players' combos and decks that test the lines. Completeness alone is not enough.
-A candidate that is low on all three of interactive, positional and base holding is dropped (Kaptain, 9 Nov 2026). The
+A candidate that is low on all three of interactive, positional and base holding is dropped. The
 grades and the dropped candidates are in the root README.md, "Library games". Fighting computer enemies counts as
 interactive. Checking a candidate means: search for its wiki (fandom, wiki.gg, miraheze) and fan databases, open them in
 the built-in browser, and count the cards on the page itself (tables, or the wiki's api.php). One search is not a check,
@@ -175,7 +175,7 @@ Decktamer, Dawncaster and Eternal were wrongly dropped this way).
 
 ## Open work, in Kaptain's order
 1. A newly imported game gets chat 2 (Part 3). Only causes that change many lines get fixed; the rest are dropped, never listed
-   (Kaptain, 9 Nov 2026).
+  .
 
 ## When you finish
 Commit and push every finished step. Update "State" and "Open work" above (short, no history: git log has it).
@@ -189,7 +189,7 @@ The database is one place for all games: questions run across games (`ask.py all
 game's own words live only in its card texts, keyword entries and types; what cards DO is said with vocab.tsv values and
 concepts any game can share.
 
-## What the rows are for: lines between cards (Kaptain, 2 Nov 2026; read before reading a single card)
+## What the rows are for: lines between cards(read before reading a single card)
 From the rows network.py draws the LINES between cards ("A kills it for its death effect", "A makes it cheaper"), and Kaptain
 designs factions from them. So the rows hold every part of a card that another card can feed or use: what sets it off, what it
 counts, needs, makes and aims at, and the game's own rules (how units fight, move, pay, reach the enemy player). A part left
@@ -199,7 +199,7 @@ really do, which cards are deck choices and which do what every card does. Take 
 players' guides (step 0, `library/games/<game>.md`), never from memory. A reader who does not know the game reads the words and
 misses the play.
 
-## How an import runs (Kaptain, 5 Nov 2026; read before doing anything)
+## How an import runs(read before doing anything)
 **Two chats, never more, and each runs to its end without asking.** Never stop between steps to ask whether to go on;
 Kaptain's start message is the go for the whole chat. Chat 1 is the whole import: Part 2 steps 0-2.4 (research, data, the game's words and rules, the
 readers, one fix round for the rows, one rebuild). Chat 2 is every check after it and every fix: Part 3. A chat stopped by
@@ -269,7 +269,7 @@ An agent that writes nothing for 30 minutes is stopped (TaskStop) and started ag
 7. Nothing lives only in a chat: decisions go into the files at once; commit and push after every finished step.
 8. Nothing is "maybe": a card the values cannot describe is marked unsure (table `unsure`); a word-check flag is decided once
    (`patterns/verdicts.tsv`). A case (any kind, real-world too) that still fails after a fix round is deleted, with no note
-   anywhere (Kaptain, 5 Nov 2026).
+   anywhere.
 9. Tests come from the game, never from Claude: card texts (mechanics.tsv), players' guides (decks.tsv, combos.tsv), the
    library's real-world rows (regions.tsv).
 10. A game's own rules (how units fight, move, pay) are records in `read/<game>/game_rules.jsonl`, from the game's own sources
@@ -399,7 +399,7 @@ Each chat writes only its own game's files (read/, input/, second/, fixes/<game>
    Breach's "a ground unit pushed into a Chasm is destroyed", "Frozen ends when hit", "bumps deal 1 damage" drew no line until
    Kaptain pointed at Flood Drill. A rule linking two kinds of card (makers of holes -> pushers) is a sourced rule in network.py
    (DEADLY_GROUND) with a case.
-13. **Fewer readers, fewer unsure cards** (Kaptain, 6 Nov 2026, after Gwent: 354 of 1,357 cards had to be read twice
+13. **Fewer readers, fewer unsure cards** (Kaptain, after Gwent: 354 of 1,357 cards had to be read twice
    because about 15 common words had no value yet). In this order, before the full batches:
    a. **Templates.** Split every text into sentences; count the sentence shapes with the numbers and names masked ("Deploy:
       Damage an enemy unit by N."). Every shape used by 5 or more cards gets a template in `templates/<game>.tsv` (regex ->
@@ -416,9 +416,9 @@ Each chat writes only its own game's files (read/, input/, second/, fixes/<game>
 - What reading is: a card reader is a helper agent (another Claude) that takes one batch file of cards made by step 0.8
   (`input/<game>/<batch>.jsonl`) and writes each card's rows (event, conditions, effects) into `read/<game>/<batch>.jsonl`.
 - How the import chat starts one: the Agent tool, type general-purpose, model sonnet, in the background, with the text of
-  READER_PROMPT.md as its task, GAME and BATCH filled in. Up to three run in parallel (Kaptain, 5 Nov 2026): the cards, the
+  READER_PROMPT.md as its task, GAME and BATCH filled in. Up to three run in parallel: the cards, the
   keywords, the second reading (`input/<game>/second_001.jsonl`), each on its own batch.
-- Safety (Kaptain, 5 Nov 2026: they must not run forever, loop or destroy data, and a token limit must not lose their
+- Safety(they must not run forever, loop or destroy data, and a token limit must not lose their
   work): a reader writes its records in parts of about 25 cards as it goes, so a stopped reader loses at most one part; a
   reader started again on the same batch continues from its parts. It checks its records at most 3 rounds, then marks the
   rest unsure and stops. It writes only its own batch's files and never runs git or a rebuild. The import chat commits each
@@ -447,7 +447,7 @@ Each chat writes only its own game's files (read/, input/, second/, fixes/<game>
    - **Unsure cards are not re-read whole.** For each proposal that maps one to one to a value added now, a script swaps
      the value in (the proposal file says the field and the card). Only cards still unsure after that go to a re-read, with
      only the unsure sentence marked.
-   - **Second reading -> error kinds -> a script over all cards** (Gwent, 6 Nov 2026). The judge of the second reading
+   - **Second reading -> error kinds -> a script over all cards** (Gwent). The judge of the second reading
      writes per card which part was wrong (`second_001.verdicts.jsonl`, field why). Group the whys into kinds (a stat
      name, a keyword written two ways, an amount left "unstated", a dropped condition) and for each kind write a check
      that finds it in every record of the game; fix all hits by rule (fixes/<game>/vNN.py), not only the sample's.
@@ -461,7 +461,7 @@ Each chat writes only its own game's files (read/, input/, second/, fixes/<game>
 4. One rebuild: `check_all.py <game>` (about 14 minutes). Before it `dump_lines.py`, after it `--diff`: read every gone and new
    reason group. Then all cases of every game pass, and the three audits print nothing unexplained. A new family found here
    is fixed in the same way and rebuilt once more; never a rebuild per family.
-5. **Decks.** Find at least 20 decks (Kaptain, 30 Oct 2026), spread over its factions and mechanics (Duelyst: every
+5. **Decks.** Find at least 20 decks, spread over its factions and mechanics (Duelyst: every
    General's faction; Runeterra: every region); a list Kaptain gives is used whole, and a name cut short by a page is matched
    to the real card. Full decks first (guides, deck sites, deck codes; not a guide's core cards; a roguelike's guide builds are
    core cards and the source column says so; a later edition's deck codes, Duelyst II, decode to ids the game lacks: left
@@ -470,7 +470,7 @@ Each chat writes only its own game's files (read/, input/, second/, fixes/<game>
    deck (Inscryption Act I) is kept, marked as a starter, and does not count toward 10 full decks; fewer than 10 full decks:
    say so in "State". The decks feed cases/decks.tsv and network.tsv (step 3), and the guide's combos cases/combos.tsv.
    Their lines are checked by the line check (Part 3), which reads every deck.
-   **Deck cases are written by script, never by reading** (Marvel Snap, 5 Nov 2026): in step 0, when a guide's deck is saved,
+   **Deck cases are written by script, never by reading** (Marvel Snap): in step 0, when a guide's deck is saved,
    its explanation's card pairs go into `library/games/<game>.md` "Deck pairs" as `deck | A | B | the guide's words`
    (A does it for B). A script turns each into a `line` row of cases/network.tsv; the main chat does not read `ask.py
    analyze` output to write `must` phrases. A guide the workspace cannot fetch is said in "State", not worked around.
@@ -582,9 +582,9 @@ their text. D = `checks/<game>/`. After each step: write PROGRESS.md, commit and
    rules win, the case is deleted).
 6. **The sheet.** `causes.py D/vv_*.md --out D/causes_sheet.md`: every REAL, PARTLY and MISSED REAL cause, biggest first, with
    all a fixer needs. CONFLICT causes (a case says the opposite; Kaptain's case wins) and gone ones are skipped.
-7. **Fixers, one at a time, only the most influential causes** (Kaptain, 6 Nov 2026; never every cause on the sheet): the
+7. **Fixers, one at a time, only the most influential causes**(never every cause on the sheet): the
    causes with 100 or more table lines from the same code, and every cause that names a failing guide case (deck pair,
-   decks.tsv row, combo). All other causes are dropped: never listed in "Open work" or anywhere (Kaptain, 9 Nov 2026: no archaeology). (The 100-line cut is Claude's.)
+   decks.tsv row, combo). All other causes are dropped: never listed in "Open work" or anywhere(no archaeology). (The 100-line cut is Claude's.)
    checks/LINE_FIXER_JOB.md + the sheet path + the cause's number (C<k>, its heading's first word) + the report path
    D/fix_<n>.md. The main chat reads only the report's first line (FIXED, STUCK or CONFLICT), notes it in PROGRESS.md,
    commits and starts the next fixer. A STUCK cause that touches many lines goes to "Open work" in one line; any other is dropped.

@@ -3,11 +3,11 @@
 ==================================================================
 - Before the game, each player sees their starting hand and can redraw up to 3 cards, each dealt card at most once. When the battle begins, both players learn how many cards the other redrew (not which).
 - The game starts with 4 carry-over supply for each player.
-- The game is played in rounds. Each action (deploy, move, attack) is one turn; then the other player acts. Moving and attacking stay separate actions, each its own turn (AGREED, 10 Oct 2026).
+- The game is played in rounds. Each action (deploy, move, attack) is one turn; then the other player acts. Moving and attacking stay separate actions, each its own turn.
 - A player can PASS instead of acting (Space = Pass). When both players pass in a row, the round ends. If a player can't take any action, they pass automatically.
-- Who acts first in round 1 is random (AGREED, October 2026); after that the starting player alternates each round.
+- Who acts first in round 1 is random; after that the starting player alternates each round.
 - Round start: each player gets, per lane, supply equal to their units' supply there; each player draws 2 cards (not in round 1). Drawing from an empty deck draws nothing.
-- A lane never holds more than 12 supply for one player: round-start supply above 12 is lost, and cards that add supply stop at 12 (Kaptain, 16 Nov 2026).
+- A lane never holds more than 12 supply for one player: round-start supply above 12 is lost, and cards that add supply stop at 12.
 - A hand holds at most 10 cards; with 10 in hand you draw nothing.
 - Supply of a lane is spent only in that lane; carry-over can be used in any lane. Payment uses the lane first, then carry-over.
 - Deploying, moving and attacking each cost the unit's supply.
