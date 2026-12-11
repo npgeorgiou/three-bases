@@ -13,16 +13,15 @@
    in alphabetical order, goes to the faction it fits best that does not have it yet. Fit: the share of the faction's
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
    real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
-   only to a faction whose kernel has CUT+ concepts linked with it and where its fit is MIN_FIT or more. A faction has no cap; a concept is in at most ROUNDS
-   factions. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
+   only to a faction whose kernel has CUT+ concepts linked with it and where its fit is MIN_FIT or more. A faction has
+   no cap; a concept is in at most ROUNDS factions. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
    with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
    its reason.
    What a faction is about: its kernel and the concepts placed in it.
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
 design markers (the decks whose cards with what it is about make up DECK_SHARE times their game's average share or
-more), its list (concept_list.Library -> lists/<letter>.tsv), the check that real cards link two of its concepts, and
-its partners (strong card links between what the two are about, plus 3 per kernel concept of one that the other's decks
-hold DECK_LIFT times as often as their games).
+more), its list (concept_list.Library -> lists/<letter>.tsv: every other concept with its score), and the check that real
+cards link two of its concepts. Partners are chosen in step 7 (combo_rate.py).
 Names, what each does and their people are Claude's (NAMED, WORLD). Every tie is broken by the concept key in
 alphabetical order.
 python3 factions/roster/work/kernel_factions.py (from the repo, about a minute; needs links.sqlite) -> kernel_factions.md
@@ -32,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, FULL = 5, 1.5, 6, 8  # KERNEL: Kaptain; the rest Claude's
-MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.5, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
+MIN_DECKS, DECK_SHARE, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
 ROUNDS, CUT, MIN_FIT = 3, 2, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
@@ -222,22 +221,6 @@ def kernel_decks(k):
     for n, d in enumerate(decks): avg[d['game']].append(share[n])
     avg = {g: sum(v) / len(v) for g, v in avg.items()}
     return [n for n, d in enumerate(decks) if avg[d['game']] and share[n] >= DECK_SHARE * avg[d['game']]]
-game_tot = {g: sum(v.values()) for g, v in D['game_counts'].items()}
-def deck_lift(ns):
-    """per concept: how many times as often the decks ns hold it as their game's cards (per game, then averaged)"""
-    by_game = {}
-    for n in ns: by_game.setdefault(decks[n]['game'], []).append(n)
-    use = {g: v for g, v in by_game.items() if len(v) >= MIN_DECKS} or by_game
-    tots = {g: sum(sum(decks[n]['counts'].values()) for n in v) for g, v in use.items()}
-    out = {}
-    for c in D['nodes']:
-        if c in UNIT: continue
-        rs = []
-        for g, v in use.items():
-            base = D['game_counts'][g].get(c, 0) / game_tot[g] if game_tot[g] else 0
-            if tots[g] and base: rs.append(sum(decks[n]['counts'].get(c, 0) for n in v) / tots[g] / base)
-        out[c] = sum(rs) / len(rs) if rs else 0
-    return out
 def markers_of(ds):
     """design markers: what the decks ds are like against all decks of their games (step 3), times as much"""
     gs, out = {decks[n]['game'] for n in ds}, {}
@@ -248,7 +231,7 @@ def markers_of(ds):
             out[key] = round((sum(here) / len(here)) / (sum(every) / len(every)), 1)
     return out
 name = lambda c: re.sub(r' \([^)]*\)', '', plain.get(c, c))  # plain name, nothing in brackets
-def sheet(title, does, theme, groups, enemy, markers, partner_names):
+def sheet(title, does, theme, groups, enemy, markers):
     """one faction's page for Kaptain: a header per part, every item a list, plain names. groups: (header, lines)"""
     page = [f'## {title}', '']
     if does: page += [f'{does[0].upper() + does[1:]}.', '']
@@ -257,11 +240,10 @@ def sheet(title, does, theme, groups, enemy, markers, partner_names):
         page += [f'### {header}', ''] + ([f'- {t}' for t in lines] or ['- nothing']) + ['']
     page += ['### What of it acts on enemy units', ''] + ([f'- {name(c)}' for c in enemy] or ['- nothing: design must give it a way'])
     page += ['', '### Deck style: what its decks are like', ''] + ([f"- {D['markers'][k]}" for k in markers] or ['- nothing stands out'])
-    if partner_names: page += ['', '### Partners', ''] + [f'- {n}' for n in partner_names]
     return page + ['']
 
 def run():
-    """step 6 for the roster: what each faction is about, its list, partners, the pages"""
+    """step 6 for the roster: what each faction is about, its list, the pages"""
     import concept_list
     lib = concept_list.Library()
     stay, dropped = real_factions()
@@ -279,36 +261,25 @@ def run():
         x['letter'] = string.ascii_uppercase[i]
         x['name'], x['does'], x['theme'], _ = NAMED.get(x['source'], (' / '.join(name(c) for c in x['kernel'][:2]), '', '', ''))
         ds = kernel_decks(x['about'])
-        x['ndecks'], x['lift'], x['markers'] = len(ds), deck_lift(ds), markers_of(ds)
+        x['ndecks'], x['markers'] = len(ds), markers_of(ds)
         x['enemy'] = [c for c in x['about'] if c in hurts]
         with open(os.path.join(HERE, 'lists', x['letter'] + '.tsv'), 'w', encoding='utf-8') as w:
             w.write('concept\tscore\tlevel\tgames\n')
             for k, (sc, lv, gm) in sorted(lib.scores(x['about']).items(), key=lambda t: (-t[1][0], t[0])): w.write(f'{k}\t{sc}\t{lv}\t{gm}\n')
-    strengths = {}
-    for i, a in enumerate(fac):
-        for j, b in enumerate(fac):
-            if j <= i: continue
-            links = {frozenset((p, q)) for p in a['about'] for q in b['about'] if linked(p, q) and p not in b['about'] and q not in a['about']}
-            sup = sum(a['lift'].get(c, 0) >= DECK_LIFT for c in b['kernel']) + sum(b['lift'].get(c, 0) >= DECK_LIFT for c in a['kernel'])
-            strengths[(i, j)] = strengths[(j, i)] = len(links) + 3 * sup
-    most = 5 if len(fac) < 15 else 7  # Kaptain: 5 partners among about 10 factions, 7+ among 20
-    partners = {i: sorted((j for j in range(len(fac)) if j != i and strengths[(i, j)]),
-                          key=lambda j: (-strengths[(i, j)], j))[:most] for i in range(len(fac))}
     with open(os.path.join(HERE, 'kernel_factions.tsv'), 'w', encoding='utf-8') as w:
-        w.write('letter\tname\tsource\tdoes\ttheme\tkernel\tsignatures\tadded\tenemy\tdecks\tmarkers\tpartners\n')
+        w.write('letter\tname\tsource\tdoes\ttheme\tkernel\tsignatures\tadded\tenemy\tdecks\tmarkers\n')
         for i, x in enumerate(fac):
             w.write('\t'.join([x['letter'], x['name'], ': '.join(x['source']), x['does'], x['theme'], ','.join(x['kernel']),
                                ','.join(f'{c}:{x["sigs"][c]}' for c in x['kernel']), ','.join(x['bycards'] + x['bydecks']), ','.join(x['enemy']),
-                               str(x['ndecks']), ','.join(f'{k}:{v}' for k, v in x['markers'].items()),
-                               ','.join(f"{fac[j]['letter']}:{strengths[(i, j)]}" for j in partners[i])]) + '\n')
+                               str(x['ndecks']), ','.join(f'{k}:{v}' for k, v in x['markers'].items())]) + '\n')
     page = ['# The factions', '', f'The world: {WORLD}.', '']
     for i, x in enumerate(fac):
         cards = lambda c: f"{name(c)}: {x['sigs'][c]} of 100 cards"
         page += sheet(x['name'], x['does'], x['theme'],
                       [('Kernel', [cards(c) for c in x['kernel']]),
-                       ('Added by card links', [name(c) for c in x['bycards']]),
-                       ('Added by decks', [name(c) for c in x['bydecks']])],
-                      x['enemy'], x['markers'], [fac[j]['name'] for j in partners[i]])
+                       ('Placed, linked mostly by real cards', [name(c) for c in x['bycards']]),
+                       ('Placed, linked mostly by real decks', [name(c) for c in x['bydecks']])],
+                      x['enemy'], x['markers'])
     page += ['## Concepts no faction has', '']
     for why in sorted(set(HOMELESS.values())):
         page += [f'Because {why}:', ''] + [f'- {name(c)}' for c in sorted(HOMELESS) if HOMELESS[c] == why] + ['']
@@ -316,7 +287,7 @@ def run():
     for x, y in dropped: print('dropped:', x['source'], '(shares with %s)' % (y['source'],) if y else '(not chosen)')
     for i, x in enumerate(fac):
         print(x['letter'], x['source'], 'decks', x['ndecks'], 'K', x['kernel'], 'sigs+', [c for c in x['sigs'] if c not in x['kernel']],
-              'cards', x['bycards'], 'decks', x['bydecks'], 'enemy', len(x['enemy']), 'P', [f"{fac[j]['letter']}{strengths[(i, j)]}" for j in partners[i]])
+              'cards', x['bycards'], 'decks', x['bydecks'], 'enemy', len(x['enemy']))
 
 
 if __name__ == '__main__':

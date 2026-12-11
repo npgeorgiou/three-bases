@@ -10,9 +10,9 @@ One chat does one step; at its end, mark the step done here and say what it left
    - Steps 1-4: fix the library's concepts; pick the 131 usable ones; score every real deck (which concepts it is
      built on); count how often real cards link every two concepts. Step 5 is a map page only.
    - Step 6, by script (`work/kernel_factions.py`): each real faction's signature concepts, the 6 most linked as its
-     kernel; the 12 strongest and most different factions; every other concept placed in the factions it fits best; its decks, deck style, list,
-     partners, what of it acts on enemy units; names and people from the world Veyl.
-   - Step 7: every two partners' combo rated on this board. Step 8: each faction's game plan, then the keywords of all
+     kernel; the 12 strongest and most different factions; every other concept placed in the factions it fits best;
+     its decks, deck style, list, what of it acts on enemy units; names and people from the world Veyl.
+   - Step 7, by script (`work/combo_rate.py`): every two factions' combo rated, and each faction's 5 partners. Step 8: each faction's game plan, then the keywords of all
      factions as one pool. Step 9, Stop 1: the seven answers written from each faction's concepts, plan and keywords;
      Kaptain agrees the 12.
 3. Per faction, one chat each (`START_DESIGN.md`): steps 1-6 (name, answers, concepts, how it differs, synergies, 3
@@ -29,27 +29,19 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
-| 7. Combos on this board | done: all 66 pairs rated; partners and shared concepts open | `combos.tsv` |
+| 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
 | 8. Game plan, then keywords | to do | |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: partners from the combo ratings, then step 8
-Step 6 places every concept one by one (`work/kernel_factions.py`, `place`): a placed concept links with at least 2 of its
-faction's kernel and with at least half of the faction (its fit). 88 of the 100 usable concepts that are not triggers or
-conditions are in a faction; the 12 left out are listed with their reason at the end of `work/kernel_factions.md`.
-Factions have 15 to 23 concepts.
-Step 7 rated all 66 pairs (`combos.tsv`; rule in `work/combo_rate.py`): the real card links of the library only, links seen
-in 2+ games; how each combo plays on the board is walked through in step 8.
-Open, in this order:
-- Step 7 counts only links between concepts the two factions do not share; shared concepts, one way factions combine, are
-  not in the rating yet.
-- Step 6 picks partners by counting links; the partners are the 5 best-rated pairs of each faction (step 6.9 and
-  `kernel_factions.py` read `combos.tsv`). By the ratings now, 5 factions have fewer than 5 partners rated STRONG or OK,
-  and every faction has 6 or more pairs rated STRONG or OK.
-- Docs: `START_DESIGN-1-roster.md` (rules) and `PIPELINE.md` (commands) repeat each other; each rule stays in one place.
+## Work for the next chat: Kaptain agrees the factions and partners, then step 8
+Step 6 (`work/kernel_factions.md`): 12 factions of 15 to 23 concepts; 88 of the 100 usable concepts that are not
+triggers or conditions are in a faction, the 12 left out are listed with their reason at the end of the sheet.
+Step 7 (`combos.tsv`): every faction has 5 partners rated STRONG or OK.
+Open:
+- Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
+  combine and is not in the rating.
 - No faction is about milling the enemy's deck.
 - How many cards each placed concept gets is decided in each faction's chat.
-Then step 8.
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite`.

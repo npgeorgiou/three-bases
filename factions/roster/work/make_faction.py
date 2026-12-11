@@ -7,9 +7,8 @@ A concept is named by its key or by words of its plain name.
    and what of it acts on enemy units come from these.
    Its other concepts are placed the way step 6 places them; with the roster, the roster's factions keep their concepts
    and the new faction shares at most 3 tenths of the smaller faction's concepts with each of them.
-3. With the roster (the default): the page shows its strongest partners (strong card links between what it is about and
-   what each roster faction is about) and the factions it shares most concepts with. With --alone, the roster is not
-   looked at."""
+3. With the roster (the default): the page shows the factions it shares most concepts with. With --alone, the roster is
+   not looked at. Its partners come from step 7 (combo_rate.py) once it is in the roster."""
 import collections, csv, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,17 +36,12 @@ roster = [] if ALONE else list(csv.DictReader(open(os.path.join(HERE, 'kernel_fa
 others = [{'kernel': f['kernel'].split(','), 'frozen': [c for c in f['added'].split(',') if c]} for f in roster]
 bycards, bydecks, fits = K.place(others + [{'kernel': kernel}])[-1]
 mine = kernel + bycards + bydecks
-partner_names, shares = [], []
+shares = []
 if roster:
-    rows = []
-    for f in roster:
-        theirs = f['kernel'].split(',') + [c for c in f['added'].split(',') if c]
-        links = sum(K.linked(a, b) for a in mine for b in theirs if a not in theirs and b not in mine)
-        rows.append((links, len(set(mine) & set(theirs)), f['name']))
-    partner_names = [n for l, s, n in sorted(rows, reverse=True)[:5 if len(roster) < 15 else 7] if l]
-    shares = [n for l, s, n in sorted(rows, key=lambda t: (-t[1], t[2])) if s][:3]
-page = K.sheet(name, '', '', [('Kernel', [K.name(c) for c in kernel]), ('Added by card links', [K.name(c) for c in bycards]), ('Added by decks', [K.name(c) for c in bydecks])],
-               [c for c in mine if c in K.hurts], K.markers_of(K.kernel_decks(mine)), partner_names)
+    rows = [(len(set(mine) & set(f['kernel'].split(',') + [c for c in f['added'].split(',') if c])), f['name']) for f in roster]
+    shares = [n for s, n in sorted(rows, key=lambda t: (-t[0], t[1])) if s][:3]
+page = K.sheet(name, '', '', [('Kernel', [K.name(c) for c in kernel]), ('Placed, linked mostly by real cards', [K.name(c) for c in bycards]), ('Placed, linked mostly by real decks', [K.name(c) for c in bydecks])],
+               [c for c in mine if c in K.hurts], K.markers_of(K.kernel_decks(mine)))
 page += (['### Shares most concepts with', ''] + [f'- {n}' for n in shares] + ['']) if roster else ['Made alone: the roster was not looked at.', '']
 os.makedirs(os.path.join(HERE, 'made'), exist_ok=True)
 out = os.path.join(HERE, 'made', re.sub(r'[^\w]+', '_', name.lower()).strip('_') + '.md')

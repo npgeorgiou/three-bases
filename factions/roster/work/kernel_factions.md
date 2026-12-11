@@ -19,7 +19,7 @@ The Terrace Wardens: island farmers who raise living walls and plant their guard
 - Terrain / board features: 22 of 100 cards
 - Improve cards in hand or deck: 7 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Can't attack
 - Hits my own side too
@@ -29,7 +29,7 @@ The Terrace Wardens: island farmers who raise living walls and plant their guard
 - Destroys itself / temporary unit
 - Stat gain
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Block points that wear off
 - Expensive card
@@ -50,14 +50,6 @@ The Terrace Wardens: island farmers who raise living walls and plant their guard
 - Expensive spells
 - Fragile for its cost
 
-### Partners
-
-- Spends the dead
-- Bleeds to win
-- Devours
-- Strikes at once
-- Poisons slowly
-
 ## Spends the dead
 
 Kills its own units, summons and copies units, and wipes the board.
@@ -75,7 +67,7 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Copy cards or units: 7 of 100 cards
 - Board wipe: 4 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Attack gain
 - Excess damage carries on
@@ -89,7 +81,7 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Gain resources
 - Can't attack
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Hidden and revealed information
 - Repeat or double triggers
@@ -114,14 +106,6 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Weak for its cost
 - Mostly summoned units
 
-### Partners
-
-- Burns from afar
-- Grows and changes shape
-- Strikes at once
-- Meets you head on
-- Holds the ground
-
 ## Poisons slowly
 
 Draws and discards cards, and weakens and wears down your units.
@@ -139,13 +123,13 @@ The Reed Stalkers: marsh hunters who dip every blade and wait.
 - Attack more than once: 8 of 100 cards
 - Damage to many at once: 10 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Return my unit from the board to hand
 - Bring back dead units
 - Sacrifice my own units
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Attack the opponent's hand
 - My spells and abilities get stronger
@@ -171,14 +155,6 @@ The Reed Stalkers: marsh hunters who dip every blade and wait.
 
 - nothing stands out
 
-### Partners
-
-- Meets you head on
-- Strikes at once
-- Holds the ground
-- Shelters and mends
-- Bleeds to win
-
 ## Meets you head on
 
 Toughens and shields its units, takes extra turns, and sends them at chosen enemies at once.
@@ -196,7 +172,7 @@ The Oathbound of the White Steps: duelling orders who never refuse a challenge.
 - Absorb one hit: 9 of 100 cards
 - Attack right away: 9 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Make a unit stronger
 - Improve cards in hand or deck
@@ -207,7 +183,7 @@ The Oathbound of the White Steps: duelling orders who never refuse a challenge.
 - Attack gain
 - A unit levels up on the board
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - More or faster base resource
 - Any damage kills
@@ -222,14 +198,6 @@ The Oathbound of the White Steps: duelling orders who never refuse a challenge.
 ### Deck style: what its decks are like
 
 - Mostly units played from hand
-
-### Partners
-
-- Spends the dead
-- Shelters and mends
-- Grows and changes shape
-- Strikes at once
-- Poisons slowly
 
 ## Burns from afar
 
@@ -248,7 +216,7 @@ The Deep Bell: an old order inside the mountain that winds clockwork guns for ye
 - Improve cards in hand or deck: 8 of 100 cards
 - Attack right away: 7 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Send an enemy unit back
 - Extra turns or actions
@@ -259,7 +227,7 @@ The Deep Bell: an old order inside the mountain that winds clockwork guns for ye
 - Position and space
 - Transform my card into another
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Attack set to 0
 - Banish / exile
@@ -283,14 +251,6 @@ The Deep Bell: an old order inside the mountain that winds clockwork guns for ye
 - Many spells
 - Many buildings (stay in play, never move)
 
-### Partners
-
-- Spends the dead
-- Grows and changes shape
-- Strikes at once
-- Bleeds to win
-- Holds the ground
-
 ## More than you can answer
 
 Puts cards into play for free, creates and copies cards, repeats effects, silences yours and clogs your hand with junk.
@@ -308,11 +268,11 @@ The Echo Choir: masked singers whose songs come back doubled, again and again, u
 - Repeat or double triggers: 5 of 100 cards
 - Junk cards into a deck or hand: 3 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Expensive card
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Make the opponent's cards cost more
 - Cards cost less
@@ -347,14 +307,6 @@ The Echo Choir: masked singers whose songs come back doubled, again and again, u
 - Few big units
 - Mostly units played from hand
 
-### Partners
-
-- Bleeds to win
-- Grows and changes shape
-- Spends the dead
-- Sends you back
-- Shelters and mends
-
 ## Devours
 
 Sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back.
@@ -372,7 +324,7 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - Banish / exile: 3 of 100 cards
 - Bring back dead units: 3 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Defence gain
 - Return my unit from the board to hand
@@ -380,7 +332,7 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - Damage to many at once
 - Improve cards in hand or deck
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Board wipe
 - Restore health
@@ -401,14 +353,6 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - Expensive spells
 - Few big units
 
-### Partners
-
-- Spends the dead
-- Strikes at once
-- Bleeds to win
-- Shelters and mends
-- Holds the ground
-
 ## Bleeds to win
 
 Hurts everything, its own units too, with many small hits, heals and brings the dead back.
@@ -426,7 +370,7 @@ The Salt Reavers: storm-river raiders who cut themselves before a fight and bind
 - Bring back dead units: 4 of 100 cards
 - Block points that wear off: 6 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Destroy outright
 - Gain resources
@@ -438,7 +382,7 @@ The Salt Reavers: storm-river raiders who cut themselves before a fight and bind
 - Move enemy units
 - A unit levels up on the board
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Cheat death
 - Row-wide lasting effects
@@ -461,14 +405,6 @@ The Salt Reavers: storm-river raiders who cut themselves before a fight and bind
 - Many spells
 - Few big units
 
-### Partners
-
-- Strikes at once
-- Shelters and mends
-- Holds the ground
-- Devours
-- More than you can answer
-
 ## Grows and changes shape
 
 Makes its units bigger for good, keeps them from dying and has them act at once.
@@ -486,7 +422,7 @@ The Cinderkin: scaled folk of the smoking islands who shed their skin and rise l
 - Cheat death: 8 of 100 cards
 - Attack right away: 8 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Hits my own side too
 - Move my units
@@ -495,7 +431,7 @@ The Cinderkin: scaled folk of the smoking islands who shed their skin and rise l
 - Return my unit from the board to hand
 - Back to hand when it dies or leaves play
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Copy cards or units
 - Set a cost to a fixed number
@@ -514,14 +450,6 @@ The Cinderkin: scaled folk of the smoking islands who shed their skin and rise l
 - Weak for its cost
 - Mostly summoned units
 
-### Partners
-
-- Spends the dead
-- Shelters and mends
-- Strikes at once
-- Meets you head on
-- Burns from afar
-
 ## Sends you back
 
 Returns units to hand, yours and its own, silences, copies and swaps places.
@@ -539,7 +467,7 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 - Can't act at all: 6 of 100 cards
 - Swap positions: 3 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Damage to many at once
 - Position and space
@@ -547,7 +475,7 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 - Move enemy units
 - Move my units
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Can't attack
 - Disrupt the opponent's plans
@@ -570,14 +498,6 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 - Many spells
 - Few big units
 
-### Partners
-
-- Shelters and mends
-- Spends the dead
-- Meets you head on
-- Bleeds to win
-- Poisons slowly
-
 ## Strikes at once
 
 Summons units that act the turn they appear, gives them up freely, steals and moves units.
@@ -595,7 +515,7 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 - Steal from the opponent: 5 of 100 cards
 - Move my units: 10 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Clog the opponent's board
 - Deal damage
@@ -610,7 +530,7 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 - Double or multiply stats
 - Make a unit stronger
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Damage to several separate targets
 - Stat loss
@@ -637,14 +557,6 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 - Few big units
 - Mostly summoned units
 
-### Partners
-
-- Spends the dead
-- Bleeds to win
-- Shelters and mends
-- Grows and changes shape
-- Devours
-
 ## Shelters and mends
 
 Shields and heals its units, makes them tougher, picks its cards and silences enemy units.
@@ -662,7 +574,7 @@ The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilg
 - Restore health: 5 of 100 cards
 - Silence: 2 of 100 cards
 
-### Added by card links
+### Placed, linked mostly by real cards
 
 - Put into play for free
 - Position and space
@@ -674,7 +586,7 @@ The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilg
 - Gain resources
 - Bring back dead units
 
-### Added by decks
+### Placed, linked mostly by real decks
 
 - Discard my own cards
 - Immune / can't be targeted
@@ -696,14 +608,6 @@ The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilg
 ### Deck style: what its decks are like
 
 - Mostly summoned units
-
-### Partners
-
-- Meets you head on
-- Grows and changes shape
-- Strikes at once
-- Spends the dead
-- Bleeds to win
 
 ## Concepts no faction has
 

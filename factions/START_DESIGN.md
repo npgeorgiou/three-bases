@@ -25,7 +25,7 @@ take a base, hold it, or take it from the enemy?
 
 ## THE THINKING PROCESS (in this order; no step skipped)
 Step 0: the faction's place on the roster (`factions/12-roster.txt`) comes
-first. Its identity (what it does), its concepts (kernel and signatures first) and synergies, theme, six
+first. Its identity (what it does), its concepts (kernel first) and synergies, theme, seven
 answers, partners, game plan and keywords are decided there, for all factions together, not in the faction's chat
 (`START_DESIGN-1-roster.md`, steps 6-9).
 Steps 1-6 come from the library, never from memory. Run the queries below on all games (`ask.py all ...` from
@@ -67,8 +67,8 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
       discard pile.
    7. Blind spot: what none of its concepts give, on any card. Example: it never draws cards.
 3. **Its identity, concepts and blind spots** (taken from the roster). Its identity: what it does ("can't be broken").
-   Its concepts: its kernel and its other signature concepts, each with its number of cards out of 100, then the
-   added concepts (`START_DESIGN-1-roster.md`, "The words"). The kernel and signatures are its character;
+   Its concepts: its kernel, each concept with its number of cards out of 100, then the concepts placed in it
+   (`START_DESIGN-1-roster.md`, "The words" and step 6.4). The kernel is its character;
    its cards also use its list a lot (START_DESIGN-2, "How cards fit together"). Its deck style, the design markers ("many spells", "cheap units",
    "low curve": what its decks are like) set its cost curve,
    its spell share and its unit numbers. Its blind spot (step 2.7) plus any other things the roster says it never has; its cards never make up for them,

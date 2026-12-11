@@ -1,12 +1,11 @@
 # The roster chat: all factions designed together, with their combos
 
 Read `factions/START_DESIGN.md` and its parts 2-4 whole first, then `factions/roster/HANDOFF.md` (which step is next,
-Kaptain's standing decisions) and this file. Commands of every step: `factions/roster/PIPELINE.md`. Library commands run
-from `library/cards_db/`; first `gunzip -kf links.sqlite.gz` there. The roster writes no cards, no stats and no game code.
+Kaptain's standing decisions) and this file, which holds every rule of the roster. The command of each step is in
+`factions/roster/PIPELINE.md`. The roster writes no cards, no stats and no game code.
 
 Three Bases is a game of combos: decks mix 2 factions, and every faction combines well with 5 others (its
-partners). Every
-number comes from the library by script; anything with no library source is marked as Claude's. Faction text uses plain
+partners). Every number comes from the library by script; anything with no library source is marked as Claude's. Faction text uses plain
 words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind"), never library names.
 
 ## The words
@@ -34,9 +33,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
 - **Fit**: the share of the concepts a faction has at that moment that a concept is card or deck linked with, the kernel
   counting 3 times. A share, so a faction does not pull concepts just by being big.
 - **Identity**: what the faction does, in plain words, read from its kernel.
-- **Partner**: another faction it combines with: real library links between what the two factions are about
-  (its kernel and the concepts placed in it), or one's decks holding the other's kernel (support: decks that
-  buff also protect). How each combo plays is written at step 7.
+- **Partner**: one of the 5 factions a faction combines with best, by the combo ratings of step 7.
 - **The faction's list**: every concept of the library (usable, helpers and out) except what it is about, each with its
   score for how strongly it links with it.
 - **Helper**: a concept that only says when or how a card acts, one of the game's own things, or a thing for single
@@ -71,17 +68,16 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   never read twice. A reading agent is told its budget and every card already in `read-cards.tsv`, and never runs a
   command that prints the texts of cards it did not name (a search over texts): it can print many texts at once.
 - A faction is built from two kinds of proof at once: card links (how its cards work through each other) and real
-  decks (what is played with it although no card links them: removal, protection). Card links and decks take turns when concepts are added.
-- A concept several factions want is never lost: it goes to the faction it fits best, and the others take their
-  next best.
+  decks (what is played with it although no card links them: removal, protection). A link of either kind counts.
+- Every concept is looked at: it goes to the factions it fits best, or it is listed with the reason no faction has it.
 - A card's concept is judged with the rules of its keywords, not its printed text alone (Monster Train's Offering plays
   the card for free when it is discarded), and with the rows that gave it the concept.
 - A concept that means two things in different games is a library error: it is split in the library, with test cases,
   never limited to some games in a list.
 
 ## The stops
-- **Kaptain agrees the factions** (step 6: identities, concepts, partners) and **Stop 1: Kaptain agrees the
-  factions** (step 9).
+- **Kaptain agrees the factions** (step 6: identities and concepts; step 7: partners) and **Stop 1: Kaptain agrees
+  the factions** (step 9).
 - Then one chat per faction (two can run at once): steps 1-6 of `START_DESIGN.md`. **Stop 2: Kaptain agrees them.**
   Then cards, the gate, the faction check (the cards against the faction's concepts), a separate agent's
   review. **Stop 3: Kaptain gets the finished faction.**
@@ -108,7 +104,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
      choosing the target).
    - Out: it is not in this game (player health, blocking, answers on the enemy's turn, unit types, shops, supply that
      grows by itself) or Kaptain ruled it out (randomness).
-   A parent in the concept tree keeps only the cards none of its children carry, so no effect counts twice.
+   A parent in the concept tree keeps only the cards none of its children carry, so no effect counts twice; a parent
+   left with under 5 cards, and every player_<concept>, is out.
    `work/concepts.md` shows the kinds in plain words for Kaptain.
 3. **The real decks' scores** (`work/deck_scores.py` -> `work/deck_scores.json`), read by step 6 and the map. Real
    factions are never copied.
@@ -131,7 +128,6 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       than it hits (strength against defence); plain cards / busy cards (effects per card); mostly summoned units /
       mostly units played from hand (cards that summon against its unit cards). "Many spells", "few big units" and
       "mostly summoned units" are Kaptain's, the rest Claude's.
-   `work/make_faction.py` makes one faction from concepts Kaptain gives, the way step 6 does (its header says how).
 4. **The links between concepts** (`roster_links.py links --concepts` -> `roster/concept_links.tsv`). For every two
    concepts of `work/concepts.tsv` (usable, helpers and out): `cards` = how much more often than chance their cards are
    linked, counted only through what of each card made the link (a concept a card has only from a "when..." part
@@ -157,19 +153,19 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       chance or more). Card drawing, creating, copying and searching, spells, repeats, stealing, silencing and every
       way of disrupting the enemy's plans each count as one more link, so these play styles stay in the roster
       (Kaptain). The most cards above normal break a tie.
-   3. **Which factions stay**: Slay the Spire's Watcher is no faction (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's); its concepts still
-      reach other factions through point 4. Of two that share half or more of their signatures, the one with more cards
+   3. **Which factions stay**: Slay the Spire's Watcher is no faction (Kaptain). A real faction with fewer than 6
+      signatures is no faction (Claude's); its concepts still reach other factions through point 4. Of two that share half or more of their signatures, the one with more cards
       above normal in its kernel stays. Then 12 factions are kept (Kaptain), chosen one at a time:
       the strongest first, then each time the one with the most cards above normal minus its biggest share of
       signatures and of kernel concepts with the ones already chosen, so the factions are strong and different.
    4. **The other concepts, placed one by one** (Kaptain): 3 rounds; in each round every usable concept that is not a
       trigger or a condition goes, one at a time in alphabetical order, to the faction it fits best that does not have
-      it yet. It goes only to a faction whose kernel has at least 2 concepts card or deck linked with it and where its fit
-      is at least a half (Kaptain), so a set stays tight as it grows. A placed concept counts at once in the fit of the next. So a concept is in at most 3 factions, and a faction has no
-      cap. Triggers and conditions come later, from the faction's list; "attack right away" and "act the turn it
-      arrives" are neither. A faction never takes a concept that would make it share more than 3 tenths of the smaller
-      one's concepts with a faction that has it (Kaptain); the concept then goes to its next best faction. A concept no
-      faction has is listed in the sheet with its reason.
+      it yet. It goes only to a faction whose kernel has at least 2 concepts linked with it and where its fit is at
+      least a half, so a set stays tight as it grows. A placed concept counts at once in the fit of the next one. So a
+      concept is in at most 3 factions, and a faction has no cap. A faction never takes a concept that would make it
+      share more than 3 tenths of the smaller one's concepts with a faction that has it; the concept then goes to its
+      next best faction. A concept no faction has is listed in the sheet with its reason. Triggers and conditions come
+      later, from the faction's list; "attack right away" and "act the turn it arrives" are neither.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A
@@ -179,16 +175,19 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    8. **Its list** (`work/concept_list.py`): every concept with 5+ cards except what it is about, each with its score:
       in each game alone, (real links with what it is about + 1) / (links chance gives + 1), averaged over the games
       where both appear.
-   9. **Partners**: for every two factions, the strong card links between what each is about, plus 3 for each kernel
-      concept of one that the other's decks hold 1.5x+ (Claude's). A faction's partners are its 5 strongest pairs
-      (Kaptain).
-   10. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
-   **Kaptain agrees the factions**, seeing per faction its name, people, kernel, signatures with their cards out of 100,
-   the concepts placed in it, what of it acts on enemy units, deck style and partners.
-7. **Combos on this board.** For every two partners, Claude rates the combo with numbers on the board: STRONG (both
-   halves on many cards, helps take or hold a base, the enemy's one action between can't easily stop it), OK (real but
-   breakable), WEAK, NONE, AGAINST. Partners = STRONG or OK; every faction has 5; one short goes back to
-   step 6. `roster/combos.tsv` (pair, rating, how it plays, the numbers, a test column that playtests fill).
+   9. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
+   **Kaptain agrees the factions**, seeing per faction its name, people, kernel with its cards out of 100, the concepts
+   placed in it, what of it acts on enemy units and its deck style. `work/make_faction.py` makes one more faction from
+   concepts Kaptain gives, placed the same way beside the roster.
+7. **Combos and partners** (by script, `work/combo_rate.py` -> `roster/combos.tsv`). For every two factions, the strong
+   links between a concept of one and a concept of the other that the other does not have, seen in 2 or more games.
+   Each link counts 1 when one card sets off or feeds the other, 0.5 when it only makes a card stronger (0.25 under 3
+   times chance). STRONG: 10 or more, with 3 or more links whose two halves are each on 10+ of the 100 cards; OK: 4 or
+   more, with 1 or more such link; WEAK: less; NONE: no link (all numbers Claude's). AGAINST (one's kernel works
+   against the other's) is not found by the script; it is marked by hand when seen. A faction's partners are its 5 best
+   pairs, STRONG before OK (Kaptain: 5 partners); a pair is a partner when either faction picks it. Each pair shows its
+   three strongest links in the library's words; how a combo plays on the board is walked through in step 8. A test
+   column is filled by playtests, and what does not work in play is removed.
 8. **Game plan, then keywords** (`roster/plans.tsv`, `roster/keywords.tsv`).
    1. Each faction's game plan: how it takes and holds 2 bases over a few turns with its synergies, walked through on
       the board (which cell, what happens, what the enemy does with his one action between).
