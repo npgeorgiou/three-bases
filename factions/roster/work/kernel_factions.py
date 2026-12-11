@@ -4,9 +4,12 @@
    its own side (SPENDS, Claude's reading: sacrifice or discard is one of its signatures).
 2. Kernel: its up to KERNEL signatures with the most cards above what the game's share would give.
 3. Which stay: KERNEL signatures or more; of two that share half or more of the shorter signature list (Claude's
-   reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays.
+   reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays. Then the factions are
+   cut to KEEP: those whose kernel has the fewest cards above normal and the fewest linked pairs (real cards or decks
+   link two of its kernel concepts) go, by the sum of the two ranks.
 4. Added concepts: ADD of them, one at a time, card links and real decks taking turns (cards first). Each is the one
-   that fits best with everything the faction has by then: its signatures and the concepts already added. Never a
+   linked with the most of what the faction has by then (a link: real cards link them 1.2 times chance or more, or real
+   decks of one game hold both 1.2 times chance or more; ties by the score below): its signatures and the concepts already added. Never a
    trigger or a condition (those come later, from the faction's list); a drawback only for a faction that spends its
    own side. A concept is added to at most MAX_ADDED factions, the ones it fits best (its score when taken); the
    others take their next best. Two factions share at most half of the concepts of the smaller one: while a pair
@@ -27,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, ADD, MAX_ADDED, FULL = 5, 1.5, 6, 10, 3, 8  # KERNEL, MAX_ADDED: Kaptain; the rest Claude's
-MIN_DECKS, DECK_SHARE, DECK_LIFT = 3, 2, 1.5  # Claude's
+MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP = 3, 2, 1.5, 1.2, 15  # KEEP: Kaptain; the rest Claude's
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
@@ -139,7 +142,8 @@ def grow(have, closed=()):
     for turn in range(ADD):
         pairs = (together, in_decks)[turn % 2]
         left = sorted(usable - barred - set(have))
-        fit = {c: sum(score(pairs.get(frozenset((c, q)), 0)) for q in have) / len(have) for c in left}
+        fit = {c: sum(pairs.get(frozenset((c, q)), 0) >= (1.2 if pairs is together else DECK_LINK) for q in have) / len(have)
+                  + sum(score(pairs.get(frozenset((c, q)), 0)) for q in have) / len(have) / 1000 for c in left}
         best = max(left, key=fit.get)
         if fit[best] > 0: have.append(best); added[turn % 2].append(best); fits[best] = fit[best]
     return added[0], added[1], fits
@@ -193,6 +197,13 @@ def real_factions():
         twin = next((y for y in stay if 2 * len(set(x['sigs']) & set(y['sigs'])) >= min(len(x['sigs']), len(y['sigs']))), None)
         if twin: dropped.append((x, twin))
         else: stay.append(x)
+    def tied(x):  # how many pairs of the kernel real cards or decks link
+        k = x['kernel']; return sum(linked(a, b) or in_decks.get(frozenset((a, b)), 0) >= DECK_LINK for i, a in enumerate(k) for b in k[i + 1:])
+    for x in stay: x['tied'] = tied(x)
+    rank = lambda key: {id(x): n for n, x in enumerate(sorted(stay, key=lambda x: (-x[key], x['source'])))}
+    by_above, by_tied = rank('above'), rank('tied')
+    for x in sorted(stay, key=lambda x: (-(by_above[id(x)] + by_tied[id(x)]), x['source']))[:max(0, len(stay) - KEEP)]:
+        stay.remove(x); dropped.append((x, None))
     return stay, dropped
 
 def kernel_decks(k):
@@ -294,7 +305,7 @@ def run():
                        ('Added by decks', [name(c) for c in x['bydecks']])],
                       x['enemy'], x['markers'], [fac[j]['name'] for j in partners[i]])
     open(os.path.join(HERE, 'kernel_factions.md'), 'w', encoding='utf-8').write('\n'.join(page) + '\n')
-    for x, y in dropped: print('dropped:', x['source'], '(shares with', y['source'], ')')
+    for x, y in dropped: print('dropped:', x['source'], '(shares with %s)' % (y['source'],) if y else '(weakest kernel)')
     for i, x in enumerate(fac):
         print(x['letter'], x['source'], 'decks', x['ndecks'], 'K', x['kernel'], 'sigs+', [c for c in x['sigs'] if c not in x['kernel']],
               'cards', x['bycards'], 'decks', x['bydecks'], 'enemy', len(x['enemy']), 'P', [f"{fac[j]['letter']}{strengths[(i, j)]}" for j in partners[i]])
