@@ -40,7 +40,8 @@ class Library:
                 if a in idset and b in idset:
                     on_a, on_b, linked = set(), set(), set()
                     for sa, sb in sides:
-                        ka_, kb_ = concept_tags.side_keys(a, sa, g, keys, con), concept_tags.side_keys(b, sb, g, keys, con)
+                        ka_, kb_ = (concept_tags.side_keys(a, sa, g, keys, con, (b, sb)),
+                                    concept_tags.side_keys(b, sb, g, keys, con, (a, sa)))
                         on_a.update(ka_); on_b.update(kb_); linked |= {(ka, kb) for ka in ka_ for kb in kb_}
                     plist.append((a, b, on_a, on_b, linked))
             ends, made = collections.Counter(), collections.Counter()

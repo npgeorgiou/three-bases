@@ -13,7 +13,8 @@ and second readings). Safe to run any number of times. Each rule is described wh
      start_attack on it (link and); a state attacking filter on its target is that, written the other way.
   N8 a copy of a dead unit put into play (copy, on: unit in discard, zone board) is revive.
   N9 a keyword used as an action whose own record picks its target itself (Toss: the bottom of your deck; Nab; Rally)
-     carries no "on": the keyword's record says what it acts on.
+     carries no "on": the keyword's record says what it acts on. An "on" that says which units ("with") stays: the card
+     picks them.
   N11 summon / create / copy / play_card of a named card: an "on" that only says the kind (unit, landmark) is dropped; the
      card says what it is (same meaning as N1).
   N12 a trigger on being given a keyword, narrowed by an it_matches condition that names the keyword ("keyword is Stun", or a
@@ -118,7 +119,7 @@ def fix_effect(e, kinds):
     if act in ('keyword_action', 'give_keyword') and kw in kinds:
         e['act'] = 'keyword_action' if kinds[kw] == 'action' else 'give_keyword'
         if e['act'] == 'keyword_action': e.pop('lasts', None)
-        if e['act'] == 'keyword_action' and kw in SELF_TARGET: e.pop('on', None)  # N9
+        if e['act'] == 'keyword_action' and kw in SELF_TARGET and not (e.get('on') or {}).get('with'): e.pop('on', None)  # N9
         elif 'lasts' not in e: e['lasts'] = 'unstated'
     if 'ability' in e: fix_ability(e['ability'], kinds)
 

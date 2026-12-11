@@ -2,8 +2,7 @@
 
 tag(): card -> its concepts (flat_concept, plus cheapunit* and dearunit*: a unit in the cheapest or the dearest third of
 its game's units); SOURCES: what of each card (an effect row, an ability, a keyword) gives each concept.
-pair_links(): for two keys (each a set of concepts), how much more often than chance real cards link them, or how much
-more often real decks heavy in one hold the other; a link counts only through what of each card made it (side_concepts).
+pair_links(): for two keys (each a set of concepts), how much more often than chance real cards link them; a link counts only through what of each card made it (side_concepts).
 Used by the roster's scripts (factions/roster/PIPELINE.md) and roster_links.py. Needs links.sqlite for the links (links.py).
 """
 import collections, json, os, sqlite3
@@ -11,9 +10,8 @@ import collections, json, os, sqlite3
 SUPPLIES = {'inscryption': ('blood', 'energy', 'bones', 'mox')}  # games whose cards are paid in different kinds of supply
 UNIT_CATS = ('unit', 'hero', 'leader')
 
-MIN_DECKS_BOTH = 5  # a game gives a decks value for two keys only when at least 5 of its decks hold both
 MIN_LINKS_GAME = 5  # a game counts for two keys only when chance alone would give it 5 linked pairs
-MIN_LINKS = 20  # two keys get a cards number only when chance alone would give 20 linked pairs  # Faeria Pandora has 1 card in decks
+MIN_LINKS = 20  # two keys get a cards number only when chance alone would give 20 linked pairs
 
 
 def unit_stats(game, power, health, st):
@@ -41,7 +39,16 @@ def counts(ks, game, concepts):
 SOURCES = collections.defaultdict(lambda: collections.defaultdict(set))  # card -> concept -> what of the card gives it (tag);
 # a concept with no source (unit stats, cost, health) belongs to the card by what it is
 KW_AB = collections.defaultdict(set)  # (card, ability) -> 'kw<id>' of the keywords it has whose own ability that is
-SIDE = {}  # (card, side, keys) -> the keys that side counts for (side_keys)
+SIDE = {}  # (card, side, other side, keys) -> the keys that side counts for (side_keys)
+DIRECT = set()  # (card, concept, source) given by something else than a "when..." part
+WHEN = collections.defaultdict(set)  # (card, concept, source) -> the happenings its "when..." part waits for
+OWN_END = {}  # (card, ability) -> a card that acts when it dies or leaves play does die and leave play
+ROWS = {}  # card -> [(ability, seq, keyword, concept, the happenings the effect row makes)]
+# happenings another card can set off: those some effect makes (vocab `causes`); playing and summoning a card is what the
+# card is, so they count for every link
+SETTABLE = set()
+OWN_PLAY = {'played', 'summoned'}
+RULE_MAKES = {'strikes', 'strikes_nexus', 'attacks', 'damaged', 'survives_damage', 'dies', 'killed', 'nexus_damaged'}  # units fight
 DO_SRC = "ability || '.' || seq, 'kw' || via"  # flat_do columns naming a row's source
 IF_SRC = "ability, 'kw' || via"  # flat_if / flat_when: an ability's conditions and triggers (a keyword's when no ability)
 
@@ -51,43 +58,95 @@ def note_src(card, k, *srcs):
         if x is not None: SOURCES[card][k].add(str(x))
 
 
+def note_direct(card, k, *srcs):
+    note_src(card, k, *srcs)
+    for x in srcs:
+        if x is not None: DIRECT.add((card, k, str(x)))
+
+
+def note_when(card, k, event, *srcs):
+    """a "when..." part or a condition: with a happening it waits for, or (none) part of the card as it stands"""
+    if not event: return note_direct(card, k, *srcs)
+    note_src(card, k, *srcs)
+    for x in srcs:
+        if x is not None: WHEN[(card, k, str(x))].add(event)
+
+
+def side_makes(card, src):
+    """the happenings one side of a link makes: its effect rows', a keyword's rows, the game's rules (units fight)"""
+    out = set()
+    for s in (src or '').split(';'):
+        if s == 'rule': out |= RULE_MAKES; continue
+        for ab, seq, via, k, m in ROWS.get(card, ()):
+            if s in (f'{ab}.{seq}', str(ab), f'kw{via}', f'c:{k}'): out |= m | OWN_END.get((card, ab), set())
+    return out
+
+
 def row_sources(c):
     """SOURCES of the concepts flat.py's derive writes into flat_concept (rows, keywords, its RULES), and KW_AB"""
     import flat
-    SOURCES.clear(); KW_AB.clear(); SIDE.clear()
+    SOURCES.clear(); KW_AB.clear(); SIDE.clear(); DIRECT.clear(); WHEN.clear(); OWN_END.clear(); ROWS.clear(); SETTABLE.clear()
+    causes = collections.defaultdict(set)
+    for act, ev in c.execute('select act, event from causes'): causes[act].add(ev)
+    SETTABLE.update({ev for evs in causes.values() for ev in evs} - OWN_PLAY)
+    for card, ab, ev in c.execute("select card, ability, event from flat_when where event in ('dies','leaves_play') and obj_pick='self'"):
+        OWN_END.setdefault((card, ab), set()).update({ev, 'leaves_play'})
+    for card, ab, seq, via, k, act, pick, pev in c.execute('select card, ability, seq, via, concept, act, on_pick, param_event from flat_do'):
+        m = set(causes.get(act, ()))
+        if pick == 'chosen': m.add('targeted')
+        if act == 'strike': m |= {'strikes_nexus', 'nexus_damaged'}
+        if act == 'start_attack': m |= RULE_MAKES  # an attack it starts does what any attack does
+        if act == 'move': m.add('harvests')  # a unit moved next to a land harvests it
+        if 'dies' in m: m.add('leaves_play')
+        if act == 'keyword_action': m.add('keyword_used')
+        if act == 'can' and pev: m.add(pev)
+        ROWS.setdefault(card, []).append((ab, seq, via, k, m))
     for t in ('flat_do', 'flat_if', 'flat_when'):
         for card, ab, via in c.execute(f"select distinct card, ability, via from {t} where origin='has_keyword' and ability is not null and via is not null"):
             KW_AB[(card, ab)].add(f'kw{via}')
-    for t, cols in (('flat_do', DO_SRC), ('flat_if', IF_SRC), ('flat_when', IF_SRC)):
-        for card, k, *src in c.execute(f"select card, concept, {cols} from {t} where coalesce(concept,'')!=''"): note_src(card, k, *src)
+    for card, k, *src in c.execute(f"select card, concept, {DO_SRC} from flat_do where coalesce(concept,'')!=''"): note_direct(card, k, *src)
+    for t in ('flat_if', 'flat_when'):
+        for card, k, ev, *src in c.execute(f"select card, concept, event, {IF_SRC} from {t} where coalesce(concept,'')!=''"): note_when(card, k, ev, *src)
     for card, k, kw in c.execute("select distinct ck.card, v.tree, ck.keyword from card_keyword ck join card k on k.id=ck.keyword join vocab v on "
                                  "v.field='keyword' and v.value=coalesce((select s.value from vocab s where s.field='keyword' and s.value=k.game || ':' || k.name), k.name) where v.tree!=''"):
-        note_src(card, k, f'kw{kw}')
+        note_direct(card, k, f'kw{kw}')
     for card, k, ab in c.execute("select distinct a.card, v.tree, a.id from cond cd join ability a on a.id=cd.ability join card k on k.id=cd.ref_keyword join vocab v on "
                                  "v.field='keyword' and v.value=coalesce((select s.value from vocab s where s.field='keyword' and s.value=k.game || ':' || k.name), k.name) "
                                  "where cd.test='keyword_condition' and v.tree!=''"):
-        note_src(card, k, ab)
+        note_direct(card, k, ab)
     for k, t, cond in flat.RULES:
-        for card, *src in c.execute(f"select card, {DO_SRC if t == 'flat_do' else IF_SRC} from {t} where {cond}"): note_src(card, k, *src)
+        if t == 'flat_do':
+            for card, *src in c.execute(f"select card, {DO_SRC} from {t} where {cond}"): note_direct(card, k, *src)
+        else:
+            for card, ev, *src in c.execute(f"select card, event, {IF_SRC} from {t} where {cond}"): note_when(card, k, ev, *src)
 
 
-def side_concepts(card, src, con):
+def side_concepts(card, src, con, other=None):
     """the concepts of a card that one side of a link comes from (its sources joined by ';'): an effect row gives its own
-    concepts and its ability's conditions and triggers; an ability all of them; a keyword's own effect also the keyword"""
+    concepts and its ability's conditions and triggers; an ability all of them; a keyword's own effect also the keyword.
+    other (card, sources): the link's other side; a concept this side has only from a "when..." part counts only when the
+    other side makes that happen (a card that kills my unit with my "when a unit dies")"""
     out = set()
     parts = [t for t in (src or '').split(';') if t]
     parts += [k for t in parts if t[0].isdigit() for k in KW_AB.get((card, int(t.split('.')[0])), ())]
-    for s in parts:
-        if s == 'rule': continue
-        if s.startswith('c:'): out.add(s[2:]); continue
-        for k in con[card]:
-            got = SOURCES[card].get(k)
-            if s == 'type': hit = not got
-            elif not got: hit = False
-            elif s[0].isdigit() and '.' in s: hit = s in got or s.split('.')[0] in got
-            elif s[0].isdigit(): hit = s in got or any(t.startswith(s + '.') for t in got)
-            else: hit = s in got
-            if hit: out.add(k)
+    made = side_makes(*other) if other else None
+    for k in con[card]:
+        got = SOURCES[card].get(k)
+        waits, direct = set(), False
+        for s in parts:
+            if s == 'rule': continue
+            if s.startswith('c:'): direct |= s[2:] == k; continue
+            if s == 'type': direct |= not got; continue
+            if not got: continue
+            head = s.split('.')[0]
+            if s[0].isdigit() and '.' in s: hits = {x for x in (s, head) if x in got}
+            elif s[0].isdigit(): hits = {x for x in got if x == s or x.startswith(s + '.')}
+            else: hits = {s} & got
+            for x in hits:
+                if (card, k, x) in DIRECT or (card, k, x) not in WHEN: direct = True
+                else: waits |= WHEN[(card, k, x)]
+        if direct or (waits and (made is None or not waits <= SETTABLE or waits & made)): out.add(k)
+    out.update(s[2:] for s in parts if s.startswith('c:'))
     return out
 
 
@@ -130,46 +189,24 @@ def link_pairs():
     return pairs
 
 
-def side_keys(card, src, game, keys, con):
-    """the keys one side of a link counts for on this card (side_concepts)"""
-    key = (card, src, tuple(k[0] for k in keys))
+def side_keys(card, src, game, keys, con, other=None):
+    """the keys one side of a link counts for on this card (side_concepts; other: the link's other side, (card, sources))"""
+    key = (card, src, other, tuple(k[0] for k in keys))
     if key not in SIDE:
-        ks = side_concepts(card, src, con)
+        ks = side_concepts(card, src, con, other)
         SIDE[key] = [k[0] for k in keys if counts(ks, game, k[4])]
     return SIDE[key]
 
 
-def pair_links(keys, games, pools, con, pairs, deck_lists=None, seen=None, plain=None, pooled=None):
-    """All cards (no deck_lists): how much more often than chance the library links a card of one key with a card of the
+def pair_links(keys, games, pools, con, pairs, seen=None, plain=None, pooled=None):
+    """How much more often than chance the library links a card of one key with a card of the
     other, counted through what of each card made the link (link_pairs, side_concepts). 1 = chance: the share of the game's
     card pairs the library links x the share of A's cards' link ends that A's own part makes x the same share for B.
     Worked out per game, then averaged over the games where chance gives MIN_LINKS_GAME+ pairs: each game counts the same.
     seen (a Counter): filled with the number of games in which real cards link each two keys (sorted).
     plain (a Counter): filled with the linked card pairs of each two keys (sorted), each pair once.
     pooled (a dict): filled with all games' linked pairs over all games' chance, for pairs chance gives under 5 in every game.
-    Decks (deck_lists given; Kaptain, 10 Nov 2026: how often two keys appear in the same real decks, linked or not): per deck,
-    the share of its cards that count for each key; for two keys A and B, the average of (A share x B share) over the
-    game's decks divided by (average A share x average B share). 1 = decks heavy in A hold as much B as usual; 2 = twice as
-    much; below 1 = players keep them apart. "Usual" comes from the real decks, so a key every deck plays does not look
-    combined with everything. Each game counts the same: the value is the average over the games where at least
-    MIN_DECKS_BOTH decks hold both keys.
     keys: [(name, _, _, _, its concepts), ...]."""
-    if deck_lists is not None:
-        per = collections.defaultdict(list); used = {}
-        for g in sorted(deck_lists):
-            ds = [d for d in deck_lists[g] if d]
-            if not ds: continue
-            used[g] = len(ds)
-            sh = [{k[0]: sum(1 for i in d if counts(con[i], g, k[4])) / len(d) for k in keys} for d in ds]
-            mean = {k[0]: sum(x[k[0]] for x in sh) / len(ds) for k in keys}
-            for a in keys:
-                for b in keys:
-                    both = sum(1 for x in sh if x[a[0]] and x[b[0]])
-                    if both >= MIN_DECKS_BOTH and mean[a[0]] and mean[b[0]]:
-                        per[(a[0], b[0])].append(sum(x[a[0]] * x[b[0]] for x in sh) / len(ds) / (mean[a[0]] * mean[b[0]]))
-        print('decks used:', used)
-        return {a[0]: {b[0]: round(sum(per[(a[0], b[0])]) / len(per[(a[0], b[0])]), 2) if per[(a[0], b[0])] else None for b in keys}
-                for a in keys}
     per = collections.defaultdict(list); total = collections.Counter(); allobs = collections.Counter()
     for g in games:
         obs, exp = collections.Counter(), collections.Counter()
@@ -183,7 +220,7 @@ def pair_links(keys, games, pools, con, pairs, deck_lists=None, seen=None, plain
             if a in of and b in of:
                 on = {a: set(), b: set()}; linked = set()
                 for sa, sb in sides:
-                    ka_, kb_ = side_keys(a, sa, g, keys, con), side_keys(b, sb, g, keys, con)
+                    ka_, kb_ = side_keys(a, sa, g, keys, con, (b, sb)), side_keys(b, sb, g, keys, con, (a, sa))
                     on[a].update(ka_); on[b].update(kb_); linked |= {(ka, kb) for ka in ka_ for kb in kb_}
                 for i in (a, b):
                     for k in of[i]: ends[k] += 1; made[k] += k in on[i]

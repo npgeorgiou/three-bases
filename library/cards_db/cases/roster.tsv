@@ -23,3 +23,5 @@ w23	duelyst	Erratic Raptyr	Mnemovore	revive	mill	none	Kaptain 20 Nov 2026: hatch
 w24	monster_train	Soul Siphon	Primordium	overload_debt	buff	none	roster suspects, 20 Nov 2026: Emberdrain given to my units helps no one
 w25	inscryption	Hydra	Raccoon	*	base_resource_gain	count	roster suspects, 20 Nov 2026: Hydra kills, Scavenger gives Bones for it
 w26	duelyst	Inner Focus	Lightbender	untap	silence	none	roster suspects, 20 Nov 2026: my readied unit moved next to Lightbender is dispelled too
+w27	into_the_breach	Harold Schmidt	Prime Spear	on_lifegain	*	none	a "when healed" push is not set off by a line hit (20 Nov 2026)
+w28	runeterra	Treasured Trash	Vision	discard	on_discard	count	discard keeps its link with "when a card is discarded"

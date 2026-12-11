@@ -158,10 +158,10 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    `work/make_faction.py` makes one faction from concepts Kaptain gives, the way step 6 does (its header says how).
 4. **The links between concepts** (`roster_links.py links --concepts` -> `roster/concept_links.tsv`). For every two
    concepts of `work/concepts.tsv` (usable, helpers and out): `cards` = how much more often than chance their cards are
-   linked, counted only through what of each card made the link; `decks` = how much more often real decks heavy in one
-   hold the other; `games` = in how many games real cards link them; `level` = the linked pairs as the slow level; `rare` for a pair chance gives under 5 linked pairs in every game (all linked pairs over all chance);
+   linked, counted only through what of each card made the link (a concept a card has only from a "when..." part
+   counts only when the other card makes that happen); `games` = in how many games real cards link them; `level` = the linked pairs as the slow level; `rare` for a pair chance gives under 5 linked pairs in every game (all linked pairs over all chance);
    `makes` (the share of the pair's links where a's card sets off or feeds b's card); the three most common link
-   texts. Joined: `cards` 1.2+, or `decks` 1.5+, or `rare` 3+ with a `level` of 1+. `apart.py` lists the concept pairs
+   texts. Joined: `cards` 1.2+, or `rare` 3+ with a `level` of 1+. `apart.py` lists the concept pairs
    real factions keep apart.
 5. **The map** (`work/roster_map.py`, run after step 6 -> `factions/roster-map.html`): a page for Kaptain to look at;
    no later step reads it. Every usable concept is a dot. Two concepts sit close when real decks hold both more often

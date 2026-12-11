@@ -49,12 +49,13 @@ is written in that step's chat, from the rules of the step, and its line here is
 
 ## Step 4. The links between concepts
 - `python3 roster_links.py links --concepts` (about a minute; every game, those with no factions too) ->
-  `roster/concept_links.tsv` (`concept_tags.pair_links`): per pair of concepts of `work/concepts.tsv` that real cards or
-  decks link: `cards`, `decks`, `games` (in how many games real cards link them), `level` (the linked pairs: 1 = 1,
-  10 = 2, 100+ = 3), worked out per game and averaged (`cards`: games where chance gives 5+ linked pairs, 20+ in all;
-  `decks`: games with 5+ decks holding both); `rare`, `makes`, the top three link texts. A link counts for a concept
+  `roster/concept_links.tsv` (`concept_tags.pair_links`): per pair of concepts of `work/concepts.tsv` that real cards
+  link: `cards`, `games` (in how many games real cards link them), `level` (the linked pairs: 1 = 1,
+  10 = 2, 100+ = 3), worked out per game and averaged (`cards`: games where chance gives 5+ linked pairs, 20+ in all); `rare`, `makes`, the top three link texts. A link counts for a concept
   only when the effect that made it, on that card's side, gives the concept (the links' `a_ab`/`b_ab`), for chance
-  too. Checked by `cases/roster.tsv`. `python3 apart.py` gives
+  too. A concept a card has only from a "when..." or "if..." part counts for a link only when the other card makes
+  that happen (a card that kills my unit with my "when a unit dies"; a card that only adds health does not set off
+  "when damaged"). Checked by `cases/roster.tsv`. `python3 apart.py` gives
   the pairs real factions keep apart.
 
 ## Step 5. The map

@@ -17,7 +17,7 @@ buff	109	duelyst,faeria,gwent,into_the_breach,marvel_snap,runeterra,stormbound,s
 cant_attack	1078	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
 card_presence_condition	596	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,runeterra,stormbound,sts1	usable	
 card_quality	26	sts1	usable	
-cheat_death	69	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_train,runeterra,stormbound	usable	
+cheat_death	66	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,runeterra,stormbound	usable	
 combat_damage_threshold	14	runeterra	usable	
 combo_sequence	74	duelyst,faeria,gwent,marvel_snap,runeterra,sts1	usable	
 condition_count	531	duelyst,faeria,gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
@@ -44,7 +44,7 @@ destroy	240	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster
 disable	113	duelyst,inscryption,into_the_breach,monster_train,runeterra,stormbound	usable	
 discard	213	gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
 disruption	6	duelyst,faeria,marvel_snap	usable	
-donate	55	duelyst,gwent,marvel_snap,stormbound	usable	
+donate	36	duelyst,gwent,marvel_snap,stormbound	usable	
 draw	503	duelyst,faeria,gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
 excess_damage	154	gwent,monster_train,runeterra	usable	
 extra_turn	47	faeria,marvel_snap,runeterra,sts1	usable	
@@ -77,7 +77,7 @@ on_ally_play	688	duelyst,faeria,gwent,inscryption,marvel_snap,monster_train,rune
 on_discard	55	gwent,marvel_snap,monster_train,runeterra,sts1	usable	
 on_draw	77	duelyst,faeria,gwent,inscryption,marvel_snap,monster_train,runeterra,sts1	usable	
 on_enemy_enter	41	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,runeterra	usable	
-on_lifegain	56	duelyst,gwent,into_the_breach,monster_train,runeterra,sts1	usable	
+on_lifegain	24	duelyst,gwent,into_the_breach,monster_train,runeterra,sts1	usable	
 on_sacrifice	22	inscryption,monster_train	usable	
 on_spell	202	duelyst,faeria,gwent,marvel_snap,monster_train,runeterra,sts1	usable	
 other_death_trigger	115	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_train,runeterra,sts1	usable	
@@ -151,7 +151,7 @@ lanes	568	duelyst,inscryption,into_the_breach,marvel_snap,monster_train,stormbou
 on_harvest	10	faeria	helper	one of the game's own things (Kaptain)
 resource_banking	11	gwent	helper	one of the game's own things (Kaptain)
 round_carryover	40	gwent	helper	one of the game's own things (Kaptain)
-zone_control	158	duelyst,faeria,gwent,into_the_breach,marvel_snap,runeterra,stormbound	helper	one of the game's own things (Kaptain)
+zone_control	159	duelyst,faeria,gwent,into_the_breach,marvel_snap,runeterra,stormbound	helper	one of the game's own things (Kaptain)
 board_presence	152	duelyst,faeria,gwent,inscryption,marvel_snap,runeterra,stormbound	helper	only says the card helps go wide; the units it makes count already (Kaptain)
 tank	303	duelyst,faeria,inscryption,into_the_breach,monster_train,runeterra	helper	only says the unit has a lot of defence; its defence numbers count already (Kaptain)
 game_end_trigger	7	marvel_snap	helper	when a card acts (Claude's)

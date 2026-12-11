@@ -152,7 +152,7 @@ pair that must or must not count for two concepts.
   card moved only inside a pile puts no unit where another card acts by place (network.py pile_movers; lk397, lk399-lk402).
   Runeterra's Flow is "2+ spells or skills played last round" on every Flow card (fixes/runeterra/v65.py; wc39, n705).
   The probes' cards, readings and fixes: checks/roster_probe/.
-- Lines: links.sqlite rows per game (counts change with every rebuild; `status.py`). The next case ids are n708, lk403, wc40.
+- Lines: links.sqlite rows per game (counts change with every rebuild; `status.py`). The next case ids are n710, lk403, wc75.
 - Known gaps with no fix planned: Runeterra Anaakca's "follower or non-champion Darkin" has no OR filter; "if it
   survived" for one step of a card (Blood for Blood, Heroic Charge) has no form; 89 cards say "instead" with no OR or IF
   in their rows (not checked); Adaptive Mutation's stat swap has no line; Monster Train has no full decks as text (ask Kaptain);
@@ -316,8 +316,8 @@ An agent that writes nothing for 30 minutes is stopped (TaskStop) and started ag
       (Mechanized Mimic) passes none on.
     - A link's sides name the exact sentence (row) that makes or needs it; a whole ability only for a trigger, a
       condition or a cost the other card sets off or pays (Harold Schmidt's push, never his whole "when healed: push").
-    - A link must also record which card acts and which answers; until it does, a card's "when..." part counts for
-      every link its sentence makes (open: `factions/roster/HANDOFF.md`).
+    - A card's "when..." part counts for a link only when the other card makes that happen
+      (concept_tags.side_concepts).
     - Renaming a word across the repo never touches card names ("Captain's Wheel", the Wheels archetype).
     - `check_all.py` with no game reloads nothing: a change to records, vocab.tsv or flat.py needs `check_all.py <any game>`.
 

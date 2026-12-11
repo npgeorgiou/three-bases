@@ -36,7 +36,7 @@ for (a, b), srcs in concept_tags.link_pairs().items():
     if a not in real or b not in real: continue
     g = real[a]
     for sa, sb in srcs:
-        ka, kb = concept_tags.side_concepts(a, sa, con), concept_tags.side_concepts(b, sb, con)
+        ka, kb = concept_tags.side_concepts(a, sa, con, (b, sb)), concept_tags.side_concepts(b, sb, con, (a, sa))
         for mine, other in ((ka, kb), (kb, ka)):
             base[g].update(other)
             for k in mine & want.keys():

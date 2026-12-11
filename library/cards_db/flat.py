@@ -227,7 +227,7 @@ RULES = [
     ('disable', 'flat_do', "act='cant' and on_side='enemy' and to_with is null and to_pick is null and to_kind is null and to_side is null and (param_event in ('turn_start','acts') or (param_event='attacks' and exists (select 1 from flat_do d2 where d2.card=flat_do.card and d2.ability=flat_do.ability and d2.act='cant' and d2.param_event='moves' and d2.on_side='enemy')))"),
     # staying power (Kaptain 30 Oct 2026): healing itself or my units every turn; can't die, or coming back when it dies
     ('regeneration', 'flat_do', "act='heal' and (on_pick='self' or coalesce(on_side,'')='mine') and coalesce(on_kind,'unit')!='player' and exists (select 1 from flat_when w where w.card=flat_do.card and w.ability=flat_do.ability and w.event in ('turn_start','turn_end','round_start','round_end'))"),
-    ('cheat_death', 'flat_do', "(act='cant' and param_event='dies' and coalesce(on_side,'mine')!='enemy') or (act in ('summon','revive','copy') and (card_ref=card or on_pick='self') and coalesce(to_side,'mine')!='enemy' and exists (select 1 from flat_when w where w.card=flat_do.card and w.ability=flat_do.ability and w.event='dies' and w.obj_pick='self'))"),
+    ('cheat_death', 'flat_do', "(act='cant' and param_event='dies' and coalesce(on_side,'mine')!='enemy') or (act in ('summon','revive','copy') and (card_ref=card or on_pick='self') and coalesce(to_side,'mine')!='enemy' and coalesce(eff_zone,'board') not in ('hand','discard','deck','deck_top','deck_bottom') and not (act='summon' and card_ref is not null and card_ref!=card and card in (select id from card where game='into_the_breach')) and exists (select 1 from flat_when w where w.card=flat_do.card and w.ability=flat_do.ability and w.event='dies' and w.obj_pick='self'))"),
     ('cant_move', 'flat_do', "act='cant' and param_event='moves' and on_pick='self'"),
     ('immobilize', 'flat_do', "act='cant' and param_event='moves' and on_side='enemy'"),
     ('bounce_enemy', 'flat_do', "act='return_to_hand' and (on_side='enemy' or (on_side is null and on_pick in ('chosen','all','random')))"),  # a unit of either side (Will of Ionia)
@@ -364,6 +364,10 @@ def derive(c):
     c.execute("update flat_do set concept=null where act in ('move','swap') and concept in ('movement','forced_movement') and "
               "(coalesce(on_kind,'') in ('card','keyword','spell') or coalesce(eff_zone,'board')!='board')")
     c.execute("update flat_do set concept='level_up' where act='level_up'")
+    # a status that a repair or heal only takes off (Into the Breach Fire, A.C.I.D.) is no card that waits to be healed
+    c.execute("update flat_when set concept=null where event='healed' and exists (select 1 from flat_do d where d.card=flat_when.card and "
+              "d.ability=flat_when.ability) and not exists (select 1 from flat_do d where d.card=flat_when.card and d.ability=flat_when.ability "
+              "and d.act!='remove_keyword')")
     # a thing made for the enemy (Kaptain 18 Nov 2026, roster tag check): a copy put into the enemy's deck or hand is given to the
     # opponent (drawback); a unit summoned onto the enemy's side clogs it (board_clog); a cost raised is cost_increase on the
     # enemy, a drawback on mine and no concept of its own on both sides (symmetric_effect); cards traded between the players' piles are hand_deck_swap
@@ -430,6 +434,9 @@ def derive(c):
                  select 1 from effect e join param p on p.effect=e.id join amount a on a.id=p.amount join target t on t.id=a.of_target
                  where e.ability=flat_do.ability and e.seq=flat_do.seq and e.act=flat_do.act and a.attr in ('health','armor') and t.pick in ('self','it')
                  and ((e.act in ('stat_set','stat_change') and p.param in ('power','strength')) or (e.act='damage' and p.param='amount' and t.pick='self')))""")
+    # Gwent Spying given to a unit that already stands on the enemy side (Treason, a seized unit) gives the opponent nothing
+    c.execute("update flat_do set concept=null where concept='donate' and act in ('can','give_keyword') and coalesce(on_pick,'')!='self' "
+              "and coalesce(on_side,'')!='mine' and card in (select id from card where game='gwent')")
     c.execute("insert into flat_concept select distinct card, concept, 'row' from flat_do where concept is not null and concept!=''")
     c.execute(f"insert into flat_concept select distinct card, 'player_' || concept, 'row' from flat_do where on_kind='player' and concept in ({ks}) and {BODY}")
     c.execute(f"insert into flat_concept select distinct card, 'player_damaged', 'row' from flat_when where concept='on_damaged' and obj_kind='player' and {BODY}")

@@ -31,12 +31,12 @@ The Shellwardens of Kesh: a coastal people who grow living coral over their bodi
 - [S] Help from nearby allies
 - [S] Taunt
 - [S] Quests / objectives with rewards
+- [S] Make a unit stronger
 - [S] Strikes with its defence
-- [S] Temporary bonus
 - [S] When life or health is restored
+- [S] Temporary bonus
 - [S] A unit levels up on the board
 - [S] Immune / can't be targeted
-- [S] Make a unit stronger
 - [S] Neighbours matter
 - When an enemy arrives
 - My unit fights a chosen enemy
@@ -75,14 +75,14 @@ The Ashen Hunt: riders on burn-scarred lizards who sweep the dune seas and leave
 ### Concepts
 
 - [K] Destroy outright
-- [K] Banish / exile
 - [K] Deal damage
+- [K] Banish / exile
 - [K] Damage to many at once
 - [K] Send an enemy unit back
 - [K] Small repeatable damage
 - [S] Counts deaths
-- [S] Return my unit from the board to hand
 - [S] When another unit dies
+- [S] Return my unit from the board to hand
 - [S] Bring back dead units
 - [S] Attack right away
 - [S] Damaged unit matters
@@ -100,8 +100,8 @@ The Ashen Hunt: riders on burn-scarred lizards who sweep the dune seas and leave
 ### What of it acts on enemy units
 
 - Destroy outright
-- Banish / exile
 - Deal damage
+- Banish / exile
 - Damage to many at once
 - Send an enemy unit back
 - Small repeatable damage
@@ -117,8 +117,8 @@ The Ashen Hunt: riders on burn-scarred lizards who sweep the dune seas and leave
 
 ### Partners
 
-- Comes back
 - Grows
+- Comes back
 - Can't be broken
 - Swarms
 - Moves
@@ -159,8 +159,8 @@ The Whisper Choir: masked singers whose songs unknit memory, break oaths and tur
 - When an enemy arrives
 - Deal damage
 - Look at cards and pick
-- Swap positions
 - Create new cards
+- Swap positions
 - Block points that wear off
 
 ### What of it acts on enemy units
@@ -220,9 +220,9 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 - Board wipe
 - Can't act at all
 - Having a card in play or hand
-- When another unit dies
 - Aura
 - Mill the opponent's deck
+- Stat loss
 
 ### What of it acts on enemy units
 
@@ -241,8 +241,8 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 
 - Eats its own
 - Comes back
-- Can't be broken
 - Swarms
+- Can't be broken
 - Kills brutally
 
 ## Thrives on spells
@@ -277,14 +277,14 @@ The Lantern Scribes: scholars who write with ink distilled from starlight; every
 - [S] Turn an enemy into something weaker
 - Cost matters
 - Ready a used unit again
-- When a card is drawn
 - Alternative costs
-- Upgrade a card
+- When a card is drawn
 - Copy cards or units
 - Fill my own discard pile
 - Reuse my cards
-- Junk cards into a deck or hand
 - Order of my plays matters
+- Upgrade a card
+- Junk cards into a deck or hand
 
 ### What of it acts on enemy units
 
@@ -302,10 +302,10 @@ The Lantern Scribes: scholars who write with ink distilled from starlight; every
 ### Partners
 
 - Kills brutally
-- Comes back
 - Grows
-- Eats its own
+- Comes back
 - Moves
+- Waits
 
 ## Waits
 
@@ -334,11 +334,11 @@ The Deep Bell: an old order inside the mountain that winds a vast clockwork for 
 - [S] Disrupt the opponent's plans
 - [S] Cost matters
 - [S] Order of my plays matters
+- [S] Countdown
 - [S] Cards cost less
 - [S] Hidden and revealed information
-- [S] Deck contents matter
 - [S] My spells and abilities get stronger
-- Countdown
+- Deck contents matter
 - When a spell is played
 - Heal every turn
 - Set a cost to a fixed number
@@ -361,10 +361,10 @@ The Deep Bell: an old order inside the mountain that winds a vast clockwork for 
 ### Partners
 
 - Comes back
-- Grows
 - Kills brutally
+- Grows
 - Thrives on spells
-- Swarms
+- Eats its own
 
 ## Swarms
 
@@ -392,19 +392,19 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 - [S] Destroys itself / temporary unit
 - [S] Variety matters
 - [S] Draw cards
-- [S] Banish / exile
 - [S] Grows with what happened this game
+- [S] Banish / exile
 - [S] Cost matters
 - [S] When a spell is played
 - Give my units or cards to the opponent
 - Repeat or double triggers
 - Sacrifice my own units
+- Countdown
 - Any damage kills
-- Make a unit stronger
 - Alternative costs
+- Make a unit stronger
 - Order of my plays matters
 - Create new cards
-- Hand size matters
 - Where units can be placed
 
 ### What of it acts on enemy units
@@ -419,8 +419,8 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 
 ### Partners
 
-- Kills brutally
 - Grows
+- Kills brutally
 - Moves
 - Can't be broken
 - Comes back
@@ -453,20 +453,20 @@ The Rootborn: walking tree-giants who swell with every season they survive.
 - [S] Attack gain
 - [S] Stat gain
 - [S] Attack right away
-- [S] My unit fights a chosen enemy
 - [S] Excess damage carries on
-- [S] Expensive card
+- [S] My unit fights a chosen enemy
 - [S] Stacking keywords / counters
-- Attack more than once
+- [S] Expensive card
+- [S] Attack more than once
 - Neighbours matter
-- Absorb one hit
 - Take less damage
+- Absorb one hit
 - Can't move
 
 ### What of it acts on enemy units
 
-- My unit fights a chosen enemy
 - Excess damage carries on
+- My unit fights a chosen enemy
 
 ### Deck style: what its decks are like
 
@@ -501,18 +501,18 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - [K] Reuse my cards
 - [K] Back to hand when it dies or leaves play
 - [S] Sacrifice my own units
-- [S] Put into play for free
 - [S] Attach or merge onto a unit
+- [S] Countdown
+- [S] Put into play for free
+- [S] When another unit leaves play
 - [S] Destroy outright
 - [S] Destroys itself / temporary unit
-- [S] When another unit leaves play
 - [S] Board wipe
-- [S] Grows with what happened this game
 - [S] Hits my own side too
 - [S] Top or bottom of the deck matters
-- [S] Countdown
-- [S] Stacking keywords / counters
 - [S] Discard my own cards
+- [S] Grows with what happened this game
+- [S] Stacking keywords / counters
 - [S] Extra turns or actions
 - [S] When I play another card
 - [S] Absorb one hit
@@ -560,20 +560,20 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - [K] Hits my own side too
 - [K] Destroys itself / temporary unit
 - [S] Bring back dead units
-- [S] Counts deaths
 - [S] When another unit dies
+- [S] Counts deaths
 - [S] Return my unit from the board to hand
 - [S] Cheat death
 - [S] Summon units / tokens
+- [S] Grows with what happened this game
 - [S] Row-wide lasting effects
 - [S] Damaged unit matters
-- [S] Grows with what happened this game
 - [S] A unit levels up on the board
 - [S] Back to hand when it dies or leaves play
 - [S] Swap or replace hands or decks
-- [S] When another unit leaves play
 - Reuse my cards
 - When a card is discarded
+- Take less damage
 - Grows again and again
 - Stat gain
 - Can't attack

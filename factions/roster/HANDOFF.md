@@ -9,7 +9,7 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 1. Fix the library's concepts | done | `cards.sqlite`, `links.sqlite` |
 | 2. The usable concepts | done: 131 usable, 44 helper, 33 out | `work/concepts.tsv`, `.md` |
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
-| 4. The links between concepts | done: 15745 concept pairs | `library/cards_db/roster/concept_links.tsv` |
+| 4. The links between concepts | done: 10100 linked concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from what they do | the 10 of the trial made (21 Nov 2026); Kaptain checks them | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos on this board | to do | |
@@ -17,31 +17,12 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat, in this order
-1. **Fix the library errors found on 20 Nov 2026**, each in the library with test cases (`library/cards_db/START_DATABASE.md`,
-   "Fixing errors"; a reading budget from Kaptain):
-   - A link does not reliably record which of its two cards acts and which answers (`links.sqlite`: a and b). So a
-     card's "when..." part counts for every link its sentence makes: Harold Schmidt pushes "when healed", his push
-     links him to Prime Spear's line hit, and "when health is restored" counts as linked to the line. That makes odd
-     links like "when health is restored" with moving units. Fix: every link records which card acts; then a card's
-     "when..." part counts only when the other card sets it off (a card that kills my unit with my "when a unit dies").
-     Before and after: real combos like discard with "when a card is discarded" must keep their links (`cases/roster.tsv`).
-   - Into the Breach: the repair that cures Fire or A.C.I.D. counts as "when health is restored" (36 cards).
-   - Gwent: giving Spying counts as "give to the opponent" (44 cards) and Reset counts as heal; both unchecked.
-   - Spawner (Into the Breach) and Spikedriver Colony (Monster Train) count as cheating death; neither comes back.
-   - Marvel Snap: Lady Deathstrike lost 7 links (does she destroy only enemies?); Lockjaw -> Enchantress is new.
-   - A card that takes allies' keywords (Mask Mother) has no link to the cards that give an ally a keyword.
-   - Stormbound: "kills it" tests read a unit's first-level strength only (Dubious Hags 2/3/4/5/6).
-   - `roster/concept_links.tsv`: its `decks` column is empty for most pairs; step 6 counts decks itself. Make it the
-     same measure as step 6 or remove it.
-   Then rebuild (`check_all.py <any game>`, `links.py`) and rerun steps 2 to 6 and the map
-   (`factions/roster/PIPELINE.md`). Keep the old `work/kernel_factions.md` and `work/kernel_factions_summary.json`
-   before the rerun, compare both with the new ones, and show Kaptain what moved and why.
-2. **Kaptain checks the 10** (`work/kernel_factions.md`); the method stays on 10 factions until he is happy, then 20
+1. **Kaptain checks the 10** (`work/kernel_factions.md`); the method stays on 10 factions until he is happy, then 20
    with a limit of 4-5 factions per concept and 7 partners.
-3. **Kaptain brainstorms factions** with `work/make_faction.py` (one faction from concepts he gives).
-4. **Open with Kaptain**: fit takes the higher of the card number and the deck number, so one wrong card number is
+2. **Kaptain brainstorms factions** with `work/make_faction.py` (one faction from concepts he gives).
+3. **Open with Kaptain**: fit takes the higher of the card number and the deck number, so one wrong card number is
    enough (Swarms' banish: cards 5.9 times chance with summon, decks 1.1). Tried on 20 Nov 2026: the lower of the two,
-   with decks counted from 2 cards, left 5 of 33 answer picks unbacked against 14 of 38. Decide after the library fixes.
+   with decks counted from 2 cards, left 5 of 33 answer picks unbacked against 14 of 38.
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite` yet.

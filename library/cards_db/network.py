@@ -3014,6 +3014,21 @@ def self_gains(c, nodes):
     return wants
 
 
+def taker_lines(c, game, nodes):
+    """a card that takes an ally's keywords for itself (Mask Mother, Mechanized Mimic) uses every card that gives my units a keyword"""
+    out = Lines(); marks = ','.join('?' * len(nodes)); L = list(nodes)
+    takers = c.execute(f"""select card, ability || '.' || seq from flat_do where origin='own' and act='copy_keywords' and on_pick='self'
+            and (to_side='mine' or (to_side is null and to_pick='it')) and card in ({marks})""", L).fetchall()
+    givers = c.execute(f"""select d.card, d.ability || '.' || d.seq, k.name from flat_do d join card k on k.id=d.keyword_ref
+            where d.origin='own' and d.act='give_keyword' and coalesce(d.on_pick,'')!='self' and d.on_side='mine' and d.card in ({marks})
+            and not exists (select 1 from vocab v where v.field='keyword' and v.value in (k.name, k.game || ':' || k.name)
+            and v.tree in ('drawback', 'self_destruct'))""", L).fetchall()
+    for t, ts in takers:
+        for a, as_, kw in givers:
+            if a != t: out[(a, t)].append(('keyword', 0.25, f'gives your units {kw}, which {mechanics.name(c, t)} takes for itself'), ({as_}, {ts}))
+    return out
+
+
 def self_harm_lines(c, game, nodes):
     """harm aimed at any unit, of either side ("deal 1 damage to a creature"), or at my own units ("sacrifice another creature"):
     the player aims it at my own unit when that unit's own effect fires on it (Falcon Dive -> a Last Words unit with 1 Life;
@@ -3165,7 +3180,7 @@ def network(c, game, ids, broad=True):
     for f in (am, played_lines(c, game, nodes, broad), need_lines(c, game, nodes, broad),
               boost_lines(c, game, nodes, stat_help, {p for p, ls in am.items() if any('cheaper' in y or 'cost' in y for _, _, y in ls)}), gives_lines(c, game, nodes), object_help_lines(c, game, nodes, broad),
               actor_help_lines(c, game, nodes), doer_help_lines(c, game, nodes), self_harm_lines(c, game, nodes),
-              state_giver_lines(c, game, nodes), stat_reader_lines(c, game, nodes), spent_lines(c, game, nodes), flood_lines(c, game, nodes), kill_food_lines(c, game, nodes), keyword_chain_lines(c, game, nodes), copies_lines(c, game, nodes)):
+              state_giver_lines(c, game, nodes), stat_reader_lines(c, game, nodes), spent_lines(c, game, nodes), flood_lines(c, game, nodes), kill_food_lines(c, game, nodes), keyword_chain_lines(c, game, nodes), copies_lines(c, game, nodes), taker_lines(c, game, nodes)):
         for k, ls in f.items(): lines[k] += ls
     # a need the maker shares with the card it makes is the made card's (The Iron Conquest's stage III is its skill Undying
     # Revenge: Soul Cleave's dead ally feeds the skill, not the landmark too)
