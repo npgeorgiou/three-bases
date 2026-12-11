@@ -35,6 +35,7 @@ One chat does one step; at its end, mark the step done here and say what it left
 
 ## Work for the next chat: step 6 partners of three factions, then step 8
 Step 7 rated all 66 pairs of factions (`combos.tsv`; rule in `work/combo_rate.py`). The partner pairs are marked `partner`.
+A rating is the real card links of the library plus Claude's reasoning about the board; no game was played. Only concepts with a card count out of 100 (kernel and signatures) are counted, not the 10 added concepts. The test column is filled by playtests.
 Three factions have only 4 partners rated STRONG or OK. Their weak partner pair, and what the other pairs offer:
 - The faction that toughens and roots its units: its weak partner is the one that grows and changes shape. Two other pairs are good: with the one that strikes at once (OK) and with the one that puts cards into play for free (STRONG).
 - The faction that draws, discards and poisons: its weak partner is the one that burns from afar. Three other pairs are OK: with the one that meets you head on, the one that bleeds to win, the one that strikes at once.
