@@ -183,8 +183,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       normal and the fewest linked pairs (real cards or decks link two of its kernel concepts) go, by the sum of the two ranks.
    4. **Outward from the kernel**: 10 concepts (Claude's number) are added from all ten games, one at a time, card
       links and decks taking turns, card links first. Each is the one that fits best with everything the faction has by
-      then: its signatures and the concepts already added; fit is how many of them real cards link it with (card
-      turn) or real decks of one game hold it with (deck turn), then the score. Never a trigger or a condition (those come later, from the
+      then: its signatures and the concepts already added, its kernel counting 3 times (Kaptain); fit is how many of
+      them real cards link it with (card turn) or real decks of one game hold it with (deck turn), then the score. Never a trigger or a condition (those come later, from the
       faction's list); "attack right away" and "act the turn it arrives" are neither. A drawback only for a faction
       that is about spending its own side. A concept is added to at most 3 factions, the ones it fits best; the others
       take their next best. Two factions share at most half of the concepts of the smaller one: while a pair shares

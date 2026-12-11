@@ -8,7 +8,7 @@
    cut to KEEP: those whose kernel has the fewest cards above normal and the fewest linked pairs (real cards or decks
    link two of its kernel concepts) go, by the sum of the two ranks.
 4. Added concepts: ADD of them, one at a time, card links and real decks taking turns (cards first). Each is the one
-   linked with the most of what the faction has by then (a link: real cards link them 1.2 times chance or more, or real
+   linked with the most of what the faction has by then, its kernel counting KERNEL_COUNTS times (a link: real cards link them 1.2 times chance or more, or real
    decks of one game hold both 1.2 times chance or more; ties by the score below): its signatures and the concepts already added. Never a
    trigger or a condition (those come later, from the faction's list); a drawback only for a faction that spends its
    own side. A concept is added to at most MAX_ADDED factions, the ones it fits best (its score when taken); the
@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, ADD, MAX_ADDED, FULL = 5, 1.5, 6, 10, 3, 8  # KERNEL, MAX_ADDED: Kaptain; the rest Claude's
-MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP = 3, 2, 1.5, 1.2, 15  # KEEP: Kaptain; the rest Claude's
+MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS = 3, 2, 1.5, 1.2, 15, 3  # KEEP, KERNEL_COUNTS: Kaptain; the rest Claude's
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
@@ -142,8 +142,9 @@ def grow(have, closed=()):
     for turn in range(ADD):
         pairs = (together, in_decks)[turn % 2]
         left = sorted(usable - barred - set(have))
-        fit = {c: sum(pairs.get(frozenset((c, q)), 0) >= (1.2 if pairs is together else DECK_LINK) for q in have) / len(have)
-                  + sum(score(pairs.get(frozenset((c, q)), 0)) for q in have) / len(have) / 1000 for c in left}
+        w = [KERNEL_COUNTS if i < KERNEL else 1 for i in range(len(have))]  # `have` starts with the kernel
+        fit = {c: sum(wi * (pairs.get(frozenset((c, q)), 0) >= (1.2 if pairs is together else DECK_LINK)) for wi, q in zip(w, have)) / sum(w)
+                  + sum(wi * score(pairs.get(frozenset((c, q)), 0)) for wi, q in zip(w, have)) / sum(w) / 1000 for c in left}
         best = max(left, key=fit.get)
         if fit[best] > 0: have.append(best); added[turn % 2].append(best); fits[best] = fit[best]
     return added[0], added[1], fits
