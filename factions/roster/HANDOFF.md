@@ -39,9 +39,6 @@ decks.
 
 ## Work for the next chat, in this order
 1. Put Kaptain's changes to the 18 factions of `work/kernel_factions.md` into step 6.
-   Found in the 18: many added concepts don't suit their faction; 3 pairs of factions share more than half of their
-   concepts (Spends the dead with Devours and with Calls and remakes; Shifts its stance with Churns through cards);
-   a sheet shows "Can't attack" both for locking an enemy and for my own unit that can't attack.
 2. Open: whether partner scoring should be a share of the possible links, since long concept lists win by count; how
    many cards each added concept gets; how to leave out concepts only one game has; the map
    (`work/roster_map.py`) puts all games' decks together when it measures which concepts are played together.

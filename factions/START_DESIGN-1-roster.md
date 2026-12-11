@@ -185,7 +185,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       then: its signatures and the concepts already added. Never a trigger or a condition (those come later, from the
       faction's list); "attack right away" and "act the turn it arrives" are neither. A drawback only for a faction
       that is about spending its own side. A concept is added to at most 3 factions, the ones it fits best; the others
-      take their next best.
+      take their next best. Two factions share at most half of the concepts of the smaller one: while a pair shares
+      more, the shared added concept with the lowest score is taken from its faction, which takes its next best.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A

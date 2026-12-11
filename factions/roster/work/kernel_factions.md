@@ -59,9 +59,9 @@ The Gate Guilds of Orrun: bridge builders who strap on plate and march in drille
 - Bleeds to win
 - Kills brutally
 - Poisons slowly
-- Devours
 - Sends you back
 - Grows and changes shape
+- Devours
 
 ## Meets you head on
 
@@ -224,8 +224,8 @@ The Still Monks of Anu: hermits who sit for years between one breath of calm and
 - Put into play for free
 - Gain resources
 - Cards cost less
-- Copy cards or units
 - Heal every turn
+- Set a cost to a fixed number
 
 ### Added by decks
 
@@ -242,7 +242,6 @@ The Still Monks of Anu: hermits who sit for years between one breath of calm and
 
 ### Deck style: what its decks are like
 
-- Many spells
 - High curve
 - Expensive units
 - Few big units
@@ -250,12 +249,12 @@ The Still Monks of Anu: hermits who sit for years between one breath of calm and
 ### Partners
 
 - Sends you back
-- Kills brutally
-- Meets you head on
 - Poisons slowly
-- Devours
-- Strikes at once
+- Meets you head on
+- Kills brutally
 - Spends the dead
+- Strikes at once
+- Burns from afar
 
 ## Spends the dead
 
@@ -296,7 +295,7 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Attach or merge onto a unit
 - Back to hand when it dies or leaves play
 - Stealth / hidden until it acts
-- Absorb one hit
+- Set a cost to a fixed number
 
 ### What of it acts on enemy units
 
@@ -307,6 +306,7 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 ### Deck style: what its decks are like
 
 - Many spells
+- Few big units
 - Mostly summoned units
 
 ### Partners
@@ -315,8 +315,8 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Burns from afar
 - Sends you back
 - Takes what is yours
-- Bleeds to win
 - Churns through cards
+- Bleeds to win
 - A thousand small cuts
 
 ## Grows and changes shape
@@ -375,7 +375,7 @@ The Cinderkin: scaled folk of the smoking islands who shed their skin and rise l
 - Takes what is yours
 - Outlasts and crushes
 - Drilled and armoured
-- Spends the dead
+- Calls and remakes
 
 ## Bleeds to win
 
@@ -431,11 +431,11 @@ The Salt Reavers: storm-river raiders who cut themselves before a fight and bind
 
 - Outlasts and crushes
 - Can't be broken
-- A thousand small cuts
 - Devours
+- A thousand small cuts
+- Calls and remakes
 - Drilled and armoured
 - Spends the dead
-- Calls and remakes
 
 ## Poisons slowly
 
@@ -495,8 +495,8 @@ The Reed Stalkers: marsh hunters who dip every blade and wait.
 - Devours
 - Outlasts and crushes
 - Kills brutally
-- Calls and remakes
 - Drilled and armoured
+- Calls and remakes
 - Meets you head on
 
 ## Can't be broken
@@ -563,8 +563,8 @@ The Shellwardens of Kesh: a coastal people who grow living coral over their bodi
 - Grows and changes shape
 - Burns from afar
 - Takes what is yours
-- Calls and remakes
 - Spends the dead
+- Meets you head on
 
 ## Burns from afar
 
@@ -663,30 +663,29 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
 - Cheat death
 - Destroys itself / temporary unit
-- Board wipe
-- Destroy outright
-- Hits my own side too
+- Steal from the opponent
+- Heal every turn
+- Attack set to 0
 
 ### What of it acts on enemy units
 
 - Damage over time
 - Banish / exile
-- Board wipe
-- Destroy outright
+- Steal from the opponent
+- Attack set to 0
 
 ### Deck style: what its decks are like
 
-- Many spells
 - Weak for its cost
 - Mostly summoned units
 
 ### Partners
 
-- Poisons slowly
-- Takes what is yours
 - Burns from afar
-- Sends you back
+- Poisons slowly
 - Bleeds to win
+- Takes what is yours
+- Sends you back
 - A thousand small cuts
 - Drilled and armoured
 
@@ -749,8 +748,8 @@ The Tinkers of Brassreach: inventors who throw away ten designs to finish one.
 - Outlasts and crushes
 - Spends the dead
 - Grows and changes shape
-- Devours
 - Bleeds to win
+- Devours
 
 ## Strikes at once
 
@@ -813,7 +812,7 @@ The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests 
 - Kills brutally
 - Meets you head on
 - A thousand small cuts
-- Spends the dead
+- Calls and remakes
 - Outlasts and crushes
 
 ## Takes what is yours
@@ -885,13 +884,13 @@ The Whisper Choir: masked singers whose songs unknit memory, break oaths and tur
 
 ### Partners
 
-- Devours
 - Kills brutally
 - Meets you head on
 - A thousand small cuts
+- Devours
 - Spends the dead
-- Can't be broken
 - Calls and remakes
+- Can't be broken
 
 ## Sends you back
 
@@ -954,11 +953,11 @@ The Drift Clans: sky-raft nomads who ride the winds between floating islands and
 
 - Spends the dead
 - Calls and remakes
-- Devours
 - A thousand small cuts
+- Devours
 - Outlasts and crushes
 - Drilled and armoured
-- Meets you head on
+- Shifts its stance
 
 ## A thousand small cuts
 
@@ -1026,7 +1025,7 @@ The Burrow Peddlers: small folk who carry everything on their backs and nip from
 - Strikes at once
 - Grows and changes shape
 - Burns from afar
-- Devours
+- Kills brutally
 
 ## Calls and remakes
 
@@ -1057,7 +1056,7 @@ The Sand Callers: dune priests who raise their dead kings in new bodies.
 - Repeat or double triggers
 - Destroy outright
 - Create new cards
-- Copy cards or units
+- Excess damage carries on
 
 ### Added by decks
 
@@ -1065,30 +1064,32 @@ The Sand Callers: dune priests who raise their dead kings in new bodies.
 - Mark a target for later hits
 - Board wipe
 - My spells and abilities get stronger
-- Junk cards into a deck or hand
+- Lifesteal / drain
 
 ### What of it acts on enemy units
 
 - Stat loss
 - Damage to several separate targets
 - Destroy outright
+- Excess damage carries on
 - Mark a target for later hits
 - Board wipe
-- Junk cards into a deck or hand
+- Lifesteal / drain
 
 ### Deck style: what its decks are like
 
+- Many spells
 - Mostly summoned units
 
 ### Partners
 
 - Sends you back
 - Bleeds to win
-- Poisons slowly
-- Kills brutally
 - Takes what is yours
-- Can't be broken
+- Poisons slowly
+- Strikes at once
 - Burns from afar
+- Grows and changes shape
 
 ## Kills brutally
 

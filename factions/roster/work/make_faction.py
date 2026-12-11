@@ -5,7 +5,8 @@ A concept is named by its key or by words of its plain name.
 1. Its kernel: the concepts given.
 2. What it is about: the kernel and the concepts added to it, card links and decks taking turns; its decks, deck style
    and what of it acts on enemy units come from these.
-   With the roster, a concept already added to 3 of its factions is not added.
+   With the roster, a concept already added to 3 of its factions is not added, and it shares at most half of its
+   concepts with each of them.
 3. With the roster (the default): the page shows its strongest partners (strong card links between what it is about and
    what each roster faction is about) and the factions it shares most concepts with. With --alone, the roster is not
    looked at."""
@@ -34,7 +35,14 @@ kernel = list(dict.fromkeys(find(w) for w in words))
 name = NAME or ' + '.join(K.name(c) for c in kernel)
 roster = [] if ALONE else list(csv.DictReader(open(os.path.join(HERE, 'kernel_factions.tsv'), encoding='utf-8'), delimiter='\t'))
 held = collections.Counter(c for f in roster for c in f['added'].split(','))
-bycards, bydecks, _ = K.grow(kernel, [c for c, n in held.items() if n >= K.MAX_ADDED])
+closed = {c for c, n in held.items() if n >= K.MAX_ADDED}
+sets = [{s.split(':')[0] for s in f['signatures'].split(',')} | set(f['added'].split(',')) for f in roster]
+while True:
+    bycards, bydecks, fits = K.grow(kernel, closed)
+    mine = set(kernel) | set(fits)
+    shared = [(fits[c], c) for s in sets if K.over_half(mine, s) for c in mine & s if c in fits]
+    if not shared: break
+    closed.add(min(shared)[1])
 mine = kernel + bycards + bydecks
 partner_names, shares = [], []
 if roster:

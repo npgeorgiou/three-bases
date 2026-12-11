@@ -9,7 +9,8 @@
    that fits best with everything the faction has by then: its signatures and the concepts already added. Never a
    trigger or a condition (those come later, from the faction's list); a drawback only for a faction that spends its
    own side. A concept is added to at most MAX_ADDED factions, the ones it fits best (its score when taken); the
-   others take their next best. A turn's score is the average over what the faction has of how many times chance real cards link the two,
+   others take their next best. Two factions share at most half of the concepts of the smaller one: while a pair
+   shares more, the shared added concept with the lowest score is taken from its faction. A turn's score is the average over what the faction has of how many times chance real cards link the two,
    or real decks of one game hold both (each game alone, then averaged), on a log scale where FULL times chance is 1.
    What a faction is about: its signatures and the added concepts.
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
@@ -142,6 +143,8 @@ def grow(have, closed=()):
         best = max(left, key=fit.get)
         if fit[best] > 0: have.append(best); added[turn % 2].append(best); fits[best] = fit[best]
     return added[0], added[1], fits
+def over_half(a, b):
+    return 2 * len(a & b) > min(len(a), len(b))
 def grow_all(fac):
     """every faction grown, no concept added to more than MAX_ADDED of them: where more take it, it stays with the ones
     it fits best (ties by faction), the others grow again without it"""
@@ -152,9 +155,15 @@ def grow_all(fac):
         for i, (_, _, fits) in enumerate(grown):
             for c, v in fits.items(): takers[c].append((-v, fac[i]['source'], i))
         crowded = [c for c, t in takers.items() if len(t) > MAX_ADDED]
-        if not crowded: return grown
         for c in crowded:
             for _, _, i in sorted(takers[c])[MAX_ADDED:]: closed[i].add(c)
+        if crowded: continue
+        sets = [set(x['sigs']) | set(g[0]) | set(g[1]) for x, g in zip(fac, grown)]
+        alike = [(a, b) for a in range(len(fac)) for b in range(a + 1, len(fac)) if over_half(sets[a], sets[b])]
+        if not alike: return grown
+        a, b = alike[0]
+        _, c, i = min((grown[i][2][c], c, i) for i in (a, b) for c in grown[i][2] if c in sets[a] & sets[b])
+        closed[i].add(c)
 def linked(a, b): return a != b and frozenset((a, b)) in strong
 def synergy(cs): return any(linked(a, b) for a in cs for b in cs)
 
