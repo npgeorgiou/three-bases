@@ -6,19 +6,19 @@ Work plan: the roster chat designs 12 factions together, then one chat per facti
 
 Files (lines, then contents). Read only the file a task needs; find lines across files with: python3 tools/find.py doc <text>
 
-START_DESIGN.md                   158  START HERE for every chat that uses the library (faction and card design, every question to the library): the thinking process, NEVER DO
-START_DESIGN-1-roster.md            214  its part 1: the roster (12 factions and their combos), its steps and the stops of the whole process
-START_DESIGN-2-rules.md           136  its part 2: setup, this game's rules for design, the design rules
-START_DESIGN-3-checks.md           81  its part 3: Kaptain's checks, self-critique, library search, before sending
-START_DESIGN-4-asking.md          109  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
+START_DESIGN.md                   161  START HERE for every chat that uses the library (faction and card design, every question to the library): the thinking process, NEVER DO
+START_DESIGN-1-roster.md            210  its part 1: the roster (12 factions and their combos), its steps and the stops of the whole process
+START_DESIGN-2-rules.md           137  its part 2: setup, this game's rules for design, the design rules
+START_DESIGN-3-checks.md           80  its part 3: Kaptain's checks, self-critique, library search, before sending
+START_DESIGN-4-asking.md          108  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
 LESSONS.md                         16  lessons for future factions from building, playtesting and AI-testing (one entry per lesson)
 read-cards.tsv                     99  every library card read for a design, with the way it showed (never read one twice)
 4-kaptains-ideas.txt                61  4. KAPTAIN'S IDEAS (written while reading Runeterra's Noxus and Faeria's red 
 7-ideas-kept-for-later.txt          15  7. IDEAS KEPT FOR LATER (moved from summary/)
 8-rejected-and-cut.txt               5  8. REJECTED AND CUT (don't reintroduce without asking)
 10-outside-design-guides.txt        79  10. What outside design guides teach (Hearthstone, Rosewater, Slay the Spire...) and what they mean here
-12-roster.txt             23  12. The roster: designing 12 factions together; its principles
-roster/README.txt                    10  the roster's files: where it stands (HANDOFF.md), commands (PIPELINE.md), archetypes, work files
+12-roster.txt             24  12. The roster: designing 12 factions together; its principles
+roster/README.txt                    13  the roster's files: where it stands (HANDOFF.md), commands (PIPELINE.md), work files
 
 ==================================================================
 1. CURRENT FACTIONS

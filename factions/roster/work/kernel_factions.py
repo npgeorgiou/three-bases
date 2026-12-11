@@ -20,8 +20,8 @@
    What a faction is about: its kernel and the concepts placed in it.
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
 design markers (the decks whose cards with what it is about make up DECK_SHARE times their game's average share or
-more), its list (concept_list.Library -> lists/<letter>.tsv: every other concept with its score), and the check that real
-cards link two of its concepts. Partners are chosen in step 7 (combo_rate.py).
+more) and its list (concept_list.Library -> lists/<letter>.tsv: every other concept with its score). Partners are chosen in
+step 7 (combo_rate.py).
 Names, what each does and their people are Claude's (NAMED, WORLD). Every tie is broken by the concept key in
 alphabetical order.
 python3 factions/roster/work/kernel_factions.py (from the repo, about a minute; needs links.sqlite) -> kernel_factions.md
@@ -167,9 +167,7 @@ def place(fac):
         cards = lambda c: sum(link(c, q) & 1 for q in have[i]) >= sum(link(c, q) >> 1 for q in have[i])
         out.append(([c for c in added if cards(c)], [c for c in added if not cards(c)], fits[i]))
     return out
-grow_all = place
 def linked(a, b): return a != b and frozenset((a, b)) in strong
-def synergy(cs): return any(linked(a, b) for a in cs for b in cs)
 
 def signatures(f):
     """a real faction's signature concepts -> cards above what its game's share would give"""
@@ -248,13 +246,8 @@ def run():
     lib = concept_list.Library()
     stay, dropped = real_factions()
     fac = list(stay)
-    while True:
-        for x, (bycards, bydecks, _) in zip(fac, grow_all(fac)):
-            x['bycards'], x['bydecks'], x['about'] = bycards, bydecks, list(x['kernel']) + bycards + bydecks
-        alone = [x for x in fac if not synergy(x['about'])]  # step 10
-        if not alone: break
-        for x in alone: print('no synergy:', x['source'])
-        fac = [x for x in fac if x not in alone]
+    for x, (bycards, bydecks, _) in zip(fac, place(fac)):
+        x['bycards'], x['bydecks'], x['about'] = bycards, bydecks, list(x['kernel']) + bycards + bydecks
     os.makedirs(os.path.join(HERE, 'lists'), exist_ok=True)
     for old in glob.glob(os.path.join(HERE, 'lists', '*.tsv')): os.remove(old)
     for i, x in enumerate(fac):

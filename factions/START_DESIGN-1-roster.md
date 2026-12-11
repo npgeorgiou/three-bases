@@ -175,7 +175,6 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    8. **Its list** (`work/concept_list.py`): every concept with 5+ cards except what it is about, each with its score:
       in each game alone, (real links with what it is about + 1) / (links chance gives + 1), averaged over the games
       where both appear.
-   9. **Checks**: every faction has two concepts real cards link (a synergy), or it is no faction (Claude's).
    **Kaptain agrees the factions**, seeing per faction its name, people, kernel with its cards out of 100, the concepts
    placed in it, what of it acts on enemy units and its deck style. `work/make_faction.py` makes one more faction from
    concepts Kaptain gives, placed the same way beside the roster.
