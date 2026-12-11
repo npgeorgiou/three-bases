@@ -4,15 +4,15 @@
    its own side (SPENDS, Claude's reading: sacrifice or discard is one of its signatures).
 2. Kernel: its up to KERNEL signatures with the most cards above what the game's share would give.
 3. Which stay: KERNEL signatures or more; of two that share half or more of the shorter signature list (Claude's
-   reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays. Then the factions are
-   cut to KEEP: those whose kernel has the fewest cards above normal and the fewest linked pairs (real cards or decks
-   link two of its kernel concepts) go, by the sum of the two ranks.
+   reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays. Then KEEP factions are
+   chosen one at a time: the strongest first, then each time the one with the most cards above normal (against the
+   strongest's) minus its biggest share of signatures and of kernel concepts with the ones already chosen.
 4. Added concepts: ADD of them, one at a time, card links and real decks taking turns (cards first). Each is the one
    linked with the most of what the faction has by then, its kernel counting KERNEL_COUNTS times (a link: real cards link them 1.2 times chance or more, or real
    decks of one game hold both 1.2 times chance or more; ties by the score below): its signatures and the concepts already added. Never a
    trigger or a condition (those come later, from the faction's list); a drawback only for a faction that spends its
    own side. A concept is added to at most MAX_ADDED factions, the ones it fits best (its score when taken); the
-   others take their next best. Two factions share at most half of the concepts of the smaller one: while a pair
+   others take their next best. Two factions share at most SHARE_MAX of the concepts of the smaller one: while a pair
    shares more, the shared added concept with the lowest score is taken from its faction. A turn's score is the average over what the faction has of how many times chance real cards link the two,
    or real decks of one game hold both (each game alone, then averaged), on a log scale where FULL times chance is 1.
    What a faction is about: its signatures and the added concepts.
@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, ADD, MAX_ADDED, FULL = 5, 1.5, 6, 10, 3, 8  # KERNEL, MAX_ADDED: Kaptain; the rest Claude's
-MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS = 3, 2, 1.5, 1.2, 15, 3  # KEEP, KERNEL_COUNTS: Kaptain; the rest Claude's
+MIN_DECKS, DECK_SHARE, DECK_LIFT, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.5, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
@@ -149,7 +149,7 @@ def grow(have, closed=()):
         if fit[best] > 0: have.append(best); added[turn % 2].append(best); fits[best] = fit[best]
     return added[0], added[1], fits
 def over_half(a, b):
-    return 2 * len(a & b) > min(len(a), len(b))
+    return len(a & b) > SHARE_MAX * min(len(a), len(b))
 def grow_all(fac):
     """every faction grown, no concept added to more than MAX_ADDED of them: where more take it, it stays with the ones
     it fits best (ties by faction), the others grow again without it"""
@@ -198,13 +198,14 @@ def real_factions():
         twin = next((y for y in stay if 2 * len(set(x['sigs']) & set(y['sigs'])) >= min(len(x['sigs']), len(y['sigs']))), None)
         if twin: dropped.append((x, twin))
         else: stay.append(x)
-    def tied(x):  # how many pairs of the kernel real cards or decks link
-        k = x['kernel']; return sum(linked(a, b) or in_decks.get(frozenset((a, b)), 0) >= DECK_LINK for i, a in enumerate(k) for b in k[i + 1:])
-    for x in stay: x['tied'] = tied(x)
-    rank = lambda key: {id(x): n for n, x in enumerate(sorted(stay, key=lambda x: (-x[key], x['source'])))}
-    by_above, by_tied = rank('above'), rank('tied')
-    for x in sorted(stay, key=lambda x: (-(by_above[id(x)] + by_tied[id(x)]), x['source']))[:max(0, len(stay) - KEEP)]:
-        stay.remove(x); dropped.append((x, None))
+    share = lambda a, b: len(set(a['sigs']) & set(b['sigs'])) / min(len(a['sigs']), len(b['sigs']))
+    top, chosen = max(x['above'] for x in stay), [max(stay, key=lambda x: (x['above'], x['source']))]
+    while len(chosen) < min(KEEP, len(stay)):  # the next is the one most different from the chosen, among the strong
+        chosen.append(max((x for x in stay if x not in chosen), key=lambda x: (x['above'] / top
+                          - max(share(x, c) + len(set(x['kernel']) & set(c['kernel'])) / KERNEL for c in chosen), x['source'])))
+    for x in stay:
+        if x not in chosen: dropped.append((x, None))
+    stay = chosen
     return stay, dropped
 
 def kernel_decks(k):
@@ -306,7 +307,7 @@ def run():
                        ('Added by decks', [name(c) for c in x['bydecks']])],
                       x['enemy'], x['markers'], [fac[j]['name'] for j in partners[i]])
     open(os.path.join(HERE, 'kernel_factions.md'), 'w', encoding='utf-8').write('\n'.join(page) + '\n')
-    for x, y in dropped: print('dropped:', x['source'], '(shares with %s)' % (y['source'],) if y else '(weakest kernel)')
+    for x, y in dropped: print('dropped:', x['source'], '(shares with %s)' % (y['source'],) if y else '(not chosen)')
     for i, x in enumerate(fac):
         print(x['letter'], x['source'], 'decks', x['ndecks'], 'K', x['kernel'], 'sigs+', [c for c in x['sigs'] if c not in x['kernel']],
               'cards', x['bycards'], 'decks', x['bydecks'], 'enemy', len(x['enemy']), 'P', [f"{fac[j]['letter']}{strengths[(i, j)]}" for j in partners[i]])

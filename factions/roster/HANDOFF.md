@@ -10,7 +10,7 @@ One chat does one step; at its end, mark the step done here and say what it left
    - Steps 1-4 (done): fix the library's concepts; pick the 131 usable ones; score every real deck (which concepts it
      is built on); count how often real cards link every two concepts. Step 5 is a map page only.
    - Step 6 (by script, `work/kernel_factions.py`): per real faction its signature concepts, up to 6 of them as the
-     kernel -> factions with 6+ signatures stay, of two alike one, then the 15 strongest kernels -> 10 more concepts, card links and decks
+     kernel -> factions with 6+ signatures stay, of two alike one, then the 12 strongest and most different -> 10 more concepts, card links and decks
      taking turns -> what each is
      about, its decks, deck style, list, partners, what of it acts on enemy units -> names and people from the new
      world Veyl. Kaptain agrees the factions.
@@ -21,7 +21,7 @@ One chat does one step; at its end, mark the step done here and say what it left
    ways to play) -> Stop 2, Kaptain agrees -> the cards from the library card by card, the design gate (PASS), the
    faction check, a review -> Stop 3, Kaptain gets it.
 4. Pilot: the first two partner factions play each other -> Stop 4, Kaptain decides whether the rest is built.
-Where it stands: roster step 6, Kaptain checking the 15 factions. No script picks the seven answers; no groups of
+Where it stands: roster step 6, Kaptain checking the 12 factions. No script picks the seven answers; no groups of
 decks.
 
 ## The steps
@@ -38,7 +38,7 @@ decks.
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat, in this order
-1. Put Kaptain's changes to the 15 factions of `work/kernel_factions.md` into step 6.
+1. Put Kaptain's changes to the 12 factions of `work/kernel_factions.md` into step 6.
 2. Open: whether partner scoring should be a share of the possible links, since long concept lists win by count; how
    many cards each added concept gets; how to leave out concepts only one game has; the map
    (`work/roster_map.py`) puts all games' decks together when it measures which concepts are played together.

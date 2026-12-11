@@ -179,15 +179,16 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    2. **Kernel**: its up to 6 signatures with the most cards above normal.
    3. **Which factions stay**: a real faction with fewer than 6 signatures is no faction (Claude's); its concepts still
       reach other factions through point 4. Of two that share half or more of their signatures, the one with more cards
-      above normal in its kernel stays. Then 15 factions are kept (Kaptain): the 3 whose kernel has the fewest cards above
-      normal and the fewest linked pairs (real cards or decks link two of its kernel concepts) go, by the sum of the two ranks.
+      above normal in its kernel stays. Then 12 factions are kept (Kaptain), chosen one at a time:
+      the strongest first, then each time the one with the most cards above normal minus its biggest share of
+      signatures and of kernel concepts with the ones already chosen, so the factions are strong and different.
    4. **Outward from the kernel**: 10 concepts (Claude's number) are added from all ten games, one at a time, card
       links and decks taking turns, card links first. Each is the one that fits best with everything the faction has by
       then: its signatures and the concepts already added, its kernel counting 3 times (Kaptain); fit is how many of
       them real cards link it with (card turn) or real decks of one game hold it with (deck turn), then the score. Never a trigger or a condition (those come later, from the
       faction's list); "attack right away" and "act the turn it arrives" are neither. A drawback only for a faction
       that is about spending its own side. A concept is added to at most 3 factions, the ones it fits best; the others
-      take their next best. Two factions share at most half of the concepts of the smaller one: while a pair shares
+      take their next best. Two factions share at most 3 tenths of the concepts of the smaller one (Kaptain): while a pair shares
       more, the shared added concept with the lowest score is taken from its faction, which takes its next best.
    5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
       place or people.
