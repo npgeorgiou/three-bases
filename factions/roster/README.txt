@@ -10,7 +10,7 @@ work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, wi
                 combo_numbers.py (step 7: the links between two factions' concepts, read by combo_rate.py), combo_rate.py (step 7: every pair rated and each faction's 5 partners -> ../combos.tsv);
                 synergies.py (step 8: each faction's synergies, the strong links between two of its concepts seen in 2+ games -> synergies.tsv);
                 synergy_cards.py (step 8: the real card pairs of each synergy -> synergy_cards.tsv), keywords_make.py (step 8: the keyword pool -> ../keywords.tsv), keyword_check.py (step 8.4: the checks of ../keywords.tsv),
-                keyword_cards_make.py (step 8.5: the cards of one faction's keywords -> keyword_cards.tsv and ../keyword_cards.md, with its checks)
+                keyword_cards_make.py and keyword_cards/<letter>.py (step 8.5: each faction's cards for its keywords -> keyword_cards.tsv and ../keyword_cards-<letter>.md, with the checks)
 Made by the steps: work/concepts.tsv and work/concepts.md (2), work/deck_scores.json (3), library/cards_db/roster/concept_links.tsv (4),
 factions/roster-map.html (5),
-work/kernel_factions.md, work/kernel_factions.tsv and work/lists/ (6), combos.tsv (7), plans.tsv and keywords.tsv (8), keyword_research.md (8.2), keyword_cards.md (8.5), answers.tsv and STOP1*.md (9).
+work/kernel_factions.md, work/kernel_factions.tsv and work/lists/ (6), combos.tsv (7), plans.tsv and keywords.tsv (8), keyword_research.md with its parts keyword_research-2.md and -3.md (8.2), keyword_cards-<letter>.md (8.5), answers.tsv and STOP1*.md (9).

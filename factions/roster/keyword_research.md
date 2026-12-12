@@ -1,4 +1,15 @@
-# Spends the dead: what the library says about its 5 keywords (step 8.2 research)
+# Keyword research (step 8.2): what the library says about every keyword
+The method, for every keyword: on all 10 games, the cards that do both of its two concepts (`ask.py all both`), the
+real card pairs of its synergy (`work/synergy_cards.tsv`), what sets each concept off and what it sets off (`fed`,
+`feeds`); then its rule, which finding it comes from, and what changed to fit this board. Every rule's effect grows
+with the card (its strength, defence, supply, or a count of units), works on every unit shape, has no choice at a
+death or at round end, and marks no unit. Two keywords of one faction never give nearly the same result: the one that
+fits another faction better is "not for" it (`work/keywords_make.py`). The rules are in `work/keywords_make.py`.
+- This file: Spends the dead (B).
+- `keyword_research-2.md`: Holds the ground, Poisons slowly, Meets you head on, Burns from afar, More than you can answer.
+- `keyword_research-3.md`: Devours, Bleeds to win, Grows and changes shape, Sends you back, Strikes at once, Shelters and mends.
+
+## Spends the dead (B)
 Asked on all 10 games with `compare`, `fed`, `feeds`, `together`, `chains`, `palette death`, and the cards' rows. Card texts are
 quoted only where the rows were read. A rule marked "mine" has no library card behind it. Each keyword works on every unit
 shape. Strength, defence and the budget value of each keyword are set later, when the cards are made.

@@ -204,7 +204,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       START_DESIGN-4), find how real cards do it, what sets it off, what it sets off, which neighbouring concepts
       serve the same outcome, and how the effect grows with the game (a fixed 1 damage is nothing late). The findings
       (ways with their share, the cards' rows as examples, what changed to fit this board) are saved in
-      `roster/keyword_research.md`, and each rule says which finding it comes from. A keyword's effect scales with
+      `roster/keyword_research.md` and its parts, and each rule says which finding it comes from. A keyword's effect scales with
       the card that has it (its defence, its cost, the number of units it touches); a flat number never stands alone.
       A keyword never depends on a unit size: it works on every shape (a unit of several cells does it in each cell).
    3. A keyword is a signature of the factions that have its synergy: they carry it on many cards. Any other faction
@@ -222,7 +222,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
-      Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py`: the cards as data, their tsv and page, the checks):
+      Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py <letter>`: the cards as data in `work/keyword_cards/<letter>.py`, their tsv and page, the checks):
       - No combo with itself: the extra text never feeds on what the same card's own keyword just made; a card
         works with other cards, never alone. Bad: "the unit my Wake puts strikes the enemy facing it", "a second unit is
         put behind me" on Wake, "the units my Spawn puts gain Wake", "carry-over gains 1 for each unit my Spawn puts".

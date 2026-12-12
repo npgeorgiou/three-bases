@@ -2,36 +2,6 @@
 Cost, shape, text and the point of each card. Strength and defence are set when the faction's cards are made, after each keyword gets its value (summary/09).
 Cards with a rule the game lacks, and the library cards the ideas come from, are listed at the end; the rest is Claude's own.
 
-## Wake
-When I die, a unit is put in each cell I covered. Each has my strength and defence shared among those cells (rounded up, at least 1|1) and supply 1.
-- Drift Sailor, cost 1, 1 cell: Wake. Point: Holds a dot cheaply: when it dies the dot stays.
-- Dock Warden, cost 2, 1 cell: Wake. When I die, cards with Wake in your hand cost 1 less. Point: Let it die to make the next Wake cards cheap.
-- Salvage Diver, cost 2, 1 cell: Wake. Place: return a unit that died this round to your hand. Point: Play it after a trade to get the loss back.
-- Black-Tide Priest, cost 3, 1 cell: Wake. When I die, each ally beside my cell gains +1|+1 for good. Point: Stand next to the units you want to grow.
-- Gravewarden, cost 3, 1 cell: Wake. When I die, the enemy unit facing me dies if its defence is no more than mine. Point: Faces the unit that cancels your dot: a strike on me clears it.
-- Harbour Cutter, cost 3, 1 cell: Wake. When an ally beside me dies, I strike the enemy unit facing me. Point: Deaths next to it turn into hits on the front.
-- Lantern Keeper, cost 4, 1 cell: Wake. Place: put a card with Wake from your deck into your hand. Point: Finds the next piece of the lane.
-- Mourner, cost 4, 1 cell: Wake. When I die, the ally behind me gains my strength and defence. Point: Put it in front of the unit you want to make big.
-- Tidewall, cost 4, line of 2: Wake. While you hold my lane's base, I have +2 defence. Point: Keeps a won lane hard to retake.
-- Choir of Foam, cost 5, line of 3: Wake. When I die, every other unit in my lane dies. Point: Wipes the lane when you choose; your own units leave units behind.
-- Ferry Mother, cost 5, 1 cell: Wake. Place: an ally with Wake in another lane is put in a free cell of my camp. Point: Fills a lane that lost its units.
-- Drowned Colossus, cost 6, 2x2: Wake. Place: put a copy of an ally with Wake from my lane into your hand. Point: Pays off the cheap Wake units built before it.
-
-## Ebb
-When I die, my lane gains supply equal to half my supply, rounded up (up to 12).
-- Ebbing Fisher, cost 1, 1 cell: Ebb. Point: A cheap unit that pays its lane back when it dies.
-- Counting House, cost 2, 1 cell: Ebb. Place: if my lane has no other unit, my lane gains 2 supply. Point: Restarts a lane that earns nothing.
-- Overflow Weir, cost 2, 1 cell: Ebb. Round start: the supply my lane would lose above 12 goes to carry-over. Point: Lets a full lane store its extra.
-- Brine Keeper, cost 3, 1 cell: Ebb. When I die, draw 1 card if my lane has 6 or more supply. Point: Keep the lane stocked and its death gives a card.
-- Hollow Drummer, cost 3, 1 cell: Ebb. When an ally in my lane dies, I gain +1 strength. Point: Grows while the lane trades.
-- Salt Banker, cost 3, 1 cell: Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up. Point: A lane full of Ebb units pays out more with every death.
-- Altar Mason, cost 4, line of 2: Ebb. Place: an ally of your choice in my lane dies; my lane gains its supply. Point: Turns a big ally into supply.
-- Debt Collector, cost 4, 1 cell: Ebb. While I am in play, units you place in my lane cost 1 less, never under 1. Point: Makes a lane cheap to fill.
-- Wrecker, cost 4, 1 cell: Ebb. Place: the enemy unit facing me dies if its supply is no more than my lane's supply. Point: A stocked lane buys a kill.
-- Carrier Heron, cost 5, 1 cell: Ebb. Place: move up to 3 supply from one lane to another. Point: Feeds the lane you are losing.
-- Mothertide, cost 5, line of 3: Ebb. While my lane has 8 or more supply, I have +2|+2. Point: Reward for storing supply.
-- Pale Treasurer, cost 6, 2x2: Ebb. Place: my lane's supply is doubled (up to 12). Point: Cash in the supply the cheaper cards built.
-
 ## Burst
 When I die, I deal damage equal to my defence before the hit that killed me to every enemy unit I could strike.
 - Powder Mate, cost 1, 1 cell: Burst. Point: A cheap unit that punishes the enemy for killing it.
@@ -61,6 +31,36 @@ Offer N: I can be placed only if my lane has N allies; when I am placed, N allie
 - Unbirth Matron, cost 5, line of 2: Offer 2. A unit is put in the cell of each ally that died, with half the strength and defence that ally had. Point: Turns two units into two smaller ones in the same cells.
 - Endless Tithe, cost 6, 2x2: Offer 2. Allies in my lane gain +1|+1 for each ally that has died this round. Point: Pays off a round of trades.
 - Reaper Choir, cost 6, 2x2: Offer 3. I deal damage equal to my strength to every enemy unit I could strike. Point: Three allies given up for one hit on everything in reach.
+
+## Wake
+When I die, a unit is put in each cell I covered. Each has my strength and defence shared among those cells (rounded up, at least 1|1) and supply 1.
+- Drift Sailor, cost 1, 1 cell: Wake. Point: Holds a dot cheaply: when it dies the dot stays.
+- Dock Warden, cost 2, 1 cell: Wake. When I die, cards with Wake in your hand cost 1 less. Point: Let it die to make the next Wake cards cheap.
+- Salvage Diver, cost 2, 1 cell: Wake. Place: return a unit that died this round to your hand. Point: Play it after a trade to get the loss back.
+- Black-Tide Priest, cost 3, 1 cell: Wake. When I die, each ally beside my cell gains +1|+1 for good. Point: Stand next to the units you want to grow.
+- Gravewarden, cost 3, 1 cell: Wake. When I die, the enemy unit facing me dies if its defence is no more than mine. Point: Faces the unit that cancels your dot: a strike on me clears it.
+- Harbour Cutter, cost 3, 1 cell: Wake. When an ally beside me dies, I strike the enemy unit facing me. Point: Deaths next to it turn into hits on the front.
+- Lantern Keeper, cost 4, 1 cell: Wake. Place: put a card with Wake from your deck into your hand. Point: Finds the next piece of the lane.
+- Mourner, cost 4, 1 cell: Wake. When I die, the ally behind me gains my strength and defence. Point: Put it in front of the unit you want to make big.
+- Tidewall, cost 4, line of 2: Wake. While you hold my lane's base, I have +2 defence. Point: Keeps a won lane hard to retake.
+- Choir of Foam, cost 5, line of 3: Wake. When I die, every other unit in my lane dies. Point: Wipes the lane when you choose; your own units leave units behind.
+- Ferry Mother, cost 5, 1 cell: Wake. Place: an ally with Wake in another lane is put in a free cell of my camp. Point: Fills a lane that lost its units.
+- Drowned Colossus, cost 6, 2x2: Wake. Place: put a copy of an ally with Wake from my lane into your hand. Point: Pays off the cheap Wake units built before it.
+
+## Ebb
+When I die, my lane gains supply equal to half my supply, rounded up (up to 12).
+- Ebbing Fisher, cost 1, 1 cell: Ebb. Point: A cheap unit that pays its lane back when it dies.
+- Counting House, cost 2, 1 cell: Ebb. Place: if my lane has no other unit, my lane gains 2 supply. Point: Restarts a lane that earns nothing.
+- Overflow Weir, cost 2, 1 cell: Ebb. Round start: the supply my lane would lose above 12 goes to carry-over. Point: Lets a full lane store its extra.
+- Brine Keeper, cost 3, 1 cell: Ebb. When I die, draw 1 card if my lane has 6 or more supply. Point: Keep the lane stocked and its death gives a card.
+- Hollow Drummer, cost 3, 1 cell: Ebb. When an ally in my lane dies, I gain +1 strength. Point: Grows while the lane trades.
+- Salt Banker, cost 3, 1 cell: Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up. Point: A lane full of Ebb units pays out more with every death.
+- Altar Mason, cost 4, line of 2: Ebb. Place: an ally of your choice in my lane dies; my lane gains its supply. Point: Turns a big ally into supply.
+- Debt Collector, cost 4, 1 cell: Ebb. While I am in play, units you place in my lane cost 1 less, never under 1. Point: Makes a lane cheap to fill.
+- Wrecker, cost 4, 1 cell: Ebb. Place: the enemy unit facing me dies if its supply is no more than my lane's supply. Point: A stocked lane buys a kill.
+- Carrier Heron, cost 5, 1 cell: Ebb. Place: move up to 3 supply from one lane to another. Point: Feeds the lane you are losing.
+- Mothertide, cost 5, line of 3: Ebb. While my lane has 8 or more supply, I have +2|+2. Point: Reward for storing supply.
+- Pale Treasurer, cost 6, 2x2: Ebb. Place: my lane's supply is doubled (up to 12). Point: Cash in the supply the cheaper cards built.
 
 ## Rules the game lacks
 - Ferry Mother: a unit changes lane by a special move; paying for it is not written

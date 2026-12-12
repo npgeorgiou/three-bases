@@ -1,49 +1,97 @@
-keyword	name	cost	size	text	when	what	on_whom	point	src	new_rule
-Wake	Drift Sailor	1	1 cell	Wake.				Holds a dot cheaply: when it dies the dot stays.	faeria: Laya, Lady of Sorrows	
-Wake	Dock Warden	2	1 cell	Wake. When I die, cards with Wake in your hand cost 1 less.	death	cost reduction	cards with Wake in hand	Let it die to make the next Wake cards cheap.	duelyst: Carrion Collector	
-Wake	Salvage Diver	2	1 cell	Wake. Place: return a unit that died this round to your hand.	place	return to hand	unit that died this round	Play it after a trade to get the loss back.	monster_train: Formless Child	
-Wake	Black-Tide Priest	3	1 cell	Wake. When I die, each ally beside my cell gains +1|+1 for good.	death	stat gain	allies beside my cell	Stand next to the units you want to grow.	monster_train: Bounty Stalker	
-Wake	Gravewarden	3	1 cell	Wake. When I die, the enemy unit facing me dies if its defence is no more than mine.	death	kill	enemy unit facing me	Faces the unit that cancels your dot: a strike on me clears it.	duelyst: Cacophynos	
-Wake	Harbour Cutter	3	1 cell	Wake. When an ally beside me dies, I strike the enemy unit facing me.	ally dies	strike	enemy unit facing me	Deaths next to it turn into hits on the front.	own	
-Wake	Tidewall	4	line of 2	Wake. While you hold my lane's base, I have +2 defence.	while	defence	me	Keeps a won lane hard to retake.	own	
-Wake	Lantern Keeper	4	1 cell	Wake. Place: put a card with Wake from your deck into your hand.	place	search deck	card with Wake	Finds the next piece of the lane.	duelyst: Nekomata	
-Wake	Mourner	4	1 cell	Wake. When I die, the ally behind me gains my strength and defence.	death	stat transfer	ally behind me	Put it in front of the unit you want to make big.	duelyst: Horror Burster	
-Wake	Ferry Mother	5	1 cell	Wake. Place: an ally with Wake in another lane is put in a free cell of my camp.	place	move between lanes	ally with Wake	Fills a lane that lost its units.	own	a unit changes lane by a special move; paying for it is not written
-Wake	Choir of Foam	5	line of 3	Wake. When I die, every other unit in my lane dies.	death	kill	every other unit in my lane	Wipes the lane when you choose; your own units leave units behind.	duelyst: Blood Echoes	
-Wake	Drowned Colossus	6	2x2	Wake. Place: put a copy of an ally with Wake from my lane into your hand.	place	copy to hand	ally with Wake	Pays off the cheap Wake units built before it.	runeterra: Warden's Prey	
-Ebb	Ebbing Fisher	1	1 cell	Ebb.				A cheap unit that pays its lane back when it dies.	faeria: Deathwish Ghoul	
-Ebb	Counting House	2	1 cell	Ebb. Place: if my lane has no other unit, my lane gains 2 supply.	place	supply	my lane when empty	Restarts a lane that earns nothing.	own	
-Ebb	Overflow Weir	2	1 cell	Ebb. Round start: the supply my lane would lose above 12 goes to carry-over.	round start	carry-over	you	Lets a full lane store its extra.	own	supply lost above 12 at round start goes to carry-over
-Ebb	Salt Banker	3	1 cell	Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up.	ally dies	supply	my lane	A lane full of Ebb units pays out more with every death.	duelyst: Crystal Wisp	
-Ebb	Hollow Drummer	3	1 cell	Ebb. When an ally in my lane dies, I gain +1 strength.	ally dies	strength	me	Grows while the lane trades.	runeterra: Tortured Prodigy	
-Ebb	Brine Keeper	3	1 cell	Ebb. When I die, draw 1 card if my lane has 6 or more supply.	death	draw	you	Keep the lane stocked and its death gives a card.	runeterra: Ceaseless Sentry	
-Ebb	Debt Collector	4	1 cell	Ebb. While I am in play, units you place in my lane cost 1 less, never under 1.	while	cost reduction	units placed in my lane	Makes a lane cheap to fill.	own	
-Ebb	Altar Mason	4	line of 2	Ebb. Place: an ally of your choice in my lane dies; my lane gains its supply.	place	kill and gain supply	chosen ally	Turns a big ally into supply.	marvel_snap: Altar of Death	
-Ebb	Wrecker	4	1 cell	Ebb. Place: the enemy unit facing me dies if its supply is no more than my lane's supply.	place	kill	enemy unit facing me	A stocked lane buys a kill.	stormbound: Broken Truce	
-Ebb	Carrier Heron	5	1 cell	Ebb. Place: move up to 3 supply from one lane to another.	place	move supply between lanes	two lanes	Feeds the lane you are losing.	own	supply moved between lanes
-Ebb	Mothertide	5	line of 3	Ebb. While my lane has 8 or more supply, I have +2|+2.	while	stat gain	me	Reward for storing supply.	own	
-Ebb	Pale Treasurer	6	2x2	Ebb. Place: my lane's supply is doubled (up to 12).	place	supply multiply	my lane	Cash in the supply the cheaper cards built.	own	
-Burst	Powder Mate	1	1 cell	Burst.				A cheap unit that punishes the enemy for killing it.	duelyst: Gnasher	
-Burst	Fuse Carrier	2	1 cell	Burst. Place: I strike the enemy unit facing me.	place	strike	enemy unit facing me	Hits the unit that holds the dot.	own	
-Burst	Vault Keeper	2	1 cell	Burst. Place: put a card with Burst from your deck into your hand.	place	search deck	card with Burst	Finds the next Burst card.	duelyst: Nekomata	
-Burst	Powder Quartermaster	3	1 cell	Burst. When I die, cards with Burst in your hand cost 1 less.	death	cost reduction	cards with Burst in hand	Let it die to make the next Burst cards cheap.	duelyst: Carrion Collector	
-Burst	Mourner Sapper	3	1 cell	Burst. When an ally beside me dies, I gain its defence.	ally dies	defence	me	Grows from the ally next to it, so its Burst grows.	monster_train: Antumbra Morsel	
-Burst	Pyre Hound	3	1 cell	Burst. While the enemy holds my lane's base, I have +2 strength.	while	strength	me	Helps take back a lane.	own	
-Burst	Trench Chaplain	3	1 cell	Burst. When I die, the ally behind me gains +2 strength for good.	death	stat gain	ally behind me	Put it in front of the ally you want to grow.	monster_train: Bounty Stalker	
-Burst	Cairn Gun	4	line of 2	Burst. Allies with Burst beside me have +1 strength.	while	strength	allies with Burst beside me	Builds a row of Burst units.	own	
-Burst	Grasp Priest	4	1 cell	Burst. Allies with Burst in my lane have +1 defence.	while	defence	allies with Burst in my lane	More defence means more damage when a Burst unit dies.	duelyst: Grasp of Agony	
-Burst	Spotter	4	1 cell	Burst. When I die, I return to your hand if I stood in the front row.	death	return to hand	me	A front unit that comes back to hand to be placed again.	duelyst: Snow Chaser	
-Burst	Debris Seer	5	line of 2	Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round.	place	damage by deaths this round	enemies in reach	Pays off a round of trades.	monster_train: Devourer of Death	
-Burst	Wreckage Lord	6	2x2	Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy.	place	damage	every other unit in my lane	A lane wipe that costs your own units too.	faeria: Plague Bearer	
-Offer	Pale Acolyte	1	1 cell	Offer 1.				Trade a cheap ally for a unit that is strong for its cost.	runeterra: Amalgamation Of Vile Rites	
-Offer	Marrow Smith	2	1 cell	Offer 1. Draw 1 card.	place	draw	you	The ally is paid back with a card.	monster_train: Imp-portant Work	
-Offer	Hungry Knight	3	1 cell	Offer 1. I gain the strength and defence of the ally that died.	place	stat gain	me	Give up your biggest ally to get a big unit.	monster_train: Antumbra Morsel	
-Offer	Echo Priest	3	1 cell	Offer 1. The Place effect of the ally that died happens again.	place	repeat Place effect	the dead ally	Give up the ally whose Place effect you want twice.	stormbound: Final Sacrifice	
-Offer	Gravecaller	4	1 cell	Offer 1. The ally that died goes to your hand.	place	return to hand	the dead ally	Give up an ally to place it again later.	monster_train: Cannibalize	
-Offer	Tithe Collector	4	1 cell	Offer 1. Cards with Offer in your hand cost 1 less.	place	cost reduction	cards with Offer in hand	Chain several Offer cards in one round.	duelyst: Darkfire Sacrifice	
-Offer	Ash Mason	4	line of 2	Offer 2. My lane gains the supply of the allies that died.	place	supply	my lane	Turns two units into the supply for the next play.	marvel_snap: Altar of Death	
-Offer	Reborn Rite	4	1 cell	Offer 1. At the next round start the ally that died comes back in its cell with +1|+1, if the cell is free.	place	revive	the dead ally	Give up an ally now to have a bigger one next round.	duelyst: Consuming Rebirth	
-Offer	Unbirth Matron	5	line of 2	Offer 2. A unit is put in the cell of each ally that died, with half the strength and defence that ally had.	place	summon	cells of the dead allies	Turns two units into two smaller ones in the same cells.	duelyst: Abhorrent Unbirth	
-Offer	Black Vigil	5	1 cell	Offer 2. Destroy an enemy unit in my lane whose defence is no more than the combined defence of the allies that died.	place	kill	chosen enemy unit	The bigger the allies you give up, the bigger the kill.	stormbound: Toxic Sacrifice	
-Offer	Endless Tithe	6	2x2	Offer 2. Allies in my lane gain +1|+1 for each ally that has died this round.	place	stat gain	allies in my lane	Pays off a round of trades.	gwent: Glustyworp	
-Offer	Reaper Choir	6	2x2	Offer 3. I deal damage equal to my strength to every enemy unit I could strike.	place	damage by own strength	every enemy unit I could strike	Three allies given up for one hit on everything in reach.	duelyst: Abhorrent Unbirth	
+faction	keyword	name	cost	size	text	when	what	on_whom	point	src	new_rule
+A	Rooted	Terrace Seedling	1	1 cell	Rooted.				Holds a front dot from round 1 and outgrows the cheap units sent at it.	faeria: Devouring Plant	
+A	Rooted	Thornhedge	2	line of 2	Rooted. When I survive a strike, the striker takes damage equal to half my defence, rounded down.	struck and survive	damage	the striker	The longer it grows, the more each attack on it costs: strike it early or leave it.	faeria: Wild Avenger	
+A	Rooted	Graft Keeper	2	1 cell	Rooted. Place: an ally with Rooted around me gains defence equal to my supply.	place	defence	ally with Rooted around me	Saves the wall placed last turn before the enemy can kill it.	duelyst: Cosmic Flesh	
+A	Rooted	Bastion Archer	3	1 cell	Rooted. Ranged. I have +1 strength for every 3 defence I have.	while	strength by defence	me	A back-row gun out of melee reach that hits harder every round it is left alone.	duelyst: Divine Bond	
+A	Rooted	Harvest Warden	3	1 cell	Rooted. At each round start, if no enemy unit faces me, my lane gains supply equal to half my supply, rounded up (up to 12).	round start	supply	my lane	Stand where he has no unit: he must spend to face it, or the lane grows rich.	own	
+A	Rooted	Stone Steward	3	line of 2	Rooted. Place: if the enemy holds my lane's base, I gain defence equal to my supply.	place	defence	me	Arrives tough enough to take back a lost lane and stay there.	own	
+A	Rooted	Seed Keeper	4	1 cell	Rooted. Place: each unit card with Rooted in your hand gains defence equal to half my supply, rounded up.	place	defence in hand	cards with Rooted in hand	Play it before your walls: they arrive tougher.	faeria: Court Jester	NEW RULE: a card in hand changes (gains defence)
+A	Rooted	Living Wall	4	line of 3	Rooted. Enemy cards can't move the allies in my row or return them to hand.	while	protection from moves	allies in my row	Anchors a whole row against pushes and sends.	duelyst: Lady Locke	
+A	Rooted	Orchard Matron	5	2x2	Rooted. When an ally with Rooted in my lane dies, I gain its defence.	ally dies	defence	me	The walls left standing take the strength of the fallen ones.	own	
+A	Rooted	Terrace Elder	5	1 cell	Rooted. At each round start, every other ally with Rooted around me gains defence equal to half my supply, rounded up.	round start	defence	allies with Rooted around me	The centre of a block of walls: every wall beside it grows twice.	own	
+A	Rooted	Granite Ox	6	2x2	Rooted. Place: I gain +0|+2 for each other ally with Rooted in my lane.	place	defence by count	me	Cashes in the walls the cheaper cards planted.	own	
+A	Rooted	Wall Breaker	6	line of 3	Rooted. I strike with my defence instead of my strength.	while	strike with defence	me	A wall that grew for rounds hits with all of it.	gwent: Living Armor	
+A	Guard	Field Sentinel	1	1 cell	Guard.				In round 1 it keeps the first attacks off the dot units beside it.	faeria: Shamanic Dance	
+A	Guard	Bell Ringer	1	1 cell	Guard. Immobile.				A cheap tough unit that never leaves its cell and takes the hits meant for the others.	duelyst: Golden Justicar	
+A	Guard	Hedge Shield	2	1 cell	Guard. When I survive a strike, I gain defence equal to half the damage, rounded up.	struck and survive	defence	me	Draws every hit in the lane and outlasts them.	faeria: Wild Avenger	
+A	Guard	Watch Tower	2	1 cell	Guard. Ranged.				In the back row it takes the enemy guns' shots and shoots back.	own	
+A	Guard	Riposte Warden	3	1 cell	Guard. When I survive a strike, I strike the striker.	struck and survive	strike	the striker	Every hit it takes for the others costs the enemy a hit back.	runeterra: Riposte	
+A	Guard	Shield Bearer	3	line of 2	Guard. Place: every ally around me restores all its lost shields.	place	heal	allies around me	Comes after the hits: heals the front and takes the next ones.	duelyst: Circle of Life	
+A	Guard	Rampart Ox	4	2x2	Guard. I have +1 strength for each enemy unit that could strike me.	while	strength by count	me	The more he masses against it, the harder it hits back.	own	
+A	Guard	Gate Heir	4	1 cell	Guard. When I die, the cheapest unit card with Guard in your hand gains defence equal to my supply.	death	defence in hand	cheapest card with Guard in hand	Each guard that falls makes the next one tougher.	faeria: Monkey Genius	NEW RULE: a card in hand changes (gains defence)
+A	Guard	Phalanx Elder	5	line of 2	Guard. Allies with Guard around me have +2 defence.	while	defence	allies with Guard around me	Two guards side by side hold a whole front row.	gwent: Necromancer's Tome	
+A	Guard	Gate Chorus	5	line of 3	Guard. When I die, every ally in my lane restores all its lost shields.	death	heal	allies in my lane	When the guard finally falls, the units it covered are whole again.	runeterra: Garen	
+A	Guard	Iron Abbot	6	2x2	Guard. Place: every other ally in my lane gains +0|+1 for each enemy unit that could strike me.	place	defence by count	allies in my lane	Pays off a lane the enemy has crowded.	own	
+A	Guard	Terrace Bulwark	6	2x2	Guard. When I survive a strike, every other ally in my lane gains +1 strength.	struck and survive	strength	allies in my lane	Each hit it takes for the lane arms the units behind it.	faeria: Unlikely Hero	
+A	Rally	Row Hand	1	1 cell	Rally.				The cheap first piece of a front row.	gwent: Lyrian Scytheman	
+A	Rally	Field Herald	1	1 cell	Rally. When an ally is placed in my row, it gains +1|+0.	ally placed	strength	that ally	Place it first: every later unit of the row arrives stronger.	own	
+A	Rally	Furrow Caller	2	1 cell	Rally. Place: put a unit card with Rally from your deck into your hand.	place	search deck	card with Rally	Finds the next piece of the row.	duelyst: Nekomata	
+A	Rally	Harvest Drummer	2	1 cell	Rally. When an ally in my row dies, every other ally in my row gains +1|+1.	ally dies	stat gain	allies in my row	A row that grows when the enemy breaks into it.	gwent: Uprising	
+A	Rally	Terrace Standard	3	1 cell	Rally. While my row is full, allies in my row have +1 defence.	while	defence	allies in my row	Fill the row and every unit in it holds longer.	own	
+A	Rally	Twin Flail	3	1 cell	Rally. While my row is full, my attacks strike twice.	while	strike twice	me	Fill the row and it kills two units a round.	own	
+A	Rally	Shieldwall Sergeant	4	line of 2	Rally. Place: every ally in my row that is Immobile gains +0|+2.	place	defence	Immobile allies in my row	Joins the Rooted walls: the row that can't move gets tougher still.	faeria: Shamanic Dance	
+A	Rally	Reaping Line	4	line of 3	Rally. When I attack, every other ally in my row that could strike the same enemy unit strikes it too.	attack	strike	allies in my row	A full row kills a big unit in one action.	runeterra: Garen's Judgment	
+A	Rally	Gleaner Captain	5	1 cell	Rally. Place: if every cell of my row is taken, draw a card.	place	draw	you	Rewards finishing the row before it arrives.	own	
+A	Rally	Terrace Marshal	5	line of 2	Rally. When an enemy unit is placed facing my row, I strike it.	enemy placed	strike	that enemy unit	Makes it costly to cancel the row's dots.	own	
+A	Rally	Banner Bull	6	2x2	Rally. I have +1|+1 for each other ally in my lane.	while	stats by count	me	The finish of a full lane.	own	
+A	Rally	Harvest King	6	line of 3	Rally. Place: every other ally in my row strikes the enemy unit facing it.	place	strike	allies in my row	The whole row hits at once the turn it is finished.	runeterra: Garen's Judgment	
+A	Mend	Healing Moss	1	1 cell	Mend.				A front unit the enemy must kill in one round or start again.	duelyst: Suntide Maiden	
+A	Mend	Sap Drinker	2	1 cell	Mend. Each time I restore lost shields, I gain strength equal to half the shields restored, rounded up.	heal	strength	me	Hurt it but leave it alive, and it comes back stronger.	duelyst: Excelsious	
+A	Mend	Wound Dresser	2	1 cell	Mend. Place: an ally around me restores all its lost shields.	place	heal	ally around me	Saves the hurt front unit before he finishes it.	duelyst: Circle of Life	
+A	Mend	Bark Hide	3	line of 2	Mend. While I have lost shields, I have +2 strength.	while	strength when hurt	me	Hurt but alive, it hits back before it heals.	faeria: Unlikely Hero	
+A	Mend	Terrace Leech	3	1 cell	Mend. When I strike, I restore lost shields equal to half the damage I deal, rounded up.	strike	heal	me	Attacking keeps it whole between round starts.	runeterra: Vladimir	
+A	Mend	Moss Wall	3	line of 3	Mend. Immobile.				A wide cheap wall that must be killed in one round.	duelyst: Moebius	
+A	Mend	Herbalist	4	1 cell	Mend. When an ally with Mend in my lane restores lost shields, it gains +1 strength.	heal	strength	allies with Mend in my lane	Every healing wall in the lane hits harder each round.	duelyst: Excelsious	
+A	Mend	Burden Ox	4	line of 2	Guard. Mend.				Takes the lane's hits all round and is whole at the next round start: neither keyword alone does that.	own	
+A	Mend	Dew Priest	5	1 cell	Mend. Place: every ally in my lane restores all its lost shields.	place	heal	allies in my lane	Undoes a round of the enemy's hits in one action.	runeterra: Garen	
+A	Mend	Feast Table	5	line of 3	Mend. Each time I restore lost shields, every other ally in my row gains +0|+1.	heal	defence	allies in my row	A hurt table feeds the row beside it.	own	
+A	Mend	Great Sap Tree	6	2x2	Mend. Each time I restore lost shields, every enemy unit I could strike takes damage equal to the shields restored.	heal	damage	enemies in reach	The more he hurt it, the harder it answers at round start.	duelyst: Excelsious	
+A	Mend	Elder Sapling	6	line of 3	Mend. At each round start, every other ally in my lane restores all its lost shields.	round start	heal	allies in my lane	The finish of a lane that can't be worn down.	runeterra: Garen	
+B	Wake	Drift Sailor	1	1 cell	Wake.				Holds a dot cheaply: when it dies the dot stays.	faeria: Laya, Lady of Sorrows	
+B	Wake	Dock Warden	2	1 cell	Wake. When I die, cards with Wake in your hand cost 1 less.	death	cost reduction	cards with Wake in hand	Let it die to make the next Wake cards cheap.	duelyst: Carrion Collector	
+B	Wake	Salvage Diver	2	1 cell	Wake. Place: return a unit that died this round to your hand.	place	return to hand	unit that died this round	Play it after a trade to get the loss back.	monster_train: Formless Child	
+B	Wake	Black-Tide Priest	3	1 cell	Wake. When I die, each ally beside my cell gains +1|+1 for good.	death	stat gain	allies beside my cell	Stand next to the units you want to grow.	monster_train: Bounty Stalker	
+B	Wake	Gravewarden	3	1 cell	Wake. When I die, the enemy unit facing me dies if its defence is no more than mine.	death	kill	enemy unit facing me	Faces the unit that cancels your dot: a strike on me clears it.	duelyst: Cacophynos	
+B	Wake	Harbour Cutter	3	1 cell	Wake. When an ally beside me dies, I strike the enemy unit facing me.	ally dies	strike	enemy unit facing me	Deaths next to it turn into hits on the front.	own	
+B	Wake	Tidewall	4	line of 2	Wake. While you hold my lane's base, I have +2 defence.	while	defence	me	Keeps a won lane hard to retake.	own	
+B	Wake	Lantern Keeper	4	1 cell	Wake. Place: put a card with Wake from your deck into your hand.	place	search deck	card with Wake	Finds the next piece of the lane.	duelyst: Nekomata	
+B	Wake	Mourner	4	1 cell	Wake. When I die, the ally behind me gains my strength and defence.	death	stat transfer	ally behind me	Put it in front of the unit you want to make big.	duelyst: Horror Burster	
+B	Wake	Ferry Mother	5	1 cell	Wake. Place: an ally with Wake in another lane is put in a free cell of my camp.	place	move between lanes	ally with Wake	Fills a lane that lost its units.	own	a unit changes lane by a special move; paying for it is not written
+B	Wake	Choir of Foam	5	line of 3	Wake. When I die, every other unit in my lane dies.	death	kill	every other unit in my lane	Wipes the lane when you choose; your own units leave units behind.	duelyst: Blood Echoes	
+B	Wake	Drowned Colossus	6	2x2	Wake. Place: put a copy of an ally with Wake from my lane into your hand.	place	copy to hand	ally with Wake	Pays off the cheap Wake units built before it.	runeterra: Warden's Prey	
+B	Ebb	Ebbing Fisher	1	1 cell	Ebb.				A cheap unit that pays its lane back when it dies.	faeria: Deathwish Ghoul	
+B	Ebb	Counting House	2	1 cell	Ebb. Place: if my lane has no other unit, my lane gains 2 supply.	place	supply	my lane when empty	Restarts a lane that earns nothing.	own	
+B	Ebb	Overflow Weir	2	1 cell	Ebb. Round start: the supply my lane would lose above 12 goes to carry-over.	round start	carry-over	you	Lets a full lane store its extra.	own	supply lost above 12 at round start goes to carry-over
+B	Ebb	Salt Banker	3	1 cell	Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up.	ally dies	supply	my lane	A lane full of Ebb units pays out more with every death.	duelyst: Crystal Wisp	
+B	Ebb	Hollow Drummer	3	1 cell	Ebb. When an ally in my lane dies, I gain +1 strength.	ally dies	strength	me	Grows while the lane trades.	runeterra: Tortured Prodigy	
+B	Ebb	Brine Keeper	3	1 cell	Ebb. When I die, draw 1 card if my lane has 6 or more supply.	death	draw	you	Keep the lane stocked and its death gives a card.	runeterra: Ceaseless Sentry	
+B	Ebb	Debt Collector	4	1 cell	Ebb. While I am in play, units you place in my lane cost 1 less, never under 1.	while	cost reduction	units placed in my lane	Makes a lane cheap to fill.	own	
+B	Ebb	Altar Mason	4	line of 2	Ebb. Place: an ally of your choice in my lane dies; my lane gains its supply.	place	kill and gain supply	chosen ally	Turns a big ally into supply.	marvel_snap: Altar of Death	
+B	Ebb	Wrecker	4	1 cell	Ebb. Place: the enemy unit facing me dies if its supply is no more than my lane's supply.	place	kill	enemy unit facing me	A stocked lane buys a kill.	stormbound: Broken Truce	
+B	Ebb	Carrier Heron	5	1 cell	Ebb. Place: move up to 3 supply from one lane to another.	place	move supply between lanes	two lanes	Feeds the lane you are losing.	own	supply moved between lanes
+B	Ebb	Mothertide	5	line of 3	Ebb. While my lane has 8 or more supply, I have +2|+2.	while	stat gain	me	Reward for storing supply.	own	
+B	Ebb	Pale Treasurer	6	2x2	Ebb. Place: my lane's supply is doubled (up to 12).	place	supply multiply	my lane	Cash in the supply the cheaper cards built.	own	
+B	Burst	Powder Mate	1	1 cell	Burst.				A cheap unit that punishes the enemy for killing it.	duelyst: Gnasher	
+B	Burst	Fuse Carrier	2	1 cell	Burst. Place: I strike the enemy unit facing me.	place	strike	enemy unit facing me	Hits the unit that holds the dot.	own	
+B	Burst	Vault Keeper	2	1 cell	Burst. Place: put a card with Burst from your deck into your hand.	place	search deck	card with Burst	Finds the next Burst card.	duelyst: Nekomata	
+B	Burst	Powder Quartermaster	3	1 cell	Burst. When I die, cards with Burst in your hand cost 1 less.	death	cost reduction	cards with Burst in hand	Let it die to make the next Burst cards cheap.	duelyst: Carrion Collector	
+B	Burst	Mourner Sapper	3	1 cell	Burst. When an ally beside me dies, I gain its defence.	ally dies	defence	me	Grows from the ally next to it, so its Burst grows.	monster_train: Antumbra Morsel	
+B	Burst	Pyre Hound	3	1 cell	Burst. While the enemy holds my lane's base, I have +2 strength.	while	strength	me	Helps take back a lane.	own	
+B	Burst	Trench Chaplain	3	1 cell	Burst. When I die, the ally behind me gains +2 strength for good.	death	stat gain	ally behind me	Put it in front of the ally you want to grow.	monster_train: Bounty Stalker	
+B	Burst	Cairn Gun	4	line of 2	Burst. Allies with Burst beside me have +1 strength.	while	strength	allies with Burst beside me	Builds a row of Burst units.	own	
+B	Burst	Grasp Priest	4	1 cell	Burst. Allies with Burst in my lane have +1 defence.	while	defence	allies with Burst in my lane	More defence means more damage when a Burst unit dies.	duelyst: Grasp of Agony	
+B	Burst	Spotter	4	1 cell	Burst. When I die, I return to your hand if I stood in the front row.	death	return to hand	me	A front unit that comes back to hand to be placed again.	duelyst: Snow Chaser	
+B	Burst	Debris Seer	5	line of 2	Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round.	place	damage by deaths this round	enemies in reach	Pays off a round of trades.	monster_train: Devourer of Death	
+B	Burst	Wreckage Lord	6	2x2	Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy.	place	damage	every other unit in my lane	A lane wipe that costs your own units too.	faeria: Plague Bearer	
+B	Offer	Pale Acolyte	1	1 cell	Offer 1.				Trade a cheap ally for a unit that is strong for its cost.	runeterra: Amalgamation Of Vile Rites	
+B	Offer	Marrow Smith	2	1 cell	Offer 1. Draw 1 card.	place	draw	you	The ally is paid back with a card.	monster_train: Imp-portant Work	
+B	Offer	Hungry Knight	3	1 cell	Offer 1. I gain the strength and defence of the ally that died.	place	stat gain	me	Give up your biggest ally to get a big unit.	monster_train: Antumbra Morsel	
+B	Offer	Echo Priest	3	1 cell	Offer 1. The Place effect of the ally that died happens again.	place	repeat Place effect	the dead ally	Give up the ally whose Place effect you want twice.	stormbound: Final Sacrifice	
+B	Offer	Gravecaller	4	1 cell	Offer 1. The ally that died goes to your hand.	place	return to hand	the dead ally	Give up an ally to place it again later.	monster_train: Cannibalize	
+B	Offer	Tithe Collector	4	1 cell	Offer 1. Cards with Offer in your hand cost 1 less.	place	cost reduction	cards with Offer in hand	Chain several Offer cards in one round.	duelyst: Darkfire Sacrifice	
+B	Offer	Ash Mason	4	line of 2	Offer 2. My lane gains the supply of the allies that died.	place	supply	my lane	Turns two units into the supply for the next play.	marvel_snap: Altar of Death	
+B	Offer	Reborn Rite	4	1 cell	Offer 1. At the next round start the ally that died comes back in its cell with +1|+1, if the cell is free.	place	revive	the dead ally	Give up an ally now to have a bigger one next round.	duelyst: Consuming Rebirth	
+B	Offer	Unbirth Matron	5	line of 2	Offer 2. A unit is put in the cell of each ally that died, with half the strength and defence that ally had.	place	summon	cells of the dead allies	Turns two units into two smaller ones in the same cells.	duelyst: Abhorrent Unbirth	
+B	Offer	Black Vigil	5	1 cell	Offer 2. Destroy an enemy unit in my lane whose defence is no more than the combined defence of the allies that died.	place	kill	chosen enemy unit	The bigger the allies you give up, the bigger the kill.	stormbound: Toxic Sacrifice	
+B	Offer	Endless Tithe	6	2x2	Offer 2. Allies in my lane gain +1|+1 for each ally that has died this round.	place	stat gain	allies in my lane	Pays off a round of trades.	gwent: Glustyworp	
+B	Offer	Reaper Choir	6	2x2	Offer 3. I deal damage equal to my strength to every enemy unit I could strike.	place	damage by own strength	every enemy unit I could strike	Three allies given up for one hit on everything in reach.	duelyst: Abhorrent Unbirth	

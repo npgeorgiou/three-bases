@@ -30,18 +30,16 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans and 40 keywords done (24 signatures of one faction, 16 of several; 64 places where a faction carries one a little), check OK; Spends the dead's keywords researched and 48 cards made, Kaptain to judge; other factions' keywords not yet researched | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md`, `keyword_cards.md` |
+| 8. Game plan, then keywords | plans checked; 40 keywords researched and written, check OK; cards made for Spends the dead and Holds the ground (48 each), Kaptain to judge Holds the ground; 10 factions' cards to make | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3), `keyword_cards-<letter>.md` |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: run the whole of step 8 again, then step 9
-Kaptain wants step 8 run again from the start for all 12 factions, with the research and card rules now in
-`START_DESIGN-1-roster.md` step 8. Spends the dead is the model: its 4 keywords have rules from research and 48 cards
-(`keyword_research.md`, `keyword_cards.md`, `work/keyword_cards_make.py` runs the card checks); Kaptain's last verdict
-was "otherwise you do great", after 3 fixes now in the rules. Order:
-1. 8.2: research and write the rule of every other keyword (36 left) the way `keyword_research.md` does for Spends the
-   dead; rules go in `work/keywords_make.py`. 8.3 and 8.4: run `keywords_make.py` and `keyword_check.py`.
-2. 8.5: for each other faction, 12+ cards per keyword, cost 1 to 6, under the card checks; Kaptain judges one faction
-   at a time. Rule failures found are fixed in the docs first.
+## Work for the next chat: step 8.5 for the other factions, then step 9
+Every keyword's rule comes from research (`keyword_research.md` and its parts -2, -3; rules in `work/keywords_make.py`);
+`keyword_check.py` passes. Spends the dead and Holds the ground have 12 cards per signature keyword
+(`keyword_cards-B.md`, `keyword_cards-A.md`; data in `work/keyword_cards/<letter>.py`). Order:
+1. Kaptain judges Holds the ground's cards; rule failures found are fixed in the docs first.
+2. 8.5 for each other faction, one at a time, Kaptain judging each: 12+ cards per signature keyword, cost 1 to 6, in
+   `work/keyword_cards/<letter>.py`, then `python3 factions/roster/work/keyword_cards_make.py <letter>`.
 3. Then step 9.
 Kaptain's card rules (all written in step 8.5, checked by the script): no card feeds on what its own keyword just made
 (a card that works with other cards is fine); nothing at a death or round end has a choice; no marking of units (the
