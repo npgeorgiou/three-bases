@@ -2,7 +2,7 @@
 The method, for every keyword: on all 10 games, the cards that do both of its two concepts (`ask.py all both`), the
 real card pairs of its synergy (`work/synergy_cards.tsv`), what sets each concept off and what it sets off (`fed`,
 `feeds`). Findings only: the rules are written from them in step 8.2 (`steps-1-9-making-all-12-factions.md`).
-- This file: Spends the dead (B).
+- This file: Spends the dead (B), and Revenant (C, H, L).
 - `keyword_research-2.md`: Holds the ground, Poisons slowly, Meets you head on, Burns from afar, More than you can answer.
 - `keyword_research-3.md`: Devours, Bleeds to win, Grows and changes shape, Sends you back, Strikes at once, Shelters and mends.
 
@@ -27,6 +27,22 @@ quoted only where the rows were read. Strength, defence and the budget value of 
 - Deaths are made by: giving up a unit (revive and sacrifice pair up in Duelyst, Marvel Snap, Runeterra, Stormbound), damage to many, destroying outright.
 - Deaths set off: units put in play, resource, damage to many, coming back, and cards that count deaths (death count pairs in Faeria, Gwent, Marvel Snap, Monster Train, Runeterra).
 - Neighbouring ideas that serve the same outcome: cheating death (Molt, in the pool), returning to hand on death, discarding.
+
+## Units put in after a wipe, resource from a kill, and units back from the discard pile
+- Kill-all cards and units that leave a unit behind pair up in 7 games: a card that kills every unit (Doomsday, Faeria;
+  Scorch, Gwent; Galactus, Marvel Snap; Wetland Deceivers, Stormbound; Circle of Desiccation, Duelyst) sets off units
+  that put a unit where they died (Rakoan Shield Mates puts a 1/1, Faeria; Uncle Ben, Marvel Snap; Shady Ghoul, whose
+  unit grows with its level, Stormbound; Penitent brings one from the deck, Gwent). Three cards do both: Necrotic Sphere
+  destroys the units around and puts a unit in each of their places (Duelyst), Buried in Ice puts a tomb where each enemy
+  was (Runeterra), Avian Stalkers (Stormbound).
+- Resource from a kill pairs up in 3 games: units that give resource when they die (Deathwish Ghoul +2, Faeria; Hunting
+  Boar +1 for good, Runeterra; Mana Deathgrip +1 for good, Duelyst) are killed by destroy cards (Doomsday, Eradication,
+  Shatter). One card does both: Death's Desire destroys a creature and its owner gains resource equal to its cost
+  (Faeria).
+- Discarding, then bringing back from the discard pile, pairs up in 3 games; no card does both. A card discards units
+  from hand (Colleen Wing discards the cheapest, Marvel Snap; Kambi, Gwent; Aloof Travelers, Runeterra) and another
+  brings a discarded unit back into play (Khonshu brings one back with 12 Power, Marvel Snap; Fucusya plays one from the
+  discard pile, Gwent; Harrowing Return brings back the strongest, Runeterra).
 
 ## Open
 - The budget value of each keyword is set with the cards (summary/09).

@@ -13,15 +13,12 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans checked; 40 keywords chosen (names, synergies, factions) and researched; their rules to write, then 8.5 once | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3) |
+| 8. Game plan, then keywords | plans checked; 40 keywords with their rules, factions and "not for" list, checked; 8.5 to do, once | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3) |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Work for the next chat: step 8's keyword rules and test cards, then step 9
-1. 8.2: the rules of all 40 keywords, written from the findings in `keyword_research.md` and its parts -2, -3, in
-   `work/keywords_make.py` (rule, how factions feed it, NEW RULE notes, the "not for" list). Then `keywords_make.py` and
-   `keyword_check.py`.
-2. 8.5, once, on one faction: its cards in `work/keyword_cards/<letter>.py`, `keyword_cards_make.py <letter>`; Kaptain judges.
-3. Step 9: each faction's seven answers and its page; Kaptain agrees the 12 factions.
+## Work for the next chat: step 8.5, then step 9
+1. 8.5, once, on one faction: its cards in `work/keyword_cards/<letter>.py`, `keyword_cards_make.py <letter>`; Kaptain judges.
+2. Step 9: each faction's seven answers and its page; Kaptain agrees the 12 factions.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
