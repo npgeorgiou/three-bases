@@ -219,7 +219,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
-      Checks on every card, written in `work/keyword_cards_make.py`:
+      Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py`: the cards as data, their tsv and page, the checks):
       - No loop: the extra text never uses the keyword's own output to make more of the same output (a unit my Wake
         puts strikes; the units my Spawn puts gain Wake; supply for each unit my Spawn puts). A card is fine when the
         keyword's result is turned into something different, a trade: "Offer: a 1-cost 1|2 unit is put in the cell of
