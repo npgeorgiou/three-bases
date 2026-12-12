@@ -87,8 +87,10 @@ the library's names for concepts.
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
       `ask.py all compare`, `palette`, `fed`, `feeds` and `both` show how real cards do it and what sets it off.
-      Then each faction gets 2 or 3 keywords, chosen from those synergies for what the faction does: kill gives
-      resource, death leaves a unit, surviving a hit grows the unit. A keyword's moment (Place, Death, an ally dies, my
+      Then `work/keyword_pick.py` picks each faction's 3 keyword synergies from those, by score: games, links where
+      one card sets the other off, no other faction having it, its concepts in the kernel; one of its concepts is one of
+      this game's own things, and its real links show a moment (the rules: the script's header). Its `check` keeps the
+      picks Kaptain judged good. A keyword's moment (Place, Death, an ally dies, my
       attack kills, round start or end) is the one its real cards link through ("kills it for its death effect": Death),
       and it stands on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
       supply"). Each rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
