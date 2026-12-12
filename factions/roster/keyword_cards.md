@@ -24,7 +24,7 @@ When I die, my lane gains supply equal to half my supply, rounded up (up to 12).
 - Overflow Weir, cost 2, 1 cell: Ebb. Round start: the supply my lane would lose above 12 goes to carry-over. Point: Lets a full lane store its extra.
 - Brine Keeper, cost 3, 1 cell: Ebb. When I die, draw 1 card if my lane has 6 or more supply. Point: Keep the lane stocked and its death gives a card.
 - Hollow Drummer, cost 3, 1 cell: Ebb. When an ally in my lane dies, I gain +1 strength. Point: Grows while the lane trades.
-- Salt Banker, cost 3, 1 cell: Ebb. When I die, a lane of your choice gains the supply instead. Point: Moves income to the lane that needs it.
+- Salt Banker, cost 3, 1 cell: Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up. Point: A lane full of Ebb units pays out more with every death.
 - Altar Mason, cost 4, line of 2: Ebb. Place: an ally of your choice in my lane dies; my lane gains its supply. Point: Turns a big ally into supply.
 - Debt Collector, cost 4, 1 cell: Ebb. While I am in play, units you place in my lane cost 1 less, never under 1. Point: Makes a lane cheap to fill.
 - Wrecker, cost 4, 1 cell: Ebb. Place: the enemy unit facing me dies if its supply is no more than my lane's supply. Point: A stocked lane buys a kill.
@@ -42,9 +42,9 @@ When I die, I deal damage equal to my defence before the hit that killed me to e
 - Pyre Hound, cost 3, 1 cell: Burst. While the enemy holds my lane's base, I have +2 strength. Point: Helps take back a lane.
 - Trench Chaplain, cost 3, 1 cell: Burst. When I die, the ally behind me gains +2 strength for good. Point: Put it in front of the ally you want to grow.
 - Cairn Gun, cost 4, line of 2: Burst. Allies with Burst beside me have +1 strength. Point: Builds a row of Burst units.
-- Grasp Priest, cost 4, 1 cell: Burst. Place: choose an enemy unit; when it dies, it deals damage equal to its strength to every unit beside it. Point: Marks a unit that the enemy will have to kill or leave.
+- Grasp Priest, cost 4, 1 cell: Burst. Allies with Burst in my lane have +1 defence. Point: More defence means more damage when a Burst unit dies.
 - Spotter, cost 4, 1 cell: Burst. When I die, I return to your hand if I stood in the front row. Point: A front unit that comes back to hand to be placed again.
-- Debris Seer, cost 5, line of 2: Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round. Point: Pays off a round of trades.
+- Debris Seer, cost 5, line of 2: Burst. Place: one enemy unit I could strike takes damage equal to the number of allies that died this round. Point: Pays off a round of trades.
 - Wreckage Lord, cost 6, 2x2: Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy. Point: A lane wipe that costs your own units too.
 
 ## Offer
@@ -60,7 +60,7 @@ Offer N: I can be placed only if my lane has N allies; when I am placed, N allie
 - Black Vigil, cost 5, 1 cell: Offer 2. Destroy an enemy unit in my lane whose defence is no more than the combined defence of the allies that died. Point: The bigger the allies you give up, the bigger the kill.
 - Unbirth Matron, cost 5, line of 2: Offer 2. A unit is put in the cell of each ally that died, with half the strength and defence that ally had. Point: Turns two units into two smaller ones in the same cells.
 - Endless Tithe, cost 6, 2x2: Offer 2. Allies in my lane gain +1|+1 for each ally that has died this round. Point: Pays off a round of trades.
-- Reaper Choir, cost 6, 2x2: Offer 3. Every enemy unit in my lane takes damage equal to the combined defence of the allies that died. Point: Three units become a lane wipe.
+- Reaper Choir, cost 6, 2x2: Offer 3. I deal damage equal to my strength to every enemy unit I could strike. Point: Three allies given up for one hit on everything in reach.
 
 ## Rules the game lacks
 - Ferry Mother: a unit changes lane by a special move; paying for it is not written

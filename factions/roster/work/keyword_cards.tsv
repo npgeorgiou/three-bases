@@ -14,7 +14,7 @@ Wake	Drowned Colossus	6	2x2	Wake. Place: put a copy of an ally with Wake from my
 Ebb	Ebbing Fisher	1	1 cell	Ebb.				A cheap unit that pays its lane back when it dies.	faeria: Deathwish Ghoul	
 Ebb	Counting House	2	1 cell	Ebb. Place: if my lane has no other unit, my lane gains 2 supply.	place	supply	my lane when empty	Restarts a lane that earns nothing.	own	
 Ebb	Overflow Weir	2	1 cell	Ebb. Round start: the supply my lane would lose above 12 goes to carry-over.	round start	carry-over	you	Lets a full lane store its extra.	own	supply lost above 12 at round start goes to carry-over
-Ebb	Salt Banker	3	1 cell	Ebb. When I die, a lane of your choice gains the supply instead.	death	supply	a lane of your choice	Moves income to the lane that needs it.	duelyst: Crystal Wisp	
+Ebb	Salt Banker	3	1 cell	Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up.	ally dies	supply	my lane	A lane full of Ebb units pays out more with every death.	duelyst: Crystal Wisp	
 Ebb	Hollow Drummer	3	1 cell	Ebb. When an ally in my lane dies, I gain +1 strength.	ally dies	strength	me	Grows while the lane trades.	runeterra: Tortured Prodigy	
 Ebb	Brine Keeper	3	1 cell	Ebb. When I die, draw 1 card if my lane has 6 or more supply.	death	draw	you	Keep the lane stocked and its death gives a card.	runeterra: Ceaseless Sentry	
 Ebb	Debt Collector	4	1 cell	Ebb. While I am in play, units you place in my lane cost 1 less, never under 1.	while	cost reduction	units placed in my lane	Makes a lane cheap to fill.	own	
@@ -31,9 +31,9 @@ Burst	Mourner Sapper	3	1 cell	Burst. When an ally beside me dies, I gain its def
 Burst	Pyre Hound	3	1 cell	Burst. While the enemy holds my lane's base, I have +2 strength.	while	strength	me	Helps take back a lane.	own	
 Burst	Trench Chaplain	3	1 cell	Burst. When I die, the ally behind me gains +2 strength for good.	death	stat gain	ally behind me	Put it in front of the ally you want to grow.	monster_train: Bounty Stalker	
 Burst	Cairn Gun	4	line of 2	Burst. Allies with Burst beside me have +1 strength.	while	strength	allies with Burst beside me	Builds a row of Burst units.	own	
-Burst	Grasp Priest	4	1 cell	Burst. Place: choose an enemy unit; when it dies, it deals damage equal to its strength to every unit beside it.	place	delayed damage	chosen enemy unit	Marks a unit that the enemy will have to kill or leave.	duelyst: Grasp of Agony	
+Burst	Grasp Priest	4	1 cell	Burst. Allies with Burst in my lane have +1 defence.	while	defence	allies with Burst in my lane	More defence means more damage when a Burst unit dies.	duelyst: Grasp of Agony	
 Burst	Spotter	4	1 cell	Burst. When I die, I return to your hand if I stood in the front row.	death	return to hand	me	A front unit that comes back to hand to be placed again.	duelyst: Snow Chaser	
-Burst	Debris Seer	5	line of 2	Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round.	place	damage	enemies in reach	Pays off a round of trades.	monster_train: Devourer of Death	
+Burst	Debris Seer	5	line of 2	Burst. Place: one enemy unit I could strike takes damage equal to the number of allies that died this round.	place	damage by deaths this round	one enemy unit in reach	Pays off a round of trades.	monster_train: Devourer of Death	
 Burst	Wreckage Lord	6	2x2	Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy.	place	damage	every other unit in my lane	A lane wipe that costs your own units too.	faeria: Plague Bearer	
 Offer	Pale Acolyte	1	1 cell	Offer 1.				Trade a cheap ally for a unit that is strong for its cost.	runeterra: Amalgamation Of Vile Rites	
 Offer	Marrow Smith	2	1 cell	Offer 1. Draw 1 card.	place	draw	you	The ally is paid back with a card.	monster_train: Imp-portant Work	
@@ -46,4 +46,4 @@ Offer	Reborn Rite	4	1 cell	Offer 1. At the next round start the ally that died c
 Offer	Unbirth Matron	5	line of 2	Offer 2. A unit is put in the cell of each ally that died, with half the strength and defence that ally had.	place	summon	cells of the dead allies	Turns two units into two smaller ones in the same cells.	duelyst: Abhorrent Unbirth	
 Offer	Black Vigil	5	1 cell	Offer 2. Destroy an enemy unit in my lane whose defence is no more than the combined defence of the allies that died.	place	kill	chosen enemy unit	The bigger the allies you give up, the bigger the kill.	stormbound: Toxic Sacrifice	
 Offer	Endless Tithe	6	2x2	Offer 2. Allies in my lane gain +1|+1 for each ally that has died this round.	place	stat gain	allies in my lane	Pays off a round of trades.	gwent: Glustyworp	
-Offer	Reaper Choir	6	2x2	Offer 3. Every enemy unit in my lane takes damage equal to the combined defence of the allies that died.	place	damage	every enemy unit in my lane	Three units become a lane wipe.	duelyst: Abhorrent Unbirth	
+Offer	Reaper Choir	6	2x2	Offer 3. I deal damage equal to my strength to every enemy unit I could strike.	place	damage by own strength	every enemy unit I could strike	Three allies given up for one hit on everything in reach.	duelyst: Abhorrent Unbirth	

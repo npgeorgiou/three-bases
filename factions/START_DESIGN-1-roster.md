@@ -237,7 +237,9 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       - Another concept: the extra text comes from a concept other than the keyword's two (from the faction's list).
       - The point: each card names the decision a player makes with it, and a card with no decision is cut. A bonus
         for a row or a neighbour (+1 defence in the back row) is written only when the faction's game plan walks through why.
-      - Nobody acts at round end: a round-end effect is automatic and has no choice.
+      - Nobody acts at a death or at round end: text that happens then is automatic, names who gets it ("my lane", "the ally behind me") and never has a choice.
+      - A card never marks a unit. Its text uses only what the board already shows (place, strength, defence, supply, keywords); no lasting "chosen" or "cursed" state, no new sign on a unit.
+      - An effect that hits many units never uses an added-up amount (combined defence, number of dead). It uses the card's own strength or defence. An effect that uses an added-up amount hits one unit. Check by multiplying: amount times units hit, against the biggest lane (12 supply).
       - The keyword's own effect (damage, supply, units put) grows with the card (its defence, its cost, the number of units): never a flat 1. A small stat bonus to allies is fine.
       - A card works on every unit shape.
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every

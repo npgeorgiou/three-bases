@@ -36,7 +36,7 @@ add('Ebb', [
     ('Ebbing Fisher', 1, C1, 'Ebb.', '', '', '', 'A cheap unit that pays its lane back when it dies.', 'faeria: Deathwish Ghoul', ''),
     ('Counting House', 2, C1, 'Ebb. Place: if my lane has no other unit, my lane gains 2 supply.', 'place', 'supply', 'my lane when empty', 'Restarts a lane that earns nothing.', 'own', ''),
     ('Overflow Weir', 2, C1, 'Ebb. Round start: the supply my lane would lose above 12 goes to carry-over.', 'round start', 'carry-over', 'you', 'Lets a full lane store its extra.', 'own', 'supply lost above 12 at round start goes to carry-over'),
-    ('Salt Banker', 3, C1, 'Ebb. When I die, a lane of your choice gains the supply instead.', 'death', 'supply', 'a lane of your choice', 'Moves income to the lane that needs it.', 'duelyst: Crystal Wisp', ''),
+    ('Salt Banker', 3, C1, 'Ebb. When an ally with Ebb dies, my lane gains supply equal to half my supply, rounded up.', 'ally dies', 'supply', 'my lane', 'A lane full of Ebb units pays out more with every death.', 'duelyst: Crystal Wisp', ''),
     ('Hollow Drummer', 3, C1, 'Ebb. When an ally in my lane dies, I gain +1 strength.', 'ally dies', 'strength', 'me', 'Grows while the lane trades.', 'runeterra: Tortured Prodigy', ''),
     ('Brine Keeper', 3, C1, 'Ebb. When I die, draw 1 card if my lane has 6 or more supply.', 'death', 'draw', 'you', 'Keep the lane stocked and its death gives a card.', 'runeterra: Ceaseless Sentry', ''),
     ('Debt Collector', 4, C1, 'Ebb. While I am in play, units you place in my lane cost 1 less, never under 1.', 'while', 'cost reduction', 'units placed in my lane', 'Makes a lane cheap to fill.', 'own', ''),
@@ -55,9 +55,9 @@ add('Burst', [
     ('Pyre Hound', 3, C1, 'Burst. While the enemy holds my lane\'s base, I have +2 strength.', 'while', 'strength', 'me', 'Helps take back a lane.', 'own', ''),
     ('Trench Chaplain', 3, C1, 'Burst. When I die, the ally behind me gains +2 strength for good.', 'death', 'stat gain', 'ally behind me', 'Put it in front of the ally you want to grow.', 'monster_train: Bounty Stalker', ''),
     ('Cairn Gun', 4, C2, 'Burst. Allies with Burst beside me have +1 strength.', 'while', 'strength', 'allies with Burst beside me', 'Builds a row of Burst units.', 'own', ''),
-    ('Grasp Priest', 4, C1, 'Burst. Place: choose an enemy unit; when it dies, it deals damage equal to its strength to every unit beside it.', 'place', 'delayed damage', 'chosen enemy unit', 'Marks a unit that the enemy will have to kill or leave.', 'duelyst: Grasp of Agony', ''),
+    ('Grasp Priest', 4, C1, 'Burst. Allies with Burst in my lane have +1 defence.', 'while', 'defence', 'allies with Burst in my lane', 'More defence means more damage when a Burst unit dies.', 'duelyst: Grasp of Agony', ''),
     ('Spotter', 4, C1, 'Burst. When I die, I return to your hand if I stood in the front row.', 'death', 'return to hand', 'me', 'A front unit that comes back to hand to be placed again.', 'duelyst: Snow Chaser', ''),
-    ('Debris Seer', 5, C2, 'Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round.', 'place', 'damage', 'enemies in reach', 'Pays off a round of trades.', 'monster_train: Devourer of Death', ''),
+    ('Debris Seer', 5, C2, 'Burst. Place: one enemy unit I could strike takes damage equal to the number of allies that died this round.', 'place', 'damage by deaths this round', 'one enemy unit in reach', 'Pays off a round of trades.', 'monster_train: Devourer of Death', ''),
     ('Wreckage Lord', 6, C4, 'Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy.', 'place', 'damage', 'every other unit in my lane', 'A lane wipe that costs your own units too.', 'faeria: Plague Bearer', ''),
 ])
 add('Offer', [
@@ -72,7 +72,7 @@ add('Offer', [
     ('Unbirth Matron', 5, C2, 'Offer 2. A unit is put in the cell of each ally that died, with half the strength and defence that ally had.', 'place', 'summon', 'cells of the dead allies', 'Turns two units into two smaller ones in the same cells.', 'duelyst: Abhorrent Unbirth', ''),
     ('Black Vigil', 5, C1, 'Offer 2. Destroy an enemy unit in my lane whose defence is no more than the combined defence of the allies that died.', 'place', 'kill', 'chosen enemy unit', 'The bigger the allies you give up, the bigger the kill.', 'stormbound: Toxic Sacrifice', ''),
     ('Endless Tithe', 6, C4, 'Offer 2. Allies in my lane gain +1|+1 for each ally that has died this round.', 'place', 'stat gain', 'allies in my lane', 'Pays off a round of trades.', 'gwent: Glustyworp', ''),
-    ('Reaper Choir', 6, C4, 'Offer 3. Every enemy unit in my lane takes damage equal to the combined defence of the allies that died.', 'place', 'damage', 'every enemy unit in my lane', 'Three units become a lane wipe.', 'duelyst: Abhorrent Unbirth', ''),
+    ('Reaper Choir', 6, C4, 'Offer 3. I deal damage equal to my strength to every enemy unit I could strike.', 'place', 'damage by own strength', 'every enemy unit I could strike', 'Three allies given up for one hit on everything in reach.', 'duelyst: Abhorrent Unbirth', ''),
 ])
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -89,6 +89,12 @@ for r in D:
         bad.append(f'{name}: names what its keyword makes')
     if not point:
         bad.append(f'{name}: no point')
+    if re.search(r'of your choice|\bchoose\b', text) and re.search(r'^[^:]*\b(dies|die)\b[^:]*,|round end|When (I|an ally[^,]*) dies?,[^.]*(choice|choose)', text) and not text.split('.')[1:2][0:1] == ['Place']:
+        bad.append(f'{name}: a choice where nobody acts')
+    if re.search(r'\b(marked?|curse[ds]?|tagged?)\b|when it dies', text):
+        bad.append(f'{name}: marks a unit')
+    if re.search(r'\b(every|each|all)\b.*\b(combined|total|number of)\b|\b(combined|total|number of)\b.*\b(every|each|all)\b', text) :
+        bad.append(f'{name}: added-up amount on many units')
     if '1 damage' in text or 'flat' in text:
         bad.append(f'{name}: flat number')
 for kw, rows in by_kw.items():
