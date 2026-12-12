@@ -96,8 +96,8 @@ the library's names for concepts.
       and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
       draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
       card pairs of that synergy from 2 or more games as its sources.
-      The baseline comes first: `work/moment_counts.js` plays games of plain units (one per cost, no text) and of the
-      game's current factions, and counts per game how often each moment happens (a unit moves, 2 or more units die in
+      The baseline comes first: `work/moment_counts.js` plays games of plain units (one per cost, no text) and
+      counts per game how often each moment happens (a unit moves, 2 or more units die in
       one action, a base changes owner, a unit is hit and survives, a unit returns to hand), by round. A keyword is made
       only at a moment that happens often in these games, or that the faction's own cards make happen often (units
       rarely move: a keyword that needs a move is a few cards, never a signature).

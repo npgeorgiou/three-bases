@@ -9,6 +9,7 @@ work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, wi
                 deck_gap.py (what decks play with a faction's concepts that real cards do not link, and where those concepts landed);
                 combo_numbers.py (step 7: the links between two factions' concepts, read by combo_rate.py), combo_rate.py (step 7: every pair rated and each faction's 5 partners -> ../combos.tsv);
                 synergies.py (step 8: each faction's synergies, the strong links between two of its concepts seen in 2+ games -> synergies.tsv);
+                moment_counts.js (step 8.3: how often each game moment happens in play -> moment_counts.tsv),
                 synergy_cards.py (step 8: the real card pairs of each synergy -> synergy_cards.tsv), real_links.py (step 8.3: the synergies real cards really link), keyword_pick.py (step 8.3: each faction's keyword synergies, by score), keywords_make.py (step 8: the keyword pool -> ../keywords.tsv), keyword_check.py (step 8.5: the checks of ../keywords.tsv),
                 keyword_cards_make.py and keyword_cards/<letter>.py (step 8.6: each faction's cards for its keywords -> keyword_cards.tsv and ../keyword_cards-<letter>.md, with the checks)
 Made by the steps: work/concepts.tsv and work/concepts.md (2), work/deck_scores.json (3), library/cards_db/roster/concept_links.tsv (4),
