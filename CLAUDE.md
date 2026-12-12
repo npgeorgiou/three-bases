@@ -15,6 +15,7 @@ Kaptain's browser card game. Work on the clone; commit to `main` and push after 
 - When a mistake is found, fix its cause in the docs (this file or the entry file the task uses) in the same turn, then say in one line what changed; never only admit it.
 - A chat is long only when Claude's context is close to its limit, never by how much work was done; never offer a new chat in the middle of a step: finish the step first.
 - Never end a reply with a question, not even when a decision is Kaptain's: end with the results, or with what the choice would change, and wait.
+- Every reply carries Claude's own suggestions for the next move, marked as Claude's.
 - After a piece of work, name each file Kaptain should read: its path, new or changed, and in one plain sentence what is in it.
 - Always end a piece of work with a handover for the next chat: a brief one to copy and paste, or, if it is longer than 2 lines, the path of a file Kaptain can point the next chat to.
 - When Kaptain says he doesn't understand or doesn't know something, explain it plainly and wait. Do not act until he answers.
