@@ -34,6 +34,10 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat: step 8.5, then step 9
+First, the keywords as Kaptain agreed (START_DESIGN-1 step 8.3-8.4): measure, per keyword, which other factions fit it
+(one of its concepts, the other among the strongest links on the faction's list; pick the cut from the numbers and show
+them); then a signature column and a "carried a little" column in `keywords.tsv` (`work/keywords_make.py`), and
+`work/keyword_check.py` checks the new rules.
 Step 8.5: on one faction, each of its keywords gets 12+ different cards, cost 1 to 6, never the same card with other
 numbers; Kaptain judges. Claude's pick: Spends the dead (B), which carries 6 keywords (Wake, Ebb, Burst, Rise,
 Offer, Spawn) and has the most STRONG partners.
@@ -91,7 +95,9 @@ The roster and its steps
   grow"); a **mechanic** is a keyword, a word on many cards that stands for one rule (Magic's Exploit).
 - Combos (step 7) come before the game plan and keywords (step 8). The theme is picked right after the concepts. A
   finished faction is checked against its concepts.
-- The factions' keywords are shared, which is what makes factions combo; every faction has at least 2 of its own. All
+- A keyword is a signature of the factions whose synergy it grows from (many cards); any other faction may carry it on a
+  few cards where it fits; none is barred by rule. Shared keywords make factions combo. Every faction has at least 2
+  signature keywords that are no other faction's signature. All
   keywords are made new. The roster is general; step 8 turns each faction's concepts into this game's own things.
 
 The game

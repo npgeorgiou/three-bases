@@ -75,7 +75,7 @@ More text: `summary/09-card-design-rules.txt`
 **What a faction has**
 - Exactly 100 cards (tokens not counted). Spells are 20-50% of them, and about the same share at every cost from 1 to 5:
   if 30% of the faction is spells, then about 30% of the cost-2 cards are spells too. Cost 6+ may be mostly units.
-- 2 or more keywords of its own. A keyword serves a synergy: a keyword that lets back-row guns hit the enemy rear serves "guns in the back rows bombard the rear".
+- 2 or more signature keywords that are no other faction's signature. A keyword serves a synergy: a keyword that lets back-row guns hit the enemy rear serves "guns in the back rows bombard the rear".
 - 5 Leaders (`leader: true`; they are the only cards with a golden border). Each has a special part that works by
   whether I hold its lane's base. It helps me take a lane I don't hold and keep one I hold; it never just makes me
   stronger in a lane already won. The five are spread over the faction's ways to play, and their costs follow its
@@ -117,7 +117,7 @@ More text: `summary/09-card-design-rules.txt`
 - Every card says what it makes happen and what it needs (its `net` line), and each "needs" has a card in the faction
   that makes it. Example: Toll Warrior needs units to die this round; Willing Victim (dies when offered) makes it.
 - Cards that cash something in have 3+ cards that set it up; cards that set something up feed 2+ cards that cash it in.
-- Keywords (the roster's step 8): its own keywords and the shared ones it carries, each from a synergy; many cards use
+- Keywords (the roster's step 8): its signature keywords and the others it carries a little where they fit, each from a synergy; many cards use
   them, the rest of the faction's cards build the ways to play around them.
 - Its concepts (the roster's step 6): its kernel, each concept on its number of cards out of 100, and the concepts
   placed in it; its synergies are the links between its concepts, each on several cards;

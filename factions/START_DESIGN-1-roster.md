@@ -199,12 +199,15 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       rows, columns, lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per
       turn, moving, reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy
       and names the real card pairs of that synergy (2+ games) as its sources.
-   3. Keywords are shared: one built on a synergy several factions have is on all of them, a lot on those that
-      obviously gain from it, a little on the others; none is barred from any faction. Where it can, one faction makes
-      what a keyword needs and a partner gains from it. Every faction has at least 2 keywords of its own, each from a synergy
-      only it has.
-   4. A script checks (`work/keyword_check.py`): every faction has 2 or more keywords of its own; no shared keyword is on one faction only; every keyword
-      uses only concepts of the factions that carry it. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
+   3. A keyword is a signature of the factions that have its synergy: they carry it on many cards. Any other faction
+      carries it on a few cards where it fits: it has one of the keyword's two concepts, and the other is among the
+      strongest links on its list. No keyword is barred from a faction by rule; one that doesn't fit is simply not there
+      (Wake, "when I die, a unit takes my cell", fits a faction that puts units into play, not one that burns from afar).
+      Where it can, one faction makes what a keyword needs and a partner gains from it. Every faction has at least 2
+      signature keywords that are no other faction's signature.
+   4. A script checks (`work/keyword_check.py`): every faction has 2 or more signature keywords that are no other
+      faction's signature; the signature factions of a keyword are exactly those with its synergy; every faction that
+      carries it a little fits it as point 3 says. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
    5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges.
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
