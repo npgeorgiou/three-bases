@@ -2,7 +2,9 @@
 Checks: every faction has 2 or more signature keywords that are no other faction's signature; a keyword's signature
 factions are exactly the factions with its synergy; every faction that carries it a little has one of its two concepts
 while the other is among the TOP concepts of its list (keywords_make.py); its sources come from 2+ games; a rule that adds supply stops at 12; a rule the game lacks is marked NEW RULE; no words that break the
-game's rules."""
+game's rules. The game plans (plans.tsv, ../steps-1-9-making-all-12-factions.md 8.3): every faction is home of exactly 3
+keywords; each does 2 or more of the jobs take, hold, remove; its 3 differ in moment and in jobs; one of its 3 is at a moment
+only this game has (MOMENTS_OWN)."""
 import csv, collections, os, re
 H = os.path.dirname(os.path.abspath(__file__))
 syn = collections.defaultdict(set)
@@ -18,9 +20,17 @@ for L in F:
     rank[L] = {r['concept']: i + 1 for i, r in enumerate(rows)}
 BAD = ['move first', 'strikes first', 'placed at round end', 'player', 'random', 'another lane', 'nexus', 'hero']
 NEW = {'from your discard pile': 'placing from the discard pile'}
+MOMENTS_OWN = {'round start', 'round end', 'a base changes owner', 'a player passes'}
+JOBS = {'take', 'hold', 'remove'}
 bad, own = [], collections.Counter()
+home = collections.defaultdict(list)
 for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='\t'):
     k, sig, little, rule = r['keyword'], r['signature'], r['a_little'], r['rule'].lower()
+    jobs = set(r['jobs'].split(','))
+    if len(jobs & JOBS) < 2 or jobs - JOBS: bad.append(f'{k}: jobs "{r["jobs"]}", 2 or more of take, hold, remove wanted')
+    for L in r['home']:
+        home[L].append((k, r['moment'], frozenset(jobs)))
+        if L not in sig: bad.append(f'{k}: home {L} does not carry it as signature')
     pair = tuple(sorted(r['synergy'].split(' + ')))
     if set(sig) != syn.get(pair, set()) - set(r['not_for']): bad.append(f'{k}: signature of {sig}, but the synergy {pair} is in {"".join(sorted(syn.get(pair, ""))) or "no faction"}')
     if len(sig) == 1: own[sig] += 1
@@ -35,5 +45,11 @@ for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='
         if w in rule: bad.append(f'{k}: "{w}" breaks the game\'s rules')
     for w, what in NEW.items():
         if w in rule and not r['new_rule'].startswith('NEW RULE'): bad.append(f'{k}: needs NEW RULE ({what})')
+for L in sorted(letters):
+    h = home[L]
+    if len(h) != 3: bad.append(f'{L}: home of {len(h)} keywords, 3 wanted')
+    if len({m for _, m, _ in h}) < len(h): bad.append(f'{L}: two of its keywords share a moment')
+    if len({j for _, _, j in h}) < len(h): bad.append(f'{L}: two of its keywords do the same jobs')
+    if not any(m in MOMENTS_OWN for _, m, _ in h): bad.append(f'{L}: none of its keywords is at a moment only this game has')
 for L in sorted(letters): (own[L] < 2) and bad.append(f'{L}: {own[L]} signature keyword(s) no other faction has as signature, 2 or more wanted')
 print('\n'.join(bad) if bad else 'OK')
