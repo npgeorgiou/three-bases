@@ -33,11 +33,28 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 8. Game plan, then keywords | plans and 40 keywords done (24 signatures of one faction, 16 of several; 64 places where a faction carries one a little), check OK; Spends the dead's keywords researched and 48 cards made, Kaptain to judge; other factions' keywords not yet researched | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md`, `keyword_cards.md` |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: Kaptain judges the 48 cards of Spends the dead, then step 9
-`keyword_cards.md` holds 12 cards each for Wake, Ebb, Burst and Offer, made from `keyword_research.md` under the card checks of
-`START_DESIGN-1-roster.md` step 8.5 (`work/keyword_cards_make.py` runs the checks). Kaptain's verdict changes the rules or the
-cards until he agrees. Then the other factions' keywords get the same research and cards check, then step 9. Burst still needs a
-measurement on the data (how much defence-sized death damage does against real shields).
+## Work for the next chat: run the whole of step 8 again, then step 9
+Kaptain wants step 8 run again from the start for all 12 factions, with the research and card rules now in
+`START_DESIGN-1-roster.md` step 8. Spends the dead is the model: its 4 keywords have rules from research and 48 cards
+(`keyword_research.md`, `keyword_cards.md`, `work/keyword_cards_make.py` runs the card checks); Kaptain's last verdict
+was "otherwise you do great", after 3 fixes now in the rules. Order:
+1. 8.2: research and write the rule of every other keyword (36 left) the way `keyword_research.md` does for Spends the
+   dead; rules go in `work/keywords_make.py`. 8.3 and 8.4: run `keywords_make.py` and `keyword_check.py`.
+2. 8.5: for each other faction, 12+ cards per keyword, cost 1 to 6, under the card checks; Kaptain judges one faction
+   at a time. Rule failures found are fixed in the docs first.
+3. Then step 9.
+Kaptain's card rules (all written in step 8.5, checked by the script): no card feeds on what its own keyword just made
+(a card that works with other cards is fine); nothing at a death or round end has a choice; no marking of units (the
+board is small, no new unit signs); no added-up stats on many units (a count of units is fine); effects scale with the
+card, never a flat 1; every shape works; every card has a point.
+Left open by Kaptain, do not act without his word:
+- Burst (damage equal to defence before the killing hit) is not measured on the data.
+- Revenant (put from the discard pile at +1 cost) is still in the pool; it is the same kind of "bringing back" as Rise,
+  which he refused as a keyword.
+- `factions/4-kaptains-ideas.txt`, `7-ideas-kept-for-later.txt`, `8-rejected-and-cut.txt` (old ideas; he does not want
+  them as inspiration): delete them or not. Only START_DESIGN-2 cites them.
+- 3 Spends the dead cards need a rule the game lacks: Ferry Mother (change lane), Overflow Weir (supply above 12 goes
+  to carry-over), Carrier Heron (move supply between lanes).
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.
