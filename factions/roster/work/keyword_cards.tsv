@@ -1,0 +1,73 @@
+keyword	name	cost	size	text	when	what	on_whom	src	new_rule
+Wake	Drift Sailor	1	1 cell	Wake.				faeria: Laya, Lady of Sorrows	
+Wake	Shoal Pair	2	line of 2	Wake. My Wake puts a unit in each cell I covered.	death	summon	each cell I covered	own	Wake on a unit of several cells: one unit per cell it covered
+Wake	Dawn Tender	2	1 cell	Wake. Place: the ally behind me gains Wake.	place	grant keyword	ally behind me	own	
+Wake	Gravel Hound	2	1 cell	Wake. When the unit my Wake puts arrives, it strikes the enemy unit facing it.	wake unit arrives	strike	enemy facing the new unit	own	
+Wake	Tide Husk	2	1 cell	Wake. Round end: I die.	round end	die	me	own	
+Wake	Reef Sentry	3	1 cell	Wake. The unit my Wake puts has 1 shield.	death	shield	the new unit	own	
+Wake	Tidal Sapper	3	1 cell	Wake. When I die, I strike the enemy unit facing me.	death	strike	enemy facing me	own	
+Wake	Pale Lantern	3	1 cell	Wake. When I die, a second 1-cost 1|2 unit is put in the free cell behind me.	death	summon	cell behind me	faeria: Manta Rider	
+Wake	Hollow Bell	4	line of 2	Wake. While the enemy holds my lane's base, I have +2 defence.	while	defence	me	own	
+Wake	Slack Water	4	1 cell	Wake. When an ally in my lane dies, I gain +1 strength.	ally dies	strength	me	own	
+Wake	Ferry Mother	5	1 cell	Wake. Place: an ally with Wake in another lane is put in a free cell of my camp.	place	move between lanes	ally with Wake	own	a unit changes lane by a special move; the rule for payment is not written
+Wake	Marrow Choir	6	2x2	Wake. Place: every ally with Wake in my lane gains +1|+1.	place	stat gain	allies with Wake	own	
+Ebb	Ebbing Fisher	1	1 cell	Ebb.				faeria: Deathwish Ghoul	
+Ebb	Slow Tide	2	1 cell	Ebb. If I die in the back row, my lane gains 2 supply instead.	death	supply	my lane, back row	own	
+Ebb	Gleaner	2	1 cell	Ebb. Place: if my lane has 4 or less supply, it gains 1.	place	supply	my lane	own	
+Ebb	Overflow Weir	2	1 cell	Ebb. Round start: the supply my lane would lose above 12 goes to carry-over.	round start	carry-over	player	own	the supply lost above 12 at round start goes to carry-over instead
+Ebb	Salt Banker	3	1 cell	Ebb. When I die, a lane of your choice gains the supply instead.	death	supply	a lane of your choice	own	
+Ebb	Brine Spitter	3	1 cell	Ebb. Place: I strike the enemy unit facing me.	place	strike	enemy facing me	own	
+Ebb	Neap Warden	3	1 cell	Ebb. While my lane has 6 or more supply, I have +2 strength.	while	strength	me	own	
+Ebb	Debt Collector	4	1 cell	Ebb. While I am in play, units you place in my lane cost 1 less, never under 1.	while	cost reduction	units placed in my lane	own	
+Ebb	Reservoir Keeper	4	line of 2	Ebb. Place: every ally in my row gains 1 shield.	place	shield	allies in my row	own	
+Ebb	Tithe Drum	5	1 cell	Ebb. When I die, if my lane has 8 or more supply, draw 1 card.	death	draw	you	own	
+Ebb	Sluice Gate	5	line of 2	Ebb. While I am in play, allies with Ebb in my lane give 1 more supply at round start.	while	supply	allies with Ebb	own	
+Ebb	Drowned Treasurer	6	2x2	Ebb. Round end: if two or more allies in my lane died this round, my lane gains 3 supply.	round end	supply	my lane	own	
+Burst	Powder Mate	1	1 cell	Burst.				duelyst: Gnasher	
+Burst	Fuse Brother	2	1 cell	Burst. Place: I deal 1 damage to the enemy unit facing me.	place	damage	enemy facing me	own	
+Burst	Powder Keg	2	1 cell	Burst. Place: I deal 1 damage to every unit beside me, ally or enemy.	place	damage	every unit beside me	faeria: Plague Bearer	
+Burst	Powder Reaver	3	1 cell	Ranged. Burst.				own	
+Burst	Powder Priest	3	1 cell	Offer. Burst.				own	
+Burst	Blast Cloak	3	1 cell	Burst. When I die, my other allies in my lane gain 1 shield.	death	shield	allies in my lane	own	
+Burst	Wave Breaker	3	1 cell	Burst. When I die, I push the enemy unit facing me one row back, if that cell is free.	death	push	enemy facing me	own	
+Burst	Brazen Drummer	4	1 cell	Burst. While I am in the front row, allies in my row have +1 strength.	while	strength	allies in my row	own	
+Burst	Cairn Gun	4	line of 2	Burst. Allies with Burst beside me have +1 strength.	while	strength	allies with Burst beside me	own	
+Burst	Spotter's Regret	4	1 cell	Burst. When I die, if my Burst damaged two or more enemy units, I return to your hand.	death	return to hand	me	own	a unit that dies goes to the hand instead of the discard pile
+Burst	Last Salute	5	line of 3	Burst. Place: every ally in my row gains Burst.	place	grant keyword	allies in my row	own	
+Burst	Reckoning Hulk	6	2x2	Burst. When I die, every unit in my lane dies.	death	kill	every unit in my lane	own	
+Rise	Tide Walker	1	1 cell	Rise.				own	
+Rise	Drifting Shade	2	1 cell	Rise. If my cell is taken, I come back in a free cell beside it.	death	move	me	own	
+Rise	Salt Pilgrim	2	1 cell	Rise. Place: I swap cells with an ally beside me.	place	swap cells	ally beside me	own	
+Rise	Pale Tithe	3	1 cell	Rise. When I come back, my lane gains 1 supply.	comes back	supply	my lane	own	
+Rise	Sodden Sentinel	3	1 cell	Rise. I come back with 2 shields instead.	death	shield	me	own	
+Rise	Marsh Wraith	3	1 cell	Rise. When I die, I deal 1 damage to the enemy unit facing me.	death	damage	enemy facing me	own	
+Rise	Sister Wave	3	1 cell	Rise. When another ally with Rise comes back, I gain 1 shield.	ally comes back	shield	me	own	
+Rise	Revenant Knight	4	1 cell	Rise. When I come back, I strike the enemy unit facing me.	comes back	strike	enemy facing me	own	
+Rise	Drowned Standard	4	1 cell	Rise. When I come back, allies beside me gain +1 strength.	comes back	strength	allies beside me	own	
+Rise	Hollow Crown	5	1 cell	Rise. If I die while the enemy holds my lane's base, I come back at once.	death	return at once	me	own	coming back before the next round start
+Rise	Keeper of Returns	5	line of 2	Rise. When I come back, allies with Rise in my lane gain 1 shield.	comes back	shield	allies with Rise	own	
+Rise	Ashen Mother	6	2x2	Rise. When I come back, a 1-cost 1|2 unit is put in each free cell beside me.	comes back	summon	cells beside me	own	
+Offer	Willing Pyre	1	1 cell	Offer.				own	
+Offer	Cutpurse Priest	2	1 cell	Offer. If an ally died to it, draw 1 card.	place	draw	you	own	
+Offer	Ferryman's Apprentice	2	1 cell	Offer. A 1-cost 1|2 unit is put in the cell of the ally that died.	place	summon	cell of the ally that died	own	
+Offer	Gleeful Butcher	3	1 cell	Offer. If an ally died to it, I gain +1|+1.	place	stat gain	me	own	
+Offer	Reckoner	3	1 cell	Offer. The enemy unit facing the ally that died takes 2 damage.	place	damage	enemy facing the dead ally	own	
+Offer	Bulwark Penitent	3	1 cell	Offer. If the ally that died stood in the front row, I gain +2 defence.	place	defence	me	own	
+Offer	Tide Penitent	3	1 cell	Offer. Rise.				own	
+Offer	Altar Mason	4	line of 2	Offer. My lane gains the supply of the ally that died.	place	convert supply	my lane	own	
+Offer	Lantern Midwife	4	1 cell	Offer. The ally that died goes to your hand instead of the discard pile.	place	return to hand	the dead ally	own	a unit that dies goes to the hand instead of the discard pile
+Offer	Bridge Priest	5	1 cell	Offer. My Offer can choose an ally in any lane.	place	choose any lane	ally in any lane	own	a Place effect that reaches another lane
+Offer	Doubling Hierophant	6	2x2	Offer. While I am in play, death effects of my allies in my lane happen twice.	while	repeat death effects	allies in my lane	own	a death effect that happens twice
+Offer	Hungry Idol	6	2x2	Offer. Allies in my lane gain +1|+1 for each ally that has died this round.	place	stat gain	allies in my lane	own	
+Spawn	Brood Mite	1	1 cell	Spawn. I can't attack.	while	can't attack	me	own	
+Spawn	Reed Midwife	2	1 cell	Spawn.				own	
+Spawn	Shore Matron	3	1 cell	Spawn. The units my Spawn puts have 1 shield.	place	shield	the spawned units	own	
+Spawn	Brood Sack	3	1 cell	Spawn. When I die, the units my Spawn put gain +1 strength.	death	strength	the spawned units	own	
+Spawn	Back-Row Brooder	3	1 cell	Spawn. While I am in the back row, allies beside me have +1 defence.	while	defence	allies beside me	own	
+Spawn	Dread Brooder	3	1 cell	Spawn. Offer.				own	
+Spawn	Wide Sower	4	line of 2	Spawn. My Spawn also puts a unit in each free cell behind me.	place	summon	cells behind me	own	
+Spawn	Feeding Hatchery	4	1 cell	Spawn. Round end: an ally beside me of your choice dies; I gain +1|+1.	round end	kill	ally beside me	own	
+Spawn	Plague Hatcher	4	1 cell	Spawn. When an ally beside me dies, I deal 1 damage to the enemy unit facing me.	ally dies	damage	enemy facing me	own	
+Spawn	Swarm Mother	5	1 cell	Spawn. Place: the units my Spawn puts gain Wake.	place	grant keyword	the spawned units	own	
+Spawn	Tide Banker	5	1 cell	Spawn. Place: carry-over gains 1 supply for each unit my Spawn puts.	place	carry-over	player	own	
+Spawn	Mass Hatchery	6	2x2	Spawn. My Spawn puts a unit in every free cell around me, in any row.	place	summon	cells around me	own	
