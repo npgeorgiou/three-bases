@@ -65,6 +65,12 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - A keyword is one short sentence a player reads once and knows: one effect, and at most one fallback of the same kind
   ("push it one row back; if it can't move, it takes damage equal to my strength"). No tie-breaks, no "on a tie, the
   leftmost", no "as far as it fits": a rule that needs them is the wrong rule.
+- No keyword brings a dead unit back: that is only the text of a spell or of a single unit, on few cards.
+- A keyword never gives back more than was paid: what it leaves behind is far weaker than the unit that had it, and a
+  unit it uses up is never turned into damage on several enemies.
+- Count every keyword with 3 copies on the board: one that discards or draws each round empties the deck.
+- A keyword says what the enemy loses or what I gain that matters. A card that only takes a place in his hand does
+  nothing until the hand is full.
 - One idea per keyword: its words stand on its two concepts only. "Survives, defence equal to my supply, loses the
   keyword" mixes three ideas.
 - A unit of several cells does it in each cell: a death keyword leaves a unit in each cell, never "in the cell nearest
