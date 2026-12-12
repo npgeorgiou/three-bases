@@ -229,7 +229,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
         Fine: the text uses other cards on the board: "Offer. A 1-cost 1|2 unit is put in the cell of the ally that
         died", "Burst. Allies with Burst beside me have +1 strength".
       - The keyword's job: the extra text does a job of the keyword's own plan: it makes the keyword's trigger happen,
-        readies the unit for it, or pays out its result another way. It is never a loose effect added for variety
+        readies the unit for it, pays out its result another way, or helps the other cards that have the keyword
+        ("Burst. Allies with Burst beside me have +1 strength"). It is never a loose effect added for variety
         ("I strike the enemy unit facing me" on a death keyword with no reason in the plan).
       - No condition the keyword already guarantees ("if an ally died to it" on Offer, which always kills one).
       - Two keywords on one card only when the card does something neither does alone, shown in a played sequence.
@@ -237,7 +238,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       - The point: each card names the decision a player makes with it, and a card with no decision is cut. A bonus
         for a row or a neighbour (+1 defence in the back row) is written only when the faction's game plan walks through why.
       - Nobody acts at round end: a round-end effect is automatic and has no choice.
-      - Every effect grows with the card (its defence, its cost, the number of units): never a flat 1.
+      - The keyword's own effect (damage, supply, units put) grows with the card (its defence, its cost, the number of units): never a flat 1. A small stat bonus to allies is fine.
       - A card works on every unit shape.
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
    answer but which of the game's own things it cares about most differs from every other faction's; the blind spot
