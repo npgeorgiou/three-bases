@@ -14,7 +14,7 @@ KWS = list(csv.DictReader(open(os.path.join(here, '..', 'keywords.tsv')), delimi
 RULES = {r['keyword']: r['rule'] for r in KWS}
 NAMES = {r['letter']: r['name'] for r in csv.DictReader(open(os.path.join(here, 'kernel_factions.tsv')), delimiter='\t')}
 ALL = '|'.join(RULES)
-letters = sys.argv[1:] or sorted(f[0] for f in os.listdir(os.path.join(here, 'keyword_cards')) if f.endswith('.py'))
+letters = sys.argv[1:] or sorted(f[0] for f in (os.listdir(os.path.join(here, 'keyword_cards')) if os.path.isdir(os.path.join(here, 'keyword_cards')) else []) if f.endswith('.py'))
 D = []
 
 
@@ -89,7 +89,7 @@ def page(L, rows, by_kw, sig):
 
 
 bad = []
-for L in sorted(f[0] for f in os.listdir(os.path.join(here, 'keyword_cards')) if f.endswith('.py')):
+for L in sorted(f[0] for f in (os.listdir(os.path.join(here, 'keyword_cards')) if os.path.isdir(os.path.join(here, 'keyword_cards')) else []) if f.endswith('.py')):
     rows = load(L)
     D.extend(rows)
     if L in letters:
