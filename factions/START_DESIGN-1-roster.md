@@ -219,7 +219,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    4. A script checks (`work/keyword_check.py`): every faction has 2 or more signature keywords that are no other
       faction's signature; the signature factions of a keyword are exactly those with its synergy, except the factions it is "not for"; every faction that
       carries it a little fits it as point 3 says. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
-   5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
+   5. Once, on one faction only, to judge the method (the factions' real cards are made after Stop 1, one chat per
+      faction, by `START_DESIGN.md`): each of its keywords carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
       Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py <letter>`: the cards as data in `work/keyword_cards/<letter>.py`, their tsv and page, the checks):
