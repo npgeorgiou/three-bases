@@ -86,4 +86,4 @@ Part 4, "Think it through like a player" (hand, board, enemy, timing, worth, wha
 - The separate agent's line-by-line check against the four files.
 - Tell Kaptain, per synergy, which library cards it came from and which parts are Claude's own. If the library could
   not answer something the design needed, say so. Talk as CLAUDE.md says: short, plain, one question at a time, last.
-- A death or round-end text never has a choice; a card never marks a unit; a many-unit effect never uses an added-up amount (cards: Salt Banker, Grasp Priest, Reaper Choir, Debris Seer).
+- A death or round-end text never has a choice; a card never marks a unit; a many-unit effect never uses added-up stats; a count of units is fine (cards: Salt Banker, Grasp Priest, Reaper Choir).

@@ -33,7 +33,7 @@ Burst	Trench Chaplain	3	1 cell	Burst. When I die, the ally behind me gains +2 st
 Burst	Cairn Gun	4	line of 2	Burst. Allies with Burst beside me have +1 strength.	while	strength	allies with Burst beside me	Builds a row of Burst units.	own	
 Burst	Grasp Priest	4	1 cell	Burst. Allies with Burst in my lane have +1 defence.	while	defence	allies with Burst in my lane	More defence means more damage when a Burst unit dies.	duelyst: Grasp of Agony	
 Burst	Spotter	4	1 cell	Burst. When I die, I return to your hand if I stood in the front row.	death	return to hand	me	A front unit that comes back to hand to be placed again.	duelyst: Snow Chaser	
-Burst	Debris Seer	5	line of 2	Burst. Place: one enemy unit I could strike takes damage equal to the number of allies that died this round.	place	damage by deaths this round	one enemy unit in reach	Pays off a round of trades.	monster_train: Devourer of Death	
+Burst	Debris Seer	5	line of 2	Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round.	place	damage by deaths this round	enemies in reach	Pays off a round of trades.	monster_train: Devourer of Death	
 Burst	Wreckage Lord	6	2x2	Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy.	place	damage	every other unit in my lane	A lane wipe that costs your own units too.	faeria: Plague Bearer	
 Offer	Pale Acolyte	1	1 cell	Offer 1.				Trade a cheap ally for a unit that is strong for its cost.	runeterra: Amalgamation Of Vile Rites	
 Offer	Marrow Smith	2	1 cell	Offer 1. Draw 1 card.	place	draw	you	The ally is paid back with a card.	monster_train: Imp-portant Work	

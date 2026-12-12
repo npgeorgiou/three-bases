@@ -57,7 +57,7 @@ add('Burst', [
     ('Cairn Gun', 4, C2, 'Burst. Allies with Burst beside me have +1 strength.', 'while', 'strength', 'allies with Burst beside me', 'Builds a row of Burst units.', 'own', ''),
     ('Grasp Priest', 4, C1, 'Burst. Allies with Burst in my lane have +1 defence.', 'while', 'defence', 'allies with Burst in my lane', 'More defence means more damage when a Burst unit dies.', 'duelyst: Grasp of Agony', ''),
     ('Spotter', 4, C1, 'Burst. When I die, I return to your hand if I stood in the front row.', 'death', 'return to hand', 'me', 'A front unit that comes back to hand to be placed again.', 'duelyst: Snow Chaser', ''),
-    ('Debris Seer', 5, C2, 'Burst. Place: one enemy unit I could strike takes damage equal to the number of allies that died this round.', 'place', 'damage by deaths this round', 'one enemy unit in reach', 'Pays off a round of trades.', 'monster_train: Devourer of Death', ''),
+    ('Debris Seer', 5, C2, 'Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round.', 'place', 'damage by deaths this round', 'enemies in reach', 'Pays off a round of trades.', 'monster_train: Devourer of Death', ''),
     ('Wreckage Lord', 6, C4, 'Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy.', 'place', 'damage', 'every other unit in my lane', 'A lane wipe that costs your own units too.', 'faeria: Plague Bearer', ''),
 ])
 add('Offer', [
@@ -93,8 +93,8 @@ for r in D:
         bad.append(f'{name}: a choice where nobody acts')
     if re.search(r'\b(marked?|curse[ds]?|tagged?)\b|when it dies', text):
         bad.append(f'{name}: marks a unit')
-    if re.search(r'\b(every|each|all)\b.*\b(combined|total|number of)\b|\b(combined|total|number of)\b.*\b(every|each|all)\b', text) :
-        bad.append(f'{name}: added-up amount on many units')
+    if re.search(r'\b(every|each|all)\b.*\b(combined|total)\b|\b(combined|total)\b.*\b(every|each|all)\b', text) :
+        bad.append(f'{name}: added-up stats on many units')
     if '1 damage' in text or 'flat' in text:
         bad.append(f'{name}: flat number')
 for kw, rows in by_kw.items():

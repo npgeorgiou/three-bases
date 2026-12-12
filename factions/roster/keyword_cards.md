@@ -44,7 +44,7 @@ When I die, I deal damage equal to my defence before the hit that killed me to e
 - Cairn Gun, cost 4, line of 2: Burst. Allies with Burst beside me have +1 strength. Point: Builds a row of Burst units.
 - Grasp Priest, cost 4, 1 cell: Burst. Allies with Burst in my lane have +1 defence. Point: More defence means more damage when a Burst unit dies.
 - Spotter, cost 4, 1 cell: Burst. When I die, I return to your hand if I stood in the front row. Point: A front unit that comes back to hand to be placed again.
-- Debris Seer, cost 5, line of 2: Burst. Place: one enemy unit I could strike takes damage equal to the number of allies that died this round. Point: Pays off a round of trades.
+- Debris Seer, cost 5, line of 2: Burst. Place: every enemy unit I could strike takes damage equal to the number of allies that died this round. Point: Pays off a round of trades.
 - Wreckage Lord, cost 6, 2x2: Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy. Point: A lane wipe that costs your own units too.
 
 ## Offer
