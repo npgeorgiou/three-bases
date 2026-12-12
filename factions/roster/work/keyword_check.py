@@ -17,8 +17,7 @@ for L in F:
     rows = sorted((r for r in csv.DictReader(open(os.path.join(H, 'lists', f'{L}.tsv')), delimiter='\t') if int(r['games'] or 0) >= 2), key=lambda r: -float(r['score']))
     rank[L] = {r['concept']: i + 1 for i, r in enumerate(rows)}
 BAD = ['move first', 'strikes first', 'placed at round end', 'player', 'random', 'another lane', 'nexus', 'hero']
-NEW = {'from your discard pile': 'placing from the discard pile', 'another action': 'two actions in one turn',
-       "can't strike my other": 'a unit the enemy must strike first', 'junk': 'junk cards', 'becomes mine': 'where a taken unit goes'}
+NEW = {'from your discard pile': 'placing from the discard pile'}
 bad, own = [], collections.Counter()
 for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='\t'):
     k, sig, little, rule = r['keyword'], r['signature'], r['a_little'], r['rule'].lower()

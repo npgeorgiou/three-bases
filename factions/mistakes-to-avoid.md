@@ -32,16 +32,18 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - Costing: a drawback buys more stats than the curve; Immobile's -2 is small (a cost-1 unit with 0|5 is too much
   defence); a card paid twice (placed, then thrown) is cheaper for it.
 - Only the game's own words ("dies", not "breaks"; no "wall"). No flavour text.
-- No combo with itself: a card's text never feeds on what its own keyword just made ("the unit my Wake puts strikes",
-  "the units my Spawn puts gain Wake"); a card works with other cards ("Burst. Allies with Burst beside me have +1
-  strength" is fine).
+- No combo with itself: a card's text never feeds on what its own keyword just made (a keyword that puts a unit into a
+  cell, on a card whose text makes that unit strike); a card works with other cards (a keyword, with "allies with this
+  keyword beside me have +1 strength", is fine).
 - The keyword's job: the extra text makes the keyword's trigger happen, readies the unit for it, pays out its result
   another way, or helps the other cards with the keyword. Loose effects added for variety ("I strike the enemy facing
   me" on a death keyword) are cut.
-- No condition the keyword already guarantees ("if an ally died to it" on Offer, which always kills one).
+- No condition the keyword already guarantees ("if an ally died to it" on a keyword that always kills an
+  ally).
 - Two keywords on one card only when the card does something neither does alone, shown in a played sequence. Each
-  keyword is checked from the cell the card is played in: Guard in the back row is reached only by enemy Ranged units,
-  so it guards nothing against the melee units that attack the front row.
+  keyword is checked from the cell the card is played in: a keyword that makes enemies strike this unit first is, in
+  the back row, reached only by enemy Ranged units, so it protects nothing against the melee units that attack the front
+  row.
 - The extra text comes from a concept other than the keyword's two (from the faction's list).
 - Every card names the decision a player makes with it; a card with no decision is cut. Slots are never filled to reach
   a number. A bonus for a row or a neighbour (+1 defence in the back row) only when the game plan walks through why.

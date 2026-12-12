@@ -5,7 +5,7 @@ scripts) and ../keyword_cards-<letter>.md (for Kaptain); then the checks, per fa
 Each card: keyword, name, cost, size, text, its extra effect as WHEN | WHAT | ON WHOM (empty when the card is only the
 keyword), the point (the decision a player makes), src (a library card the idea comes from, else 'own'), rule (NEW RULE note).
 Checks: 12+ cards per keyword, costs 1 to 6 all present, the keyword is in the text, no card text names its own keyword's
-product ("the unit my Wake puts"), no two cards with the same WHEN+WHAT+ON WHOM, no WHEN+WHAT on more than 3 cards."""
+product ("the unit my keyword puts"), no two cards with the same WHEN+WHAT+ON WHOM, no WHEN+WHAT on more than 3 cards."""
 import collections, csv, os, re, sys
 
 C1, C2, C3, C4 = '1 cell', 'line of 2', 'line of 3', '2x2'

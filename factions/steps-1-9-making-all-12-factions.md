@@ -94,10 +94,9 @@ the library's names for concepts.
    3. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
       signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
       concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).
-      No keyword is barred by rule; one that doesn't fit is simply not there (Wake, "when I die, a unit takes my cell",
-      fits a faction that puts units into play, not one that burns from afar). If two keywords of one faction do nearly
-      the same (Wake and Spawn both put units into cells), the one that fits another faction better (Spawn, for the
-      faction that floods the board with units) is not carried by the first faction at all; `work/keywords_make.py`
+      No keyword is barred by rule; one that doesn't fit is simply not there (a keyword that puts a unit into the cell of a
+      unit that dies fits a faction that puts units into play, not one that burns from afar). If two keywords of one
+      faction do nearly the same (both put units into cells), the one that fits another faction better is not carried by the first faction at all; `work/keywords_make.py`
       lists it as "not for". Where it can, one faction makes what a keyword needs and a partner gains from it.
    4. `work/keyword_check.py` checks: every faction has 2 or more signature keywords no other faction has as
       signature; a keyword's signature factions are exactly those with its synergy, minus its "not for"; every faction
