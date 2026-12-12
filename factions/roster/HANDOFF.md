@@ -30,17 +30,18 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans done; keywords to do | `work/synergies.tsv`, `plans.tsv` |
+| 8. Game plan, then keywords | plans and 32 keywords done (17 shared, 15 own), check OK; 8.5 to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 8 (Kaptain agreed the 12 factions and their partners)
-Step 6 (`work/kernel_factions.md`): 12 factions of 15 to 23 concepts; 88 of the 100 usable concepts that are not
-triggers or conditions are in a faction, the 12 left out are listed with their reason at the end of the sheet.
-Step 7 (`combos.tsv`): every faction has 5 partners rated STRONG or OK.
+## Work for the next chat: step 8.5, then step 9
+Step 8.5: on one faction, each of its keywords gets 12+ different cards, cost 1 to 6, never the same card with other
+numbers; Kaptain judges. Claude's pick: Spends the dead (B), which carries 5 keywords (Wake, Burst, Rise, Offer,
+Spawn) and has the most STRONG partners.
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.
 - How many cards each placed concept gets is decided in each faction's chat.
+- Each keyword's budget value is set when the faction's cards are made (summary/09).
 
 ## What the next steps find in the files
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite`.
