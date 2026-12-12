@@ -129,6 +129,13 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
    research notes hold findings only; a redo deletes everything made from what it redoes (git keeps the old version).
 18. **A step read too wide.** "On one faction" was read as "on every faction"; 48 cards were made that nobody needed.
    Stops it: before a long job, say in one line what the step asks and how many, quoting its words.
+20. **Keywords too strong or doing nothing, made again in a new chat.** A unit left behind with the dead unit's
+   stats, a used-up ally turned into damage on a whole column, a discard and draw every round, a Junk card that changes
+   nothing, a unit that comes back from death (told to earlier chats, kept nowhere). Why: Claude wrote all the rules in
+   one pass and the play-out lines after each rule, to defend it; nothing counted what it pays against what it gets,
+   and a verdict given in a chat was lost with the chat. Stops it: `work/keyword_check.py` fails each kind (FORBID,
+   with Kaptain's cases) and every keyword without its four answers; a verdict of Kaptain's becomes a FORBID line in
+   the same turn.
 19. **Keywords written from real cards only, never played on this board.** Claude played each keyword once, in its best
    case, early, on one cell, and never counted how often its moment happens. Why: a play-out that confirms the idea
    feels like a check. Stops it: the baseline of step 8.3 (`work/moment_counts.js`) and the three play-outs (early,
