@@ -232,17 +232,12 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
         readies the unit for it, or pays out its result another way. It is never a loose effect added for variety
         ("I strike the enemy unit facing me" on a death keyword with no reason in the plan).
       - No condition the keyword already guarantees ("if an ally died to it" on Offer, which always kills one).
-      - A bonus for a row or neighbour (+1 defence in the back row) is written only when the faction's game plan
-        walks through why that row matters.
-      - A card never repeats its keyword's result a second time ("a second unit is put behind me" on Wake).
-      - A keyword never sits on a card with a second keyword, or with a keyword of a loop (Ranged and Burst), unless the
-        card does something neither does alone, shown in a played sequence.
+      - Two keywords on one card only when the card does something neither does alone, shown in a played sequence.
       - Another concept: the extra text comes from a concept other than the keyword's two (from the faction's list).
       - The point: each card names the decision a player makes with it, and a card with no decision is cut. A bonus
-        for a position or a neighbour (+1 defence in the back row) needs a reason in the faction's plan.
+        for a row or a neighbour (+1 defence in the back row) is written only when the faction's game plan walks through why.
       - Nobody acts at round end: a round-end effect is automatic and has no choice.
       - Every effect grows with the card (its defence, its cost, the number of units): never a flat 1.
-      - Two keywords on one card only when the card does something neither does alone.
       - A card works on every unit shape.
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
    answer but which of the game's own things it cares about most differs from every other faction's; the blind spot
