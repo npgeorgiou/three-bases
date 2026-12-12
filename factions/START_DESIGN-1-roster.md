@@ -223,12 +223,11 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
       Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py`: the cards as data, their tsv and page, the checks):
-      - No self-reference: the extra text never names its own keyword or what the keyword makes ("the unit my Wake
-        puts strikes", "allies with Burst gain +1 strength", "the units my Spawn puts gain Wake", "carry-over gains 1 for
-        each unit my Spawn puts", "every ally in my row gains Burst"): that is a keyword working on itself. The extra
-        text may use the ordinary things of the board and the faction's other concepts. Fine: "Offer: a 1-cost 1|2
-        unit is put in the cell of the ally that died": it uses a dead ally and the summoning concept, and turns the
-        ally into a smaller unit in the same cell.
+      - No combo with itself: the extra text never works on the units or results its own keyword makes ("the unit my
+        Wake puts strikes the enemy facing it", "the units my Spawn puts gain Wake", "carry-over gains 1 for each unit
+        my Spawn puts", "a second unit is put behind me" on Wake). Fine: a card that helps allies that have its
+        keyword ("Burst. Allies with Burst beside me have +1 strength"), and a card that turns what the keyword used
+        into something else ("Offer. A 1-cost 1|2 unit is put in the cell of the ally that died").
       - The keyword's job: the extra text does a job of the keyword's own plan: it makes the keyword's trigger happen,
         readies the unit for it, or pays out its result another way. It is never a loose effect added for variety
         ("I strike the enemy unit facing me" on a death keyword with no reason in the plan).
