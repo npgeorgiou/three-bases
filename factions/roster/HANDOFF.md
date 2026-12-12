@@ -13,15 +13,13 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1-8.2 done: the seven answers and game plans of all 12, checked | `answers.tsv`, `plans.tsv`, `tools/roster_table_check.py` |
+| 8. Seven answers, game plan, keywords | 8.1-8.3 done: the seven answers, game plans and 3 keywords of each faction (36 rules, each with its home faction, moment and jobs) | `answers.tsv`, `plans.tsv`, `tools/roster_table_check.py`, `work/keywords_make.py`, `keywords.tsv` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Work for the next chat: step 8, from 8.3
-1. 8.3: `work/real_links.py` and `work/keyword_pick.py` for every faction; Claude chooses each faction's 3 keywords
-   as 8.3 says, plays each out, and writes its rule in `work/keywords_make.py`.
-2. 8.4-8.5: which factions carry each keyword (`keywords_make.py`); `keyword_check.py` given the check that every
+## Work for the next chat: step 8, from 8.4
+1. 8.4-8.5: which factions carry each keyword (`keywords_make.py`); `keyword_check.py` given the check that every
    keyword does a job of its plan, then run; the separate agent's reading.
-3. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
+2. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
