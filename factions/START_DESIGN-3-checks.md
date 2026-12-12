@@ -5,8 +5,7 @@ Read when: every faction chat and roster steps 8-9, whole, before any card or ke
 **The faction**
 - A thin theme gives no cards. "Clockwork" alone gave only winding; the clock city's guilds, apprentices, spare parts,
   commissions and fear of rust each could have given a different kind of card.
-- A synergy is broad: 30+ of the faction's cards can make it happen or use it. In Runeterra, Shadow Isles' "units die"
-  is made by 103 and used by 55 of its 221 cards. Measure a real faction of the same kind (`analyze`, START_DESIGN-4)
+- A synergy is broad: 30+ of the faction's cards can make it happen or use it. Measure a real faction of the same kind (`analyze`, START_DESIGN-4)
   and match it. A synergy that could not be used on 30+ cards is only an interaction between a few cards; one card's
   effect ("a gun fires") is not a synergy.
 - Synergies are built on the game's basic things: units die, damage, supply and carry-over, cells, rows, the front row,

@@ -7,8 +7,8 @@ PROCESS.md                         46  start here for design: every step in orde
 START_DESIGN.md                   116  steps 10-19: one faction per chat; also read for every question to the library
 START_DESIGN-1-roster.md          149  steps 1-9: the 12 factions made together (the roster)
 START_DESIGN-1-roster-rules.md     77  the roster's words and the rules of steps 1-9
-START_DESIGN-2-rules.md           140  part 2: this game's rules for design, and what a faction has
-START_DESIGN-3-checks.md          103  part 3: Kaptain's critiques, the card rules, past failures
+START_DESIGN-2-rules.md           139  part 2: this game's rules for design, and what a faction has
+START_DESIGN-3-checks.md          102  part 3: Kaptain's critiques, the card rules, past failures
 START_DESIGN-4-asking.md          117  part 4: asking and searching the library, the shape of an answer
 START_DESIGN-5-cards.md            35  part 5: the 100 cards (step 17)
 LESSONS.md                         16  lessons for future factions from building, playtesting and AI-testing (one entry per lesson)

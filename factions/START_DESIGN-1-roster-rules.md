@@ -70,7 +70,7 @@ Read when: every roster chat (steps 1-9), whole, after `START_DESIGN-1-roster.md
 - A script that counts concepts on cards or links uses the whole concept list (`roster_links.concepts`): a parent concept
   keeps only the cards none of its children carry, so a shorter list gives other counts. A script that walks card links
   walks them as `concept_tags.pair_links` does (`work/synergy_cards.py` is an example).
-- Chats stay short: scripts first, no reading agents. Card texts are read only where a card's rows can't answer: at most
+- Chats stay short: scripts first. Card texts are read only where a card's rows can't answer: at most
   500 cards for the whole roster, by a low-cost model, within the budget Kaptain gives each time; logged in
   `factions/read-cards.tsv`, never read twice. A reading agent is told its budget and every card already in
   `read-cards.tsv`, and never runs a command that prints the texts of cards it did not name (a search over texts can
