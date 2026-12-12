@@ -30,11 +30,11 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans and 41 keywords done (24 signatures of one faction, 17 of several; 67 places where a faction carries one a little), check OK; research and 6 new rules for Spends the dead's keywords written, Kaptain to judge; 8.5 cards to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` |
+| 8. Game plan, then keywords | plans and 40 keywords done (24 signatures of one faction, 16 of several; 64 places where a faction carries one a little), check OK; research and 6 new rules for Spends the dead's keywords written, Kaptain to judge; 8.5 cards to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` |
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat: Kaptain judges the 6 keyword rules, then step 8.5 cards
-`keyword_research.md` holds what the library says and the new rules of Wake, Ebb, Burst, Rise, Offer and Spawn. After
+`keyword_research.md` holds what the library says and the new rules of Wake, Ebb, Burst, Offer and Spawn (Spawn is not for Spends the dead; reviving is done by cards, not a keyword). After
 Kaptain's verdict: measure Burst on the data (how much damage defence-sized death damage deals against the shields of real
 units), then make 12+ cards per keyword under the checks of `START_DESIGN-1-roster.md` step 8.5, then step 9.
 Open:

@@ -223,15 +223,15 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
       Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py`: the cards as data, their tsv and page, the checks):
-      - No loop: the extra text never uses the keyword's own output to make more of the same output (a unit my Wake
-        puts strikes; the units my Spawn puts gain Wake; supply for each unit my Spawn puts). A card is fine when the
-        keyword's result is turned into something different, a trade: "Offer: a 1-cost 1|2 unit is put in the cell of
-        the ally that died" gives up a unit for a smaller one in the same cell, then stops.
+      - No self-reference: the extra text never names its own keyword or what the keyword makes ("the unit my Wake
+        puts strikes", "allies with Burst gain +1 strength", "the units my Spawn puts gain Wake", "carry-over gains 1 for
+        each unit my Spawn puts", "every ally in my row gains Burst"): that is a keyword working on itself. The extra
+        text may use the ordinary things of the board and the faction's other concepts. Fine: "Offer: a 1-cost 1|2
+        unit is put in the cell of the ally that died": it uses a dead ally and the summoning concept, and turns the
+        ally into a smaller unit in the same cell.
       - The keyword's job: the extra text does a job of the keyword's own plan: it makes the keyword's trigger happen,
         readies the unit for it, or pays out its result another way. It is never a loose effect added for variety
         ("I strike the enemy unit facing me" on a death keyword with no reason in the plan).
-      - Nothing that grants, counts or boosts the same keyword's units ("allies with Burst gain +1 strength", "every
-        ally in my row gains Burst", "the units my Wake puts have 1 shield"): that makes the keyword bigger, not the faction.
       - No condition the keyword already guarantees ("if an ally died to it" on Offer, which always kills one).
       - A bonus for a row or neighbour (+1 defence in the back row) is written only when the faction's game plan
         walks through why that row matters.
