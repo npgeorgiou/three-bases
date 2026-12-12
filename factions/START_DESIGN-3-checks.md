@@ -37,6 +37,12 @@ Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 
 - Every need of every card has a maker in the same faction, and in every deck made from it: a card that needs enemies
   in the back row needs cards that put them there or reach them.
 
+- A card's text never feeds its own keyword ("the unit my Wake puts strikes", "the units my Spawn puts gain Wake"): that is a loop on one idea, not a combo. It turns the keyword's result into something else, or it is cut.
+- A flat "1 damage" or "+1" on a keyword is nothing late in the game: the effect grows with the card.
+- A keyword never works only on one unit size; size changes where a unit stands and what it covers, nothing else.
+- Slots are never filled to reach a number: each card has a decision a player makes with it.
+- Round end has no choice: nobody acts then.
+
 **Working**
 - When Kaptain points out an error on one card or faction, find and fix the same error in all the others first.
 - Network tags are specific ("ally-dies-this-round", not "death"); a vague tag makes everything look connected.

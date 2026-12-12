@@ -198,7 +198,15 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    2. The keywords of all factions are made together, as one pool, on this game's own things (dots and front cells,
       rows, columns, lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per
       turn, moving, reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy
-      and names the real card pairs of that synergy (2+ games) as its sources.
+      and names the real card pairs of that synergy (2+ games) as its sources. A keyword's rule is written from
+      research, never from the names of its two concepts: for each of its two concepts, on all 10 games
+      (`ask.py all compare`, `palette`, `curve`, `ways`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`;
+      START_DESIGN-4), find how real cards do it, what sets it off, what it sets off, which neighbouring concepts
+      serve the same outcome, and how the effect grows with the game (a fixed 1 damage is nothing late). The findings
+      (ways with their share, the cards' rows as examples, what changed to fit this board) are saved in
+      `roster/keyword_research.md`, and each rule says which finding it comes from. A keyword's effect scales with
+      the card that has it (its defence, its cost, the number of units it touches); a flat number never stands alone.
+      A keyword never depends on a unit size: it works on every shape (a unit of several cells does it in each cell).
    3. A keyword is a signature of the factions that have its synergy: they carry it on many cards. Any other faction
       carries it on a few cards where it fits: it has one of the keyword's two concepts, and the other is among the 30
       concepts of its list that link most with it (seen in 2+ games; the 30 is Claude's). No keyword is barred from a faction by rule; one that doesn't fit is simply not there
@@ -209,7 +217,20 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       faction's signature; the signature factions of a keyword are exactly those with its synergy; every faction that
       carries it a little fits it as point 3 says. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
    5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
-      with other numbers); Kaptain judges.
+      with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
+      list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
+      Checks on every card, written in `work/keyword_cards_make.py`:
+      - No loop: the extra text never uses the keyword's own output to make more of the same output (a unit my Wake
+        puts strikes; the units my Spawn puts gain Wake; supply for each unit my Spawn puts). A card is fine when the
+        keyword's result is turned into something different, a trade: "Offer: a 1-cost 1|2 unit is put in the cell of
+        the ally that died" gives up a unit for a smaller one in the same cell, then stops.
+      - Another concept: the extra text comes from a concept other than the keyword's two (from the faction's list).
+      - The point: each card names the decision a player makes with it, and a card with no decision is cut. A bonus
+        for a position or a neighbour (+1 defence in the back row) needs a reason in the faction's plan.
+      - Nobody acts at round end: a round-end effect is automatic and has no choice.
+      - Every effect grows with the card (its defence, its cost, the number of units): never a flat 1.
+      - Two keywords on one card only when the card does something neither does alone.
+      - A card works on every unit shape.
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
    answer but which of the game's own things it cares about most differs from every other faction's; the blind spot
    is named from what none of its concepts give, "never draws cards"), the check script (`tools/roster_table_check.py`:
