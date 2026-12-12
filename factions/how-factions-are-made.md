@@ -25,10 +25,11 @@ written here.
    1. the seven answers, from its concepts, synergies and partners
    2. the game plan, grown from the answers: how it wins, what it sets up, when it is strong and weak, what the enemy
       does against it, and which synergy does each job
-   3. the keywords: real cards that really work together, then a script picks each faction's 3 for its plan's jobs
-      and for working with each other and with its partners, then each rule is written
+   3. the keywords: real cards that really work together; a script proposes, and Claude chooses each faction's 3 with
+      reasons (each works alone, does 2+ jobs of the plan, the 3 differ in moment and job, a partner can set each
+      off, one at a moment only this game has), plays each out like a player, then writes its rule
    4. which factions carry each keyword
-   5. the checks
+   5. the checks, then a separate agent reads the keywords against the design rules
    6. test cards for one faction's keywords, once; **Kaptain judges whether the method works**
 9. Each faction's page. **Kaptain agrees the 12 factions.**
 

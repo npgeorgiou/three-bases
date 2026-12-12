@@ -19,10 +19,10 @@ below is updated, and this whole file is read again and every line that is false
 ## Work for the next chat: step 8, from 8.1
 1. 8.1: the seven answers of every faction in `answers.tsv`; `tools/roster_table_check.py` written and run.
 2. 8.2: every faction's game plan in `plans.tsv`, grown from its answers, with its jobs.
-3. 8.3: `work/keyword_pick.py` picks one synergy at a time; make it pick the group of 3 as step 8.3 says (the plan's
-   jobs, links between the 3, a partner's keyword); then the keywords' rules in `work/keywords_make.py`.
-4. 8.4-8.5: which factions carry each keyword (`keywords_make.py`), `keyword_check.py` with the check that every
-   keyword does a job of its plan.
+3. 8.3: `work/real_links.py` and `work/keyword_pick.py` for every faction; Claude chooses each faction's 3 keywords
+   as 8.3 says, plays each out, and writes its rule in `work/keywords_make.py`.
+4. 8.4-8.5: which factions carry each keyword (`keywords_make.py`); `keyword_check.py` given the check that every
+   keyword does a job of its plan, then run; the separate agent's reading.
 5. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
 
 ## Open, for Kaptain to decide

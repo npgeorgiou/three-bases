@@ -1,7 +1,7 @@
-"""Step 8.3: picks each faction's keyword synergies, by script, from the synergies real cards really link
-(real_links.py). Run: python3 keyword_pick.py [letter ...];
-prints, per faction, the picked synergies with their score, the game moment their real cards link through, and their
-real card pairs; Claude writes each picked synergy's rule.
+"""Step 8.3: proposes each faction's keyword synergies, by script, from the synergies real cards really link
+(real_links.py); Claude chooses 3 of them (steps-1-9-making-all-12-factions.md, 8.3). Run: python3 keyword_pick.py
+[letter ...]; prints, per faction, the proposed synergies with their score, the game moment their real cards link
+through, and their real card pairs.
 Every synergy is about something this game has (step 2 left out every concept the game lacks), so none is left out here
 but stats-only pairs (STATS below) and those real cards link in fewer than 2 games (tribe tags, hits on the player or hero and life totals not counted).
 Score = games x (0.5 + share of its links where one card sets the other off: WORKS below), x 1.5 when no other
@@ -9,12 +9,12 @@ faction has the synergy (so each faction gets keywords of its own), x 1.5 for ea
 kernel (so the keywords say what the faction does).
 The moment: the game moment (MOMENT below, every moment this game has) its real links name most; "any" when they name
 none, and the rule's writer then picks the game moment that fits.
-Each faction takes PICK synergies, best score first; a synergy is skipped when a picked one already has the same moment
+Each faction gets PICK synergies, best score first; a synergy is skipped when a picked one already has the same moment
 and one of its concepts (the two would be one keyword twice)."""
 import csv, collections, os, sys
 from real_links import FAKE
 H = os.path.dirname(os.path.abspath(__file__))
-PICK = 3
+PICK = 8
 # stats only: a synergy of two of these is a buff, not a synergy (mistakes-to-avoid.md)
 STATS = {'attack_gain', 'defence_gain', 'stat_gain', 'stat_multiply', 'stat_fixed', 'buff', 'temporary_buff', 'permanent_growth', 'stat_loss'}
 WORKS = {'waits', 'repeats', 'puts', 'cheaper', 'clears', 'moves', 'heals', 'rules'}

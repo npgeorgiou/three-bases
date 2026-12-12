@@ -37,7 +37,7 @@ def check(L, rows):
         by_kw[kw].append(r)
         if kw not in text:
             bad.append(f'{name}: keyword {kw} not in its text')
-        if re.search(rf'\b(my|the units? my) ({ALL})\b', text.replace(f'Offer {1}', '')) and 'cards with' not in text:
+        if re.search(rf'\b(my|the units? my) ({ALL})\b', text) and 'cards with' not in text:
             bad.append(f'{name}: names what its keyword makes')
         if not point:
             bad.append(f'{name}: no point')
