@@ -30,17 +30,13 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans and 41 keywords done (17 shared, 24 own), check OK; 8.5 to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
+| 8. Game plan, then keywords | plans and 41 keywords done (24 signatures of one faction, 17 of several; 67 places where a faction carries one a little), check OK; 8.5 to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat: step 8.5, then step 9
-First, the keywords as Kaptain agreed (START_DESIGN-1 step 8.3-8.4): measure, per keyword, which other factions fit it
-(one of its concepts, the other among the strongest links on the faction's list; pick the cut from the numbers and show
-them); then a signature column and a "carried a little" column in `keywords.tsv` (`work/keywords_make.py`), and
-`work/keyword_check.py` checks the new rules.
 Step 8.5: on one faction, each of its keywords gets 12+ different cards, cost 1 to 6, never the same card with other
-numbers; Kaptain judges. Claude's pick: Spends the dead (B), which carries 6 keywords (Wake, Ebb, Burst, Rise,
-Offer, Spawn) and has the most STRONG partners.
+numbers; Kaptain judges. Claude's pick: Spends the dead (B), with 6 signature keywords (Wake, Ebb, Burst, Rise, Offer,
+Spawn) and the most STRONG partners.
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.

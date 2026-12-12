@@ -200,8 +200,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       turn, moving, reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy
       and names the real card pairs of that synergy (2+ games) as its sources.
    3. A keyword is a signature of the factions that have its synergy: they carry it on many cards. Any other faction
-      carries it on a few cards where it fits: it has one of the keyword's two concepts, and the other is among the
-      strongest links on its list. No keyword is barred from a faction by rule; one that doesn't fit is simply not there
+      carries it on a few cards where it fits: it has one of the keyword's two concepts, and the other is among the 30
+      concepts of its list that link most with it (seen in 2+ games; the 30 is Claude's). No keyword is barred from a faction by rule; one that doesn't fit is simply not there
       (Wake, "when I die, a unit takes my cell", fits a faction that puts units into play, not one that burns from afar).
       Where it can, one faction makes what a keyword needs and a partner gains from it. Every faction has at least 2
       signature keywords that are no other faction's signature.
