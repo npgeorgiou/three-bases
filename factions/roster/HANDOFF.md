@@ -30,7 +30,7 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | to do | |
+| 8. Game plan, then keywords | plans done; keywords to do | `work/synergies.tsv`, `plans.tsv` |
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat: step 8 (Kaptain agreed the 12 factions and their partners)

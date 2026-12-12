@@ -7,7 +7,8 @@ work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, wi
                 roster_map.py and roster_map_template.html (step 5: the map page);
                 kernel_factions.py (step 6: the factions, their concepts placed one by one), concept_list.py (step 6: each faction's list);
                 deck_gap.py (what decks play with a faction's concepts that real cards do not link, and where those concepts landed);
-                combo_numbers.py (step 7: the links between two factions' concepts, read by combo_rate.py), combo_rate.py (step 7: every pair rated and each faction's 5 partners -> ../combos.tsv)
+                combo_numbers.py (step 7: the links between two factions' concepts, read by combo_rate.py), combo_rate.py (step 7: every pair rated and each faction's 5 partners -> ../combos.tsv);
+                synergies.py (step 8: each faction's synergies, the strong links between two of its concepts seen in 2+ games -> synergies.tsv)
 Made by the steps: work/concepts.tsv and work/concepts.md (2), work/deck_scores.json (3), library/cards_db/roster/concept_links.tsv (4),
 factions/roster-map.html (5),
 work/kernel_factions.md, work/kernel_factions.tsv and work/lists/ (6), combos.tsv (7), plans.tsv and keywords.tsv (8), answers.tsv and STOP1*.md (9).
