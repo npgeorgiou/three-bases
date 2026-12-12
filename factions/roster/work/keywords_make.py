@@ -8,7 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 # keyword, synergy (2 concepts), rule, how factions feed it, NEW RULE
 K = [
 ("Burst","aoe_damage sacrifice","When I die, I deal damage equal to my defence before the hit that killed me to every enemy unit I could strike.","Needs my units to die: Offer (B, G), Spawn units given up (K), enemy strikes. Gains: B and K kill their own units; C and G carry a few.",""),
-("Rise","aoe_damage revive","When I die, I come back in my cell at the next round start with half my strength and defence (rounded up), if the cell is free, and lose Rise.","Needs my units to die: Bleed and hits on everything (H), Offer (G, B, C). H makes the deaths for itself; B's Offer feeds G's and H's Rise in a mixed deck.",""),
+("Rise","aoe_damage revive","When I die, I come back in my cell at the next round start with half my strength and defence (rounded up), if the cell is free and my lane can pay my supply, and lose Rise.","Needs my units to die: Bleed and hits on everything (H), Offer (G, B, C). H makes the deaths for itself; B's Offer feeds G's and H's Rise in a mixed deck.","NEW RULE: the lane pays my supply to bring me back"),
 ("Offer","revive sacrifice","Offer N: I can be placed only if my lane has N allies; when I am placed, N allies of your choice in my lane die.","Makes deaths for Burst, Rise, Wake and Revenant. Needs cheap allies in the lane: Spawn units (B), returned Rise units (G).","NEW RULE: a card that can be placed only with N allies in the lane"),
 ("Spawn","sacrifice summon","Place: put a unit in each free cell beside me in my row. Each has half my strength and defence (rounded up) and supply 1.","Makes cheap units that hold dots and are given up for Offer, Burst and Molt (I).",""),
 ("Splash","aoe_damage ping","When I deal damage to an enemy unit, every enemy unit beside it in its camp takes 1 damage.","Needs units that deal damage: E's guns, H's Bleed, K's small hits.",""),
@@ -50,6 +50,8 @@ K = [
 ("Haven","positional regeneration","At each round start, every ally beside me restores 1 lost shield.","",""),
 ]
 
+# a faction a keyword is not for: it neither has it as signature nor carries it (the faction already has a keyword with nearly the same result)
+NOT = {'Spawn': 'B'}
 S = list(csv.DictReader(open('work/synergies.tsv'), delimiter='\t'))
 syn = collections.defaultdict(set)
 for r in S: syn[tuple(sorted((r['a'], r['b'])))].add(r['letter'])
@@ -69,14 +71,14 @@ def fits(L, a, b):
     return (a in F[L] and rank[L].get(b, 999) <= TOP) or (b in F[L] and rank[L].get(a, 999) <= TOP)
 sigs = collections.Counter(L for name, pair, *_ in K for L in syn[tuple(sorted(pair.split()))])
 w = csv.writer(open('keywords.tsv', 'w'), delimiter='\t', lineterminator='\n')
-w.writerow(['keyword', 'rule', 'synergy', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule'])
+w.writerow(['keyword', 'rule', 'synergy', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for'])
 for name, pair, rule, feed, new in K:
-    k = tuple(sorted(pair.split())); sig = ''.join(sorted(syn[k]))
+    k = tuple(sorted(pair.split())); sig = ''.join(sorted(syn[k] - set(NOT.get(name, ''))))
     assert sig, name
-    little = ''.join(L for L in sorted(F) if L not in sig and fits(L, *k))
+    little = ''.join(L for L in sorted(F) if L not in sig and L not in NOT.get(name, '') and fits(L, *k))
     car = ''.join(sorted(sig + little))
     pc = [f"{a}{b} {part[a+b]}" for i, a in enumerate(car) for b in car[i+1:] if a+b in part]
     by = collections.OrderedDict()
     for r in src[k]:
         if r['game'] not in by: by[r['game']] = f"{r['game']}: {r['card_1']} -> {r['card_2']}"
-    w.writerow([name, rule, f"{k[0]} + {k[1]}", sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new])
+    w.writerow([name, rule, f"{k[0]} + {k[1]}", sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, '')])

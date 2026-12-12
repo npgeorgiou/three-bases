@@ -211,10 +211,13 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       carries it on a few cards where it fits: it has one of the keyword's two concepts, and the other is among the 30
       concepts of its list that link most with it (seen in 2+ games; the 30 is Claude's). No keyword is barred from a faction by rule; one that doesn't fit is simply not there
       (Wake, "when I die, a unit takes my cell", fits a faction that puts units into play, not one that burns from afar).
+      Two keywords of one faction never give nearly the same result (Wake and Spawn both put units into cells): the one
+      that fits another faction's identity better (Spawn: the faction that spams units) is not the first faction's
+      signature, and is not carried by it either; `work/keywords_make.py` lists these as "not for".
       Where it can, one faction makes what a keyword needs and a partner gains from it. Every faction has at least 2
       signature keywords that are no other faction's signature.
    4. A script checks (`work/keyword_check.py`): every faction has 2 or more signature keywords that are no other
-      faction's signature; the signature factions of a keyword are exactly those with its synergy; every faction that
+      faction's signature; the signature factions of a keyword are exactly those with its synergy, except the factions it is "not for"; every faction that
       carries it a little fits it as point 3 says. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
    5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
@@ -224,6 +227,17 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
         puts strikes; the units my Spawn puts gain Wake; supply for each unit my Spawn puts). A card is fine when the
         keyword's result is turned into something different, a trade: "Offer: a 1-cost 1|2 unit is put in the cell of
         the ally that died" gives up a unit for a smaller one in the same cell, then stops.
+      - The keyword's job: the extra text does a job of the keyword's own plan: it makes the keyword's trigger happen,
+        readies the unit for it, or pays out its result another way. It is never a loose effect added for variety
+        ("I strike the enemy unit facing me" on a death keyword with no reason in the plan).
+      - Nothing that grants, counts or boosts the same keyword's units ("allies with Burst gain +1 strength", "every
+        ally in my row gains Burst", "the units my Wake puts have 1 shield"): that makes the keyword bigger, not the faction.
+      - No condition the keyword already guarantees ("if an ally died to it" on Offer, which always kills one).
+      - A bonus for a row or neighbour (+1 defence in the back row) is written only when the faction's game plan
+        walks through why that row matters.
+      - A card never repeats its keyword's result a second time ("a second unit is put behind me" on Wake).
+      - A keyword never sits on a card with a second keyword, or with a keyword of a loop (Ranged and Burst), unless the
+        card does something neither does alone, shown in a played sequence.
       - Another concept: the extra text comes from a concept other than the keyword's two (from the faction's list).
       - The point: each card names the decision a player makes with it, and a card with no decision is cut. A bonus
         for a position or a neighbour (+1 defence in the back row) needs a reason in the faction's plan.

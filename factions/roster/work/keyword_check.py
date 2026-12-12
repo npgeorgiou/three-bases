@@ -23,7 +23,7 @@ bad, own = [], collections.Counter()
 for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='\t'):
     k, sig, little, rule = r['keyword'], r['signature'], r['a_little'], r['rule'].lower()
     pair = tuple(sorted(r['synergy'].split(' + ')))
-    if set(sig) != syn.get(pair, set()): bad.append(f'{k}: signature of {sig}, but the synergy {pair} is in {"".join(sorted(syn.get(pair, ""))) or "no faction"}')
+    if set(sig) != syn.get(pair, set()) - set(r['not_for']): bad.append(f'{k}: signature of {sig}, but the synergy {pair} is in {"".join(sorted(syn.get(pair, ""))) or "no faction"}')
     if len(sig) == 1: own[sig] += 1
     for L in little:
         a, b = pair

@@ -42,6 +42,8 @@ Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 
 - A keyword never works only on one unit size; size changes where a unit stands and what it covers, nothing else.
 - Slots are never filled to reach a number: each card has a decision a player makes with it.
 - Round end has no choice: nobody acts then.
+- Loose effects added for variety ("I strike the enemy facing me", "draw 1 if an ally died" on Offer, "+1 defence in the back row") make patchwork: the extra text serves the keyword's plan or it is cut.
+- Two keywords in one faction that do nearly the same thing (both put units into cells) are one idea twice: one of them belongs to another faction.
 
 **Working**
 - When Kaptain points out an error on one card or faction, find and fix the same error in all the others first.
