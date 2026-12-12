@@ -106,13 +106,13 @@ The Returning Tide: drowned sailors the sea sends back to the shore every dawn.
 - Weak for its cost
 - Mostly summoned units
 
-## Poisons slowly
+## Sweeps the lane
 
-Draws and discards cards, and weakens and wears down your units.
+Draws and discards cards, takes its units back to place them again, and hits every enemy unit in a lane many times.
 
 ### Who they are
 
-The Reed Stalkers: marsh hunters who dip every blade and wait.
+The Reed Stalkers: marsh hunters who sweep whole reed banks with their nets and slip back into the water to strike again.
 
 ### Kernel
 
