@@ -131,6 +131,11 @@ The game
   part works by whether I hold the lane's base, helps take and keep a lane, never wins harder in a won lane; nine kinds,
   mixed in each faction (START_DESIGN-2, "What a faction has").
 
+Cards
+- Nothing that happens at a death or at round end has a choice: nobody acts then.
+- A card never marks a unit; the board is small and units get no new signs.
+- An effect on many units does not use added-up stats (combined defence of dead allies); a count of units is fine.
+
 Plans, answers and pages
 - A faction is built from a game plan played out cell by cell and its keywords. The keywords are the backbone, not all
   100 cards: 3 ways to play are built around them. One idea is never the whole faction. A keyword that fits the theme but
