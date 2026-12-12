@@ -30,13 +30,14 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans and 40 keywords done (24 signatures of one faction, 16 of several; 64 places where a faction carries one a little), check OK; research and 6 new rules for Spends the dead's keywords written, Kaptain to judge; 8.5 cards to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` |
+| 8. Game plan, then keywords | plans and 40 keywords done (24 signatures of one faction, 16 of several; 64 places where a faction carries one a little), check OK; Spends the dead's keywords researched and 48 cards made, Kaptain to judge; other factions' keywords not yet researched | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md`, `keyword_cards.md` |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: Kaptain judges the 6 keyword rules, then step 8.5 cards
-`keyword_research.md` holds what the library says and the new rules of Wake, Ebb, Burst, Offer and Spawn (Spawn is not for Spends the dead; reviving is done by cards, not a keyword). After
-Kaptain's verdict: measure Burst on the data (how much damage defence-sized death damage deals against the shields of real
-units), then make 12+ cards per keyword under the checks of `START_DESIGN-1-roster.md` step 8.5, then step 9.
+## Work for the next chat: Kaptain judges the 48 cards of Spends the dead, then step 9
+`keyword_cards.md` holds 12 cards each for Wake, Ebb, Burst and Offer, made from `keyword_research.md` under the card checks of
+`START_DESIGN-1-roster.md` step 8.5 (`work/keyword_cards_make.py` runs the checks). Kaptain's verdict changes the rules or the
+cards until he agrees. Then the other factions' keywords get the same research and cards check, then step 9. Burst still needs a
+measurement on the data (how much defence-sized death damage does against real shields).
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.
