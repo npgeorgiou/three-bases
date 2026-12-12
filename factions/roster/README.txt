@@ -18,4 +18,4 @@ Tools for later steps: work/concept_list.py (concept_list.Library scores a set o
 work/make_faction.py (one faction from concepts Kaptain gives, the way step 6 does); work/keywords_make.py holds the
 keyword pool (change a keyword there, run it, then work/keyword_check.py; work/synergy_cards.py takes 2 minutes).
 Runeterra's spell mana rule is written in library/cards_db/read/runeterra/game_rules.jsonl but not built into cards.sqlite.
-The faction check and tools/roster_table_check.py are written when step 8.1 and step 19 need them.
+tools/roster_table_check.py checks answers.tsv (step 8.1). The faction check is written when step 19 needs it.
