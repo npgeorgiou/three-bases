@@ -4,7 +4,8 @@ The one start file for using the card database: designing a faction, card ideas,
 question ("how do games do X?"). Changing the database (importing a game, fixing lines) starts at
 `library/cards_db/START_DATABASE.md` instead. Read this file whole, then its three parts whole: `START_DESIGN-2-rules.md`
 (this game's rules, the design rules), `START_DESIGN-3-checks.md` (the lessons, searching the library, the checks before
-sending) and `START_DESIGN-4-asking.md` (how to ask the library and shape an answer). A plain question skips the steps of
+sending) and `START_DESIGN-4-asking.md` (how to ask the library and shape an answer); `START_DESIGN-5-cards.md` (how
+the 100 cards are made) is read when the cards are made. A plain question skips the steps of
 building a faction below and answers in the shape of part 4, with the board and player checks of part 4. Every line in
 the four files (this one, -2, -3, -4; the roster chat also has `START_DESIGN-1-roster.md`) is either something to do, with an example from this game, or a check that `tools/design_gate.py` runs.
 
@@ -102,7 +103,8 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
    again (part 3, "Reading cards"). For each card write one line: the
    decision the player makes when playing it. Save the lines in `factions/designs/<faction>-library.txt` (the gate reads
    it: "WAY <name>" lines, then "<game> | <card> | <the decision>").
-8. **Cards** (each card's concepts from its own concepts or the list), written to `factions/designs/<faction>-cards.txt` (synergies and ways to play in
+8. **Cards**, made in the order of `START_DESIGN-5-cards.md` (cards per way to play, costs, keywords and spells, filling the
+   slots, testing by playing; each card's concepts from its own concepts or the list), written to `factions/designs/<faction>-cards.txt` (synergies and ways to play in
    `factions/designs/<faction>.txt`; format in `tools/network_check.py`), then into the game with two premade decks in
    `js/cards/decks-premade.js`. Each card grows from one library line or from Claude's own idea, and says which (`src: '<game>: <card>'`
    or `src: 'own'`; own ideas are welcome). Template:

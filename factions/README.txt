@@ -11,6 +11,7 @@ START_DESIGN-1-roster.md            210  its part 1: the roster (12 factions and
 START_DESIGN-2-rules.md           137  its part 2: setup, this game's rules for design, the design rules
 START_DESIGN-3-checks.md           80  its part 3: Kaptain's checks, self-critique, library search, before sending
 START_DESIGN-4-asking.md          108  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
+START_DESIGN-5-cards.md            34  its part 5: how the 100 cards are made (cards per way to play, costs, keywords and spells, testing by playing)
 LESSONS.md                         16  lessons for future factions from building, playtesting and AI-testing (one entry per lesson)
 4-kaptains-ideas.txt                61  4. KAPTAIN'S IDEAS (written while reading Runeterra's Noxus and Faeria's red 
 7-ideas-kept-for-later.txt          15  7. IDEAS KEPT FOR LATER (moved from summary/)
