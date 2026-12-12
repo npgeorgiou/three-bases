@@ -75,6 +75,9 @@ More text: `summary/09-card-design-rules.txt`
 **What a faction has**
 - Exactly 100 cards (tokens not counted). Spells are 20-50% of them, and about the same share at every cost from 1 to 5:
   if 30% of the faction is spells, then about 30% of the cost-2 cards are spells too. Cost 6+ may be mostly units.
+- How many cards carry a keyword, as in real factions (`factions/roster/work/keyword_share.tsv`: in Duelyst, Faeria and
+  Runeterra a faction's own keyword is on 7-20% of its cards, its second on about half as many): the main signature
+  keyword on 10-15 cards, the second on 5-8, each shared keyword on 2-5. The rest are spells and units with text only.
 - 2 or more signature keywords that are no other faction's signature. A keyword serves a synergy: a keyword that lets back-row guns hit the enemy rear serves "guns in the back rows bombard the rear".
 - 5 Leaders (`leader: true`; they are the only cards with a golden border). Each has a special part that works by
   whether I hold its lane's base. It helps me take a lane I don't hold and keep one I hold; it never just makes me

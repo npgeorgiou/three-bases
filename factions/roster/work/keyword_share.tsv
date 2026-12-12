@@ -1,0 +1,47 @@
+game	faction	cards	any keyword	top three keywords (share of the faction's cards)
+duelyst	Abyssian Host	117	any kw 31%	Opening Gambit 9%, Dying Wish 9%, Bloodbound Spell 5%
+duelyst	Boss	79	any kw 48%	Bloodbound Spell 9%, Flying 6%, Celerity 6%
+duelyst	Lyonar Kingdoms	110	any kw 33%	Zeal 8%, Provoke 7%, Bloodbound Spell 6%
+duelyst	Magmar Aspects	115	any kw 23%	Rebirth 7%, Opening Gambit 6%, Bloodbound Spell 5%
+duelyst	Neutral	307	any kw 50%	Opening Gambit 22%, Provoke 7%, Ranged 6%
+duelyst	Songhai Empire	117	any kw 28%	Backstab 9%, Bloodbound Spell 6%, Ranged 4%
+duelyst	Vanar Kindred	124	any kw 33%	Opening Gambit 7%, Bloodbound Spell 6%, Dying Wish 5%
+duelyst	Vetruvian Imperium	114	any kw 38%	Opening Gambit 11%, Dying Wish 8%, Summon Dervish 6%
+faeria	Blue	72	any kw 40%	Jump 19%, Aquatic 8%, Charge 6%
+faeria	Green	72	any kw 35%	Taunt 11%, Dash 10%, Production 6%
+faeria	Neutral (Human)	134	any kw 43%	Flying 16%, Taunt 8%, Dash 7%
+faeria	Pandora	40	any kw 28%	Flying 20%, Dash 8%, Charge 8%
+faeria	Red	72	any kw 32%	Combat 14%, Taunt 4%, Ranged Attack 4%
+faeria	Yellow	72	any kw 60%	Flying 35%, Charge 21%, Haste 7%
+gwent	Monster	183	any kw 75%	Deploy 34%, Order 17%, Deathwish 12%
+gwent	Neutral	274	any kw 53%	Deploy 31%, Order 18%, Doomed 5%
+gwent	Nilfgaard	177	any kw 76%	Deploy 49%, Order 24%, Charge 6%
+gwent	Northern Realms	176	any kw 80%	Order 47%, Deploy 22%, Zeal 12%
+gwent	Scoiatael	186	any kw 74%	Deploy 34%, Order 18%, Harmony 8%
+gwent	Skellige	181	any kw 73%	Deploy 39%, Order 21%, Zeal 8%
+gwent	Syndicate	175	any kw 61%	Deploy 28%, Order 9%, Intimidate 6%
+inscryption	Beast	122	any kw 77%	Airborne 11%, Mighty Leap 9%, Waterborne 6%
+inscryption	Technology	76	any kw 87%	Transformer 8%, Mighty Leap 5%, Sentry 5%
+monster_train	Awoken	41	any kw 39%	Consume 22%, Summon 7%, Sweep 5%
+monster_train	Hellhorned	41	any kw 49%	Consume 17%, Summon 15%, Piercing 7%
+monster_train	Melting Remnant	43	any kw 51%	Extinguish 16%, Consume 16%, Burnout 9%
+monster_train	Stygian Guard	41	any kw 37%	Consume 12%, Permafrost 7%, Attuned 7%
+monster_train	Umbra	47	any kw 49%	Consume 21%, Eaten 15%, Gorge 11%
+monster_train	Wurmkin	43	any kw 67%	Consume 30%, Extract 23%, Shell 7%
+runeterra	Bandle City	225	any kw 54%	Impact 15%, Slow 7%, Elusive 5%
+runeterra	Bilgewater	227	any kw 64%	Plunder 8%, Elusive 7%, Attune 6%
+runeterra	Demacia	206	any kw 54%	Challenger 7%, Tough 7%, Scout 5%
+runeterra	Freljord	221	any kw 52%	Overwhelm 14%, Attack 6%, Slow 5%
+runeterra	Ionia	242	any kw 57%	Elusive 10%, Quick Attack 7%, Skill 6%
+runeterra	Noxus	222	any kw 66%	Overwhelm 14%, Fearsome 6%, Attack 6%
+runeterra	Piltover & Zaun	242	any kw 47%	Quick Attack 8%, Elusive 6%, Skill 5%
+runeterra	Runeterra	97	any kw 80%	Burst 18%, Equipment 14%, Attack 11%
+runeterra	Shadow Isles	223	any kw 61%	Fearsome 19%, Last Breath 8%, Slow 8%
+runeterra	Shurima	270	any kw 61%	Landmark 10%, Focus 10%, Burst 8%
+runeterra	Targon	239	any kw 64%	Slow 9%, Nightfall 7%, Daybreak 6%
+stormbound	Neutral	148	any kw 0%	
+sts1	Colorless	68	any kw 53%	Exhaust 46%, Retain 9%, Unplayable 6%
+sts1	Defect	89	any kw 24%	Exhaust 16%, Innate 10%, Ethereal 1%
+sts1	Ironclad	83	any kw 22%	Exhaust 17%, Innate 2%, Ethereal 2%
+sts1	Silent	83	any kw 28%	Exhaust 19%, Innate 6%, Unplayable 4%
+sts1	Watcher	90	any kw 33%	Exhaust 20%, Retain 10%, Innate 7%
