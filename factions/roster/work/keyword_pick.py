@@ -1,5 +1,5 @@
-"""Step 8.2: picks each faction's keyword synergies, by script, from the synergies real cards really link
-(real_links.py). Run: python3 keyword_pick.py [letter ...] (or check: the picks Kaptain judged are still picked);
+"""Step 8.3: picks each faction's keyword synergies, by script, from the synergies real cards really link
+(real_links.py). Run: python3 keyword_pick.py [letter ...];
 prints, per faction, the picked synergies with their score, the game moment their real cards link through, and their
 real card pairs; Claude writes each picked synergy's rule.
 Every synergy is about something this game has (step 2 left out every concept the game lacks), so none is left out here
@@ -68,12 +68,6 @@ def pick(L):
         out.append(c)
         if len(out) == PICK: break
     return out
-# synergies Kaptain judged good keywords: the picker must keep picking them (python3 keyword_pick.py check)
-CASES = {'B': [('board_wipe', 'summon'), ('sacrifice', 'stat_gain'), ('destroy', 'resource_gain')],
-         'D': [('attack_now', 'base_resource_gain'), ('attack_gain', 'damage_reduction')]}
-if __name__ == '__main__' and sys.argv[1:] == ['check']:
-    bad = [f'{L}: {a} + {b} not picked' for L, ks in CASES.items() for a, b in ks if (a, b) not in [c[1] for c in pick(L)]]
-    print('\n'.join(bad) or 'OK'); sys.exit(bool(bad))
 if __name__ == '__main__':
     for L in sys.argv[1:] or 'ABCDEFGHIJKL':
         print(f'== {L}')

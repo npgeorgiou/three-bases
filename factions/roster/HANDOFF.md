@@ -13,14 +13,17 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans checked; keyword picker made and checked on B and D; B's and D's 6 keywords judged good by Kaptain | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `work/keyword_pick.py`, `keywords.tsv` |
+| 8. Seven answers, game plan, keywords | to do | |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Work for the next chat: step 8's keywords, then step 9
-1. 8.2: `work/keyword_pick.py` for the other 10 factions; each picked synergy's rule written in `work/keywords_make.py`
-   (B and D are done); then `keywords_make.py` and `keyword_check.py`.
-2. 8.5, once, on one faction: its cards in `work/keyword_cards/<letter>.py`, `keyword_cards_make.py <letter>`; Kaptain judges.
-3. Step 9: each faction's seven answers and its page; Kaptain agrees the 12 factions.
+## Work for the next chat: step 8, from 8.1
+1. 8.1: the seven answers of every faction in `answers.tsv`; `tools/roster_table_check.py` written and run.
+2. 8.2: every faction's game plan in `plans.tsv`, grown from its answers, with its jobs.
+3. 8.3: `work/keyword_pick.py` picks one synergy at a time; make it pick the group of 3 as step 8.3 says (the plan's
+   jobs, links between the 3, a partner's keyword); then the keywords' rules in `work/keywords_make.py`.
+4. 8.4-8.5: which factions carry each keyword (`keywords_make.py`), `keyword_check.py` with the check that every
+   keyword does a job of its plan.
+5. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.

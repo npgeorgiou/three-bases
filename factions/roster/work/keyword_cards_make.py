@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 8.5: the cards of each faction's signature keywords, one faction per file in keyword_cards/<letter>.py.
+"""Step 8.6: the cards of each faction's signature keywords, one faction per file in keyword_cards/<letter>.py.
 Run with a faction letter (or none for every faction that has a file): writes keyword_cards.tsv (every faction, for
 scripts) and ../keyword_cards-<letter>.md (for Kaptain); then the checks, per faction.
 Each card: keyword, name, cost, size, text, its extra effect as WHEN | WHAT | ON WHOM (empty when the card is only the
@@ -71,7 +71,7 @@ def check(L, rows):
 
 
 def page(L, rows, by_kw, sig):
-    out = [f'# {NAMES[L]}: cards for its keywords (step 8.5)',
+    out = [f'# {NAMES[L]}: cards for its keywords (step 8.6)',
            'Cost, shape, text and the point of each card. Strength and defence are set when the faction\'s cards are made, after each keyword gets its value (summary/09).',
            'Cards with a rule the game lacks, and the library cards the ideas come from, are listed at the end; the rest is Claude\'s own.', '']
     for kw in sig:

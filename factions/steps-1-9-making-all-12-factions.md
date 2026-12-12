@@ -5,7 +5,7 @@ different from each other and combine well in pairs. This file says what each st
 words are explained in `steps-1-9-words-and-rules.md`; the command of each step is in `roster/PIPELINE.md`; the exact
 numbers and formulas are at the top of each step's script.
 
-Steps 1-9 write no faction cards, no stats and no game code (step 8.5's test cards only test the keywords). Decks mix 2
+Steps 1-9 write no faction cards, no stats and no game code (step 8.6's test cards only test the keywords). Decks mix 2
 factions, and every faction combines well with 5 others (its partners). Every number comes from the library by script.
 Faction texts use the plain words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind"), never
 the library's names for concepts.
@@ -74,11 +74,23 @@ the library's names for concepts.
    against the other's) is marked by hand when seen. Each faction picks its 5 best pairs as partners, STRONG before OK
    (Kaptain: 5). Each pair shows its three strongest links; how the combo plays on the board is walked through in
    step 8. The test column is filled by playtests; a combo that doesn't work in play is removed.
-8. **Game plan, then keywords** (`roster/plans.tsv`, `roster/keywords.tsv`).
-   1. Each faction's game plan: how it takes and holds 2 bases over a few turns with its synergies, walked through on
-      the board (which cell, what happens, what the enemy does with his one action between). Each plan is checked with a
-      supply sheet (`game-rules-for-designers.md`, 1b).
-   2. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
+8. **The seven answers, the game plan, then the keywords** (`roster/answers.tsv`, `roster/plans.tsv`,
+   `roster/keywords.tsv`).
+   1. The seven answers (`roster/answers.tsv`), written from each faction's concepts, synergies (`work/synergies.tsv`)
+      and partners: how it wins, removes a front unit, mainly removes back-row units, mainly acts between lanes, holds a
+      base, which of the game's own things it cares about most, and its blind spot (what none of its concepts give:
+      "never draws cards"). Each answer differs from every other faction's, except which of the game's own things it
+      cares about most. A script written at this step (`tools/roster_table_check.py`) checks each answer against the
+      faction's concepts and fails on words that break the game's rules ("move first", "strikes first", "placed at
+      round end").
+   2. The game plan (`roster/plans.tsv`), grown from the seven answers, one column each: how it wins (which bases, and
+      why its concepts take them: "its dying units leave units behind, so killing its front row costs it no dots");
+      what it sets up first and how long that takes; when in the game it is strong and when weak; what the enemy does
+      against it and how it answers ("a banished unit leaves nothing behind"); its jobs: which synergy (its two
+      concepts) takes bases, which holds them, which removes enemies. Nothing in a plan could be said of another
+      faction. A walk on the board, cell by cell with the enemy's one action between, comes last and only checks the
+      plan, with a supply sheet (`game-rules-for-designers.md`, 1b).
+   3. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
       The keywords of all factions are made together, on this game's own things (dots and front cells, rows, columns,
       lanes, bases changing owner, the 3x3 camp, unit size, supply per lane and gaining it, carry-over, round start
       and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
@@ -88,9 +100,11 @@ the library's names for concepts.
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
       `ask.py all compare`, `palette`, `fed`, `feeds` and `both` show how real cards do it and what sets it off.
-      Then `work/keyword_pick.py` picks each faction's 3 keyword synergies from those, by score: games, links where
-      one card sets the other off, no other faction having it, its concepts in the kernel; never two stats only (a buff
-      is no synergy). Its `check` keeps the picks Kaptain judged good (the rules: the script's header). Each keyword
+      Then `work/keyword_pick.py` picks each faction's 3 keyword synergies as a group. Each synergy is scored alone
+      (games, links where one card sets the other off, no other faction having it, its concepts in the kernel; never
+      two stats only: a buff is no synergy); the group is the 3 of its best synergies that do the jobs of its game plan
+      (8.2), whose concepts real cards link with each other most (`library/cards_db/roster/concept_links.tsv`), with a little extra
+      for a link to a concept of a partner's keyword (the rules: the script's header). Each keyword
       happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and survives, is
       healed, kills, dies or returns to hand; a spell is cast; a card is drawn, made, discarded or made cheaper; an
       effect repeats; round start (supply, draws, who starts the round); round end (carry-over); a base changes owner; a
@@ -103,27 +117,23 @@ the library's names for concepts.
       supply"). Each rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
       moment and the game's thing it stands on; no earlier rule text is read first. Every rule follows the card rules
       of `mistakes-to-avoid.md` (it grows with the card, plain numbers, works on every unit shape).
-   3. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
+   4. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
       signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
       concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).
       No keyword is barred by rule; one that doesn't fit is simply not there (a keyword that puts a unit into the cell of a
       unit that dies fits a faction that puts units into play, not one that burns from afar). If two keywords of one
       faction do nearly the same (both put units into cells), the one that fits another faction better is not carried by the first faction at all; `work/keywords_make.py`
       lists it as "not for". Where it can, one faction makes what a keyword needs and a partner gains from it.
-   4. `work/keyword_check.py` checks: every faction has 2 or more signature keywords no other faction has as
+   5. `work/keyword_check.py` checks: every keyword does a job of its faction's game plan; every faction has 2 or more signature keywords no other faction has as
       signature; a keyword's signature factions are exactly those with its synergy, minus its "not for"; every faction
-      that carries it a little fits it as 8.3 says; its sources come from 2+ games; a rule that adds supply stops at 12
+      that carries it a little fits it as 8.4 says; its sources come from 2+ games; a rule that adds supply stops at 12
       (summary/05); a rule the game doesn't have yet is marked NEW RULE; no words that break the game's rules.
-   5. Once, on one faction only, to judge the method: each of its keywords on 12 or more different cards (costs 1 to 6,
+   6. Once, on one faction only, to judge the method: each of its keywords on 12 or more different cards (costs 1 to 6,
       never the same card with other numbers); Kaptain judges. Each card's extra text comes from what the keyword needs,
       from the faction's list and from real cards (`src` names the real card, else `own` with the reason); it never
       just fills a slot. The cards follow `mistakes-to-avoid.md` ("The cards"); they are written in
       `work/keyword_cards/<letter>.py`, and `work/keyword_cards_make.py <letter>` makes their table and page and checks
       them. The factions' real cards are made later, in steps 10-19.
-9. **Kaptain agrees the 12 factions.** For every faction, the seven answers (`roster/answers.tsv`), written from its
-   own concepts, game plan and keywords. Each answer differs from every other faction's, except which of the game's own
-   things it cares about most. The blind spot is what none of its concepts give ("never draws cards"). A script written
-   at this step (`tools/roster_table_check.py`) checks each answer against the faction's concepts and fails on words
-   that break the game's rules ("move first", "strikes first", "placed at round end"). One page per faction for Kaptain
-   (`roster/agree-<letter>.md`, under 150 lines, easy and lively to read): its identity, concepts and synergies,
-   theme, game plan, keywords, the seven answers (one line each), and one line per partner saying how the combo plays.
+9. **Kaptain agrees the 12 factions.** One page per faction for Kaptain (`roster/agree-<letter>.md`, under 150 lines,
+   easy and lively to read): its identity, concepts and synergies, theme, the seven answers (one line each), game plan,
+   keywords, and one line per partner saying how the combo plays.

@@ -21,13 +21,16 @@ written here.
 5. A map page of the factions, only for looking at.
 6. The 12 factions, each from one real faction. **Kaptain agrees what each faction does and its concepts.**
 7. Combos: every two factions rated, and each faction's 5 partners. **Kaptain agrees the partners.**
-8. Each faction's game plan, then the keywords of all factions:
-   1. the plans, played out round by round
-   2. the keywords: research of what real cards do, written as findings, then each rule written from the findings
-   3. which factions carry each keyword
-   4. the checks
-   5. test cards for one faction's keywords, once; **Kaptain judges whether the method works**
-9. Each faction's seven answers and its page. **Kaptain agrees the 12 factions.**
+8. Each faction's seven answers, its game plan, then the keywords of all factions:
+   1. the seven answers, from its concepts, synergies and partners
+   2. the game plan, grown from the answers: how it wins, what it sets up, when it is strong and weak, what the enemy
+      does against it, and which synergy does each job
+   3. the keywords: real cards that really work together, then a script picks each faction's 3 for its plan's jobs
+      and for working with each other and with its partners, then each rule is written
+   4. which factions carry each keyword
+   5. the checks
+   6. test cards for one faction's keywords, once; **Kaptain judges whether the method works**
+9. Each faction's page. **Kaptain agrees the 12 factions.**
 
 ## Part 2: one faction, made in its own chat
 How: `steps-10-19-making-one-faction.md`. Two faction chats can run at the same time.

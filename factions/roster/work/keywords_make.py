@@ -1,4 +1,4 @@
-"""Step 8: the keyword pool. Each keyword: name, the synergy it grows from (two concepts), its rule in the game's words,
+"""Step 8.3: the keyword pool. Each keyword: name, the synergy it grows from (two concepts), its rule in the game's words,
 what it needs and which faction makes it, and NEW RULE when the game lacks a rule. Its signature factions (many cards)
 are the factions that have the synergy (synergies.tsv); it is carried a little (a few cards) by every other faction that
 has one of its two concepts while the other is among the TOP concepts of its list (lists/, concepts seen in 2+ games,
@@ -7,18 +7,6 @@ import csv, collections, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 # keyword, synergy (2 concepts), rule, how factions feed it, NEW RULE; the line above each says which finding it comes from
 K = [
-# B: kill-all and destroy cards set off units that leave a unit where they died (Circle of Desiccation -> Grimes, Doomsday -> Rakoan Shield Mates, Scorch -> Penitent; 8 games). Moment: Death. Game thing: the front cell keeps its dot.
-("Husk","destroy summon","Death: a unit with 0 strength, defence equal to my supply, supply 1 and no text is placed in each cell I stood in.","My own destroy and kill-all cards set it off (B); a partner's damage to many does too.",""),
-# B: destroy cards set off units that give resource when they die (Crossbones -> Mana Deathgrip, Doomsday -> Rakoan Reveller, Adder -> Raccoon; 7 games). Moment: Death. Game thing: lane supply, then carry-over.
-("Tithe","destroy resource_gain","Death: my lane gains supply equal to my supply, up to 12.","My own cards that kill my units set it off (B); unspent, it fills carry-over at round end.",""),
-# B: giving up units feeds units that grow when allies die (Darkfire Sacrifice -> Azure Horn Shaman, Shaytan Assassin -> Verduran Emissary, Ouroboros -> Necromancer; 7 games). Moment: an ally dies.
-("Gorge","sacrifice stat_gain","Whenever an ally in my lane dies, I gain +1|+1.","Husk and Tithe units dying in its lane grow it (B).",""),
-# D: units that strike at once make kills that units turn into resource (Hollow Grovekeeper -> Mana Deathgrip, Boulder Thrower -> Blood Obelisk, Hydra -> Raccoon; 4 games). Moment: my attack kills. Game thing: lane supply; the dead enemy's lane earns less.
-("Spoils","attack_now base_resource_gain","The first time each round my attack kills an enemy, my lane gains supply equal to that enemy's supply, up to 12.","Challenge weakens the enemy first (D); Mettle units survive to attack again next round (D).",""),
-# D: units that survive damage grow (Unlikely Hero -> Gabrian Warden, Kaedweni Cavalry -> Watchman, Legion General -> Lord Eldred; 3 games). Moment: I survive damage. Game thing: the front unit holding the dot is the one struck.
-("Mettle","attack_gain damage_reduction","Whenever I take damage and survive, I gain +1 strength.","Challenge makes it take damage on purpose (B, D).",""),
-# B, D: units that fight an enemy grow (Ethereal Blades -> Bloodsworn Gambler, Cithria the Bold -> The List, Tegor the Vengeful -> Lunatic Lunas; 3 games). Moment: Place. Game thing: the facing enemy is the one that cancels my dot.
-("Challenge","attack_gain fight_enemy","Place: I and the enemy facing me strike each other.","Mettle units grow from it (D); Gorge units grow when the challenger dies (B).",""),
 ]
 
 # a faction a keyword is not for: it neither has it as signature nor carries it (the faction already has a keyword with nearly the same result)

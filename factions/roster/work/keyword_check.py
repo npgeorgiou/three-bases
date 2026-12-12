@@ -1,4 +1,4 @@
-"""Step 8.4: checks ../keywords.tsv against the factions' synergies (synergies.tsv). Prints problems, or OK.
+"""Step 8.5: checks ../keywords.tsv against the factions' synergies (synergies.tsv). Prints problems, or OK.
 Checks: every faction has 2 or more signature keywords that are no other faction's signature; a keyword's signature
 factions are exactly the factions with its synergy; every faction that carries it a little has one of its two concepts
 while the other is among the TOP concepts of its list (keywords_make.py); its sources come from 2+ games; a rule that adds supply stops at 12; a rule the game lacks is marked NEW RULE; no words that break the

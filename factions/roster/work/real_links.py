@@ -1,4 +1,4 @@
-"""Step 8.2: each faction's synergies that real cards really link, in 2+ games. A link made only by a tribe tag, a
+"""Step 8.3: each faction's synergies that real cards really link, in 2+ games. A link made only by a tribe tag, a
 hit on the enemy player or hero, or a life total is dropped (none exist in Three Bases). Prints, per synergy, the games
 and one real card pair per game with the reason it links (the reason gives the keyword's moment: a death, an attack...).
 Run: python3 real_links.py <letter> [letter ...]"""
