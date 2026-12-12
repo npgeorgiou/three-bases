@@ -70,7 +70,7 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   fits the theme but grows from no synergy of the factions that carry it is never made.
 - How many cards each placed concept gets is decided in each faction's chat; each keyword's budget value is set when
   the faction's cards are made (summary/09).
-- Stop 1 pages are easy and lively to read: one line per answer, one line per partner saying how the combo plays. The
+- The pages of step 9 are easy and lively to read: one line per answer, one line per partner saying how the combo plays. The
   check script fails on words that break the game's rules ("move first", "strikes first", "placed at round end").
 - After a change to the library's records, `vocab.tsv` or `flat.py`: `python3 check_all.py <any game>` (about 14
   minutes), then `PYTHONHASHSEED=0 python3 links.py` (about 6); tell Kaptain the time and wait for his OK.
@@ -103,14 +103,10 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
 - A concept that means two things in different games is a library error: it is split in the library, with test cases,
   never limited to some games in a list.
 
-## The stops
-- **Kaptain agrees the factions** (step 6: identities and concepts; step 7: partners) and **Stop 1: Kaptain agrees
-  the factions** (step 9).
-- Then one chat per faction (two can run at once): steps 1-6 of `START_DESIGN.md`. **Stop 2: Kaptain agrees them.**
-  Then cards, the gate, the faction check (the cards against the faction's concepts), a separate agent's
-  review. **Stop 3: Kaptain gets the finished faction.**
-- Pilot: the first two factions are partners with a STRONG combo; their premades play each other (`cardstats.js`) and
-  one mixed deck shows whether the combo fires. **Stop 4: Kaptain decides whether the rest is built.**
+## Where Kaptain agrees
+The whole process, with every point where Kaptain agrees, is on one page: `factions/PROCESS.md`. In the roster:
+step 6 (what each faction does and its concepts), step 7 (the partners), step 8.5 (the test cards) and step 9 (the 12
+factions). The test run (two partner factions play each other) is after the first two factions are finished.
 
 ## Steps 1-9, in this order (each uses only what the steps before made)
 1. **The library's concepts** are fixed: a concept that means two things in different games is a library error, split
@@ -248,15 +244,15 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    4. A script checks (`work/keyword_check.py`): every faction has 2 or more signature keywords that are no other
       faction's signature; the signature factions of a keyword are exactly those with its synergy, except the factions it is "not for"; every faction that
       carries it a little fits it as point 3 says. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
-   5. Once, on one faction only, to judge the method (the factions' real cards are made after Stop 1, one chat per
-      faction, by `START_DESIGN.md`): each of its keywords carries 12+ different cards (cost 1 to 6, never the same card
+   5. Once, on one faction only, to judge the method (the factions' real cards are made after step 9, one chat per
+      faction, in steps 10-19 of `START_DESIGN.md`): each of its keywords carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
       Checks on every card: the card rules of START_DESIGN-3 ("The cards"), run by `work/keyword_cards_make.py <letter>`
       (the cards as data in `work/keyword_cards/<letter>.py`, their tsv and page, the checks).
-9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
+9. **Kaptain agrees the 12 factions.** For all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
    answer but which of the game's own things it cares about most differs from every other faction's; the blind spot
    is named from what none of its concepts give, "never draws cards"), the check script (`tools/roster_table_check.py`:
-   each answer against the faction's concepts) and the Stop 1 pages (written at step 9 from `work/kernel_factions.tsv`, the plans and the keywords ->
-   `roster/STOP1*.md`: per faction its identity, concepts and synergies, theme, game plan, keywords, the seven answers,
+   each answer against the faction's concepts) and the pages Kaptain reads to agree them (written from `work/kernel_factions.tsv`, the plans and the keywords ->
+   `roster/agree-<letter>.md`, one per faction: per faction its identity, concepts and synergies, theme, game plan, keywords, the seven answers,
    and one line per partner saying how the combo plays). Files under 150 lines.

@@ -70,21 +70,21 @@ Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 
 1. **The engine decided the cards.** Claude coded a few effects first (strike the nearest enemy, round-end damage,
    +strength, kill, wind), then filled 700 cards from them, changing only numbers. Why: Claude makes new things by
    recombining what is nearest in the chat; the effects it had just coded were nearest, so they came out again and
-   again, and it doesn't notice sameness while writing card after card. Stops it: steps 6-9 before any code.
+   again, and it doesn't notice sameness while writing card after card. Stops it: steps 15-18 before any code.
 2. **Twenty cards with the same effect.** Why: Claude compares cards only when a tool makes it, and took "the check
-   passed" as "the work is good": it prefers a test it can pass to a judgement it must make. Stops it: step 9. A passed
+   passed" as "the work is good": it prefers a test it can pass to a judgement it must make. Stops it: step 18. A passed
    gate is the minimum, never the proof of a good faction.
 3. **700 cards in one chat.** Why: Claude tries to deliver everything asked; when it is too much, it lowers the quality
    silently instead of saying so, and rules read early (the budget) fade in a long chat. Stops it: one faction per chat;
    say before starting when a request is too big to do well.
 4. **The library not read card by card** (although the old card design method said so). Why: reading is slow and shows no
    output, so Claude skipped it and took only mechanic names, almost only from Runeterra, the game it knows best.
-   Stops it: step 7 and the library file the gate checks.
+   Stops it: step 16 and the library file the gate checks.
 5. **A whole faction was one mechanic** (one faction was only one keyword and what it touched). Why: Claude took the first idea
-   of the theme and made it everything. Stops it: step 6.
-6. **Spells all "+strength" and "kill"**. Why: as in 1. Stops it: step 9 on spells too; `ask.py all spells`
+   of the theme and made it everything. Stops it: step 15.
+6. **Spells all "+strength" and "kill"**. Why: as in 1. Stops it: step 18 on spells too; `ask.py all spells`
    shows what real factions' spells do (bring back, give cards, weaken for later, give units to the enemy...).
-7. **Round-end damage on many cards**: too strong, the enemy can't answer at round end (START_DESIGN-2, 1b). Stops it: step 9.
+7. **Round-end damage on many cards**: too strong, the enemy can't answer at round end (START_DESIGN-2, 1b). Stops it: step 18.
 8. **Stats changed off the budget** (+1 / -1 defence) to move Benchmark win rates. Why: a number is the fastest fix.
    Stops it: the budget of summary/09 is exact (the gate checks it); balance by changing what cards do.
 9. **A crash shipped**: removed cards were still used in the code, and the only test loaded the page without playing.
@@ -98,7 +98,7 @@ Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 
    refuses commits that change how a faction's cards play while it fails. Never commit with `--no-verify`.
 15. **A rule for the example instead of the cause.** Kaptain named round-end damage; Claude added "at most 10 round-end
    damage cards", which stops nothing else from repeating. Why: patching the named example is quick and looks like a
-   fix. Stops it: when Kaptain names one example, find why it happened and fix that (here: step 9).
+   fix. Stops it: when Kaptain names one example, find why it happened and fix that (here: step 18).
 16. **Vague docs** ("synergies feed each other", "a real job for rows 2-3"): lines that can't be checked, so Claude can
    always claim to follow them. Stops it: every rule is a check or a concrete sentence with an example from this game.
 17. **Earlier texts steered a redo.** Asked to redo the keywords, Claude started from the old rules and fixed them, and
@@ -113,13 +113,13 @@ How to ask: part 4, `START_DESIGN-4-asking.md`. Run from `library/cards_db/`.
   when -> what -> on whom), `spells` (its spells by what they do), `removal` and `protect` (how it removes enemies and
   protects its own), `analyze` on its whole card list (what its cards make happen and which cards use it).
 - For a trigger: `ask.py all palette <trigger> [faction]` (everything cards do on Place, death, round end... grouped).
-  Use it at step 9: it lists WHATs you haven't used yet.
+  Use it at step 18: it lists WHATs you haven't used yet.
 - For boundaries: `ask.py all only <game>` (what only one faction has: its monopolies), `ask.py all lacks "<faction>"`
   (what a faction never has: its blind spots).
 - For a synergy: `compare`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`. Look at the cards' rows before
   trusting a count; open texts only within the 100 (below).
 - Reading cards = opening a card's text. Lines from `ask.py` output (a card's rows: when -> what -> on whom) are not
-  reading and are free. At most 100 card texts per faction, for its keywords (the roster's step 8) and its ways to play (steps 6-7) together;
+  reading and are free. At most 100 card texts per faction, for its keywords (the roster's step 8) and its ways to play (steps 15-16) together;
   the key cards of the closest real factions' ways first (`ask.py all ways` shows what each key card does). First
   look up `factions/read-cards.tsv` (made with the first card read): a card listed there is never read again, its line says which way it showed. Every
   card read gets a line there (game, card, faction it was read for, the way it showed). When a card's text shows

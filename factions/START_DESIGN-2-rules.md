@@ -97,7 +97,7 @@ More text: `summary/09-card-design-rules.txt`
   Example (kind 1): "While the enemy holds this lane's base, the unit facing me is marked. While I hold it, enemies
   placed facing me arrive marked."
 - The two things every faction can do alone: hold dots (units with enough defence for the front row) and remove enemies
-  (its own way, step 2.2). Extra supply and extra draw are strengths a faction may have or lack:
+  (its own way, step 11.2). Extra supply and extra draw are strengths a faction may have or lack:
   placed units already give supply and every player draws 2 cards a round.
 - Draw, when a faction has it: a plain "draw 1", or a condition the player makes happen with the faction's cards ("Place:
   if an ally died this round, draw 1"; "the first time each round I kill an enemy, draw 1"). Never a condition only the enemy decides (the

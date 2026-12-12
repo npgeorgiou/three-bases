@@ -14,7 +14,7 @@ One line per step: the command, how long it takes, what it makes. The rules of e
 | 6, one faction | `python3 factions/roster/work/make_faction.py "<concept>" ... [--name ..] [--alone]` | a minute | `work/made/<name>.md` |
 | 7. Combos and partners | `python3 factions/roster/work/combo_rate.py` | a second | `combos.tsv` |
 | 8. Game plan, then keywords | `python3 factions/roster/work/synergies.py` (each faction's synergies), `python3 factions/roster/work/synergy_cards.py` (their real card pairs); Claude writes the plans in `plans.tsv` and the keywords in `work/keywords_make.py` (run it: writes `keywords.tsv`); `python3 factions/roster/work/keyword_check.py` checks the keywords; Claude writes each faction's cards in `work/keyword_cards/<letter>.py`, `python3 factions/roster/work/keyword_cards_make.py [letter]` makes the pages and checks them | a second, 2 minutes, a second each | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_cards-<letter>.md` |
-| 9. Stop 1 | Claude writes the answers; `python3 tools/roster_table_check.py` and the page script are written at step 9 | | `answers.tsv`, `STOP1*.md` |
+| 9. Kaptain agrees the 12 factions | Claude writes the answers; `python3 tools/roster_table_check.py` and the page script are written at step 9 | | `answers.tsv`, `agree-<letter>.md` |
 
 Checks that are not a step: `python3 factions/roster/work/deck_gap.py` (concepts real decks play with a faction's
 concepts that real cards do not link, and where they landed); `python3 apart.py` (concepts real factions keep apart).

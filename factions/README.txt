@@ -1,13 +1,14 @@
 THREE BASES — FACTIONS
 The game as it might become: planned factions, faction candidates, card and rule ideas, the design method for new factions, and rejected ideas. The current factions and their cards are in summary/ section 11.
 Goal: exactly 100 cards per faction; spells are 20% to 50% of a faction's cards, depending on its profile.
-Work plan: the roster chat designs 12 factions together, then one chat per faction: START_DESIGN.md and its part 1.
+Work plan: the whole process is in PROCESS.md (steps 1-9 make the 12 factions together, steps 10-19 one faction per chat).
 
 
 Files (lines, then contents). Read only the file a task needs; find lines across files with: python3 tools/find.py doc <text>
 
-START_DESIGN.md                   129  START HERE for every chat that uses the library (faction and card design, every question to the library): the thinking process, NEVER DO
-START_DESIGN-1-roster.md            262  its part 1: the roster (12 factions and their combos), its steps and the stops of the whole process
+PROCESS.md                         40  the whole process on one page: every step in order, where Kaptain agrees, which file says how
+START_DESIGN.md                   128  START HERE for every chat that uses the library: steps 10-19, making one faction
+START_DESIGN-1-roster.md            258  its part 1: the roster (12 factions and their combos), its steps 1-9 (the 12 factions together) and their rules; the whole process is in PROCESS.md
 START_DESIGN-2-rules.md           149  its part 2: setup, this game's rules for design, the design rules
 START_DESIGN-3-checks.md           145  its part 3: Kaptain's checks, self-critique, library search, before sending
 START_DESIGN-4-asking.md          108  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
