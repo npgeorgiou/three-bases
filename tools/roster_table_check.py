@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the seven answers of every faction (factions/roster/answers.tsv, step 8.1).
+"""Checks the seven answers (factions/roster/answers.tsv, step 8.1) and the game plans (plans.tsv, step 8.2).
 
 Each answer cell ends with the faction's concepts it stands on, in brackets: "kills a front unit [destroy,sacrifice]".
 "cares" holds one of the game's own things, with no brackets. The checks:
@@ -9,6 +9,9 @@ Each answer cell ends with the faction's concepts it stands on, in brackets: "ki
 - each answer (all but "cares") differs from every other faction's: other words and another set of concepts;
 - "cares" is one of the game's own things;
 - no words that break the game's rules (the text outside the brackets).
+The plans: every faction has every column filled; its jobs (take, hold, remove) are three different synergies of the
+faction (work/synergies.tsv, written "a+b"), none of them two stats only (a buff is no synergy); each column's words
+differ from every other faction's; no words that break the game's rules.
 Prints one line per failure and FAIL, or PASS.
 Usage: python3 tools/roster_table_check.py
 """
@@ -31,6 +34,10 @@ BAD_WORDS = [
     "strike back", "attacks another lane", "attack another lane", "hits another lane", "enemy unit to another lane",
     "enemy unit into another lane", "enemy units to another lane", "enemy units into another lane",
 ]
+PLAN_TEXT = ["wins", "setup", "strong", "weak", "enemy", "answer", "walk"]
+JOBS = ["take", "hold", "remove"]
+STATS = {"attack_gain", "defence_gain", "stat_gain", "buff", "stat_multiply", "stat_fixed", "in_hand_buff",
+         "temporary_buff", "stat_loss", "debuff"}
 CELL = re.compile(r"^(.*\S)\s*\[([a-z_,]+)\]$")
 
 
@@ -45,6 +52,52 @@ def faction_concepts():
 def all_concepts():
     with open(os.path.join(ROSTER, "work", "concepts.tsv")) as f:
         return {r["concept"] for r in csv.DictReader(f, delimiter="\t")}
+
+
+def bad_words(text):
+    return [w for w in BAD_WORDS if re.search(r"\b" + re.escape(w) + r"\b", text.lower())]
+
+
+def check_plans(have, fails):
+    syn = {}
+    with open(os.path.join(ROSTER, "work", "synergies.tsv")) as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            syn.setdefault(r["letter"], set()).add(frozenset((r["a"], r["b"])))
+    path = os.path.join(ROSTER, "plans.tsv")
+    if not os.path.exists(path):
+        fails.append("plans.tsv: missing")
+        return
+    with open(path) as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    for L in sorted(set(have) - {r["letter"] for r in rows}):
+        fails.append(f"{L}: no plan")
+    seen = {c: {} for c in PLAN_TEXT}
+    for r in rows:
+        L = r["letter"]
+        if L not in have:
+            fails.append(f"{L}: plan of no faction of step 6")
+            continue
+        for c in PLAN_TEXT:
+            text = (r.get(c) or "").strip().lower()
+            if not text:
+                fails.append(f"{L} plan {c}: empty")
+                continue
+            for w in bad_words(text):
+                fails.append(f"{L} plan {c}: '{w}' breaks the game's rules")
+            for other, otext in seen[c].items():
+                if otext == text:
+                    fails.append(f"{L} plan {c}: same words as {other}")
+            seen[c][L] = text
+        jobs = []
+        for c in JOBS:
+            pair = frozenset((r.get(c) or "").strip().split("+"))
+            jobs.append(pair)
+            if len(pair) != 2 or pair not in syn.get(L, set()):
+                fails.append(f"{L} plan {c}: '{r.get(c)}' is not a synergy of the faction")
+            elif pair <= STATS:
+                fails.append(f"{L} plan {c}: '{r.get(c)}' is two stats only")
+        if len(set(jobs)) < 3:
+            fails.append(f"{L} plan: take, hold and remove are not three different synergies")
 
 
 def main():
@@ -78,9 +131,8 @@ def main():
             else:
                 for c in sorted(cs & known - have[L]):
                     fails.append(f"{L} {a}: '{c}' is not one of its concepts")
-            for w in BAD_WORDS:
-                if re.search(r"\b" + re.escape(w) + r"\b", text):
-                    fails.append(f"{L} {a}: '{w}' breaks the game's rules")
+            for w in bad_words(text):
+                fails.append(f"{L} {a}: '{w}' breaks the game's rules")
             for other, (otext, ocs) in seen[a].items():
                 if otext == text:
                     fails.append(f"{L} {a}: same words as {other}")
@@ -90,6 +142,7 @@ def main():
         cares = (r.get("cares") or "").strip().lower()
         if cares not in GAME_THINGS:
             fails.append(f"{L} cares: '{cares}' is not one of the game's own things")
+    check_plans(have, fails)
     for x in fails:
         print(x)
     print("FAIL" if fails else "PASS")
