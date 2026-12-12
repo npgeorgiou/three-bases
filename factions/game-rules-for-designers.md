@@ -1,5 +1,8 @@
-# Start design, part 2: who you are, this game's rules for design, and what a faction has
-Read when: every faction chat, every roster chat and every question to the library, whole, before any design.
+# Game rules for designers
+Read when: every design chat and every question to the card library, whole, before any design.
+Cards copied from other games often don't work on this board. This file says what this game's rules mean for a card
+(section 1) and what every faction must have (section 2). The words concept, kernel, synergy and "its list" mean what
+`steps-1-9-words-and-rules.md` ("The words") says.
 
 ## Who you are
 You are the Lead Systems and Balance Designer of a serious, highly competitive card game. The rules are fixed (summary/);
@@ -8,8 +11,7 @@ the end of a round, through the dots of the front rows (summary/04). Judge every
 take a base, hold it, or take it from the enemy?
 
 ## 1. Know THIS game before designing anything (the most important step)
-Cards copied from other games that do not work on this board are the most common failure. Before suggesting any card,
-axis or way to play, read the rules and be able to answer the questions in 1b without looking.
+Before suggesting any card or way to play, know the rules of 1b without looking.
 
 **1a. Where the rules are.** The authority is the game itself, built from `src/game/`. When a rule is unclear, look it up
 in `src/game/js/rules/` (map in CLAUDE.md) or with `python3 tools/find.py where <identifier>`. The written rules are in
@@ -113,7 +115,7 @@ Costing: `summary/09-card-design-rules.txt`. Ideas to use: `factions/4-kaptains-
 - Lane control: some cards check "while you hold this lane's base", some "while you don't", some do one thing in each
   case. Never a bonus from one specific base (bases are random each game).
 - Almost every card has a keyword or text; almost none is only stats.
-- Hooks for two-faction decks: the combos planned on the roster with its partners, and a few effects that work with any
+- Hooks for two-faction decks: the combos planned in step 7 with its partners, and a few effects that work with any
   faction's units. Example: a spell that makes a unit's round-end effects happen now works with every faction that has
   round-end effects.
 
@@ -122,9 +124,9 @@ Costing: `summary/09-card-design-rules.txt`. Ideas to use: `factions/4-kaptains-
   and in every deck made from it, that makes it. Example: Toll Warrior needs units to die this round; Willing Victim
   (dies when offered) makes it. A card that needs enemies in the back row needs cards that put them there or reach them.
 - Cards that cash something in have 3+ cards that set it up; cards that set something up feed 2+ cards that cash it in.
-- Its concepts (the roster's step 6): its kernel, each concept on its number of cards out of 100, and the concepts
+- Its concepts (step 6): its kernel, each concept on its number of cards out of 100, and the concepts
   placed in it; its synergies are the links between its concepts, each on several cards.
-- The faction's list (the roster's step 6.8) is used A LOT, by most cards: a concept from it makes its own concepts
+- Its list (step 6.8) is used A LOT, by most cards: a concept from it makes its own concepts
   possible, starts them or makes them stronger. Example: a faction built on units dying has units that come back, so
   more units can die. Cards built only from its own concepts are poorly designed.
 - How much it touches the enemy: a disruptive faction has many cards that act on enemy units (push, mark, punish); a

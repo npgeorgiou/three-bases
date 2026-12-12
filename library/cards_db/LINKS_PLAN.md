@@ -86,12 +86,12 @@ Add to ask.py (`c.execute("attach database 'links.sqlite' as L")`; ask.py has `u
 Report the output of `plan K1` and `plan K10`, the first 40 lines each.
 
 ### Step 6. Answer Kaptain's test questions (QUESTION_BANK.md K1-K12)
-Run `plan` for each, then write each answer in the shape of factions/START_DESIGN-4-asking.md "What Kaptain wants". Read each like a designer:
+Run `plan` for each, then write each answer in the shape of factions/asking-the-card-library.md "What Kaptain wants". Read each like a designer:
 an answer that reads like a card list, or a part that found nothing, is a fault of the data or the question; fix its cause
 (steps 3-5). Show Kaptain three answers first (K1, K8, K10).
 
 ### Step 7. Docs
-Update START_DATABASE.md (State, Open work) and factions/START_DESIGN-4-asking.md ("How to build an answer" starts with `plan`). Remove
+Update START_DATABASE.md (State, Open work) and factions/asking-the-card-library.md ("How to build an answer" starts with `plan`). Remove
 finished steps here.
 
 ## Do not

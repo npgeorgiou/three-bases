@@ -1,5 +1,5 @@
 # The roster: where it stands
-Read when: first in every roster chat, whole; then the files `factions/PROCESS.md` names for the step. Clone with the
+Read when: first in every roster chat, whole; then the files `factions/how-factions-are-made.md` names for the step. Clone with the
 library and run `gunzip -kf links.sqlite.gz` in `library/cards_db`. One chat does one step; at its end, the step's line
 below is updated, and this whole file is read again and every line that is false goes.
 

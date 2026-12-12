@@ -1,4 +1,4 @@
-"""A faction's list (factions/START_DESIGN-1-roster.md step 6.4): every concept with 5+ cards (usable, helpers and out) except
+"""A faction's list (factions/steps-1-9-making-all-12-factions.md step 6.4): every concept with 5+ cards (usable, helpers and out) except
 the faction's own concepts, with its score for how strongly it links with them. In each game alone: real links between the
 concept's instances and the instances of the faction's concepts (the faction's concepts counted together as one key), against
 the links chance alone gives there (the same count as concept_tags.pair_links); the game's score = (real + 1) / (chance + 1); the

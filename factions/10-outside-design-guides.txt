@@ -2,13 +2,13 @@
 10. WHAT OUTSIDE DESIGN GUIDES TEACH (Claude's reading)
 ==================================================================
 Each guide: what it says (in short), whether it helps Three Bases, and what it means here. The rules taken from it are in
-factions/START_DESIGN-3-checks.md, "Kaptain's critiques". Ideas marked "Claude's" are not from the guide.
+factions/mistakes-to-avoid.md, "Kaptain's critiques". Ideas marked "Claude's" are not from the guide.
 
 A. STRENGTHS, LIMITS, WEAKNESSES (Hearthstone, "Developer Insights: Class Identity", 2019)
 - Each class has a fantasy, things it is good at, things it may do only a few times at low power, and things it cannot do.
   Weaknesses matter as much as strengths: they let the designers push the strengths further, and they let the enemy plan
   before seeing a card. Two cards were removed from the game only because they gave a class something on its weak list.
-- Helps: yes. Three Bases: a faction's weakness is its blind spot (START_DESIGN.md step 12); its cards never make up for it.
+- Helps: yes. Three Bases: a faction's weakness is its blind spot (steps-10-19-making-one-faction.md step 12); its cards never make up for it.
 
 B. TRAITS BECOME MECHANICS; CONTRAST; TOOLS AGAINST EACH OTHER (Rosewater, "Battle Plans", 2015)
 - Pick about five traits of the faction (the Eldrazi: ancient, huge, alien, linked, hungry) and turn each into a mechanic.
@@ -70,7 +70,7 @@ J. ATTITUDE (Rosewater, "Twenty Years, Twenty Lessons", GDC 2016)
 K. THE GAME'S OWN RULES DECIDE WHAT IS STRONG (Runeterra)
 - Their designers said protection and buff spells are much better than removal in their game, because champions level up
   over several turns. Players also said regions built for pairs lost their own identity.
-- Helps: yes, as a warning. Never take a card's value from another game; check it on this board (START_DESIGN 1b). Keep
+- Helps: yes, as a warning. Never take a card's value from another game; check it on this board (game-rules-for-designers.md, 1b). Keep
   each faction's core whole on its own; mixing hooks stay small.
 
 What did not help: general "how to design a card game" pages and AI prompt pages (no method), mana curve and rarity advice

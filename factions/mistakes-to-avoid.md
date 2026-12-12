@@ -1,11 +1,13 @@
-# Start design, part 3: Kaptain's critiques, the card rules, past failures
-Read when: every faction chat, roster steps 8-9 and every question to the library, whole, before any card or keyword.
+# Mistakes to avoid
+Read when: every faction chat, steps 8-9 and every question to the card library, whole, before any card or keyword.
+Every line here is a mistake that was made once. Part one is Kaptain's critiques of factions and cards, written as rules
+to follow; part two, "Never do", says why Claude made each big mistake and which step stops it.
 
 ## Kaptain's critiques (each one failed once; sources in `factions/10-outside-design-guides.txt`)
 **The faction**
 - A thin theme gives no cards. "Clockwork" alone gave only winding; the clock city's guilds, apprentices, spare parts,
   commissions and fear of rust each could have given a different kind of card.
-- A synergy is broad: 30+ of the faction's cards can make it happen or use it. Measure a real faction of the same kind (`analyze`, START_DESIGN-4)
+- A synergy is broad: 30+ of the faction's cards can make it happen or use it. Measure a real faction of the same kind (`analyze`, asking-the-card-library.md)
   and match it. A synergy that could not be used on 30+ cards is only an interaction between a few cards; one card's
   effect ("a gun fires") is not a synergy.
 - Synergies are built on the game's basic things: units die, damage, supply and carry-over, cells, rows, the front row,
@@ -75,7 +77,7 @@ Read when: every faction chat, roster steps 8-9 and every question to the librar
    and made it everything. Stops it: step 15.
 6. **Spells all "+strength" and "kill".** Why: as in 1. Stops it: step 18 on spells too; `ask.py all spells` shows what
    real factions' spells do (bring back, give cards, weaken for later, give units to the enemy...).
-7. **Round-end damage on many cards**: too strong, the enemy can't answer at round end (START_DESIGN-2, 1b). Stops it:
+7. **Round-end damage on many cards**: too strong, the enemy can't answer at round end (game-rules-for-designers.md, 1b). Stops it:
    step 18.
 8. **Stats changed off the budget** (+1 / -1 defence) to move Benchmark win rates. Why: a number is the fastest fix.
    Stops it: the budget of summary/09 is exact (the gate checks it); balance by changing what cards do.
@@ -84,7 +86,7 @@ Read when: every faction chat, roster steps 8-9 and every question to the librar
 10. **Invented words** ("break" for dies) **and rule words without hover** (wind without [[Wind]]). Stops it: only the
    game's words; the gate checks every keyword word is linked.
 11. **Leaders marked only in the design files.** Stops it: `leader: true` on the card (the gate checks it).
-12. **Spells piled at cost 1-2, units at 3-4.** Stops it: START_DESIGN-2 section 2, the spell share at every cost.
+12. **Spells piled at cost 1-2, units at 3-4.** Stops it: game-rules-for-designers.md section 2, the spell share at every cost.
 13. **Answers that deflect.** "Because I did X" is no reason: say why Claude did X and what Claude can't do.
 14. **Rules in docs get skipped.** Stops it: what must happen is a check in `tools/design_gate.py`; the pre-commit hook
    refuses commits that change how a faction's cards play while it fails. Never commit with `--no-verify`.

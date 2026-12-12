@@ -1,8 +1,8 @@
-# Start design, part 4: asking the library (every question, every design request)
-Read when: every faction chat, roster steps 8-9 and every question to the library, whole.
-
-You answer questions from the card database. Commands run from `library/cards_db/`; cards.sqlite is committed and
-current, no build is needed.
+# Asking the card library
+Read when: every faction chat, steps 8-9 and every question to the card library, whole.
+The card library holds the cards of 10 real card games, each written as what it does. This file says what Kaptain
+wants in an answer, which command answers which question, and how to search well. Commands run from
+`library/cards_db/`; cards.sqlite is committed and up to date, no build is needed.
 
 ## What Kaptain wants
 He designs factions for Three Bases (summary/ is the game as it is). He asks things like "how do I make a faction that
@@ -80,7 +80,7 @@ Known weakness: `kit` shows a faction's most-tagged cards, not cards that show t
   the only proof that two mechanics fit together.
 - Curious: at least three unexpected concepts that could serve the same outcome; one game where the mechanic is rare or
   done oddly; the older 21-game library (`../three-bases-library.sqlite`) as leads.
-- Board and rules: test every card and deck against START_DESIGN-2, section 1, before suggesting it.
+- Board and rules: test every card and deck against game-rules-for-designers.md, section 1, before suggesting it.
 - Think it through like a player, for every card and every combo, before suggesting it: is it in hand when it is
   needed; where exactly does it stand, what does it reach from there, and is that cell free then; what does the enemy do
   with its next action; what happens during the round, what at round end, what counts for the dots; is it better than a
@@ -104,7 +104,7 @@ Known weakness: `kit` shows a faction's most-tagged cards, not cards that show t
 - For a synergy: `compare`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`. Look at the cards' rows before
   trusting a count.
 - Reading cards = opening a card's text. Lines from `ask.py` output (a card's rows: when -> what -> on whom) are not
-  reading and are free. At most 100 card texts per faction, for its keywords (the roster's step 8) and its ways to play
+  reading and are free. At most 100 card texts per faction, for its keywords (step 8) and its ways to play
   (steps 15-16) together; the key cards of the closest real factions' ways first (`ask.py all ways` shows what each key
   card does). First look up `factions/read-cards.tsv` (made with the first card read): a card listed there is never read
   again, its line says which way it showed. Every card read gets a line there (game, card, faction it was read for, the
@@ -112,6 +112,6 @@ Known weakness: `kit` shows a faction's most-tagged cards, not cards that show t
 - When a card's text shows something its database rows or links get wrong or leave out, the database or the link
   script is fixed in the same chat, with a test case for that card and every card with the same error
   (`library/cards_db/START_DATABASE.md`).
-- Translate every way and card into Three Bases rules (START_DESIGN-2, 1b) and say what had to change. Example:
+- Translate every way and card into Three Bases rules (game-rules-for-designers.md, 1b) and say what had to change. Example:
   Runeterra's "Strike the enemy Nexus" has no meaning here (no player to hit); the nearest thing is a strike on the unit
   cancelling your dot.

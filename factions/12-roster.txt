@@ -4,7 +4,7 @@
 Why: designing factions one by one from a theme loses what makes each faction unique and how its cards connect.
 Each faction's identity, concepts, seven answers, partners, game plan and keywords come first, for all
 factions at once; the name and theme come right after its concepts. The steps, in order, with their stops:
-factions/START_DESIGN-1-roster.md. Commands: factions/roster/PIPELINE.md.
+factions/steps-1-9-making-all-12-factions.md. Commands: factions/roster/PIPELINE.md.
 
 Principles
 1. A faction comes from one real faction: what that faction does clearly more than its game is the faction's

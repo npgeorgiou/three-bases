@@ -1,4 +1,5 @@
-# Lessons for future factions
+# Lessons from playtests
+Read when: a lesson is found while building, playtesting or AI-testing a faction: add it here.
 
 Findings collected while building, playtesting and AI-testing factions, kept as general lessons so the next factions
 are made faster and with fewer mistakes. One lesson per entry: what was found, where, and what to do from now on.

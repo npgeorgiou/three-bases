@@ -1,4 +1,4 @@
-"""Step 5, the map (factions/START_DESIGN-1-roster.md) -> factions/roster-map.html. Run from library/cards_db after step 6:
+"""Step 5, the map (factions/steps-1-9-making-all-12-factions.md) -> factions/roster-map.html. Run from library/cards_db after step 6:
 python3 ../../factions/roster/work/roster_map.py  (about 20 seconds)
 Every usable concept is a dot. Two concepts sit close when real decks hold both more often than chance (a deck holds a
 concept when it has DECK_CARDS or more cards with it and its share of them is DECK_SHARE times its game's average;

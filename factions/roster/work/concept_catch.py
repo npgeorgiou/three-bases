@@ -1,4 +1,4 @@
-"""Step 2 (START_DESIGN-1-roster.md): the usable concepts. Run from library/cards_db.
+"""Step 2 (steps-1-9-making-all-12-factions.md): the usable concepts. Run from library/cards_db.
 Every library concept with 5+ real cards (all games together): its cards and the games it is in; a parent in the concept tree
 keeps only the cards none of its children carry. Each gets a kind with its reason: usable (a faction can build on it),
 helper or out, from concept_verdicts.tsv (a concept not in it is usable); player_<concept> is out (no player health,

@@ -1,10 +1,12 @@
-"""The roster's link counts (factions/START_DESIGN-1-roster.md step 4): for every two concepts of
+"""The roster's link counts (factions/steps-1-9-making-all-12-factions.md step 4): for every two concepts of
 factions/roster/work/concepts.tsv (usable, helpers and out), how much more often than chance their cards are linked (cards), in how many games
 real cards link them (games), and the linked card pairs as a level that grows slowly (level, Kaptain: a pairing rare in the
 ten games can be splendid on this board); a link counts only through what of each card made it
 (concept_tags.pair_links). Needs links.sqlite (links.py). Also
 rare (for a pair chance gives under 5 linked pairs in every game: all linked pairs over all chance), which one makes and which one uses (makes: the share of the pair's links where a's card is the one that sets off or feeds
-b's card) and the three most common link texts.
+b's card) and the three most common link texts. A concept a card has only from a "when..." part counts only when the
+other card makes that happen. Two concepts are strongly linked (joined) when cards is 1.2+, or rare is 3+ with a level
+of 1+.
 Usage (from library/cards_db): roster_links.py links --concepts -> roster/concept_links.tsv, then cases/roster.tsv"""
 import collections, csv, math, os, sqlite3, sys
 import concept_tags, faction_asks

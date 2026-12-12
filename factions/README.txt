@@ -1,21 +1,21 @@
 THREE BASES — FACTIONS
-The game as it might become: planned factions, faction candidates, card and rule ideas, the design method for new factions, and rejected ideas. The current game, factions included, is in summary/.
+The game as it might become: the method for making factions, ideas for cards and rules, and rejected ideas. The current game, factions included, is in summary/.
+Read only the file a task needs; how-factions-are-made.md says which files each chat reads. Find lines across files with: python3 tools/find.py doc <text>
 
-Files (lines, then contents). Read only the file a task needs; PROCESS.md says which file at which step. Find lines across files with: python3 tools/find.py doc <text>
-
-PROCESS.md                         46  start here for design: every step in order, where Kaptain agrees, which files each chat reads
-START_DESIGN.md                   104  steps 10-19: one faction per chat
-START_DESIGN-1-roster.md          149  steps 1-9: the 12 factions made together (the roster)
-START_DESIGN-1-roster-rules.md     77  the roster's words and the rules of steps 1-9
-START_DESIGN-2-rules.md           146  part 2: who you are, this game's rules for design, and what a faction has
-START_DESIGN-3-checks.md          100  part 3: Kaptain's critiques, the card rules, past failures
-START_DESIGN-4-asking.md          117  part 4: asking and searching the library, the shape of an answer
-START_DESIGN-5-cards.md            35  part 5: the 100 cards (step 17)
-LESSONS.md                         16  lessons for future factions from building, playtesting and AI-testing (one entry per lesson)
-4-kaptains-ideas.txt               57  4. KAPTAIN'S IDEAS (written while reading Runeterra's Noxus and Faeria's red cards)
-7-ideas-kept-for-later.txt         15  7. IDEAS KEPT FOR LATER
-8-rejected-and-cut.txt              5  8. REJECTED AND CUT (don't reintroduce without asking)
-10-outside-design-guides.txt       78  10. What outside design guides teach (Hearthstone, Rosewater, Slay the Spire...) and what they mean here
-12-roster.txt                      24  12. The roster: designing 12 factions together; its principles
-roster-map.html                        the roster's map page (step 5), for Kaptain to look at
-roster/README.txt                  21  the roster's files: where it stands (roster/HANDOFF.md), commands (roster/PIPELINE.md), work files
+Files, in reading order (lines, then contents):
+how-factions-are-made.md                47  start here: every step of making factions in order, where Kaptain agrees, which files each chat reads
+steps-1-9-making-all-12-factions.md    118  steps 1-9: all 12 factions made together from real card games, by scripts
+steps-1-9-words-and-rules.md            66  the words the design docs use, each explained once, and the rules of steps 1-9
+steps-10-19-making-one-faction.md      107  steps 10-19: one faction made in its own chat, from its plan to its 100 cards
+step-17-making-the-100-cards.md         36  step 17: the order in which the 100 cards are made
+game-rules-for-designers.md            148  who you are, what this game's rules mean for a card, what every faction must have
+mistakes-to-avoid.md                   102  Kaptain's critiques as rules, and the big mistakes made before with what stops them
+asking-the-card-library.md             117  asking the card library: what Kaptain wants in an answer, the commands, how to search
+lessons-from-playtests.md               17  lessons for future factions from building, playtesting and AI-testing
+4-kaptains-ideas.txt                    57  Kaptain's ideas for cards (written while reading Runeterra's Noxus and Faeria's red cards)
+7-ideas-kept-for-later.txt              15  ideas kept for later
+8-rejected-and-cut.txt                   5  rejected and cut ideas (never brought back without asking)
+10-outside-design-guides.txt            78  what outside design guides teach (Hearthstone, Rosewater, Slay the Spire...) and what they mean here
+12-roster.txt                           24  why all 12 factions are made together, and the principles of it
+roster-map.html                             the map page of step 5, for Kaptain to look at
+roster/README.txt                       21  the files of steps 1-9: where the work stands (roster/HANDOFF.md), commands (roster/PIPELINE.md), work files

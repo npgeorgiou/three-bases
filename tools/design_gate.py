@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Design gate: a faction is only finished when every check here passes. Prints each check, then PASS or FAIL.
    python3 tools/design_gate.py <faction letter> [--no-play]
-Checks (rules from factions/START_DESIGN.md and summary/09; numbers marked "Claude's" are open to Kaptain's change):
+Checks (rules from factions/steps-10-19-making-one-faction.md and summary/09; numbers marked "Claude's" are open to Kaptain's change):
   1  count       exactly 100 cards
   2  library     factions/designs/<file>-library.txt: 3 ways to play ("WAY <name>" lines), each with 20+ library cards
                  ("<game> | <card> | <play pattern>"); every card found in library/cards_db/cards.sqlite, any of the 8 games

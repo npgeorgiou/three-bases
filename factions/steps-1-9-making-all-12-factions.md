@@ -1,0 +1,118 @@
+# Steps 1-9: making all 12 factions together
+Read when: every chat of steps 1-9, whole, after `factions/roster/HANDOFF.md`.
+Each of the game's 12 factions is made from one real faction of another card game, by scripts, so the factions are
+different from each other and combine well in pairs. This file says what each step does and what Kaptain agrees. The
+words are explained in `steps-1-9-words-and-rules.md`; the command of each step is in `roster/PIPELINE.md`; the exact
+numbers and formulas are at the top of each step's script.
+
+Steps 1-9 write no faction cards, no stats and no game code (step 8.5's test cards only test the keywords). Decks mix 2
+factions, and every faction combines well with 5 others (its partners). Every number comes from the library by script.
+Faction texts use the plain words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind"), never
+the library's names for concepts.
+
+## The steps, in order (each uses only what the steps before it made)
+1. **The card library is made right.** A concept that means two different things in two games is a library mistake: it
+   is split in `flat.py` with test cases (`library/cards_db/START_DATABASE.md`), never kept for some games only. A
+   game rule that no card text says is written in that game's `game_rules.jsonl`. After a change to the library:
+   `python3 check_all.py <any game>` (about 14 minutes), then `PYTHONHASHSEED=0 python3 links.py` (about 6); tell
+   Kaptain the time and wait for his OK. Then steps 2-6 are made again.
+2. **The concepts a faction can build on** (`work/concept_catch.py` -> `work/concepts.tsv`, and `work/concepts.md` for
+   Kaptain). Every concept on 5 or more real cards gets one of three kinds, each with its reason, marked Kaptain's or
+   Claude's (`work/concept_verdicts.tsv`; a concept not in it is usable):
+   - Usable: a faction can build on it. It says what a card does ("brings back a dead unit"), or reacts to something
+     other cards make happen ("when another unit dies", "if your hand holds 5 cards"). Also usable (Kaptain): where
+     cards stand and what stands next to them, auras, attaching, stacking counters, bonuses for this turn, expensive
+     cards, and my units that can't attack.
+   - Helper: it only says when or how a card acts ("when played", "when it dies", "at end of round", "choose one of two
+     effects"; the effect after it counts as its own concept), or it is one of the game's own things (lanes, bases,
+     carry-over, rows), or it belongs to single cards (used once, a drawback, choosing the target). Never in a faction.
+   - Out: not in this game (player health, blocking, answers on the enemy's turn, unit types, shops, supply that grows
+     by itself) or ruled out by Kaptain (randomness).
+   A card's effect counts once: under the most exact concept it has, never also under the broader one above it.
+3. **Every real deck measured** (`work/deck_scores.py` -> `work/deck_scores.json`), used by step 6 and the map. For
+   every real deck and every real faction (43; Monster Train's clans are not measured): which concepts it is built on,
+   against all the cards of its game. Five more measures count units: unit, cheap unit, expensive unit, strong for its
+   cost, tough for its cost. Each deck also gets its deck style ("many spells", "low curve", "cheap units"...),
+   against its game's decks. Cards the library doesn't know are counted and reported, never guessed.
+4. **Every two concepts: how strongly they link** (`roster_links.py links --concepts` -> `roster/concept_links.tsv`).
+   For every two concepts: how much more often than chance real cards link them, in how many games, and the three most
+   common ways the cards link. Two concepts are strongly linked when real cards link them at 1.2 times chance or more,
+   or when the pair is rare everywhere but still linked well above chance (the exact test: top of `roster_links.py`).
+   `apart.py` lists the concepts real factions keep apart.
+5. **The map** (`work/roster_map.py`, run after step 6 -> `factions/roster-map.html`): a page for Kaptain to look at;
+   no step reads it. Each concept is a dot near the concepts real decks play with it; ticking a faction lights its
+   concepts, its strong links and its deck style.
+6. **The 12 factions** (`work/kernel_factions.py`; one sheet per faction for Kaptain in `work/kernel_factions.md`). The
+   script decides everything in this step; ties are broken alphabetically, so every run gives the same result.
+   1. **Signatures**: for each real faction, the things it does clearly more than its game, each with its number of
+      cards out of 100. One real faction gives one faction; real factions are never merged.
+   2. **Kernel**: the 6 signatures that real cards and decks put together most. Drawing, creating, copying and
+      searching cards, spells, repeats, stealing, silencing and every way of upsetting the enemy's plans count a little
+      extra, so these play styles stay in the game (Kaptain).
+   3. **Which 12 stay**: Slay the Spire's Watcher is no faction (Kaptain). A real faction with fewer than 6 signatures
+      is no faction (Claude's). Of two that share half their signatures or more, the stronger stays. Then 12 are chosen
+      one at a time (Kaptain: 12): each time the strongest that is most unlike the ones already chosen.
+   4. **The other concepts, handed out** (Kaptain): in 3 rounds, every usable concept that is not a "when" goes, one at
+      a time, to the faction it fits best that doesn't have it yet. It goes only where at least 2 kernel concepts link
+      with it and it fits at least half, so a faction stays one idea as it grows. A concept ends in at most 3 factions; a
+      faction has no cap. A concept never goes where it would make two factions too alike. A concept no faction takes is
+      listed with the reason. "When" concepts come later, from each faction's list.
+   5. **Its name and people**: named once its kernel is known; its people live in the made-up world of Veyl, each
+      modelled on a real people that is never shown (`work/kernel_factions.py`).
+   6. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its
+      design gives it a way to remove units.
+   7. **Its deck style**: from the real decks that play much of what it does.
+   8. **Its list** (`work/concept_list.py` -> `work/lists/<letter>.tsv`): every other concept on 5 or more cards, ranked
+      by how often real cards link it with what the faction does.
+   **Kaptain agrees the factions**, seeing for each its name, people, kernel with its cards out of 100, the concepts
+   handed to it, how it hurts enemy units and its deck style. `work/make_faction.py` makes one more faction from
+   concepts Kaptain gives, the same way, beside the 12.
+7. **Combos and partners** (`work/combo_rate.py` -> `roster/combos.tsv`), rated once, on this board. For every two
+   factions: the strong links between something one does and something only the other does, seen in 2 or more games. A
+   link where one card sets off or feeds the other counts more than one that only makes a card stronger. Each pair is
+   STRONG, OK, WEAK or NONE (the numbers: top of `combo_rate.py`, Claude's). AGAINST (one faction's kernel works
+   against the other's) is marked by hand when seen. Each faction picks its 5 best pairs as partners, STRONG before OK
+   (Kaptain: 5). Each pair shows its three strongest links; how the combo plays on the board is walked through in
+   step 8. The test column is filled by playtests; a combo that doesn't work in play is removed.
+8. **Game plan, then keywords** (`roster/plans.tsv`, `roster/keywords.tsv`).
+   1. Each faction's game plan: how it takes and holds 2 bases over a few turns with its synergies, walked through on
+      the board (which cell, what happens, what the enemy does with his one action between). Each plan is checked with a
+      supply sheet (`game-rules-for-designers.md`, 1b).
+   2. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
+      The keywords of all factions are made together, on this game's own things (dots and front cells, rows, columns,
+      lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per turn, moving,
+      reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy and names real
+      card pairs of that synergy from 2 or more games as its sources.
+      Research comes first: for each of the keyword's two concepts, on all 10 games (`ask.py all compare`, `palette`,
+      `curve`, `ways`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`), find how real cards do it, what sets it
+      off, what it sets off, which other concepts do the same job, and how it grows as the game goes on. The findings
+      (each way with its share, with card examples) go in `roster/keyword_research.md` and its parts: findings only,
+      never a rule, so whoever writes the rules is steered by the findings alone.
+      Then each rule is written in `work/keywords_make.py` from the findings, saying which finding it comes from; no
+      earlier rule text is read first. Every rule follows the card rules of `mistakes-to-avoid.md` (it grows with the
+      card, plain numbers, works on every unit shape).
+   3. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
+      signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
+      concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).
+      No keyword is barred by rule; one that doesn't fit is simply not there (Wake, "when I die, a unit takes my cell",
+      fits a faction that puts units into play, not one that burns from afar). If two keywords of one faction do nearly
+      the same (Wake and Spawn both put units into cells), the one that fits another faction better (Spawn, for the
+      faction that floods the board with units) is not carried by the first faction at all; `work/keywords_make.py`
+      lists it as "not for". Where it can, one faction makes what a keyword needs and a partner gains from it.
+   4. `work/keyword_check.py` checks: every faction has 2 or more signature keywords no other faction has as
+      signature; a keyword's signature factions are exactly those with its synergy, minus its "not for"; every faction
+      that carries it a little fits it as 8.3 says; its sources come from 2+ games; a rule that adds supply stops at 12
+      (summary/05); a rule the game doesn't have yet is marked NEW RULE; no words that break the game's rules.
+   5. Once, on one faction only, to judge the method: each of its keywords on 12 or more different cards (costs 1 to 6,
+      never the same card with other numbers); Kaptain judges. Each card's extra text comes from what the keyword needs,
+      from the faction's list and from real cards (`src` names the real card, else `own` with the reason); it never
+      just fills a slot. The cards follow `mistakes-to-avoid.md` ("The cards"); they are written in
+      `work/keyword_cards/<letter>.py`, and `work/keyword_cards_make.py <letter>` makes their table and page and checks
+      them. The factions' real cards are made later, in steps 10-19.
+9. **Kaptain agrees the 12 factions.** For every faction, the seven answers (`roster/answers.tsv`), written from its
+   own concepts, game plan and keywords. Each answer differs from every other faction's, except which of the game's own
+   things it cares about most. The blind spot is what none of its concepts give ("never draws cards"). A script written
+   at this step (`tools/roster_table_check.py`) checks each answer against the faction's concepts and fails on words
+   that break the game's rules ("move first", "strikes first", "placed at round end"). One page per faction for Kaptain
+   (`roster/agree-<letter>.md`, under 150 lines, easy and lively to read): its identity, concepts and synergies,
+   theme, game plan, keywords, the seven answers (one line each), and one line per partner saying how the combo plays.

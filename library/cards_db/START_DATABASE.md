@@ -3,7 +3,7 @@
 The one start file for changing the database. Part 1: what it is, the rules, every check, the state. Part 2: how an import
 runs (two chats, agents, nothing lost) and chat 1, the import, step by step. Part 3: chat 2, every check after the import,
 and the fixes. Read all three parts whole, then only what
-your task needs (map below). Using the database (questions, designs) starts at factions/PROCESS.md instead. Commands run from `library/cards_db/`.
+your task needs (map below). Using the database (questions, designs) starts at factions/how-factions-are-made.md instead. Commands run from `library/cards_db/`.
 Clone with the library: CLAUDE.md "Start of a chat", then `git sparse-checkout disable` (the library is ~120 MB).
 
 ## What the database is
@@ -67,7 +67,7 @@ The rules for lines (L1-L28) are in LINE_RULES.md: read it before judging a line
 | Build: rows -> cards.sqlite | run.py (one game), check_all.py (all games), load.py, flat.py, refs.py |
 | Lines between cards | network.py; why one line exists: pair.py; all lines: links.py -> links.sqlite (in git as links.sqlite.gz: `gunzip -kf links.sqlite.gz`; each link keeps what of each card made it: a_ab, b_ab) |
 | Decks | decks.tsv, cases/decks.tsv; pages network.html (network_page.py) |
-| Questions | ask.py, mechanics.py, connections.py, deck_analysis.py; factions/START_DESIGN-4-asking.md, QUESTION_BANK.md |
+| Questions | ask.py, mechanics.py, connections.py, deck_analysis.py; factions/asking-the-card-library.md, QUESTION_BANK.md |
 | Each game's rules, terms, sources, real-world cases | library/games/<game>.md |
 | Files and tables in detail | README.md |
 
@@ -123,7 +123,7 @@ pair that must or must not count for two concepts.
   discussions, wikis, guide sites), most of them core cards. The deck sites are reached in the built-in browser; a page's
   data comes back as one script result of 150-250 thousand characters (padded with "a"), which the tools save to a file
   and never show in the chat; it is checked with a checksum; larger results are split. Questions over the real decks: ask.py
-  played / deckmates / deckconcepts (deck_asks.py; factions/START_DESIGN-4-asking.md).
+  played / deckmates / deckconcepts (deck_asks.py; factions/asking-the-card-library.md).
 - lk96 (Monster Train, Vinemother -> Wyldenten) fixed 16 Nov 2026: a single made card that costs 0 counts as more cards to play.
 - Concepts by whom a row acts on (16 Nov 2026, Kaptain; flat.py derive, cases wc01-wc17): a heal, block, shield, immunity,
   strength or defence on the player is player_<concept>, the player hurt is player_damaged (a game whose rules give the
@@ -555,7 +555,7 @@ check help_kind() when a reason's first words change. Kaptain asks about a line 
 screenshot first, then answer in plain words about what is drawn, not about weights.
 
 ## Asking the database
-The ask.py commands are in factions/START_DESIGN-4-asking.md, example questions with real answers in QUERIES.md. "Which cards care about X"
+The ask.py commands are in factions/asking-the-card-library.md, example questions with real answers in QUERIES.md. "Which cards care about X"
 uses flat_ref (`ask.py <games> cares`): the same thing is stored as a trigger, a condition, a count or a target filter.
 
 # Part 3: chat 2, every check after the import, and the fixes

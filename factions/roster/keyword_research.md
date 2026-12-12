@@ -1,7 +1,7 @@
 # Keyword research (step 8.2): what the library says about every keyword
 The method, for every keyword: on all 10 games, the cards that do both of its two concepts (`ask.py all both`), the
 real card pairs of its synergy (`work/synergy_cards.tsv`), what sets each concept off and what it sets off (`fed`,
-`feeds`). Findings only: the rules are written from them in step 8.2 (`START_DESIGN-1-roster.md`).
+`feeds`). Findings only: the rules are written from them in step 8.2 (`steps-1-9-making-all-12-factions.md`).
 - This file: Spends the dead (B).
 - `keyword_research-2.md`: Holds the ground, Poisons slowly, Meets you head on, Burns from afar, More than you can answer.
 - `keyword_research-3.md`: Devours, Bleeds to win, Grows and changes shape, Sends you back, Strikes at once, Shelters and mends.

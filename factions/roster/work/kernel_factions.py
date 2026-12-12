@@ -1,4 +1,4 @@
-"""Step 6 of the roster (factions/START_DESIGN-1-roster.md, which has every rule): the factions, from the real factions.
+"""Step 6 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words; the numbers are here): the factions, from the real factions.
 1. Signatures: per real faction, the usable concepts on SIG_CARDS+ of its cards at SIG_LIFT+ times its game's share,
    each with its number of cards out of 100. Never a trigger or a condition; a drawback only for a faction that spends
    its own side (SPENDS, Claude's reading: sacrifice or discard is one of its signatures).

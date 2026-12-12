@@ -1,13 +1,16 @@
-"""Step 3 (START_DESIGN-1-roster.md): every real deck's scores, read by step 6 (kernel_factions.py) and make_faction.py.
+"""Step 3 (steps-1-9-making-all-12-factions.md): every real deck's scores, read by step 6 (kernel_factions.py) and make_faction.py.
 Run from library/cards_db: python3 ../../factions/roster/work/deck_scores.py  (a few seconds) -> factions/roster/work/deck_scores.json
 1. Concepts: the usable concepts of concepts.tsv (a card counts each once; a parent only on cards none of its children
    carry), plus five unit concepts against the card's game: unit, cheap unit, expensive unit (concept_tags.py), strong for its
    cost and tough for its cost (above the game's straight line of strength or defence by cost).
-2. Scores: every deck of decks.tsv (all its cards) and every real faction (Monster Train's clans left out, NOT_FACTIONS),
+2. Scores: every deck of decks.tsv (the whole deck, all its cards, neutrals and staples too, never split by faction;
+   Monster Train and Marvel Snap decks are in, Claude's) and every real faction (Monster Train's clans left out, NOT_FACTIONS),
    per concept: its cards with the concept, and the log-odds ratio with a prior (Monroe et al. 2008) against all the
    cards of its game, as a z-score; STRONG or more: the deck is built on the concept. Each real faction and each game
    also keep how many cards they have.
-3. Design markers: per deck, whether it is in the top or bottom quarter of its game's decks on each number (MARKERS)."""
+3. Design markers: per deck, whether it is in the top or bottom quarter of its game's decks on each number (MARKERS);
+   a set of decks carries a marker at twice its games' rate. "Many spells", "few big units" and "mostly summoned units"
+   are Kaptain's, the rest Claude's."""
 import collections, csv, json, os, sqlite3, sys
 import numpy as np
 sys.path.insert(0, os.getcwd())
