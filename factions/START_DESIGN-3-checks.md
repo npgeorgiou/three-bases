@@ -37,7 +37,7 @@ Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 
 - Every need of every card has a maker in the same faction, and in every deck made from it: a card that needs enemies
   in the back row needs cards that put them there or reach them.
 
-- A card's text never works on the units or results its own keyword makes ("the unit my Wake puts strikes", "the units my Spawn puts gain Wake", "carry-over for each unit my Spawn puts"): a keyword working on itself is no combo. Helping allies that have the keyword ("allies with Burst beside me have +1 strength") and turning what the keyword used into something else ("Offer: a unit is put in the cell of the ally that died") are fine.
+- A card's text never feeds on what its own keyword just made ("the unit my Wake puts strikes", "the units my Spawn puts gain Wake", "carry-over for each unit my Spawn puts"): the card combos with itself and needs no other card. Text that uses other cards on the board is fine ("Offer: a unit is put in the cell of the ally that died", "allies with Burst beside me have +1 strength").
 - A flat "1 damage" or "+1" on a keyword is nothing late in the game: the effect grows with the card.
 - A keyword never works only on one unit size; size changes where a unit stands and what it covers, nothing else.
 - Slots are never filled to reach a number: each card has a decision a player makes with it.
