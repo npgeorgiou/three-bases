@@ -3,7 +3,7 @@ Cost, shape, text and the point of each card. Strength and defence are set when 
 Cards with a rule the game lacks, and the library cards the ideas come from, are listed at the end; the rest is Claude's own.
 
 ## Burst
-When I die, I deal damage equal to my defence before the hit that killed me to every enemy unit I could strike.
+
 - Powder Mate, cost 1, 1 cell: Burst. Point: A cheap unit that punishes the enemy for killing it.
 - Fuse Carrier, cost 2, 1 cell: Burst. Place: I strike the enemy unit facing me. Point: Hits the unit that holds the dot.
 - Vault Keeper, cost 2, 1 cell: Burst. Place: put a card with Burst from your deck into your hand. Point: Finds the next Burst card.
@@ -18,7 +18,7 @@ When I die, I deal damage equal to my defence before the hit that killed me to e
 - Wreckage Lord, cost 6, 2x2: Burst. Place: I deal damage equal to my defence to every other unit in my lane, ally or enemy. Point: A lane wipe that costs your own units too.
 
 ## Offer
-Offer N: I can be placed only if my lane has N allies; when I am placed, N allies of your choice in my lane die.
+
 - Pale Acolyte, cost 1, 1 cell: Offer 1. Point: Trade a cheap ally for a unit that is strong for its cost.
 - Marrow Smith, cost 2, 1 cell: Offer 1. Draw 1 card. Point: The ally is paid back with a card.
 - Echo Priest, cost 3, 1 cell: Offer 1. The Place effect of the ally that died happens again. Point: Give up the ally whose Place effect you want twice.
@@ -33,7 +33,7 @@ Offer N: I can be placed only if my lane has N allies; when I am placed, N allie
 - Reaper Choir, cost 6, 2x2: Offer 3. I deal damage equal to my strength to every enemy unit I could strike. Point: Three allies given up for one hit on everything in reach.
 
 ## Wake
-When I die, a unit is put in each cell I covered. Each has my strength and defence shared among those cells (rounded up, at least 1|1) and supply 1.
+
 - Drift Sailor, cost 1, 1 cell: Wake. Point: Holds a dot cheaply: when it dies the dot stays.
 - Dock Warden, cost 2, 1 cell: Wake. When I die, cards with Wake in your hand cost 1 less. Point: Let it die to make the next Wake cards cheap.
 - Salvage Diver, cost 2, 1 cell: Wake. Place: return a unit that died this round to your hand. Point: Play it after a trade to get the loss back.
@@ -48,7 +48,7 @@ When I die, a unit is put in each cell I covered. Each has my strength and defen
 - Drowned Colossus, cost 6, 2x2: Wake. Place: put a copy of an ally with Wake from my lane into your hand. Point: Pays off the cheap Wake units built before it.
 
 ## Ebb
-When I die, my lane gains supply equal to half my supply, rounded up (up to 12).
+
 - Ebbing Fisher, cost 1, 1 cell: Ebb. Point: A cheap unit that pays its lane back when it dies.
 - Counting House, cost 2, 1 cell: Ebb. Place: if my lane has no other unit, my lane gains 2 supply. Point: Restarts a lane that earns nothing.
 - Overflow Weir, cost 2, 1 cell: Ebb. Round start: the supply my lane would lose above 12 goes to carry-over. Point: Lets a full lane store its extra.

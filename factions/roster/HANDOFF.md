@@ -30,13 +30,15 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans checked; 40 keywords researched and written, check OK; method judged on Spends the dead's cards | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3), `keyword_cards-B.md` |
+| 8. Game plan, then keywords | plans checked; 40 keywords chosen (names, synergies, factions) and researched; their rules to write; method of 8.5 judged on Spends the dead's cards | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3), `keyword_cards-B.md` |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: step 9
-Step 8.5 runs once, to judge the method; it ran on Spends the dead and Kaptain judged it. The cards in
-`keyword_cards-A.md` are a second run made by mistake. The factions' real cards are made after Stop 1, one chat per
-faction (`START_DESIGN.md`). Kaptain's open points on the keywords are listed below; then step 9.
+## Work for the next chat: the keyword rules, then step 9
+1. Step 8.2's rules for all 40 keywords, written from the findings in `keyword_research.md` and its parts -2, -3 alone
+   (the rules go in `work/keywords_make.py`, with how factions feed each one, NEW RULE notes and the "not for" list);
+   never open `keyword_cards-B.md` before the rules are written. Plain numbers, no halves or rounding. Then
+   `keywords_make.py` and `keyword_check.py`.
+2. Step 9.
 Kaptain's card rules (all written in step 8.5, checked by the script): no card feeds on what its own keyword just made
 (a card that works with other cards is fine); nothing at a death or round end has a choice; no marking of units (the
 board is small, no new unit signs); no added-up stats on many units (a count of units is fine); effects scale with the

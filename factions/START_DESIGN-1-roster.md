@@ -203,9 +203,12 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       (`ask.py all compare`, `palette`, `curve`, `ways`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`;
       START_DESIGN-4), find how real cards do it, what sets it off, what it sets off, which neighbouring concepts
       serve the same outcome, and how the effect grows with the game (a fixed 1 damage is nothing late). The findings
-      (ways with their share, the cards' rows as examples, what changed to fit this board) are saved in
-      `roster/keyword_research.md` and its parts, and each rule says which finding it comes from. A keyword's effect scales with
-      the card that has it (its defence, its cost, the number of units it touches); a flat number never stands alone.
+      (ways with their share, the cards' rows as examples) are saved in `roster/keyword_research.md` and its parts:
+      findings only, never a keyword's rule, so a later chat writing the rules is steered by the findings alone. Each rule
+      is written from the findings and says which finding it comes from; an earlier rule text is never read first. A
+      keyword's effect scales with the card that has it (its defence, its cost, the number of units it touches); a flat
+      number never stands alone. Numbers stay plain, so a player never does arithmetic: "equal to my supply", "+2";
+      never halves or rounding.
       A keyword never depends on a unit size: it works on every shape (a unit of several cells does it in each cell).
    3. A keyword is a signature of the factions that have its synergy: they carry it on many cards. Any other faction
       carries it on a few cards where it fits: it has one of the keyword's two concepts, and the other is among the 30
@@ -243,6 +246,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       - An effect that hits many units never uses added-up stats (the combined defence of dead allies); it uses the card's own strength or defence, or a count of units (the grid has 9 cells and a lane holds 12 supply, so a count stays small). Added-up stats hit one unit. Check by multiplying: amount times units hit, against a full lane.
       - The keyword's own effect (damage, supply, units put) grows with the card (its defence, its cost, the number of units): never a flat 1. A small stat bonus to allies is fine.
       - A card works on every unit shape.
+      - Each keyword on a card is checked from the cell the card is played in: Guard in the back row is reached only by
+        enemy Ranged units, so it guards nothing against the melee units that attack the front row.
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
    answer but which of the game's own things it cares about most differs from every other faction's; the blind spot
    is named from what none of its concepts give, "never draws cards"), the check script (`tools/roster_table_check.py`:

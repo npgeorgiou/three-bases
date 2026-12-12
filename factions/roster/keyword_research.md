@@ -1,18 +1,14 @@
 # Keyword research (step 8.2): what the library says about every keyword
 The method, for every keyword: on all 10 games, the cards that do both of its two concepts (`ask.py all both`), the
 real card pairs of its synergy (`work/synergy_cards.tsv`), what sets each concept off and what it sets off (`fed`,
-`feeds`); then its rule, which finding it comes from, and what changed to fit this board. Every rule's effect grows
-with the card (its strength, defence, supply, or a count of units), works on every unit shape, has no choice at a
-death or at round end, and marks no unit. Two keywords of one faction never give nearly the same result: the one that
-fits another faction better is "not for" it (`work/keywords_make.py`). The rules are in `work/keywords_make.py`.
+`feeds`). Findings only: the rules are written from them in step 8.2 (`START_DESIGN-1-roster.md`).
 - This file: Spends the dead (B).
 - `keyword_research-2.md`: Holds the ground, Poisons slowly, Meets you head on, Burns from afar, More than you can answer.
 - `keyword_research-3.md`: Devours, Bleeds to win, Grows and changes shape, Sends you back, Strikes at once, Shelters and mends.
 
 ## Spends the dead (B)
 Asked on all 10 games with `compare`, `fed`, `feeds`, `together`, `chains`, `palette death`, and the cards' rows. Card texts are
-quoted only where the rows were read. A rule marked "mine" has no library card behind it. Each keyword works on every unit
-shape. Strength, defence and the budget value of each keyword are set later, when the cards are made.
+quoted only where the rows were read. Strength, defence and the budget value of each keyword are set later, when the cards are made.
 
 ## What real cards do on death
 - Damage to many on death exists in 8 games, as a fixed number per card: 2 to the enemy units around (Cindera, Duelyst), 3 (Gnasher, Duelyst; Sabrina Glevissig, Gwent), 4 (Chaotic Pupil, Stormbound), 2 to every creature (Plague Bearer, Faeria).
@@ -32,14 +28,5 @@ shape. Strength, defence and the budget value of each keyword are set later, whe
 - Deaths set off: units put in play, resource, damage to many, coming back, and cards that count deaths (death count pairs in Faeria, Gwent, Marvel Snap, Monster Train, Runeterra).
 - Neighbouring ideas that serve the same outcome: cheating death (Molt, in the pool), returning to hand on death, discarding.
 
-## The 5 keywords, from these findings (all rules are mine unless a card is named)
-Wake: when I die, a unit is put in each cell I covered. Each has my strength and defence shared among those cells, rounded up, at least 1|1, and supply 1. Comes from Laya and Manta Rider. A 1-cell unit leaves one unit; a 2x2 leaves four small ones. Stats shared this way make the keyword's value follow the card.
-Ebb: when I die, my lane gains supply equal to half my supply, rounded up (up to 12). Comes from the small fixed gains (Deathwish Ghoul, Crystal Wisp), grown with the card.
-Burst: when I die, I deal damage equal to my defence before the hit that killed me to every enemy unit I could strike. Kaptain's idea; real death damage is 2 to 4 for cards of about that cost. A 3|4 unit hit for 5 with 4 left deals 4 to every enemy in reach. Needs a check on the data before the cards.
-Rise is not a keyword: bringing a unit back is done by cards and spells that cost supply, made with the cards (Ruehin, Diehards, Project PH03-NIX and Nether Summoning are cards or one-off effects).
-Offer N: I can be placed only if my lane has N allies; when I am placed, N allies of your choice die. A bigger card asks for more deaths. Comes from the payments real sacrifice cards ask for, as a cost, never as an extra.
-Spawn: when I am placed, a unit is put in each free cell beside me in my row. Each has half my strength and defence, rounded up, and supply 1. Comes from Remnant Host and Twin of Wax, where the units made take their strength from the card that made them. Spawn is for the faction that spams units, not for Spends the dead: Wake already puts units into cells there.
-
 ## Open
-- Whether a unit put by Wake or Spawn may have a keyword of its own: no, unless a card says so.
 - The budget value of each keyword is set with the cards (summary/09).
