@@ -95,7 +95,10 @@ the library's names for concepts.
       healed, kills, dies or returns to hand; a spell is cast; a card is drawn, made, discarded or made cheaper; an
       effect repeats; round start (supply, draws, who starts the round); round end (carry-over); a base changes owner; a
       player passes. The script names the moment its real cards link through; where they name none, or a moment only
-      this game has fits better (real cards' "each turn" is round start or end here), the rule takes that one. It stands
+      this game has fits better (real cards' "each turn" is round start or end here), the rule takes that one. Each
+      faction has at least one keyword at a moment only this game has: round start or who starts it, round end and
+      carry-over, a base changing owner, or passing (Kaptain: real cards seldom link through these, so the script finds
+      them rarely). It stands
       on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
       supply"). Each rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
       moment and the game's thing it stands on; no earlier rule text is read first. Every rule follows the card rules
