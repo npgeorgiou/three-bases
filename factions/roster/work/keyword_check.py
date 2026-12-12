@@ -27,7 +27,7 @@ FORBID = [
     (r'(each|every|all) (enem(y|ies)|units?)[^.]*equal to (that|the) ally', 'damage on several units from one used-up ally: more back than was paid'),
     (r'(round (start|end)|each round|every round)[^.]*\bdraw', 'draws every round: three copies empty the deck'),
     (r'(round (start|end)|each round|every round)[^.]*\bdiscard', 'discards every round: three copies empty the hand'),
-    (r'(junk|a card that can\'t be played)', 'only fills a place in the enemy\'s hand: does nothing until it is full'),
+    (r"can't be played|leaves (his|your|the enemy's) hand", 'a card for the enemy that can\'t be played only fills a place in his hand: a Junk card must cost him something when he holds or plays it'),
 ]
 # Kaptain's cases: each rule must be caught by FORBID
 CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to my strength, no supply.",

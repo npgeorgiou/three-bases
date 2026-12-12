@@ -69,8 +69,8 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - A keyword never gives back more than was paid: what it leaves behind is far weaker than the unit that had it, and a
   unit it uses up is never turned into damage on several enemies.
 - Count every keyword with 3 copies on the board: one that discards or draws each round empties the deck.
-- A keyword says what the enemy loses or what I gain that matters. A card that only takes a place in his hand does
-  nothing until the hand is full.
+- A keyword says what the enemy loses or what I gain that matters. A Junk card that can't be played only takes a place
+  in his hand and does nothing until the hand is full: a Junk card costs him something when he holds or plays it.
 - One idea per keyword: its words stand on its two concepts only. "Survives, defence equal to my supply, loses the
   keyword" mixes three ideas.
 - A unit of several cells does it in each cell: a death keyword leaves a unit in each cell, never "in the cell nearest
@@ -130,8 +130,8 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 18. **A step read too wide.** "On one faction" was read as "on every faction"; 48 cards were made that nobody needed.
    Stops it: before a long job, say in one line what the step asks and how many, quoting its words.
 20. **Keywords too strong or doing nothing, made again in a new chat.** A unit left behind with the dead unit's
-   stats, a used-up ally turned into damage on a whole column, a discard and draw every round, a Junk card that changes
-   nothing, a unit that comes back from death (told to earlier chats, kept nowhere). Why: Claude wrote all the rules in
+   stats, a used-up ally turned into damage on a whole column, a discard and draw every round, a Junk card that can't be
+   played and so changes nothing, a unit that comes back from death (told to earlier chats, kept nowhere). Why: Claude wrote all the rules in
    one pass and the play-out lines after each rule, to defend it; nothing counted what it pays against what it gets,
    and a verdict given in a chat was lost with the chat. Stops it: `work/keyword_check.py` fails each kind (FORBID,
    with Kaptain's cases) and every keyword without its four answers; a verdict of Kaptain's becomes a FORBID line in
