@@ -8,8 +8,7 @@ A. STRENGTHS, LIMITS, WEAKNESSES (Hearthstone, "Developer Insights: Class Identi
 - Each class has a fantasy, things it is good at, things it may do only a few times at low power, and things it cannot do.
   Weaknesses matter as much as strengths: they let the designers push the strengths further, and they let the enemy plan
   before seeing a card. Two cards were removed from the game only because they gave a class something on its weak list.
-- Helps: yes. Our faction entries list what a faction does, never what it must not do. Three Bases: every faction gets a
-  "weak at" line and a "only a little" line. Example of the miss: melee buffs (Dean of Battle Magic) on the Arcanists.
+- Helps: yes. Three Bases: a faction's weakness is its blind spot (START_DESIGN.md step 12); its cards never make up for it.
 
 B. TRAITS BECOME MECHANICS; CONTRAST; TOOLS AGAINST EACH OTHER (Rosewater, "Battle Plans", 2015)
 - Pick about five traits of the faction (the Eldrazi: ancient, huge, alien, linked, hungry) and turn each into a mechanic.

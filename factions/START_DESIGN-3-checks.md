@@ -17,8 +17,6 @@ Read when: every faction chat and roster steps 8-9, whole, before any card or ke
   faction. A faction holds together because several mechanics from different synergies feed each other, never because
   one idea is on every card.
 - A synergy that limits the player (an order to follow, a card kind, a position) must pay back a lot, or nobody plays it.
-- Strong at / a little / weak at, written in the entry. No card gives the faction what its weak list says (a spell faction
-  with "weak at melee" gets no melee buffs).
 - Conditions come from the identity: "the enemy with the least defence" only in a faction about hunting weak units.
 
 **The cards**

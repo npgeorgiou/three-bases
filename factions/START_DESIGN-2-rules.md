@@ -120,8 +120,7 @@ Costing: `summary/09-card-design-rules.txt`. Ideas to use: `factions/4-kaptains-
   possible, starts them or makes them stronger. Example: a faction built on units dying has units that come back, so
   more units can die. Cards built only from its own concepts are poorly designed.
 - How much it touches the enemy: a disruptive faction has many cards that act on enemy units (push, mark, punish); a
-  straightforward one has fewer. The faction's entry rates its removal, disruption and protection as many / medium /
-  few / very few; the cards follow it.
+  straightforward one has fewer.
 
 **The curve**
 - Cost 1-4 cards must already work together: two cost-2 cards played in round 1 should do more together than apart.

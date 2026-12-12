@@ -80,8 +80,8 @@ the hit goes into the unit behind"), never library names. The words and the rule
       share more than 3 tenths of the smaller one's concepts with a faction that has it; the concept then goes to its
       next best faction. A concept no faction has is listed in the sheet with its reason. Triggers and conditions come
       later, from the faction's list; "attack right away" and "act the turn it arrives" are neither.
-   5. **Its name and people**: named after its kernel is known; its people come from one new world (Veyl), never a real
-      place or people.
+   5. **Its name and people**: named after its kernel is known; its people live in one new world (Veyl), modelled on a
+      real people that is never shown (`work/kernel_factions.py`).
    6. **What of it acts on enemy units**: what it is about that the concept tree puts under "hurts the enemy". A
       faction with none is flagged, so design gives it a way to remove units.
    7. **Its decks and deck style**: the decks whose cards with what it is about make up twice the share its game's
