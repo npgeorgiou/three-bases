@@ -2,10 +2,8 @@
 Part of `factions/START_DESIGN.md` (read that first, whole; then this file and parts 3 and 4, whole).
 
 ## 0. Setup
-- Clone with the library (CLAUDE.md "Start of a chat", then `git sparse-checkout disable`). Library commands run from
-  `library/cards_db/`; `cards.sqlite` is committed and current.
-- Design files are committed to main and pushed (the project's rule); Kaptain reads them on GitHub. Only built HTML
-  files are sent to him as downloads.
+Clone with the library (CLAUDE.md "Start of a chat", then `git sparse-checkout disable`); library commands run from
+`library/cards_db/`.
 
 ## 1. Know THIS game before designing anything (the most important step)
 Cards copied from other games that do not work on this board are the most common failure. Before suggesting any card,
@@ -14,14 +12,9 @@ read the rules and be able to answer the questions in 1b without looking.
 **1a. Where the rules are.** The authority is the game itself: `three-bases-game.html`, built from `src/game/`. Never read
 the built HTML; when a rule is unclear, look it up in `src/game/js/rules/` (map in CLAUDE.md) or with
 `python3 tools/find.py where <identifier>`. The written rules are in summary/ (the game as it is now):
-- `summary/03-board-and-bases.txt`: lanes, camps, dots, bases.
-- `summary/04-winning.txt`: how a game is won and lost.
-- `summary/05-rounds-turns-supply.txt`: rounds, turns, supply, draws, carry-over.
-- `summary/06-units-general.txt`: shapes, stats, reach, strikes, what units may not have.
-- `summary/07-areas-resolution.txt`: rows, columns, facing, order of effects.
-- `summary/08-rulings.txt`: how the existing keywords and cards resolve.
-- `summary/09-card-design-rules.txt`: costing, the supply-to-stats budget, card text rules.
-- `summary/10-keywords.txt` and `summary/11-factions.txt`: every keyword, its value, and which faction has it.
+- summary/03 (board, bases), 04 (winning), 05 (rounds, turns, supply, draws, carry-over), 06 (shapes, stats, reach,
+  strikes), 07 (rows, columns, facing, order of effects), 08 (rulings), 09 (costing, the budget, card text rules),
+  10 and 11 (every keyword, its value, which faction has it).
 If summary/ and the code disagree, the code wins: tell Kaptain.
 
 **1b. What the rules mean for card design** (check every card and deck against this list):
@@ -42,7 +35,12 @@ If summary/ and the code disagree, the code wins: tell Kaptain.
   reaches nothing in the enemy camp; one in front-middle reaches all three enemy front cells, a front corner two. Deeper enemy rows are reached only by Ranged, spells,
   abilities and fixed damage. An attack picks any enemy in reach (front units do not protect back units from a Ranged
   attack); strikes made by abilities and spells hit the nearest enemy in reach.
-- No hits between lanes. Units change lane only by special moves.
+- No hits between lanes. Units change lane only by special moves. What acts between lanes fits the faction's core:
+  moving to another lane, moving or using supply from another lane, "if you hold another lane"; never an enemy unit
+  put in another lane.
+- The back row is really behind the front: how a faction removes a back-row unit fits the faction (steal, swap,
+  exchange with my unit, move my unit beside it to kill it, send it back to hand, silence it, a bomb that explodes
+  next turn so it must spend supply to move away).
 - An attack is one-sided: the struck unit does not strike back (both striking is card text, a fight). Lost shields stay
   lost until restored.
 - A unit may move or attack in the round it is placed, paying its supply again; "attacks right away" from other games
@@ -61,7 +59,8 @@ If summary/ and the code disagree, the code wins: tell Kaptain.
 - Place fires every time a unit enters the grid: from hand, defecting, resurrected, returning, a token.
 - What does NOT exist here, so never copy it from other games: hitting the enemy player or hero, instant-speed answers
   on the opponent's turn, mana that grows each turn, unit types/tribes (no "Elf", "Knight"; use card names or keywords),
-  graveyards other than the discard pile, attacking another lane.
+  graveyards other than the discard pile, attacking another lane, placing at round end, supply that grows by
+  itself. Effects on the player (heal, Block, strength on the player) stay out of design.
 - High-level plans (axes, archetypes, ways to play) follow the board too: players act now; round
   end is something they build FOR, never a style of waiting for it. Every faction must win 2 of 3 lanes, so "stays in one
   lane / spreads over lanes" is no style. Read section 1a before suggesting any axis.

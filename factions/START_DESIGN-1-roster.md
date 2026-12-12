@@ -1,7 +1,7 @@
 # The roster chat: all factions designed together, with their combos
 
-Read `factions/START_DESIGN.md` and its parts 2-4 whole first, then `factions/roster/HANDOFF.md` (which step is next,
-Kaptain's standing decisions) and this file, which holds every rule of the roster. The command of each step is in
+Read `factions/START_DESIGN.md` and its parts 2-4 whole first, then `factions/roster/HANDOFF.md` (which step is next
+and what is open) and this file, which holds every rule of the roster. The command of each step is in
 `factions/roster/PIPELINE.md`. The roster writes no cards, no stats and no game code.
 
 Three Bases is a game of combos: decks mix 2 factions, and every faction combines well with 5 others (its
@@ -55,6 +55,31 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   his cards cost more).
 
 ## Rules for every step (Kaptain)
+- A faction is one idea, never fruit salad and never two archetypes. Its kernel is what it does ("can't be broken",
+  "kills brutally", "thrives on spells"), never a trigger or a condition. Concepts count by outcome, not by mechanism;
+  card links and decks both count (a faction that protects has few card links, but it protects). No "2+ games" rule
+  for a kernel: few games have moving units, and Three Bases is a moving game.
+- Real factions inspire and are never copied: only general ideas; anything specific to one game (planeswalkers) is
+  off. Hatching from an egg is not a summon; first strike is not in the game.
+- The play styles of drawing, creating, copying and searching cards, spells, repeats, stealing, silencing and
+  disrupting the enemy's plans stay in the roster.
+- Combos (step 7) come before the game plan and keywords (step 8). Step 7 counts only links between concepts the two
+  factions do not share. Combos are judged once, on this board (STRONG, OK, WEAK, NONE, AGAINST; partners are STRONG
+  or OK); `combos.tsv` has a test column, and a combo that does not work in play is removed.
+- Shared keywords make factions combo. The keywords are a faction's backbone, not all its 100 cards. A keyword that
+  fits the theme but grows from no synergy of the factions that carry it is never made.
+- How many cards each placed concept gets is decided in each faction's chat; each keyword's budget value is set when
+  the faction's cards are made (summary/09).
+- Stop 1 pages are easy and lively to read: one line per answer, one line per partner saying how the combo plays. The
+  check script fails on words that break the game's rules ("move first", "strikes first", "placed at round end").
+- After a change to the library's records, `vocab.tsv` or `flat.py`: `python3 check_all.py <any game>` (about 14
+  minutes), then `PYTHONHASHSEED=0 python3 links.py` (about 6); tell Kaptain the time and wait for his OK.
+- A link counts for two concepts only through what of each card made it (Ghost Rider brings a card back, Vibro-Shock
+  Gauntlets give it +2 Power: revive with +2 Power, never revive with supply). Cases: `cases/roster.tsv`. Two concepts
+  expected to work together that show 0 links are checked by script on that one pair before the count is trusted.
+- Card pairs that look wrong are library errors: they are read, fixed in the library with test cases, and never
+  filtered out by a rule.
+- Chats stay short; scripts first.
 - Every game counts the same in every number: worked out in each game alone, then averaged. Games with no factions
   (Marvel Snap, Inscryption, Into the Breach, Slay the Spire, Monster Train) count in every number about concepts and
   their links.

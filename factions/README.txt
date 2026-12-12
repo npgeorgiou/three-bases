@@ -7,8 +7,8 @@ Work plan: the roster chat designs 12 factions together, then one chat per facti
 Files (lines, then contents). Read only the file a task needs; find lines across files with: python3 tools/find.py doc <text>
 
 START_DESIGN.md                   129  START HERE for every chat that uses the library (faction and card design, every question to the library): the thinking process, NEVER DO
-START_DESIGN-1-roster.md            237  its part 1: the roster (12 factions and their combos), its steps and the stops of the whole process
-START_DESIGN-2-rules.md           150  its part 2: setup, this game's rules for design, the design rules
+START_DESIGN-1-roster.md            262  its part 1: the roster (12 factions and their combos), its steps and the stops of the whole process
+START_DESIGN-2-rules.md           149  its part 2: setup, this game's rules for design, the design rules
 START_DESIGN-3-checks.md           145  its part 3: Kaptain's checks, self-critique, library search, before sending
 START_DESIGN-4-asking.md          108  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
 START_DESIGN-5-cards.md            34  its part 5: how the 100 cards are made (cards per way to play, costs, keywords and spells, testing by playing)
