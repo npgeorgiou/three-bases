@@ -96,7 +96,12 @@ the library's names for concepts.
       and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
       draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
       card pairs of that synergy from 2 or more games as its sources.
-      Research comes first: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
+      The baseline comes first: `work/moment_counts.js` plays games of plain units (one per cost, no text) and of the
+      game's current factions, and counts per game how often each moment happens (a unit moves, 2 or more units die in
+      one action, a base changes owner, a unit is hit and survives, a unit returns to hand), by round. A keyword is made
+      only at a moment that happens often in these games, or that the faction's own cards make happen often (units
+      rarely move: a keyword that needs a move is a few cards, never a signature).
+      Research next: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
       `ask.py all compare`, `palette`, `fed`, `feeds` and `both` show how real cards do it and what sets it off.
@@ -115,7 +120,11 @@ the library's names for concepts.
         that keyword from the nearest real cards, named as its sources.
       Before a keyword is written, Claude plays it out like a player (`asking-the-card-library.md`, "Search wide"):
       when it is in hand, where it stands and what it reaches, what the enemy does with his one action, and whether it
-      beats a plain unit of the same cost. Each keyword
+      beats a plain unit of the same cost. Each play-out is done three times: early (round 2, little supply), late
+      (round 5, a lot of supply in three lanes, so a supply cost hurts nobody) and with the enemy's best answer; and
+      on a 2x2 unit. A keyword that grows a unit, makes cards or punishes the enemy is played over 3 rounds: if it can
+      make one unit huge or lock a whole lane from the back row, it is cut or limited to once per round and to what the
+      unit faces. Each keyword
       happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and survives, is
       healed, kills, dies or returns to hand; a spell is cast; a card is drawn, made, discarded or made cheaper; an
       effect repeats; round start (supply, draws, who starts the round); round end (carry-over); a base changes owner; a
@@ -124,7 +133,7 @@ the library's names for concepts.
       on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
       supply"). Each rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
       moment, the game's thing it stands on, the plan's jobs it does and why it was chosen; no earlier rule text is read first. Every rule follows the card rules
-      of `mistakes-to-avoid.md` (it grows with the card, plain numbers, works on every unit shape).
+      of `mistakes-to-avoid.md`, "The keywords" (short, one idea, grows with the card, works on every unit shape).
    4. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
       signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
       concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).

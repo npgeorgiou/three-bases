@@ -61,6 +61,27 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   belongs to another faction.
 - Network tags are specific ("ally-dies-this-round", not "death"); a vague tag makes everything look connected.
 
+**The keywords** (Kaptain's critique of the first keywords of step 8.3)
+- A keyword is one short sentence a player reads once and knows: one effect, and at most one fallback of the same kind
+  ("push it one row back; if it can't move, it takes damage equal to my strength"). No tie-breaks, no "on a tie, the
+  leftmost", no "as far as it fits": a rule that needs them is the wrong rule.
+- One idea per keyword: its words stand on its two concepts only. "Survives, defence equal to my supply, loses the
+  keyword" mixes three ideas.
+- A unit of several cells does it in each cell: a death keyword leaves a unit in each cell, never "in the cell nearest
+  the front".
+- Nothing happens between round end and round start. A round-start keyword acts on round-start things (supply, draws,
+  who starts); one about what happened in the round acts at round end, never "at round start, for each ... last round".
+- The moment must happen often in real games (the baseline of step 8.3): units rarely move, and 2 units seldom die in
+  one action, so "if I didn't move" rewards nothing and "2 or more die at once" seldom fires.
+- Growth with no limit is too strong: "when another unit dies, I gain its supply as defence" or "at round end, gain the
+  damage healed as strength" makes one huge unit in two rounds. Growth is once per round, or one stat, small.
+- A passive effect on enemy units from anywhere in the lane is too strong: a back-row unit that sets every hit enemy's
+  strength to 0 locks the lane. Effects on enemies reach only what the unit faces or touches, or happen once per card.
+- A cost paid in supply or a cheap card is no penalty late: players have much supply and three lanes to spend it in
+  (a Junk card that costs 0 or 1 is played away at once).
+- An effect that uses up another unit scales with what it used: "I gain the strength of the ally I killed", never a
+  fixed doubling.
+
 ## Never do (each failed once: why it happened and what stops it)
 1. **The engine decided the cards.** Claude coded a few effects first (strike the nearest enemy, round-end damage,
    +strength, kill, wind), then filled 700 cards from them, changing only numbers. Why: Claude makes new things by
@@ -102,3 +123,7 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
    research notes hold findings only; a redo deletes everything made from what it redoes (git keeps the old version).
 18. **A step read too wide.** "On one faction" was read as "on every faction"; 48 cards were made that nobody needed.
    Stops it: before a long job, say in one line what the step asks and how many, quoting its words.
+19. **Keywords written from real cards only, never played on this board.** Claude played each keyword once, in its best
+   case, early, on one cell, and never counted how often its moment happens. Why: a play-out that confirms the idea
+   feels like a check. Stops it: the baseline of step 8.3 (`work/moment_counts.js`) and the three play-outs (early,
+   late, best answer) on a 2x2 unit.
