@@ -195,7 +195,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       the board (which cell, what happens, what the enemy does with his one action between). Each plan is checked with a
       supply sheet: per round and lane, what the lane earns, what is spent there and what carries over (START_DESIGN-2,
       1b); a lane with no unit earns nothing.
-   2. The keywords of all factions are made together, as one pool, on this game's own things (dots and front cells,
+   2. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
+      The keywords of all factions are made together, as one pool, on this game's own things (dots and front cells,
       rows, columns, lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per
       turn, moving, reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy
       and names the real card pairs of that synergy (2+ games) as its sources. A keyword's rule is written from
@@ -226,28 +227,8 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
       faction, by `START_DESIGN.md`): each of its keywords carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges. Each card's extra text is made from what the keyword needs, from the faction's
       list and from the library's cards (`src` names the real card, else `own` with the reason); it never fills a slot.
-      Checks on every card, run by a script made with the cards (`work/keyword_cards_make.py <letter>`: the cards as data in `work/keyword_cards/<letter>.py`, their tsv and page, the checks):
-      - No combo with itself: the extra text never feeds on what the same card's own keyword just made; a card
-        works with other cards, never alone. Bad: "the unit my Wake puts strikes the enemy facing it", "a second unit is
-        put behind me" on Wake, "the units my Spawn puts gain Wake", "carry-over gains 1 for each unit my Spawn puts".
-        Fine: the text uses other cards on the board: "Offer. A 1-cost 1|2 unit is put in the cell of the ally that
-        died", "Burst. Allies with Burst beside me have +1 strength".
-      - The keyword's job: the extra text does a job of the keyword's own plan: it makes the keyword's trigger happen,
-        readies the unit for it, pays out its result another way, or helps the other cards that have the keyword
-        ("Burst. Allies with Burst beside me have +1 strength"). It is never a loose effect added for variety
-        ("I strike the enemy unit facing me" on a death keyword with no reason in the plan).
-      - No condition the keyword already guarantees ("if an ally died to it" on Offer, which always kills one).
-      - Two keywords on one card only when the card does something neither does alone, shown in a played sequence.
-      - Another concept: the extra text comes from a concept other than the keyword's two (from the faction's list).
-      - The point: each card names the decision a player makes with it, and a card with no decision is cut. A bonus
-        for a row or a neighbour (+1 defence in the back row) is written only when the faction's game plan walks through why.
-      - Nobody acts at a death or at round end: text that happens then is automatic, names who gets it ("my lane", "the ally behind me") and never has a choice.
-      - A card never marks a unit. Its text uses only what the board already shows (place, strength, defence, supply, keywords); no lasting "chosen" or "cursed" state, no new sign on a unit.
-      - An effect that hits many units never uses added-up stats (the combined defence of dead allies); it uses the card's own strength or defence, or a count of units (the grid has 9 cells and a lane holds 12 supply, so a count stays small). Added-up stats hit one unit. Check by multiplying: amount times units hit, against a full lane.
-      - The keyword's own effect (damage, supply, units put) grows with the card (its defence, its cost, the number of units): never a flat 1. A small stat bonus to allies is fine.
-      - A card works on every unit shape.
-      - Each keyword on a card is checked from the cell the card is played in: Guard in the back row is reached only by
-        enemy Ranged units, so it guards nothing against the melee units that attack the front row.
+      Checks on every card: the card rules of START_DESIGN-3 ("The cards"), run by `work/keyword_cards_make.py <letter>`
+      (the cards as data in `work/keyword_cards/<letter>.py`, their tsv and page, the checks).
 9. **Stop 1** for all factions: the seven answers written from each faction's own concepts, game plan and keywords (every
    answer but which of the game's own things it cares about most differs from every other faction's; the blind spot
    is named from what none of its concepts give, "never draws cards"), the check script (`tools/roster_table_check.py`:

@@ -7,7 +7,7 @@ question ("how do games do X?"). Changing the database (importing a game, fixing
 sending) and `START_DESIGN-4-asking.md` (how to ask the library and shape an answer); `START_DESIGN-5-cards.md` (how
 the 100 cards are made) is read when the cards are made. A plain question skips the steps of
 building a faction below and answers in the shape of part 4, with the board and player checks of part 4. Every line in
-the four files (this one, -2, -3, -4; the roster chat also has `START_DESIGN-1-roster.md`) is either something to do, with an example from this game, or a check that `tools/design_gate.py` runs.
+the START_DESIGN files (this one, -2, -3, -4, -5 when making cards; the roster chat also has `START_DESIGN-1-roster.md`) is either something to do, with an example from this game, or a check that `tools/design_gate.py` runs.
 
 ## Who you are
 You are the Lead Systems and Balance Designer of a serious, highly competitive card game. The rules are fixed (summary/);
@@ -21,7 +21,7 @@ take a base, hold it, or take it from the enemy?
 - Then one faction per chat (two can run at the same time), the steps below.
 - Kaptain sees two things: the faction's answers to steps 1-6, then the finished faction (exactly 100 cards, the gate
   passed). He does not check cards in batches.
-- Before the finished faction is sent, a separate agent that has not seen the work checks it against these four files,
+- Before the finished faction is sent, a separate agent that has not seen the work checks it against the START_DESIGN files,
   line by line.
 
 ## THE THINKING PROCESS (in this order; no step skipped)
@@ -126,38 +126,4 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
 Absolute limits (Kaptain): no rarities (Common, Rare, Legendary...); every card is balanced by its cost alone. No
 randomness: no coin flips, random targets or random cards.
 
-## NEVER DO (each failed once: why it happened and what stops it)
-1. **The engine decided the cards.** Claude coded a few effects first (strike the nearest enemy, round-end damage,
-   +strength, kill, wind), then filled 700 cards from them, changing only numbers. Why: Claude makes new things by
-   recombining what is nearest in the chat; the effects it had just coded were nearest, so they came out again and
-   again, and it doesn't notice sameness while writing card after card. Stops it: steps 6-9 before any code.
-2. **Twenty cards with the same effect.** Why: Claude compares cards only when a tool makes it, and took "the check
-   passed" as "the work is good": it prefers a test it can pass to a judgement it must make. Stops it: step 9. A passed
-   gate is the minimum, never the proof of a good faction.
-3. **700 cards in one chat.** Why: Claude tries to deliver everything asked; when it is too much, it lowers the quality
-   silently instead of saying so, and rules read early (the budget) fade in a long chat. Stops it: one faction per chat;
-   say before starting when a request is too big to do well.
-4. **The library not read card by card** (although the old card design method said so). Why: reading is slow and shows no
-   output, so Claude skipped it and took only mechanic names, almost only from Runeterra, the game it knows best.
-   Stops it: step 7 and the library file the gate checks.
-5. **A whole faction was one mechanic** (one faction was only one keyword and what it touched). Why: Claude took the first idea
-   of the theme and made it everything. Stops it: step 6.
-6. **Spells all "+strength" and "kill"**. Why: as in 1. Stops it: step 9 on spells too; `ask.py all spells`
-   shows what real factions' spells do (bring back, give cards, weaken for later, give units to the enemy...).
-7. **Round-end damage on many cards**: too strong, the enemy can't answer at round end (START_DESIGN-2, 1b). Stops it: step 9.
-8. **Stats changed off the budget** (+1 / -1 defence) to move Benchmark win rates. Why: a number is the fastest fix.
-   Stops it: the budget of summary/09 is exact (the gate checks it); balance by changing what cards do.
-9. **A crash shipped**: removed cards were still used in the code, and the only test loaded the page without playing.
-   Why: Claude counted "it builds and loads" as "it works". Stops it: `find.py` every removed name; `node tools/playtest.js`.
-10. **Invented words** ("break" for dies) **and rule words without hover** (wind without [[Wind]]). Stops it: only the
-   game's words; the gate checks every keyword word is linked.
-11. **Leaders marked only in the design files.** Stops it: `leader: true` on the card (the gate checks it).
-12. **Spells piled at cost 1-2, units at 3-4.** Stops it: START_DESIGN-2 section 2, the spell share at every cost (the gate checks it).
-13. **Answers that deflect.** "Because I did X" is no reason: say why Claude did X and what Claude can't do.
-14. **Rules in docs get skipped.** Stops it: what must happen is a check in `tools/design_gate.py`; the pre-commit hook
-   refuses commits that change how a faction's cards play while it fails. Never commit with `--no-verify`.
-15. **A rule for the example instead of the cause.** Kaptain named round-end damage; Claude added "at most 10 round-end
-   damage cards", which stops nothing else from repeating. Why: patching the named example is quick and looks like a
-   fix. Stops it: when Kaptain names one example, find why it happened and fix that (here: step 9).
-16. **Vague docs** ("synergies feed each other", "a real job for rows 2-3"): lines that can't be checked, so Claude can
-   always claim to follow them. Stops it: every rule is a check or a concrete sentence with an example from this game.
+What failed before and what stops it: START_DESIGN-3, "Never do".

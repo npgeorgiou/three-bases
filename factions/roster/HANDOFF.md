@@ -30,27 +30,21 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans checked; 40 keywords chosen (names, synergies, factions) and researched; their rules to write; method of 8.5 judged on Spends the dead's cards | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3), `keyword_cards-B.md` |
+| 8. Game plan, then keywords | plans checked; 40 keywords chosen (names, synergies, factions) and researched; their rules to write, then 8.5 once | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` (parts -2, -3) |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: the keyword rules, then step 9
-1. Step 8.2's rules for all 40 keywords, written from the findings in `keyword_research.md` and its parts -2, -3 alone
-   (the rules go in `work/keywords_make.py`, with how factions feed each one, NEW RULE notes and the "not for" list);
-   never open `keyword_cards-B.md` before the rules are written. Plain numbers, no halves or rounding. Then
+## Work for the next chat: redo step 8's keywords, then step 9
+Read first: `factions/START_DESIGN.md` and its parts, `START_DESIGN-1-roster.md` step 8, `factions/4-kaptains-ideas.txt`.
+1. 8.2: the rules of all 40 keywords, written from the findings in `keyword_research.md` and its parts -2, -3, in
+   `work/keywords_make.py` (rule, how factions feed it, NEW RULE notes, the "not for" list). Plain numbers. Then
    `keywords_make.py` and `keyword_check.py`.
-2. Step 9.
-Kaptain's card rules (all written in step 8.5, checked by the script): no card feeds on what its own keyword just made
-(a card that works with other cards is fine); nothing at a death or round end has a choice; no marking of units (the
-board is small, no new unit signs); no added-up stats on many units (a count of units is fine); effects scale with the
-card, never a flat 1; every shape works; every card has a point.
+2. 8.5, once, on one faction: its cards in `work/keyword_cards/<letter>.py`, `keyword_cards_make.py <letter>`; Kaptain judges.
+3. Step 9.
 Left open by Kaptain, do not act without his word:
 - Burst (damage equal to defence before the killing hit) is not measured on the data.
 - Revenant (put from the discard pile at +1 cost) is still in the pool; it is the same kind of "bringing back" as Rise,
   which he refused as a keyword.
-- `factions/4-kaptains-ideas.txt`, `7-ideas-kept-for-later.txt`, `8-rejected-and-cut.txt` (old ideas; he does not want
-  them as inspiration): delete them or not. Only START_DESIGN-2 cites them.
-- 3 Spends the dead cards need a rule the game lacks: Ferry Mother (change lane), Overflow Weir (supply above 12 goes
-  to carry-over), Carrier Heron (move supply between lanes).
+- `factions/7-ideas-kept-for-later.txt`, `8-rejected-and-cut.txt` (old ideas): delete them or not.
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.

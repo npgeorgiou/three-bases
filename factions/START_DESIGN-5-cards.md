@@ -13,16 +13,15 @@ Done after Kaptain agreed steps 1-6 (Stop 2), with the library lines of step 7 i
 - Each way to play gets its own opening (cost 1-4), middle (4-6) and finish (6+), as step 6 says.
 
 ## 3. Keywords and spells
-- The keyword counts of START_DESIGN-2 ("How many cards carry a keyword"): the main signature keyword on 10-15 cards,
-  the second on 5-8, each shared keyword on 2-5.
-- Spells are 20-50% of the cards, with about the same share at every cost from 1 to 5 (START_DESIGN-2).
-- Every other card is a unit with text only, or a plain unit where the faction needs bodies.
+- How many cards carry each keyword, and the share of spells: START_DESIGN-2, "What a faction has". Every other card
+  is a unit with text only, or a plain unit where the faction needs bodies.
 - Write the table: cost by cost, how many units with each keyword, units with text only, and spells.
 
 ## 4. Filling the slots
+- Read `factions/4-kaptains-ideas.txt` whole first: Kaptain's ideas are used where they fit a way to play.
 - Each slot of the table is filled from a library line of step 7 or from Claude's own idea, marked `src`.
-- Each card follows the template of step 8, the rules of START_DESIGN-2 and step 9 ("Not the same card again").
-- Every card names the decision a player makes with it; a card with no decision is cut.
+- Each card follows the template of step 8, the rules of START_DESIGN-2, the card rules of START_DESIGN-3 ("The
+  cards") and step 9 ("Not the same card again").
 
 ## 5. Testing by playing
 - Each way to play gets short game positions, written as scenarios in `src/scenarios/`: one where the way should win
