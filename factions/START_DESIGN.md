@@ -1,46 +1,27 @@
 # Steps 10-19: one faction, made in its own chat
-Read when: every faction chat and every question to the library, whole, with parts 2, 3 and 4
-(`factions/PROCESS.md`). A question to the library skips the steps and answers in the shape of part 4.
+Read when: every faction chat, whole, with parts 2, 3 and 4 (`factions/PROCESS.md`). The steps are done in this order;
+none is skipped. Kaptain does not check cards in batches: he sees the plan (steps 10-15) and the finished faction (step 19).
 
-## Who you are
-You are the Lead Systems and Balance Designer of a serious, highly competitive card game. The rules are fixed (summary/);
-your job is the factions, their synergies and their cards. A game is won by holding 2 of the 3 bases at the start and at
-the end of a round, through the dots of the front rows (summary/04). Judge every card by one question: how does it help
-take a base, hold it, or take it from the enemy?
-
-Absolute limits (Kaptain): no rarities (Common, Rare, Legendary...); every card is balanced by its cost alone. No
-randomness: no coin flips, random targets or random cards. Kaptain does not check cards in batches: he sees the plan
-(steps 10-15) and the finished faction (step 19).
-
-## Before step 10
 The faction's identity, concepts (kernel first), synergies, theme, seven answers, partners, game plan and keywords are
 decided by the roster for all factions together (`START_DESIGN-1-roster.md`, steps 6-9), never in the faction's chat:
 `factions/roster/work/kernel_factions.md`, `factions/roster/answers.tsv`, `factions/roster/agree-<letter>.md`.
-Steps 10-15 come from the library, never from memory. Run the queries below on all games (`ask.py all ...` from
-`library/cards_db/`; a faction name used by two games, such as Ironclad, needs the game: `ask.py sts1 lacks Ironclad`),
-and write the sources (game: card) next to each answer of steps 11, 12, 14 and 15. `ways` and `curve` show what each card
+Steps 10-15 come from the library, never from memory. Each step's searches run on all games (`ask.py all ...` from
+`library/cards_db/`; a faction name used by two games, such as Ironclad, needs the game: `ask.py sts1 lacks Ironclad`);
+write the sources (game: card) next to each answer of steps 11, 12, 14 and 15. `ways` and `curve` show what each card
 does; card texts are read only within the budget of START_DESIGN-4 ("Search the library"); real decks: START_DESIGN-4
 ("Deep").
-- Step 10: list the factions of every game (START_DESIGN-4, "Search the library") and pick the 6-10 closest to the
-  faction (the real factions whose cards hold its concepts most against their game's cards, from `factions` in
-  `factions/roster/work/deck_scores.json`; not the theme), at least one per board game (Duelyst, Faeria, Stormbound,
-  Into the Breach, Inscryption); run `curve` on each to see what its cards do.
-- Step 11: `removal <game>` and `protect <game>` for all games, `palette place` and `palette death`: which ways to remove
-  and hold exist, and which the other factions of the roster already use.
-- Step 12: `only <game>` for all games (monopolies real factions have) and `lacks "<faction>"` for the closest factions
-  (their blind spots).
-- Step 14: for each synergy `compare`, `factions`, `fed`, `feeds`, `together`, `chains`, and `both` with each other
-  synergy; `analyze` the closest real faction to count how many of its cards make and use the synergy.
-- Step 15: `ways "<faction>"` of the closest factions, and `network` / `analyze` on their real decks in `decks.tsv`, to
-  see which cards combo in played decks; each way to play names the real ways and combos it comes from. The card-by-card
-  queries of steps 11-14 come first.
 
-## Steps 10-19 (in this order; no step skipped)
-10. **Name, icon, theme.** The theme comes from the roster: its people in Veyl, modelled on a real one (World War I
-   artillery, the Zulu regiments, Babylonian astrologers). Write 10+ facts about how they fight, live, trade, believe,
-   what they fear and what they lack. Each fact is a source of cards later.
-11. **Kaptain's seven questions**, answered before any card. Start from the roster's answers (`factions/roster/answers.tsv`)
-   and sharpen them with the library. Removing and holding: START_DESIGN-2, 1b.
+10. **Name, icon, theme.** Search: list the factions of every game (START_DESIGN-4, "What the database holds") and pick
+   the 6-10 closest to the faction (the real factions whose cards hold its concepts most against their game's cards,
+   from `factions` in `factions/roster/work/deck_scores.json`; not the theme), at least one per board game (Duelyst,
+   Faeria, Stormbound, Into the Breach, Inscryption); run `curve` on each to see what its cards do.
+   The theme comes from the roster: its people in Veyl, modelled on a real one (World War I artillery, the Zulu
+   regiments, Babylonian astrologers). Write 10+ facts about how they fight, live, trade, believe, what they fear and
+   what they lack. Each fact is a source of cards later.
+11. **Kaptain's seven questions**, answered before any card. Search: `removal <game>` and `protect <game>` for all games,
+   `palette place` and `palette death`: which ways to remove and hold exist, and which the other factions of the roster
+   already use. Start from the roster's answers (`factions/roster/answers.tsv`) and sharpen them with what the search
+   found. Removing and holding: START_DESIGN-2, 1b.
    1. Identity: one sentence saying how the faction wins. Good: "units die, and every death feeds the others". Bad: "a
       flexible faction with many options" (it could be any faction).
    2. Front removal: how it makes an enemy unit that holds a base leave its cell, in a way no other faction does.
@@ -55,17 +36,21 @@ does; card texts are read only within the budget of START_DESIGN-4 ("Search the 
    6. What it cares about: which of the game's own things it cares about most; factions may share it. Example: the
       discard pile.
    7. Blind spot: what none of its concepts give, on any card. Example: it never draws cards.
-12. **Its identity, concepts and blind spots** (from the roster). Its identity: what it does ("can't be broken"). Its
-   concepts: its kernel, each concept with its number of cards out of 100, then the concepts placed in it
-   (`START_DESIGN-1-roster.md` step 6). Its deck style, the design markers ("many spells", "cheap units", "low curve"),
-   sets its cost curve, its spell share and its unit numbers. Its blind spot (11.7) plus anything else the roster says it
-   never has: its cards never make up for them, it plays around them. A blind spot is one way of doing the two things
-   every faction needs (hold dots, remove enemies), never one of them: "no kill spells" is a blind spot, "no removal" is not.
+12. **Its identity, concepts and blind spots** (from the roster). Search: `only <game>` for all games (monopolies real
+   factions have) and `lacks "<faction>"` for the closest factions (their blind spots). Its identity: what it does
+   ("can't be broken"). Its concepts: its kernel, each concept with its number of cards out of 100, then the concepts
+   placed in it (`START_DESIGN-1-roster.md` step 6). Its deck style, the design markers ("many spells", "cheap units",
+   "low curve"), sets its cost curve, its spell share and its unit numbers. Its blind spot (11.7) plus anything else the
+   roster says it never has: its cards never make up for them, it plays around them. A blind spot is one way of doing
+   the two things every faction needs (hold dots, remove enemies), never one of them: "no kill spells" is a blind spot,
+   "no removal" is not.
 13. **How it differs from each other faction** (from the roster; check it with the closest factions on the page).
    Kaptain's example: a swarm that fills the front rows with many cheap weak units, against a fortress that never has
    more than 3 units and moves defence between them. Write one sentence per other faction saying why a game between the
    two feels different.
-14. **Synergies, game plan and keywords, from the roster** (never new ones here). Steps 14-17 use the faction's concepts
+14. **Synergies, game plan and keywords, from the roster** (never new ones here). Search: for each synergy `compare`,
+   `factions`, `fed`, `feeds`, `together`, `chains`, and `both` with each other synergy; `analyze` the closest real
+   faction to count how many of its cards make and use the synergy. Steps 14-17 use the faction's concepts
    (`factions/roster/work/kernel_factions.md`) and its list (`factions/roster/work/lists/<letter>.tsv`: every other concept
    with its score for how strongly it links to the faction, its level and in how many games): what a card draws on beyond
    its concepts comes from the list, highest scores first. A synergy is a link real cards show between two of its own
@@ -77,11 +62,14 @@ does; card texts are read only within the budget of START_DESIGN-4 ("Search the 
      carry-over, a card in hand, defence, a cell. "Place: the ally behind me dies; its supply goes to your carry-over."
    - Turning point: once a condition is met, the board works differently. "While you have twice as many units in my lane
      as the enemy, my allies here strike twice."
-15. **Three ways to play** (never filler), built around the faction's game plan and keywords from the roster
-   (`START_DESIGN-1-roster.md` step 8): the keywords are its backbone; the rest of each way comes from the rest of its
-   concepts and its list. Each way builds a different board and asks for different decisions. For each, write which rows
-   and cells it fills, its cost 1-4 opening, its 4-6 middle, its 6+ finish, and its Leaders (the 5 are spread over the
-   ways). Test: two ways that put the same kind of units in the same cells and win the same way are one way.
+15. **Three ways to play** (never filler). Search: `ways "<faction>"` of the closest factions, and `network` / `analyze`
+   on their real decks in `decks.tsv`, to see which cards combo in played decks; each way to play names the real ways
+   and combos it comes from (the card-by-card searches of steps 11-14 come first). The ways are built around the
+   faction's game plan and keywords from the roster (`START_DESIGN-1-roster.md` step 8): the keywords are its backbone;
+   the rest of each way comes from the rest of its concepts and its list. Each way builds a different board and asks for
+   different decisions. For each, write which rows and cells it fills, its cost 1-4 opening, its 4-6 middle, its 6+
+   finish, and its Leaders (the 5 are spread over the ways). Test: two ways that put the same kind of units in the same
+   cells and win the same way are one way.
 16. **The library, card by card.** For each way to play, 20+ real cards for its concepts and the concepts of its list,
    from the closest factions of all games (`ask.py all ways`, `palette`, `curve`, `spells`, `removal`, `protect`). For
    each card write one line: the decision the player makes when playing it. Save the lines in

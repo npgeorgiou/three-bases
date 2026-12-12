@@ -3,7 +3,7 @@
 The one start file for changing the database. Part 1: what it is, the rules, every check, the state. Part 2: how an import
 runs (two chats, agents, nothing lost) and chat 1, the import, step by step. Part 3: chat 2, every check after the import,
 and the fixes. Read all three parts whole, then only what
-your task needs (map below). Using the database (questions, designs) starts at factions/START_DESIGN.md instead. Commands run from `library/cards_db/`.
+your task needs (map below). Using the database (questions, designs) starts at factions/PROCESS.md instead. Commands run from `library/cards_db/`.
 Clone with the library: CLAUDE.md "Start of a chat", then `git sparse-checkout disable` (the library is ~120 MB).
 
 ## What the database is

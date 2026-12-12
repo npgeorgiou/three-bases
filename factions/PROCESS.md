@@ -7,7 +7,7 @@ Read when: every design chat, first after CLAUDE.md, to find the step and the fi
 |---|---|
 | Roster, steps 1-9 | `roster/HANDOFF.md`, `START_DESIGN-1-roster.md`, `START_DESIGN-1-roster-rules.md`, `START_DESIGN-2-rules.md`; at steps 8-9 also `START_DESIGN-3-checks.md` and `START_DESIGN-4-asking.md` |
 | One faction, steps 10-19 | `START_DESIGN.md`, `START_DESIGN-2-rules.md`, `START_DESIGN-3-checks.md`, `START_DESIGN-4-asking.md`; at step 17 also `START_DESIGN-5-cards.md` |
-| A question to the library | the same files as one faction; it skips the steps and answers in the shape of part 4 |
+| A question to the library | `START_DESIGN-2-rules.md`, `START_DESIGN-3-checks.md`, `START_DESIGN-4-asking.md`; it answers in the shape of part 4 |
 | A change to the card database | `library/cards_db/START_DATABASE.md` |
 
 ## Part 1: the 12 factions, made together (the roster)

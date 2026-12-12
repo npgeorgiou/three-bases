@@ -1,6 +1,6 @@
 # Card database (what cards do, as linked rows)
 
-Start here: START_DATABASE.md (import a game or change the database) or factions/START_DESIGN.md (designs and questions; part 4 is how to ask).
+Start here: START_DATABASE.md (import a game or change the database) or factions/PROCESS.md (designs and questions: which files to read).
 
 Games: the 8 games of START_DATABASE.md. One database holds all games, and every question can run
 across them (`ask.py all ...`).

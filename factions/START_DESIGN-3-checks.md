@@ -1,5 +1,5 @@
 # Start design, part 3: Kaptain's critiques, the card rules, past failures
-Read when: every faction chat and roster steps 8-9, whole, before any card or keyword.
+Read when: every faction chat, roster steps 8-9 and every question to the library, whole, before any card or keyword.
 
 ## Kaptain's critiques (each one failed once; sources in `factions/10-outside-design-guides.txt`)
 **The faction**
