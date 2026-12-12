@@ -30,13 +30,13 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans and 41 keywords done (24 signatures of one faction, 17 of several; 67 places where a faction carries one a little), check OK; 8.5 done on Spends the dead (72 cards, Kaptain judges) | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_cards.md` |
+| 8. Game plan, then keywords | plans and 41 keywords done (24 signatures of one faction, 17 of several; 67 places where a faction carries one a little), check OK; research and 6 new rules for Spends the dead's keywords written, Kaptain to judge; 8.5 cards to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv`, `keyword_research.md` |
 | 9. Stop 1 | to do | |
 
-## Work for the next chat: Kaptain judges step 8.5, then step 9
-Step 8.5 is done on Spends the dead: `keyword_cards.md` holds 72 cards, 12 for each of its 6 keywords (Wake, Ebb, Burst,
-Rise, Offer, Spawn), cost 1 to 6, no two with the same effect. Kaptain's verdict decides what changes in
-`work/keywords_make.py` (a keyword's rule) or in the cards (`work/keyword_cards_make.py`); then step 9.
+## Work for the next chat: Kaptain judges the 6 keyword rules, then step 8.5 cards
+`keyword_research.md` holds what the library says and the new rules of Wake, Ebb, Burst, Rise, Offer and Spawn. After
+Kaptain's verdict: measure Burst on the data (how much damage defence-sized death damage deals against the shields of real
+units), then make 12+ cards per keyword under the checks of `START_DESIGN-1-roster.md` step 8.5, then step 9.
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.

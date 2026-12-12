@@ -7,10 +7,10 @@ import csv, collections, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 # keyword, synergy (2 concepts), rule, how factions feed it, NEW RULE
 K = [
-("Burst","aoe_damage sacrifice","When I die, I deal 1 damage to every enemy unit I could strike.","Needs my units to die: Offer (B, G), Spawn units given up (K), enemy strikes. Gains: B and K kill their own units; C and G carry a few.",""),
-("Rise","aoe_damage revive","When I die, I come back in my cell at the next round start with 1 shield, if the cell is free, and lose Rise.","Needs my units to die: Bleed and hits on everything (H), Offer (G, B, C). H makes the deaths for itself; B's Offer feeds G's and H's Rise in a mixed deck.",""),
-("Offer","revive sacrifice","Place: an ally in my lane of your choice dies.","Makes deaths for Burst, Rise, Wake and Revenant. Needs cheap allies in the lane: Spawn units (B), returned Rise units (G).",""),
-("Spawn","sacrifice summon","Place: put a 1-cost 1|2 unit in each free cell beside me in my row.","Makes cheap units that hold dots and are given up for Offer, Burst and Molt (I).",""),
+("Burst","aoe_damage sacrifice","When I die, I deal damage equal to my defence before the hit that killed me to every enemy unit I could strike.","Needs my units to die: Offer (B, G), Spawn units given up (K), enemy strikes. Gains: B and K kill their own units; C and G carry a few.",""),
+("Rise","aoe_damage revive","When I die, I come back in my cell at the next round start with half my strength and defence (rounded up), if the cell is free, and lose Rise.","Needs my units to die: Bleed and hits on everything (H), Offer (G, B, C). H makes the deaths for itself; B's Offer feeds G's and H's Rise in a mixed deck.",""),
+("Offer","revive sacrifice","Offer N: I can be placed only if my lane has N allies; when I am placed, N allies of your choice in my lane die.","Makes deaths for Burst, Rise, Wake and Revenant. Needs cheap allies in the lane: Spawn units (B), returned Rise units (G).","NEW RULE: a card that can be placed only with N allies in the lane"),
+("Spawn","sacrifice summon","Place: put a unit in each free cell beside me in my row. Each has half my strength and defence (rounded up) and supply 1.","Makes cheap units that hold dots and are given up for Offer, Burst and Molt (I).",""),
 ("Splash","aoe_damage ping","When I deal damage to an enemy unit, every enemy unit beside it in its camp takes 1 damage.","Needs units that deal damage: E's guns, H's Bleed, K's small hits.",""),
 ("Shove","aoe_damage forced_movement","Place: the enemy unit facing me is pushed one row back, if that cell is free.","Pushes the unit that cancels my dot out of the front row; then hits on a row (H, K) find units lined up.",""),
 ("Rake","aoe_damage positional","My strikes also hit every other enemy unit in the column of the unit I strike.","Needs enemies stacked in one column: Shove (J) pushes front units back into the column behind.",""),
@@ -26,7 +26,7 @@ K = [
 ("Encore","free_play repeat_trigger","My Place effect happens twice.","Needs good Place effects: Echo copies (F), Spawn (K).",""),
 ("Rooted","defence_gain immobilize","Immobile. At each round start, I gain +0|+1.","",""),
 ("Guard","defence_gain taunt","An enemy that could strike me must strike a unit with Guard first.","","NEW RULE: a unit the enemy must strike first."),
-("Wake","board_wipe summon","When I die, a 1-cost 1|2 unit is put in my cell.","",""),
+("Wake","board_wipe summon","When I die, a unit is put in each cell I covered. Each has my strength and defence shared among those cells (rounded up, at least 1|1) and supply 1.","",""),
 ("Glean","aoe_damage draw","The first time each round an enemy unit dies in my lane, draw a card.","",""),
 ("Oath","attack_now base_resource_gain","The first time each round I strike, my lane gains 1 supply (up to 12).","",""),
 ("Scorch","damage damage_over_time","An enemy unit I damage loses 1 more shield at the next round start.","",""),
@@ -39,7 +39,7 @@ K = [
 ("Snatch","movement steal","Place: if the enemy unit facing me costs less than me, it becomes mine and moves to a free cell of my camp in this lane.","","NEW RULE: where a taken unit goes."),
 ("Scurry","haste movement","The round I am placed, my move costs nothing.","",""),
 ("Pierce","defence_gain excess_damage","When my strike kills a unit, the damage left over hits the unit behind it.","",""),
-("Ebb","base_resource_gain destroy","When I die, my lane gains 1 supply (up to 12).","",""),
+("Ebb","base_resource_gain destroy","When I die, my lane gains supply equal to half my supply, rounded up (up to 12).","",""),
 ("Sift","discard draw","Place: discard a card from your hand, then draw a card.","",""),
 ("Stalwart","attack_gain damage_reduction","I take 1 less damage from each hit. Each time an enemy hits me and I survive, I gain +1 strength.","",""),
 ("Salvo","attack_now damage","Place: I deal 1 damage to the nearest enemy unit in my column.","",""),
