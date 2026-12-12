@@ -80,19 +80,23 @@ the library's names for concepts.
       supply sheet (`game-rules-for-designers.md`, 1b).
    2. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
       The keywords of all factions are made together, on this game's own things (dots and front cells, rows, columns,
-      lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per turn, moving,
-      reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy and names real
+      lanes, bases changing owner, the 3x3 camp, unit size, supply per lane and gaining it, carry-over, round start
+      and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
+      draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
       card pairs of that synergy from 2 or more games as its sources.
       Research comes first: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
       `ask.py all compare`, `palette`, `fed`, `feeds` and `both` show how real cards do it and what sets it off.
       Then `work/keyword_pick.py` picks each faction's 3 keyword synergies from those, by score: games, links where
-      one card sets the other off, no other faction having it, its concepts in the kernel; one of its concepts is one of
-      this game's own things, and its real links show a moment (the rules: the script's header). Its `check` keeps the
-      picks Kaptain judged good. A keyword's moment (Place, Death, an ally dies, my
-      attack kills, round start or end) is the one its real cards link through ("kills it for its death effect": Death),
-      and it stands on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
+      one card sets the other off, no other faction having it, its concepts in the kernel; never two stats only (a buff
+      is no synergy). Its `check` keeps the picks Kaptain judged good (the rules: the script's header). Each keyword
+      happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and survives, is
+      healed, kills, dies or returns to hand; a spell is cast; a card is drawn, made, discarded or made cheaper; an
+      effect repeats; round start (supply, draws, who starts the round); round end (carry-over); a base changes owner; a
+      player passes. The script names the moment its real cards link through; where they name none, or a moment only
+      this game has fits better (real cards' "each turn" is round start or end here), the rule takes that one. It stands
+      on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
       supply"). Each rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
       moment and the game's thing it stands on; no earlier rule text is read first. Every rule follows the card rules
       of `mistakes-to-avoid.md` (it grows with the card, plain numbers, works on every unit shape).
