@@ -83,14 +83,17 @@ the library's names for concepts.
       lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per turn, moving,
       reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy and names real
       card pairs of that synergy from 2 or more games as its sources.
-      Research comes first: for each of the keyword's two concepts, on all 10 games (`ask.py all compare`, `palette`,
-      `curve`, `ways`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`), find how real cards do it, what sets it
-      off, what it sets off, which other concepts do the same job, and how it grows as the game goes on. The findings
-      (each way with its share, with card examples) go in `roster/keyword_research.md` and its parts: findings only,
-      never a rule, so whoever writes the rules is steered by the findings alone.
-      Then each rule is written in `work/keywords_make.py` from the findings, saying which finding it comes from; no
-      earlier rule text is read first. Every rule follows the card rules of `mistakes-to-avoid.md` (it grows with the
-      card, plain numbers, works on every unit shape).
+      Research comes first: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
+      or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
+      the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
+      `ask.py all compare`, `palette`, `fed`, `feeds` and `both` show how real cards do it and what sets it off.
+      Then each faction gets 2 or 3 keywords, chosen from those synergies for what the faction does: kill gives
+      resource, death leaves a unit, surviving a hit grows the unit. A keyword's moment (Place, Death, an ally dies, my
+      attack kills, round start or end) is the one its real cards link through ("kills it for its death effect": Death),
+      and it stands on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
+      supply"). Each rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
+      moment and the game's thing it stands on; no earlier rule text is read first. Every rule follows the card rules
+      of `mistakes-to-avoid.md` (it grows with the card, plain numbers, works on every unit shape).
    3. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
       signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
       concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).
