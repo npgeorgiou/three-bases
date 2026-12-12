@@ -1,13 +1,13 @@
 # Start here: every chat that uses the library (faction and card design, and every question to the library)
 
-The one start file for using the card database: designing a faction, card ideas, combos, decks, brainstorms, or a plain
-question ("how do games do X?"). Changing the database (importing a game, fixing lines) starts at
-`library/cards_db/START_DATABASE.md` instead. Read this file whole, then its parts whole: `START_DESIGN-2-rules.md`
-(this game's rules, the design rules), `START_DESIGN-3-checks.md` (the lessons, searching the library, the checks before
-sending) and `START_DESIGN-4-asking.md` (how to ask the library and shape an answer); `START_DESIGN-5-cards.md` (how
-the 100 cards are made) is read when the cards are made. A plain question skips the steps of
-building a faction below and answers in the shape of part 4, with the board and player checks of part 4. Every line in
-the START_DESIGN files (this one, -2, -3, -4, -5 when making cards; the roster chat also has `START_DESIGN-1-roster.md`) is either something to do, with an example from this game, or a check that `tools/design_gate.py` runs.
+Read when: every chat that uses the library. The whole process, step by step, with which file to read when:
+`factions/PROCESS.md`. This file holds steps 10-19 (one faction per chat). Always read, whole: this file,
+`START_DESIGN-2-rules.md` (this game's rules for design), `START_DESIGN-3-checks.md` (Kaptain's critiques, the card
+rules, past failures) and `START_DESIGN-4-asking.md` (asking and searching the library). At step 17, also
+`START_DESIGN-5-cards.md`. Roster chats (steps 1-9) start at `factions/roster/HANDOFF.md`. Changing the database
+starts at `library/cards_db/START_DATABASE.md`. A plain question to the library skips the steps and answers in the
+shape of part 4. Every line in these files is something to do, with an example from this game, or a check that
+`tools/design_gate.py` runs.
 
 ## Who you are
 You are the Lead Systems and Balance Designer of a serious, highly competitive card game. The rules are fixed (summary/);
@@ -31,8 +31,8 @@ answers, partners, game plan and keywords are decided there, for all factions to
 Steps 10-15 come from the library, never from memory. Run the queries below on all games (`ask.py all ...` from
 `library/cards_db/`; a faction name used by two games, such as Ironclad, needs the game: `ask.py sts1 lacks Ironclad`),
 and write the sources (game: card) next to each answer of steps 11, 12, 14 and 15. `ways` and `curve` show what each card
-does; card texts are read only within the faction's 100 (START_DESIGN-3, "Reading cards").
-- Queries for step 10: list the factions of every game (START_DESIGN-3, section 3) and pick the 6-10 closest to the faction's place on the roster (the
+does; card texts are read only within the faction's 100 (START_DESIGN-4, "Search the library").
+- Queries for step 10: list the factions of every game (START_DESIGN-4, "Search the library") and pick the 6-10 closest to the faction's place on the roster (the
   real factions whose cards hold its concepts most against their game's cards, from `factions` in
   `factions/roster/work/deck_scores.json`; not the theme), at least one per board game
   (Duelyst, Faeria, Stormbound, Into the Breach, Inscryption); run `curve` on each to see what its cards do.
@@ -68,7 +68,7 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
    7. Blind spot: what none of its concepts give, on any card. Example: it never draws cards.
 12. **Its identity, concepts and blind spots** (taken from the roster). Its identity: what it does ("can't be broken").
    Its concepts: its kernel, each concept with its number of cards out of 100, then the concepts placed in it
-   (`START_DESIGN-1-roster.md`, "The words" and step 6.4). The kernel is its character;
+   (`START_DESIGN-1-roster-rules.md`, "The words"; `START_DESIGN-1-roster.md` step 6.4). The kernel is its character;
    its cards also use its list a lot (START_DESIGN-2, "How cards fit together"). Its deck style, the design markers ("many spells", "cheap units",
    "low curve": what its decks are like) set its cost curve,
    its spell share and its unit numbers. Its blind spot (step 11.7) plus any other things the roster says it never has; its cards never make up for them,
@@ -97,9 +97,9 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
    its cost 1-4 opening, its 4-6 middle, its 6+ finish, and its Leaders (the 5 are spread over the ways). Test: two ways that put the same
    kind of units in the same cells and win the same way are one way.
 16. **The library, card by card.** For each way to play, 20+ real cards, for its concepts and the concepts of its list from the closest factions of ALL games
-   (`ask.py all ways`, `palette`, `curve`, `spells`, `removal`, `protect`: START_DESIGN-3, section 3). At most 100 cards are read for the
+   (`ask.py all ways`, `palette`, `curve`, `spells`, `removal`, `protect`: START_DESIGN-4, "Search the library"). At most 100 cards are read for the
    whole faction, the roster's keywords and steps 15 and 16 together; a card already in `factions/read-cards.tsv` is used from its line, never read
-   again (part 3, "Reading cards"). For each card write one line: the
+   again (START_DESIGN-4, "Search the library"). For each card write one line: the
    decision the player makes when playing it. Save the lines in `factions/designs/<faction>-library.txt` (the gate reads
    it: "WAY <name>" lines, then "<game> | <card> | <the decision>").
 17. **Cards**, made in the order of `START_DESIGN-5-cards.md` (cards per way to play, costs, keywords and spells, filling the
@@ -118,7 +118,7 @@ does; card texts are read only within the faction's 100 (START_DESIGN-3, "Readin
    the new one only changes numbers, stats, cost or ON WHOM, it is the same card: drop it and use another library line.
    The failure this stops: 14 cards of one faction said "round end: I strike the nearest enemy", with different stats.
    No two cards may have the same WHEN + WHAT + ON WHOM, and no WHEN + WHAT may be on more than 3 cards.
-19. **Checks**: START_DESIGN-2 section 2 and START_DESIGN-3 sections 2b-5, then `python3 tools/design_gate.py <letter>` until it prints PASS. Then the faction check
+19. **Checks**: START_DESIGN-2 section 2, START_DESIGN-3 whole and "Before the finished faction is sent" below, then `python3 tools/design_gate.py <letter>` until it prints PASS. Then the faction check
    (the faction's cards against its concepts and their cards out of 100, in `factions/roster/work/kernel_factions.md`); if it drifted, fix the faction, not the roster. Code only after Kaptain
    agreed steps 10-15.
 
@@ -126,3 +126,14 @@ Absolute limits (Kaptain): no rarities (Common, Rare, Legendary...); every card 
 randomness: no coin flips, random targets or random cards.
 
 What failed before and what stops it: START_DESIGN-3, "Never do".
+
+## Before the finished faction is sent (step 19)
+- `python3 tools/network_check.py factions/designs/<faction>.txt factions/designs/<faction>-cards.txt`: 0 problems. It
+  checks that every need has a maker and counts each card's partners (cards that make what it needs or need what it
+  makes). Each leader must have many partners and gather its own way to play; other cards also link to each other.
+- `node tools/cardstats.js <letter>`: Benchmark games with the faction's premades; cards that are never played or never
+  fire are changed or cut. Never fix a win rate by changing stats off the budget.
+- `python3 tools/design_gate.py <letter>`: PASS (it runs the network check and the browser play test too).
+- The separate agent's line-by-line check against the START_DESIGN files.
+- Tell Kaptain, per synergy, which library cards it came from and which parts are Claude's own. If the library could
+  not answer something the design needed, say so. Talk as CLAUDE.md says: short, plain, one question at a time, last.

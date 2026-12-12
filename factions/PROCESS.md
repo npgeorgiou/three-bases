@@ -3,7 +3,7 @@ Every step in order, what it does, and the file that says how. Where the work st
 `factions/roster/HANDOFF.md`.
 
 ## Part 1: the 12 factions, made together (the roster)
-How: `START_DESIGN-1-roster.md`. Every faction is made from real card games' data, by scripts; no cards are written.
+How: `START_DESIGN-1-roster.md` (the steps) and `START_DESIGN-1-roster-rules.md` (the words and rules). Every faction is made from real card games' data, by scripts; no cards are written.
 1. The library's concepts are fixed (what each real card does, written as concepts).
 2. The usable concepts are picked.
 3. Every real deck is scored: which concepts it is built on.
@@ -20,8 +20,8 @@ How: `START_DESIGN-1-roster.md`. Every faction is made from real card games' dat
 9. Each faction's seven answers and its page. **Kaptain agrees the 12 factions.**
 
 ## Part 2: one faction, made in its own chat
-How: `START_DESIGN.md`, steps 10-19, with its parts (2: the game's rules for design, 3: the checks and past failures,
-4: how to ask the library, 5: how the 100 cards are made). Two faction chats can run at the same time.
+How: `START_DESIGN.md`, steps 10-19, with its parts (2: this game's rules for design, 3: Kaptain's critiques, the card
+rules and past failures, 4: asking and searching the library, 5: how the 100 cards are made). Two faction chats can run at the same time.
 10. Name, icon and theme.
 11. Kaptain's seven questions, answered.
 12. What it does, its concepts and what it can't do.

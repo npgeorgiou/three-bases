@@ -1,6 +1,6 @@
 # The roster: where it stands
-The whole process: `factions/PROCESS.md`. Read this, then `factions/START_DESIGN-1-roster.md` (the roster's steps and
-rules). Clone with the library
+The whole process: `factions/PROCESS.md`. Read this, then `factions/START_DESIGN-1-roster.md` (the roster's steps) and
+`START_DESIGN-1-roster-rules.md` (its words and rules). Clone with the library
 (`git sparse-checkout disable`); `gunzip -kf links.sqlite.gz` in `library/cards_db`. One chat does one step; at its
 end, the step's line below is updated, and this whole file is read again and every line that is false goes.
 
@@ -18,7 +18,8 @@ end, the step's line below is updated, and this whole file is read again and eve
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Work for the next chat: step 8's keyword rules and test cards, then step 9
-Read first: `factions/START_DESIGN.md` and its parts, `START_DESIGN-1-roster.md` step 8, `factions/4-kaptains-ideas.txt`.
+Read first: `factions/START_DESIGN-1-roster.md` step 8, `START_DESIGN-1-roster-rules.md`, `START_DESIGN-2-rules.md`,
+`START_DESIGN-3-checks.md`, `START_DESIGN-4-asking.md`, `factions/4-kaptains-ideas.txt`.
 1. 8.2: the rules of all 40 keywords, written from the findings in `keyword_research.md` and its parts -2, -3, in
    `work/keywords_make.py` (rule, how factions feed it, NEW RULE notes, the "not for" list). Plain numbers. Then
    `keywords_make.py` and `keyword_check.py`.

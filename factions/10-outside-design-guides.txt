@@ -2,7 +2,7 @@
 10. WHAT OUTSIDE DESIGN GUIDES TEACH (Claude's reading)
 ==================================================================
 Each guide: what it says (in short), whether it helps Three Bases, and what it means here. The rules taken from it are in
-factions/START_DESIGN.md section 2b. Ideas marked "Claude's" are not from the guide.
+factions/START_DESIGN-3-checks.md, "Kaptain's critiques". Ideas marked "Claude's" are not from the guide.
 
 A. STRENGTHS, LIMITS, WEAKNESSES (Hearthstone, "Developer Insights: Class Identity", 2019)
 - Each class has a fantasy, things it is good at, things it may do only a few times at low power, and things it cannot do.

@@ -1,6 +1,6 @@
 THE ROSTER'S FILES (factions/START_DESIGN-1-roster.md has the steps; HANDOFF.md says which step is next; factions/PROCESS.md has the whole process)
 HANDOFF.md      where the roster stands, the next work, and what is open for Kaptain
-PIPELINE.md     the command of every step, its time and what it makes (the rules are in factions/START_DESIGN-1-roster.md)
+PIPELINE.md     the command of every step, its time and what it makes (the rules are in factions/START_DESIGN-1-roster-rules.md)
 work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, with reasons);
                 deck_scores.py (step 3: the real decks' scores);
                 make_faction.py (one faction from concepts Kaptain gives, the way step 6 makes them; made/: its outputs);

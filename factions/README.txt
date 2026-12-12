@@ -7,12 +7,13 @@ Work plan: the whole process is in PROCESS.md (steps 1-9 make the 12 factions to
 Files (lines, then contents). Read only the file a task needs; find lines across files with: python3 tools/find.py doc <text>
 
 PROCESS.md                         40  the whole process on one page: every step in order, where Kaptain agrees, which file says how
-START_DESIGN.md                   128  START HERE for every chat that uses the library: steps 10-19, making one faction
-START_DESIGN-1-roster.md            258  its part 1: the roster (12 factions and their combos), its steps 1-9 (the 12 factions together) and their rules; the whole process is in PROCESS.md
-START_DESIGN-2-rules.md           149  its part 2: setup, this game's rules for design, the design rules
-START_DESIGN-3-checks.md           145  its part 3: Kaptain's checks, self-critique, library search, before sending
-START_DESIGN-4-asking.md          108  its part 4: how to ask the library, the shape of an answer, searching wide, thinking like a player
-START_DESIGN-5-cards.md            34  its part 5: how the 100 cards are made (cards per way to play, costs, keywords and spells, testing by playing)
+START_DESIGN.md                   139  START HERE for every chat that uses the library: which file to read when, steps 10-19 (one faction)
+START_DESIGN-1-roster.md          148  steps 1-9: the 12 factions made together (the roster)
+START_DESIGN-1-roster-rules.md     97  the roster's words and the rules of steps 1-9
+START_DESIGN-2-rules.md           149  part 2: this game's rules for design, and what a faction has
+START_DESIGN-3-checks.md          108  part 3: Kaptain's critiques, the card rules, past failures
+START_DESIGN-4-asking.md          130  part 4: asking and searching the library, the shape of an answer
+START_DESIGN-5-cards.md            35  part 5: the 100 cards (step 17)
 LESSONS.md                         16  lessons for future factions from building, playtesting and AI-testing (one entry per lesson)
 4-kaptains-ideas.txt                61  4. KAPTAIN'S IDEAS (written while reading Runeterra's Noxus and Faeria's red 
 7-ideas-kept-for-later.txt          15  7. IDEAS KEPT FOR LATER (moved from summary/)

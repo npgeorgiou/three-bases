@@ -1,9 +1,9 @@
 # Start design, part 4: asking the library (every question, every design request)
-Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and this file, whole). A plain question to the
+Read when: every chat that asks the library anything, whole. A plain question to the
 library ("how do games do X?", a combo hunt, a deck idea) starts at START_DESIGN.md too; it answers in the shape below.
 
 You answer questions from the card database. If a card's text shows its rows or its links wrong, the database or the
-link script is fixed in the same chat, with test cases (START_DESIGN-3, "Reading cards"; rules in
+link script is fixed in the same chat, with test cases ("Search the library" below; rules in
 `library/cards_db/START_DATABASE.md`). Commands run from
 `library/cards_db/`; cards.sqlite is committed and current, no build is needed.
 
@@ -60,7 +60,7 @@ Example answers: QUERIES.md. Kaptain's standing questions with their current ans
 ## How to build an answer (the line table planned in LINKS_PLAN.md is not built yet)
 1. Write the question's parts as concepts (QUESTION_BANK.md has many already written).
 2. For each part: `compare` and `factions` (which games and factions have it, how), then group the cards into ways from their
-   rows (`curve`, `ways`); open card texts only within the faction's 100 (START_DESIGN-3, "Reading cards").
+   rows (`curve`, `ways`); open card texts only within the faction's 100 ("Search the library" below).
 3. For each pair of parts: `fed`/`feeds` and `both`, and `network` on a handful of cards from each part in one faction, to
    see the lines between them. Read the lines' reasons.
 4. Direction matters and concepts lose it: "cost_increase" is the opponent's cards costing more, a cost rise on my own cards
@@ -102,6 +102,29 @@ Example answers: QUERIES.md. Kaptain's standing questions with their current ans
 - Self-check before sending: per part, which commands ran; say plainly which parts have no library grounding.
 Known weakness: `kit` shows a faction's most-tagged cards, not cards that show the asked mix, and a broad concept
 (protection, drawback) drowns a narrow one (selection). Do not answer from `kit` alone.
+
+## Search the library (all games, card by card)
+Run from `library/cards_db/`.
+- For a faction: `ask.py all ways "<faction>"` (its groups of linked cards), `curve` (its cards by cost, each as
+  when -> what -> on whom), `spells` (its spells by what they do), `removal` and `protect` (how it removes enemies and
+  protects its own), `analyze` on its whole card list (what its cards make happen and which cards use it).
+- For a trigger: `ask.py all palette <trigger> [faction]` (everything cards do on Place, death, round end... grouped).
+  Use it at step 18: it lists WHATs you haven't used yet.
+- For boundaries: `ask.py all only <game>` (what only one faction has: its monopolies), `ask.py all lacks "<faction>"`
+  (what a faction never has: its blind spots).
+- For a synergy: `compare`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`. Look at the cards' rows before
+  trusting a count; open texts only within the 100 (below).
+- Reading cards = opening a card's text. Lines from `ask.py` output (a card's rows: when -> what -> on whom) are not
+  reading and are free. At most 100 card texts per faction, for its keywords (the roster's step 8) and its ways to play (steps 15-16) together;
+  the key cards of the closest real factions' ways first (`ask.py all ways` shows what each key card does). First
+  look up `factions/read-cards.tsv` (made with the first card read): a card listed there is never read again, its line says which way it showed. Every
+  card read gets a line there (game, card, faction it was read for, the way it showed). When a card's text shows
+  something its database rows or links get wrong or leave out, the database or the link script is fixed in the same
+  chat, with a test case for that card and every card with the same error (`library/cards_db/START_DATABASE.md`).
+- Factions per game: `select game, regions, count(*) from card group by 1,2` in cards.sqlite. Board games first
+  (Duelyst, Faeria, Stormbound, Into the Breach, Inscryption), then Runeterra, Gwent, Monster Train, Slay the Spire.
+- Translate every card into Three Bases (START_DESIGN-2, 1b) and say what changed. Example: Runeterra's "Strike the enemy
+  Nexus" has no meaning here (no player to hit); the nearest thing is a strike on the unit cancelling your dot.
 
 ## Talking to Kaptain
 Short plain sentences, his words, a card example per point. One question at a time, last, marked. No recaps.

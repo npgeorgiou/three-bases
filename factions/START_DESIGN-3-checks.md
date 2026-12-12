@@ -1,12 +1,12 @@
-# Start design, part 3: lessons, library, player view, before sending
-Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 4, whole).
+# Start design, part 3: Kaptain's critiques, the card rules, past failures
+Read when: every design chat (steps 8-19), whole, before any card or keyword.
 
-## 2b. Lessons from Kaptain's critiques (each one failed once; sources in `factions/10-outside-design-guides.txt`)
+## Kaptain's critiques (each one failed once; sources in `factions/10-outside-design-guides.txt`)
 **The faction**
 - A thin theme gives no cards. "Clockwork" alone gave only winding; the clock city's guilds, apprentices, spare parts,
   commissions and fear of rust each could have given a different kind of card.
 - A synergy is broad: in Runeterra, Shadow Isles' "units die" is made by 103 and used by 55 of its 221 cards. Measure a
-  real faction of the same kind (`analyze`, section 3) and match it. If a synergy could not be used on 30+ cards, it is only
+  real faction of the same kind (`analyze`, START_DESIGN-4) and match it. If a synergy could not be used on 30+ cards, it is only
   an interaction between a few cards.
 - Synergies are built on the game's basic things: units die, damage, supply and carry-over, cells, rows, the front row,
   dots, round end, cards in hand, the discard pile, moves, spells cast. Buffs and stats alone are not synergies.
@@ -106,40 +106,3 @@ Part of `factions/START_DESIGN.md` (read that first, whole; then parts 2, 3 and 
    research notes hold findings only; a redo deletes everything made from what it redoes (git keeps the old version).
 18. **A step read too wide.** "On one faction" was read as "on every faction"; 48 cards were made that nobody needed.
    Stops it: before a long job, say in one line what the step asks and how many, quoting its words.
-
-## 3. Search the library (all games, card by card)
-How to ask: part 4, `START_DESIGN-4-asking.md`. Run from `library/cards_db/`.
-- For a faction: `ask.py all ways "<faction>"` (its groups of linked cards), `curve` (its cards by cost, each as
-  when -> what -> on whom), `spells` (its spells by what they do), `removal` and `protect` (how it removes enemies and
-  protects its own), `analyze` on its whole card list (what its cards make happen and which cards use it).
-- For a trigger: `ask.py all palette <trigger> [faction]` (everything cards do on Place, death, round end... grouped).
-  Use it at step 18: it lists WHATs you haven't used yet.
-- For boundaries: `ask.py all only <game>` (what only one faction has: its monopolies), `ask.py all lacks "<faction>"`
-  (what a faction never has: its blind spots).
-- For a synergy: `compare`, `factions`, `fed`, `feeds`, `together`, `chains`, `both`. Look at the cards' rows before
-  trusting a count; open texts only within the 100 (below).
-- Reading cards = opening a card's text. Lines from `ask.py` output (a card's rows: when -> what -> on whom) are not
-  reading and are free. At most 100 card texts per faction, for its keywords (the roster's step 8) and its ways to play (steps 15-16) together;
-  the key cards of the closest real factions' ways first (`ask.py all ways` shows what each key card does). First
-  look up `factions/read-cards.tsv` (made with the first card read): a card listed there is never read again, its line says which way it showed. Every
-  card read gets a line there (game, card, faction it was read for, the way it showed). When a card's text shows
-  something its database rows or links get wrong or leave out, the database or the link script is fixed in the same
-  chat, with a test case for that card and every card with the same error (`library/cards_db/START_DATABASE.md`).
-- Factions per game: `select game, regions, count(*) from card group by 1,2` in cards.sqlite. Board games first
-  (Duelyst, Faeria, Stormbound, Into the Breach, Inscryption), then Runeterra, Gwent, Monster Train, Slay the Spire.
-- Translate every card into Three Bases (START_DESIGN-2, 1b) and say what changed. Example: Runeterra's "Strike the enemy
-  Nexus" has no meaning here (no player to hit); the nearest thing is a strike on the unit cancelling your dot.
-
-## 4. Think like a player (every card, every combo)
-Part 4, "Think it through like a player" (hand, board, enemy, timing, worth, what a combo is).
-
-## 5. Before sending
-- `python3 tools/network_check.py factions/designs/<faction>.txt factions/designs/<faction>-cards.txt`: 0 problems. It
-  checks that every need has a maker and counts each card's partners (cards that make what it needs or need what it
-  makes). Each leader must have many partners and gather its own way to play; other cards also link to each other.
-- `node tools/cardstats.js <letter>`: Benchmark games with the faction's premades; cards that are never played or never
-  fire are changed or cut. Never fix a win rate by changing stats off the budget.
-- `python3 tools/design_gate.py <letter>`: PASS (it runs the network check and the browser play test too).
-- The separate agent's line-by-line check against the START_DESIGN files.
-- Tell Kaptain, per synergy, which library cards it came from and which parts are Claude's own. If the library could
-  not answer something the design needed, say so. Talk as CLAUDE.md says: short, plain, one question at a time, last.

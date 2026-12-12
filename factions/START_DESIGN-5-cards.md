@@ -1,4 +1,5 @@
-# START_DESIGN part 5: the 100 cards (step 17 of START_DESIGN.md)
+# Start design, part 5: the 100 cards (step 17)
+Read when: step 17 of `START_DESIGN.md`, whole, before any card.
 Done after Kaptain agreed the faction's plan (steps 10-15), with the library lines of step 16 in hand. Each part is written down in
 `factions/designs/<faction>.txt` before the next one starts, and no card is written before parts 1-3 are done.
 
@@ -9,7 +10,7 @@ Done after Kaptain agreed the faction's plan (steps 10-15), with the library lin
 
 ## 2. Costs
 - Before any card, write how many cards the faction has at each cost, 1 to 6 and more, from the real factions closest
-  to it (`ask.py all curve`, START_DESIGN-3 section 3).
+  to it (`ask.py all curve`, START_DESIGN-4, "Search the library").
 - Each way to play gets its own opening (cost 1-4), middle (4-6) and finish (6+), as step 15 says.
 
 ## 3. Keywords and spells

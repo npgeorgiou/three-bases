@@ -1,5 +1,5 @@
-# Start design, part 2: setup, this game, the design rules
-Part of `factions/START_DESIGN.md` (read that first, whole; then this file and parts 3 and 4, whole).
+# Start design, part 2: this game's rules for design, and what a faction has
+Read when: every design chat and every roster chat, whole, before any design.
 
 ## 0. Setup
 Clone with the library (CLAUDE.md "Start of a chat", then `git sparse-checkout disable`); library commands run from
