@@ -1,5 +1,5 @@
 """Step 8.4: checks ../keywords.tsv against the factions' synergies (synergies.tsv). Prints problems, or OK.
-Checks: every faction has a keyword of its own; a shared keyword is on 2+ factions, an own one on exactly 1; each
+Checks: every faction has 2 or more keywords of its own; a shared keyword is on 2+ factions, an own one on exactly 1; each
 keyword's synergy is a synergy of every faction that carries it (so it uses only their concepts); its sources come
 from 2+ games; a rule that adds supply stops at 12; a rule the game lacks is marked NEW RULE; no words that break the
 game's rules."""
@@ -29,5 +29,5 @@ for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='
         if w in rule: bad.append(f'{k}: "{w}" breaks the game\'s rules')
     for w, what in NEW.items():
         if w in rule and not r['new_rule'].startswith('NEW RULE'): bad.append(f'{k}: needs NEW RULE ({what})')
-for L in sorted(letters - set(own)): bad.append(f'{L}: no keyword of its own')
+for L in sorted(letters): (own[L] < 2) and bad.append(f'{L}: {own[L]} keyword(s) of its own, 2 or more wanted')
 print('\n'.join(bad) if bad else 'OK')

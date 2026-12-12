@@ -25,20 +25,30 @@ the built HTML; when a rule is unclear, look it up in `src/game/js/rules/` (map 
 If summary/ and the code disagree, the code wins: tell Kaptain.
 
 **1b. What the rules mean for card design** (check every card and deck against this list):
-- Supply comes only from your units in that lane (each unit gives its supply each round), plus carry-over (at most 5,
-  start 4). A lane with no units has no income. Killing an enemy unit also cuts its lane's income. A spell is paid from
-  the lane it is cast in, then carry-over. A lane never holds more than 12 supply (summary/05).
+- Supply comes only from your units in a lane (each gives its supply at round start) and is spent only there, plus
+  carry-over (start 4, at most 5, any lane). Round 1 has only the 4 carry-over: two or three cheap units in all. A lane
+  with no unit earns nothing, so a lane gets a cheap unit the round before it is wanted. Killing an enemy unit cuts its
+  lane's income. A lane never holds more than 12 supply (summary/05). Check every plan with a supply sheet: per round and
+  lane, what it earns, what is spent, what carries over (leftover fills carry-over from the owner's left lane).
 - A unit's supply is its cost to deploy AND to every move and every attack. A 6-supply unit costs 6 to move. Moving and
   attacking are two separate actions (two turns, two payments). Big units act rarely.
-- Dots are only the 3 front-row cells of each camp. A unit in the facing enemy front cell cancels the dot. Back rows
-  never hold dots. To win you hold 2 bases at the start AND the end of a round (earliest win: end of round 2).
+- Dots are only the 3 front-row cells; only an enemy unit in the facing front cell of the same column cancels one. A line
+  of 2 fills two touching cells (never front-left with front-right) and takes a base alone. Bases change owner after
+  every action, but only round start and end count (2 bases at both; earliest win: held at the end of round 1, kept to
+  the end of round 2).
 - Each camp is 3x3 = 9 cells. Count the cells a deck's units fill in one lane: a 2x2 unit takes 4 cells and 2 of the 3
   front cells.
 - Melee reach: only the cells around the unit; the two front rows touch across the base. A melee unit in row 2 or 3
-  reaches nothing in the enemy camp. Deeper enemy rows are reached only by Ranged, spells,
+  reaches nothing in the enemy camp; one in front-middle reaches all three enemy front cells, a front corner two. Deeper enemy rows are reached only by Ranged, spells,
   abilities and fixed damage. An attack picks any enemy in reach (front units do not protect back units from a Ranged
   attack); strikes made by abilities and spells hit the nearest enemy in reach.
 - No hits between lanes. Units change lane only by special moves.
+- An attack is one-sided: the struck unit does not strike back (both striking is card text, a fight). Lost shields stay
+  lost until restored.
+- A unit may move or attack in the round it is placed, paying its supply again; "attacks right away" from other games
+  means something here only when that attack costs less or nothing.
+- Passing does not end the round: it ends when both players pass in a row; a player who passed acts again after the
+  enemy acts.
 - Alternating single actions: every card you play gives the enemy one action to answer before your next one. Front-row
   units die easily. A setup of two cards is dead if the first dies before the second arrives.
 - Round end: both players pass in a row. Round-end effects happen when the enemy can answer nothing more; carry-over is
@@ -65,7 +75,7 @@ More text: `summary/09-card-design-rules.txt`
 **What a faction has**
 - Exactly 100 cards (tokens not counted). Spells are 20-50% of them, and about the same share at every cost from 1 to 5:
   if 30% of the faction is spells, then about 30% of the cost-2 cards are spells too. Cost 6+ may be mostly units.
-- 2-3 keywords of its own. A keyword serves a synergy: a keyword that lets back-row guns hit the enemy rear serves "guns in the back rows bombard the rear".
+- 2 or more keywords of its own. A keyword serves a synergy: a keyword that lets back-row guns hit the enemy rear serves "guns in the back rows bombard the rear".
 - 5 Leaders (`leader: true`; they are the only cards with a golden border). Each has a special part that works by
   whether I hold its lane's base. It helps me take a lane I don't hold and keep one I hold; it never just makes me
   stronger in a lane already won. The five are spread over the faction's ways to play, and their costs follow its
@@ -107,7 +117,7 @@ More text: `summary/09-card-design-rules.txt`
 - Every card says what it makes happen and what it needs (its `net` line), and each "needs" has a card in the faction
   that makes it. Example: Toll Warrior needs units to die this round; Willing Victim (dies when offered) makes it.
 - Cards that cash something in have 3+ cards that set it up; cards that set something up feed 2+ cards that cash it in.
-- Keywords (the roster's step 8): its own keyword and the shared ones it carries, each from a synergy; many cards use
+- Keywords (the roster's step 8): its own keywords and the shared ones it carries, each from a synergy; many cards use
   them, the rest of the faction's cards build the ways to play around them.
 - Its concepts (the roster's step 6): its kernel, each concept on its number of cards out of 100, and the concepts
   placed in it; its synergies are the links between its concepts, each on several cards;

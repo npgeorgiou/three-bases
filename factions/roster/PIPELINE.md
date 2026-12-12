@@ -13,7 +13,7 @@ One line per step: the command, how long it takes, what it makes. The rules of e
 | 6. The factions | `python3 factions/roster/work/kernel_factions.py` | 2 minutes | `work/kernel_factions.md`, `work/kernel_factions.tsv`, `work/lists/` |
 | 6, one faction | `python3 factions/roster/work/make_faction.py "<concept>" ... [--name ..] [--alone]` | a minute | `work/made/<name>.md` |
 | 7. Combos and partners | `python3 factions/roster/work/combo_rate.py` | a second | `combos.tsv` |
-| 8. Game plan, then keywords | `python3 factions/roster/work/synergies.py` (each faction's synergies), `python3 factions/roster/work/synergy_cards.py` (their real card pairs); Claude writes the plans and keywords; `python3 factions/roster/work/keyword_check.py` checks the keywords | a second, 2 minutes, a second | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
+| 8. Game plan, then keywords | `python3 factions/roster/work/synergies.py` (each faction's synergies), `python3 factions/roster/work/synergy_cards.py` (their real card pairs); Claude writes the plans in `plans.tsv` and the keywords in `work/keywords_make.py` (run it: writes `keywords.tsv`); `python3 factions/roster/work/keyword_check.py` checks the keywords | a second, 2 minutes, a second each | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
 | 9. Stop 1 | Claude writes the answers; `python3 tools/roster_table_check.py` and the page script are written at step 9 | | `answers.tsv`, `STOP1*.md` |
 
 Checks that are not a step: `python3 factions/roster/work/deck_gap.py` (concepts real decks play with a faction's

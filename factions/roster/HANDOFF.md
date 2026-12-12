@@ -30,13 +30,13 @@ One chat does one step; at its end, mark the step done here and say what it left
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated, 5 partners per faction, all STRONG or OK | `combos.tsv` |
-| 8. Game plan, then keywords | plans and 32 keywords done (17 shared, 15 own), check OK; 8.5 to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
+| 8. Game plan, then keywords | plans and 41 keywords done (17 shared, 24 own), check OK; 8.5 to do | `work/synergies.tsv`, `work/synergy_cards.tsv`, `plans.tsv`, `keywords.tsv` |
 | 9. Stop 1 | to do | |
 
 ## Work for the next chat: step 8.5, then step 9
 Step 8.5: on one faction, each of its keywords gets 12+ different cards, cost 1 to 6, never the same card with other
-numbers; Kaptain judges. Claude's pick: Spends the dead (B), which carries 5 keywords (Wake, Burst, Rise, Offer,
-Spawn) and has the most STRONG partners.
+numbers; Kaptain judges. Claude's pick: Spends the dead (B), which carries 6 keywords (Wake, Ebb, Burst, Rise,
+Offer, Spawn) and has the most STRONG partners.
 Open:
 - Step 7 counts only links between concepts the two factions do not share; a shared concept is one way two factions
   combine and is not in the rating.
@@ -47,6 +47,8 @@ Open:
 - Runeterra's spell mana rule is written (`read/runeterra/game_rules.jsonl`) but not built into `cards.sqlite`.
 - `work/concept_list.py`: `concept_list.Library` scores a set of concepts in under a second.
 - `work/make_faction.py` makes one faction from concepts Kaptain gives, the way step 6 does.
+- `work/keywords_make.py` holds the keyword pool: change a keyword there, run it (sources and carriers come from
+  `work/synergies.tsv` and `work/synergy_cards.tsv`), then `work/keyword_check.py`. `work/synergy_cards.py` takes 2 minutes.
 - The faction check and `tools/roster_table_check.py` are written when step 9 and Stop 3 need them.
 
 ## The numbers (library/cards_db)
@@ -89,7 +91,7 @@ The roster and its steps
   grow"); a **mechanic** is a keyword, a word on many cards that stands for one rule (Magic's Exploit).
 - Combos (step 7) come before the game plan and keywords (step 8). The theme is picked right after the concepts. A
   finished faction is checked against its concepts.
-- The factions' keywords are shared, which is what makes factions combo; every faction has at least 1 of its own. All
+- The factions' keywords are shared, which is what makes factions combo; every faction has at least 2 of its own. All
   keywords are made new. The roster is general; step 8 turns each faction's concepts into this game's own things.
 
 The game

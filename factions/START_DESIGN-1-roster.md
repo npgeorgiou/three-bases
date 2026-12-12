@@ -63,6 +63,9 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
   (`level`: 1 pair = 1, 10 = 2, 100 or more = 3), so a big game cannot drown the others and a pairing rare in the ten
   games is never lost.
 - A concept needs 5+ real cards in the library (all games together).
+- A script that counts concepts on cards or links uses the whole concept list (`roster_links.concepts`): a parent concept
+  keeps only the cards none of its children carry, so a shorter list gives other counts. A script that walks card links
+  walks them as `concept_tags.pair_links` does (`work/synergy_cards.py` is an example).
 - Scripts, no reading agents. Card texts are read only where a card's rows can't answer: at most 500 cards for the
   whole roster, by a low-cost model, within the budget Kaptain gives each time; logged in `factions/read-cards.tsv`,
   never read twice. A reading agent is told its budget and every card already in `read-cards.tsv`, and never runs a
@@ -189,16 +192,18 @@ words Kaptain uses ("small hits", "the rest of the hit goes into the unit behind
    column is filled by playtests, and what does not work in play is removed.
 8. **Game plan, then keywords** (`roster/plans.tsv`, `roster/keywords.tsv`).
    1. Each faction's game plan: how it takes and holds 2 bases over a few turns with its synergies, walked through on
-      the board (which cell, what happens, what the enemy does with his one action between).
+      the board (which cell, what happens, what the enemy does with his one action between). Each plan is checked with a
+      supply sheet: per round and lane, what the lane earns, what is spent there and what carries over (START_DESIGN-2,
+      1b); a lane with no unit earns nothing.
    2. The keywords of all factions are made together, as one pool, on this game's own things (dots and front cells,
       rows, columns, lanes, the 3x3 camp, unit size, supply per lane, carry-over, round start and end, one action per
       turn, moving, reach, strikes and fixed damage, the hand, the discard pile, Immobile). Each grows from a synergy
       and names the real card pairs of that synergy (2+ games) as its sources.
    3. Keywords are shared: one built on a synergy several factions have is on all of them, a lot on those that
       obviously gain from it, a little on the others; none is barred from any faction. Where it can, one faction makes
-      what a keyword needs and a partner gains from it. Every faction has at least 1 keyword of its own, from a synergy
+      what a keyword needs and a partner gains from it. Every faction has at least 2 keywords of its own, each from a synergy
       only it has.
-   4. A script checks: every faction has a keyword of its own; no shared keyword is on one faction only; every keyword
+   4. A script checks (`work/keyword_check.py`): every faction has 2 or more keywords of its own; no shared keyword is on one faction only; every keyword
       uses only concepts of the factions that carry it. A lane never holds more than 12 supply. A rule the game lacks is marked NEW RULE.
    5. Before all factions: on one faction, each new keyword carries 12+ different cards (cost 1 to 6, never the same card
       with other numbers); Kaptain judges.
