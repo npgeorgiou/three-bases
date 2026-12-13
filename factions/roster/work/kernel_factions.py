@@ -42,6 +42,10 @@ APART = -0.15  # a concept real factions keep apart from a faction's kernel this
 ROUNDS, CUT, MIN_FIT = 3, 4, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 EXCLUDED = {('sts1', 'Watcher'), ('runeterra', 'Shurima'), ('runeterra', 'Targon')}  # real factions that make no faction (Kaptain)
+# real factions Kaptain keeps with one signature short: the concept real cards link most with its others fills the kernel (Claude's)
+FILL = {('faeria', 'Green'): 'stat_multiply'}
+# the real factions Kaptain keeps in the roster: chosen first, before the script fills the rest
+KEPT = {('sts1', 'Silent'), ('runeterra', 'Freljord'), ('gwent', 'Monster'), ('faeria', 'Green')}
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
 NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's. An old
@@ -237,13 +241,14 @@ def real_factions():
     for f in D['factions']:
         if (f['game'], f['faction']) in EXCLUDED: continue
         above = signatures(f)
+        if len(above) == KERNEL - 1 and (f['game'], f['faction']) in FILL: above[FILL[(f['game'], f['faction'])]] = 0.0
         if len(above) < KERNEL: continue
         tied = lambda k: sum(linked(p, q) or in_decks.get(frozenset((p, q)), 0) >= DECK_LINK for p, q in itertools.combinations(k, 2))
         kernel = list(max(itertools.combinations(sorted(above), KERNEL), key=lambda k: (tied(k) + sum(c in STYLE for c in k), sum(above[c] for c in k), k)))
         kernel.sort(key=lambda c: (-above[c], c))
         rest = sorted((c for c in above if c not in kernel), key=lambda c: (-above[c], c))
         all_.append({'source': (f['game'], f['faction']), 'kernel': kernel,
-                     'sigs': {c: round(100 * f['counts'][c] / f['cards']) for c in kernel + rest},
+                     'sigs': {c: round(100 * f['counts'].get(c, 0) / f['cards']) for c in kernel + rest},
                      'above': 100 * sum(above[c] for c in kernel) / f['cards']})
     stay, dropped = [], []
     for x in sorted(all_, key=lambda x: (-x['above'], x['source'])):
@@ -295,7 +300,7 @@ def roster():
     for r in reals:
         if twin(r): dropped.append((r, twin(r)))
         else: cands.append(r)
-    cands.sort(key=lambda r: (cover(r), -r['above'], r['source']))
+    cands.sort(key=lambda r: (r['source'] not in KEPT, cover(r), -r['above'], r['source']))
     chosen = old + cands[:KEEP - len(old)]
     for x in chosen: x['never'] = old_ideas.NEVER.get(x.get('old') or NAMED.get(x['source'], ('',))[0], {})
     dropped += [(r, None) for r in cands[KEEP - len(old):]]

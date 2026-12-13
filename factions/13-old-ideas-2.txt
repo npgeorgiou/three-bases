@@ -82,7 +82,7 @@ Idea: pushes enemies out of the front row, where they lose their dots, and into 
 How it wins: pushes enemy holders back off the front row; collisions wear down the units behind them.
 Mechanics:
 - Shove (text): pushes one cell in any direction (sideways, back, forward), not only straight back.
-- Collision (NEW RULE): a unit pushed into a cell held by another unit doesn't move; both take damage equal to the strength of the unit that pushed. Units only; the camp's edge stops a push without damage.
+- Collision (NEW RULE): a unit pushed into a cell held by another unit doesn't move; both take damage equal to the strength of the unit that pushed, or what the pushing spell says. Units only; the camp's edge stops a push without damage.
 - Rams (text): Place: I move straight forward as far as I can and push the first enemy in my way (a rush forward that pushes instead of striking).
 - Anchored (1): I can't be pushed and take no collision damage. Its own holders stay put.
 Self-sufficiency: holding (Anchored), removal (pushing off the dots, collisions), cards (spells that draw when a push moves 2 or more units).

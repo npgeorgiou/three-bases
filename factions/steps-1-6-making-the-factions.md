@@ -62,9 +62,11 @@ the library's names for concepts.
         Treasury); it is handed out whole in 6.5.
       Each mechanism the game's rules can't do is marked NEW RULE.
    4. **Which 12 stay** (Kaptain: 12). Every full old-idea faction stays. Slay the Spire's Watcher and Runeterra's Shurima and Targon are no
-      faction (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's). Of two real factions that share
+      faction (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's), unless Kaptain keeps it: then the concept real
+      cards link most with its signatures is its sixth (`FILL` in `kernel_factions.py`; Faeria's Green). Of two real factions that share
       half their signatures or more, the stronger stays; a real faction whose kernel shares half with an old-idea core
-      goes. The rest fill the roster up to 12, the way of playing the old ideas miss most first: the real faction whose
+      goes. The real factions Kaptain keeps come first (`KEPT` in `kernel_factions.py`: Silent, Freljord,
+      Monster, Green). Any others fill the roster up to 12, the way of playing the old ideas miss most first: the real faction whose
       kernel the old-idea factions hold least of, once grown. Every faction keeps 4 or more concepts beyond its kernel
       once grown (Claude's; the script warns).
    5. **The other concepts and the parts, handed out** (Kaptain).

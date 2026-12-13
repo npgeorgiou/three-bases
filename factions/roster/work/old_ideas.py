@@ -76,7 +76,7 @@ MECHS = [
     ('Wanderers', 'Caravan', 'when I arrive in a lane, +1 supply there this round', ['movement', 'resource_gain'], False),
     ('Wanderers', 'Scout', 'when I arrive in a lane, draw a card', ['movement', 'draw'], False),
     ('Collision', 'Shove', 'push one cell in any direction', ['forced_movement'], False),
-    ('Collision', 'Collision', 'a unit pushed into a taken cell stays; both take damage equal to the strength of the unit that pushed', ['forced_movement', 'damage'], N),
+    ('Collision', 'Collision', 'a unit pushed into a taken cell stays; both take damage equal to the strength of the unit that pushed, or what the spell says', ['forced_movement', 'damage'], N),
     ('Collision', 'Rams', 'Place: I move straight forward and push the first enemy in my way', ['movement', 'forced_movement'], False),
     ('Collision', 'Anchored', "I can't be pushed and take no collision damage", ['immunity'], False),
     ('Collision', 'Push draw', 'spells that draw when a push moves 2 or more units', ['forced_movement', 'draw'], False),
