@@ -18,7 +18,7 @@ below is updated, and this whole file is read again and every line that is false
 
 ## Next work: finish step 6, then step 7
 1. Step 6, still open:
-   - 6.8: the factions whose decks have no style that stands out.
+   - 6.8: Menders and Ascendants have no deck style that stands out; it blocks nothing.
 2. Step 7 (`combos.tsv`), then 8.1 and 8.2 (`answers.tsv`, `plans.tsv` remade, checked by `tools/roster_table_check.py`).
 3. 8.3 to 8.6 as `../steps-7-9-partners-and-keywords.md` says: the 36 keywords from nothing, with each faction's old
    mechanisms proposed beside the script's; run `node factions/roster/work/kwtest.js samples` once first (must print
