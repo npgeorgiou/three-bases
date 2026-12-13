@@ -1,3 +1,4 @@
+# first run: plain decks
 Rooted (budget 0.5): wins 55% of 200 games (109 won, 90 lost, 1 neither) PASS
 Bulwark (budget 0.5): wins 31% of 200 games (61 won, 137 lost, 2 neither) TOO WEAK
   Bulwark at budget 0: wins 54% of 200 games (107 won, 92 lost, 1 neither) PASS
@@ -91,3 +92,90 @@ Tend (budget 1): wins 17% of 200 games (33 won, 167 lost, 0 neither) TOO WEAK
 Overflow (budget 0.5): wins 35% of 200 games (68 won, 130 lost, 2 neither) TOO WEAK
   Overflow at budget 0: wins 55% of 200 games (109 won, 91 lost, 0 neither) PASS
   Overflow: a budget of 0 fits (value line: budget: 0)
+# second run: decks with the cards that set each keyword off
+0 s; all PASS
+Rooted (budget 0.5): wins 58% of 200 games (115 won, 82 lost, 3 neither), goes off 50.2 times a game PASS
+Bulwark (budget 0.5): wins 34% of 200 games (67 won, 133 lost, 0 neither), goes off 1.3 times a game TOO WEAK
+  Bulwark: no budget passes (too weak at 0.5: worth less than one stat point)
+Guard (budget 0.5): wins 40% of 200 games (80 won, 120 lost, 0 neither), goes off 0.0 times a game PASS
+Remnant (budget 1.5): wins 47% of 200 games (93 won, 107 lost, 0 neither), goes off 10.2 times a game PASS
+Tithe (budget 0.5): wins 55% of 200 games (109 won, 91 lost, 0 neither), goes off 8.7 times a game PASS
+Hungry (budget 0.5): wins 1% of 80 games (0 won, 79 lost, 1 neither), goes off 0.0 times a game TOO WEAK
+  Hungry: no budget passes (too weak at 0.5: worth less than one stat point)
+Sweep (budget 0.5): wins 46% of 200 games (91 won, 109 lost, 0 neither), goes off 9.7 times a game PASS
+Last Word (budget 1): wins 24% of 80 games (19 won, 61 lost, 0 neither), goes off 9.6 times a game TOO WEAK
+  Last Word at budget 0.5: wins 32% of 200 games (64 won, 136 lost, 0 neither), goes off 8.1 times a game TOO WEAK
+  Last Word: no budget passes (too weak at 0.5: worth less than one stat point)
+Recall (budget 0.5): wins 29% of 200 games (58 won, 142 lost, 0 neither), goes off 1.0 times a game TOO WEAK
+  Recall: no budget passes (too weak at 0.5: worth less than one stat point)
+Rally (budget 1.5): wins 55% of 200 games (110 won, 90 lost, 0 neither), goes off 11.0 times a game PASS
+Bastion (budget 0.5): wins 50% of 200 games (99 won, 100 lost, 1 neither), goes off 10.2 times a game PASS
+Vanguard (budget 1): wins 24% of 80 games (19 won, 61 lost, 0 neither), goes off 10.4 times a game TOO WEAK
+  Vanguard at budget 0.5: wins 41% of 200 games (82 won, 117 lost, 1 neither), goes off 15.0 times a game PASS
+  Vanguard: a budget of 0.5 fits (value line: budget: 0.5)
+Searing (budget 1): wins 78% of 80 games (62 won, 18 lost, 0 neither), goes off 10.2 times a game TOO STRONG
+  Searing at budget 3: wins 4% of 80 games (3 won, 77 lost, 0 neither), goes off 7.5 times a game TOO WEAK
+  Searing at budget 2: wins 28% of 200 games (56 won, 144 lost, 0 neither), goes off 10.9 times a game TOO WEAK
+  Searing at budget 1.5: wins 62% of 200 games (124 won, 75 lost, 1 neither), goes off 10.5 times a game TOO STRONG
+  Searing: no budget passes (too strong at 1.5, too weak at 2)
+Scorch (budget 0.5): wins 30% of 200 games (59 won, 141 lost, 0 neither), goes off 3.1 times a game TOO WEAK
+  Scorch: no budget passes (too weak at 0.5: worth less than one stat point)
+Kindling (budget 0.5): wins 44% of 200 games (87 won, 113 lost, 0 neither), goes off 18.2 times a game PASS
+Echo (budget 0.5): wins 42% of 200 games (84 won, 116 lost, 0 neither), goes off 6.2 times a game PASS
+Studied (budget 0.5): wins 37% of 200 games (73 won, 126 lost, 1 neither), goes off 4.8 times a game TOO WEAK
+  Studied: no budget passes (too weak at 0.5: worth less than one stat point)
+Again (budget 1): wins 45% of 200 games (89 won, 111 lost, 0 neither), goes off 8.7 times a game PASS
+Feeding (budget 0.5): wins 50% of 200 games (99 won, 101 lost, 0 neither), goes off 27.8 times a game PASS
+Glutton (budget 0.5): wins 39% of 200 games (77 won, 123 lost, 0 neither), goes off 6.0 times a game TOO WEAK
+  Glutton: no budget passes (too weak at 0.5: worth less than one stat point)
+Swallow (budget 0.5): wins 35% of 200 games (70 won, 130 lost, 0 neither), goes off 6.6 times a game TOO WEAK
+  Swallow: no budget passes (too weak at 0.5: worth less than one stat point)
+Mend (budget 1): wins 22% of 80 games (17 won, 62 lost, 1 neither), goes off 18.3 times a game TOO WEAK
+  Mend at budget 0.5: wins 32% of 200 games (63 won, 137 lost, 0 neither), goes off 28.8 times a game TOO WEAK
+  Mend: no budget passes (too weak at 0.5: worth less than one stat point)
+Butcher (budget 0.5): wins 34% of 200 games (68 won, 131 lost, 1 neither), goes off 5.1 times a game TOO WEAK
+  Butcher: no budget passes (too weak at 0.5: worth less than one stat point)
+Bloodletting (budget 0.5): wins 43% of 200 games (85 won, 115 lost, 0 neither), goes off 6.8 times a game PASS
+Outgrow (budget 0.5): wins 46% of 200 games (92 won, 108 lost, 0 neither), goes off 9.0 times a game PASS
+Stride (budget 0.5): wins 33% of 200 games (66 won, 134 lost, 0 neither), goes off 1.6 times a game TOO WEAK
+  Stride: no budget passes (too weak at 0.5: worth less than one stat point)
+Toughen (budget 0.5): wins 33% of 200 games (65 won, 135 lost, 0 neither), goes off 1.1 times a game TOO WEAK
+  Toughen: no budget passes (too weak at 0.5: worth less than one stat point)
+Rebound (budget 1.5): wins 47% of 200 games (90 won, 103 lost, 7 neither), goes off 4.1 times a game PASS
+Ebb (budget 0.5): wins 53% of 200 games (106 won, 94 lost, 0 neither), goes off 9.0 times a game PASS
+Refund (budget 1): wins 52% of 200 games (103 won, 97 lost, 0 neither), goes off 10.5 times a game PASS
+Haste (budget 1.5): wins 53% of 200 games (106 won, 94 lost, 0 neither), goes off 9.5 times a game PASS
+Rampage (budget 1): wins 15% of 80 games (12 won, 68 lost, 0 neither), goes off 2.6 times a game TOO WEAK
+  Rampage at budget 0.5: wins 33% of 200 games (66 won, 134 lost, 0 neither), goes off 5.1 times a game TOO WEAK
+  Rampage: no budget passes (too weak at 0.5: worth less than one stat point)
+Counter (budget 1): wins 33% of 200 games (66 won, 134 lost, 0 neither), goes off 5.7 times a game TOO WEAK
+  Counter at budget 0.5: wins 54% of 200 games (107 won, 93 lost, 0 neither), goes off 5.0 times a game PASS
+  Counter: a budget of 0.5 fits (value line: budget: 0.5)
+Ward (budget 0.5): wins 44% of 200 games (88 won, 112 lost, 0 neither), goes off 2.8 times a game PASS
+Tend (budget 1): wins 25% of 120 games (29 won, 90 lost, 1 neither), goes off 19.5 times a game TOO WEAK
+  Tend at budget 0.5: wins 33% of 200 games (65 won, 135 lost, 0 neither), goes off 26.2 times a game TOO WEAK
+  Tend: no budget passes (too weak at 0.5: worth less than one stat point)
+Overflow (budget 0.5): wins 31% of 200 games (61 won, 139 lost, 0 neither), goes off 5.7 times a game TOO WEAK
+  Overflow: no budget passes (too weak at 0.5: worth less than one stat point)
+2210 s; not passed: Bulwark, Hungry, Last Word, Recall, Searing, Scorch, Studied, Glutton, Swallow, Mend, Butcher, Stride, Toughen, Rampage, Tend, Overflow
+# third run: tough units, own hits, more deaths, cards to spend
+80 s; all PASS
+Bulwark (budget 0.5): wins 89% of 80 games (71 won, 9 lost, 0 neither), goes off 7.9 times a game TOO STRONG
+  Bulwark at budget 2.5: wins 3% of 80 games (1 won, 77 lost, 2 neither), goes off 0.7 times a game TOO WEAK
+  Bulwark at budget 1.5: wins 41% of 200 games (81 won, 117 lost, 2 neither), goes off 6.3 times a game PASS
+  Bulwark: a budget of 1.5 fits (value line: budget: 1.5)
+Hungry (budget 0.5): wins 60% of 200 games (119 won, 80 lost, 1 neither), goes off 8.2 times a game PASS
+Last Word (budget 1): wins 7% of 80 games (5 won, 74 lost, 1 neither), goes off 3.9 times a game TOO WEAK
+  Last Word at budget 0.5: wins 37% of 200 games (73 won, 127 lost, 0 neither), goes off 5.0 times a game TOO WEAK
+  Last Word: no budget passes (too weak at 0.5: worth less than one stat point)
+Recall (budget 0.5): wins 35% of 200 games (69 won, 131 lost, 0 neither), goes off 0.7 times a game TOO WEAK
+  Recall: no budget passes (too weak at 0.5: worth less than one stat point)
+Scorch (budget 0.5): wins 78% of 80 games (61 won, 17 lost, 2 neither), goes off 49.1 times a game TOO STRONG
+  Scorch at budget 2.5: wins 1% of 80 games (0 won, 78 lost, 2 neither), goes off 9.3 times a game TOO WEAK
+  Scorch at budget 1.5: wins 19% of 80 games (11 won, 61 lost, 8 neither), goes off 29.6 times a game TOO WEAK
+  Scorch at budget 1: wins 52% of 200 games (92 won, 86 lost, 22 neither), goes off 52.2 times a game PASS
+  Scorch: a budget of 1 fits (value line: budget: 1)
+Studied (budget 0.5): wins 33% of 200 games (66 won, 134 lost, 0 neither), goes off 3.0 times a game TOO WEAK
+  Studied: no budget passes (too weak at 0.5: worth less than one stat point)
+Glutton (budget 0.5): wins 42% of 200 games (84 won, 116 lost, 0 neither), goes off 6.4 times a game PASS
+Mend (budget 1): wins 55% of 200 games (110 won, 89 lost, 1 neither), goes off 88.9 times a game PASS

@@ -27,7 +27,7 @@ K = [
 # hit for 2 answers with 1 (its defence left); late: a 2x2 with 6 defence answers each hit with 6 on the enemy facing it;
 # best answer: kill it in one hit, or hit it from a cell it does not face. Played out: it pays only when it is hit.
 ('Bulwark', 'attack_gain strikes_with_defence', "When I'm hit and survive, the enemy facing me takes damage equal to my defence.", "any faction's tough units in the front row; enemies that attack them", '', 'A', 'a unit is hit and survives', 'remove,hold',
- 'stats for the keyword', 'damage equal to its defence each time it survives a hit', 'three front units punish every hit that does not kill: the enemy must kill them in one action', 'the unit facing it, or the attack that hit it', 'each: damage 3 ; budget: 0.5',
+ 'stats for the keyword', 'damage equal to its defence each time it survives a hit', 'three front units punish every hit that does not kill: the enemy must kill them in one action', 'the unit facing it, or the attack that hit it', 'each: damage 3 ; budget: 1.5',
  '[' + '{"when": "hit", "do": "damage", "n": "def", "to": "facing"}' + ']'),
 # A. Lady Locke -> Golden Justicar (duelyst), Unlikely Hero -> Shamanic Dance (faeria): the tough unit draws the attacks. Reach, the front
 # row. Holds and takes: the enemy's attacks go into my toughest unit, the units beside it keep their dots. Early: a 1|4
@@ -47,35 +47,35 @@ K = [
 # its base. Takes and removes: losing the base gives the supply to take it back this round. Early: round 2, a lane of 2
 # supply gains 3 and can place again; late: lanes are full of supply, so it pays mostly early; best answer: take the base
 # at round end, when the supply can't be spent (it is carried over as leftover).
-('Tithe', 'board_wipe resource_gain', "When my lane's base becomes the enemy's, my lane gains 3 supply, up to 12.", "B's units that die and lose the base; the enemy's attacks", '', 'B', 'a base changes owner', 'take,remove',
- 'stats for the keyword', '3 supply in its lane when the base is lost', 'three units in a lane give 9 supply when it falls: up to 12, enough to retake it at once', 'the base he took, often in the same round', 'each: supply 3 ; budget: 1',
- '[{"when": "base_lost", "do": "supply", "n": 3, "to": "owner"}]'),
-# B. Darkfire Sacrifice -> Azure Horn Shaman (duelyst), Shaytan Assassin -> Verduran Emissary (faeria): an ally given up feeds another.
-# The cell behind me, the front and back rows. Holds and removes: a cheap ally behind becomes strength in front. Early: a
-# 1-cost 1|1 behind gives +1; late: a cost-3 behind gives its 3 strength, a 2x2 eats each ally behind its two columns;
-# best answer: kill it before it attacks. It scales with what it used up, never doubles.
-('Hungry', 'sacrifice stat_gain', "When I'm placed, the ally behind me dies, and I gain its strength.", "B's cheap units placed in the back row; partners' units that are worth more dead", '', 'B', 'a unit is placed', 'hold,remove',
- 'the ally behind it', "the dead ally's strength", 'three Hungry each eat a cheap unit: three strong front units for the price of six cards', 'a stronger front unit than its cost', 'each: stat 2 ; times: 1 (once, when placed) ; budget: 0.5',
- '[{"when": "placed", "do": "eat", "to": "behind"}]'),
-# C. Sunriser -> Lionize (duelyst), Corpse Explosion -> Glass Knife (sts1): one attack hits many. Reach, the front rows across the base.
-# Removes and takes: one action wears down a whole front row. Early: a front-middle unit hits one enemy and 1 to the two
-# others; late: three copies empty a front row in two turns; best answer: one unit only in reach. A 2x2 reaches more cells.
-('Cleave', 'aoe_damage multi_attack', 'When I attack, each other enemy I can reach takes 1 damage.', "C's and E's attackers; any faction's front-middle units", '', 'C', 'a unit attacks or strikes', 'remove,take',
- 'stats for the keyword', '1 damage on each other enemy in reach', 'three attacks a round put 3 damage on every enemy front unit', 'defence on every unit in reach', 'each: damage 2 ; budget: 0.5',
- '[{"when": "attacks", "do": "damage", "n": 1, "to": "reach"}]'),
+('Tithe', 'board_wipe resource_gain', "When my lane's base becomes the enemy's, my lane gains 2 supply, up to 12.", "B's units that die and lose the base; the enemy's attacks", '', 'B', 'a base changes owner', 'take,remove',
+ 'stats for the keyword', '2 supply in its lane when the base is lost', 'three units in a lane give 6 supply when it falls, enough to retake it at once', 'the base he took, often in the same round', 'each: supply 2 ; budget: 0.5',
+ '[{"when": "base_lost", "do": "supply", "n": 2, "to": "owner"}]'),
+# B. Darkfire Sacrifice -> Azure Horn Shaman (duelyst), Shaytan Assassin -> Verduran Emissary (faeria): units given up feed the next.
+# Deaths in my lane this round. Holds and removes: B's sacrifices and the enemy's kills earlier in the round make it big.
+# Early: one ally died, +1; late: B's sacrifices give +2 or +3; best answer: kill nothing in that lane, which leaves B's
+# dots standing. It counts deaths, never doubles, and asks for nothing the baseline lacks (allies die in most rounds).
+('Hungry', 'sacrifice stat_gain', "When I'm placed, I gain +1 stat for each ally of mine that died in my lane this round.", "B's sacrifices; the enemy's kills", '', 'B', 'a unit is placed', 'hold,remove',
+ 'stats for the keyword', '+1 stat for each ally that died in its lane this round', 'three placed after deaths each arrive larger', 'the gain of his kills', 'each: stat 1 ; times: 1 (once, when placed, about one death before it) ; budget: 0.5',
+ '[{"when": "placed", "do": "stat", "stat": "str", "n": "deaths", "to": "me"}]'),
+# C. Sunriser -> Lionize (duelyst), Corpse Explosion -> Glass Knife (sts1): one blow hits many. The base, reach. Removes and
+# takes: taking a lane hits everything my units there reach. Early: round 2, a front-middle unit takes the base and hits
+# all three enemy front units for 1; late: three units in a lane hit each enemy they reach three times; best answer: take
+# the base at round end, when nothing is left to answer. Each unit hits only what it reaches.
+('Sweep', 'aoe_damage multi_attack', "When my lane's base becomes yours, each enemy I can reach takes 1 damage.", "C's and E's units that take bases", '', 'C', 'a base changes owner', 'remove,take',
+ 'stats for the keyword', '1 damage on each enemy in reach when the lane turns', 'three units in a lane put 3 damage on every enemy they reach when it turns', 'defence on every unit in reach', 'each: damage 2 ; budget: 0.5',
+ '[{"when": "base_mine", "do": "damage", "n": 1, "to": "reach"}]'),
 # C. Wind Shrike -> Arid Unmaking (duelyst), Baron Thulgar -> Shaytan Assassin (faeria): a unit given up gives a card. The hand. Holds
 # and removes: what dies in the sweep comes back as a card. Early: a cost-1 dies and draws; late: once per card, so three
 # copies draw three over a game, never a deck; best answer: leave it alive, which leaves its dot cancelled.
 ('Last Word', 'draw sacrifice', 'When I die, draw 1.', "C's sacrifices; the enemy's kills", '', 'C', 'a unit dies', 'hold,remove',
  'stats for the keyword', 'a card when it dies', 'three deaths over three rounds draw three cards', 'the card his kill gives me', 'each: draw 1 ; budget: 1',
  '[{"when": "dies", "do": "draw", "n": 1, "to": "owner"}]'),
-# C. Blade -> Falcon (marvel_snap), Augmented Experimenter -> Unworthy Soul (runeterra): a unit back in hand is played again. The base and
-# the hand. Takes and holds: a lost lane keeps its card, placed again to retake it. Early: round 2, the base falls, the
-# unit is saved and its Place happens again; late: three copies leave the lane empty at once; best answer: take the base
-# at round end, the unit goes back and the lane earns nothing next round.
-('Withdraw', 'discard return_from_board', "When my lane's base becomes the enemy's, I go back to your hand.", "C's Place units; the enemy's attacks that take the base", '', 'C', 'a base changes owner', 'take,hold',
- 'stats for the keyword', 'the card back in hand when the base is lost', 'three units saved when the lane falls, placed again to retake it', 'the kill he would have made', 'each: unit 3 ; budget: 0.5',
- '[{"when": "base_lost", "do": "back", "to": "me"}]'),
+# C. Blaze Hound -> Orbrider (duelyst), Shadow Assassin -> Unworthy Soul (runeterra): a unit sent back to hand gives a card. The hand.
+# Takes and holds: C's own cards send its units back to be placed again, and each return draws. Early: a cost-1 sent back
+# by a spell draws one; late: once per return, so it never empties the deck; best answer: kill it before it goes back.
+('Recall', 'draw return_from_board', 'When I go back to your hand, draw 1.', "C's cards that send its units back; J's and partners' returns", '', 'C', 'a unit returns to hand', 'take,hold',
+ 'stats for the keyword', 'a card each time it goes back to hand', 'three returns draw three cards', 'the cards he faces next round', 'each: draw 1 ; budget: 0.5',
+ '[{"when": "returned", "do": "draw", "n": 1, "to": "owner"}]'),
 # D. Hollow Grovekeeper -> Mana Deathgrip (duelyst), Boulder Thrower -> Blood Obelisk (faeria): an attack that wins pays supply. The base
 # and the lane's supply. Takes and removes: taking a base pays the next attack. Early: round 2, the base turns and 2
 # supply place one more unit; late: lanes are full, it pays less; best answer: take it back at once, then it is earned again.
@@ -91,9 +91,9 @@ K = [
 # D. War Surge -> Bloodsworn Gambler (duelyst), Cithria the Bold -> The List (runeterra): a unit that toughens as it fights. The
 # front row across the base. Removes and holds: each attack leaves it harder to kill back. Early: a 2|2 attacks, 2|3;
 # late: it attacks every round and outlasts the facing units; best answer: kill it before it attacks. A 2x2 attacks once a round.
-('Vanguard', 'defence_gain fight_enemy', 'When I attack, I gain +1 stat.', "D's front attackers; partners' attackers (L)", '', 'D', 'a unit attacks or strikes', 'remove,hold',
- 'stats for the keyword', '+1 stat each time it attacks', 'three front attackers each +1 a round', 'the hit back that would kill it', 'each: stat 1 ; budget: 0.5',
- '[' + S1 % ('attacks', 'def', 1) + ']'),
+('Vanguard', 'defence_gain fight_enemy', 'When I attack, I gain +2 stat.', "D's front attackers; partners' attackers (L)", '', 'D', 'a unit attacks or strikes', 'remove,hold',
+ 'stats for the keyword', '+2 stat each time it attacks', 'three front attackers each +2 a round', 'the hit back that would kill it', 'each: stat 2 ; budget: 0.5',
+ '[' + S1 % ('attacks', 'def', 2) + ']'),
 # E. Crimson Coil -> Ion (duelyst), Volcanic Colossus -> Earthfire Shaker (faeria): units that hit as they arrive. The facing enemy.
 # Removes and takes: the unit cancelling my dot is hit before it can answer. Early: a 2|1 placed hits the 1|2 facing it;
 # late: a back-row unit hits the enemy furthest back in its column; best answer: no unit in that column. It is a Place
@@ -104,9 +104,9 @@ K = [
 # E. Volcanic Colossus -> Earthfire Shaker (faeria), Thaler -> Carlo Varese (gwent): damage that leaves the unit weaker. The hit enemy.
 # Removes and holds: an enemy hit and not killed hits less for good. Early: a 2|3 hit for 1 becomes 1|3; late: hit twice it
 # deals nothing; best answer: hit back first. Only what I hit, never the whole lane.
-('Scorch', 'cant_attack damage', 'When I hit an enemy and it survives, it loses 1 strength.', "E's Ranged units; partners' attackers", '', 'E', 'a unit is hit and survives', 'remove,hold',
- 'stats for the keyword', '1 strength off each enemy it hits and leaves alive', 'three Ranged units take 1 strength a hit from the enemy front', 'strength, for good', 'each: damage 1 ; budget: 0.5',
- '[{"when": "struck", "do": "stat", "stat": "str", "n": -1, "to": "target"}]'),
+('Scorch', 'cant_attack damage', 'When I hit an enemy and it survives, it loses 2 strength.', "E's Ranged units; partners' attackers", '', 'E', 'a unit is hit and survives', 'remove,hold',
+ 'stats for the keyword', '2 strength off each enemy it hits and leaves alive', 'three Ranged units take 2 strength a hit from the enemy front', 'strength, for good', 'each: damage 2 ; times: 2 (tough enemies survive its hits) ; budget: 1',
+ '[{"when": "struck", "do": "stat", "stat": "str", "n": -2, "to": "target"}]'),
 # E. Bonereaper -> Stygian Observer (duelyst), Flash Salmon -> Dream Keeper (faeria): units that grow while they wait. Carry-over.
 # Holds and takes: supply left unspent becomes strength in the back row. Early: round 1-2 little is left, it grows little;
 # late: carry-over gains almost every round, so it grows once a round; best answer: kill it early. Lands on the unit itself.
@@ -128,9 +128,9 @@ K = [
 # F. Dandelion: Poet -> Syanna (gwent), Agatha Harkness -> Surge (marvel_snap): free actions that repeat. The base, moves and attacks.
 # Takes and removes: taking a base readies the unit to act again. Early: it moves into the next cell and attacks again
 # (paying again); late: with supply, two actions where he has one; best answer: take back the base, which does not undo it.
-('Again', 'free_play repeat_trigger', "When my lane's base becomes yours, I can move and attack again this round.", "F's and K's units that take bases", '', 'F', 'a base changes owner', 'take,remove',
- 'stats for the keyword', 'a second move and attack', 'three units each act twice in the round the base turns', 'the time between my actions', 'each: action 3 ; budget: 1',
- '[{"when": "base_mine", "do": "refresh", "to": "me"}]'),
+('Again', 'free_play repeat_trigger', "When my lane's base becomes yours, I can attack again this round, at no cost.", "F's and K's units that take bases", '', 'F', 'a base changes owner', 'take,remove',
+ 'stats for the keyword', 'a free second attack', 'three units each attack twice in the round the base turns', 'the time between my actions', 'each: action 3 ; budget: 1',
+ '[{"when": "base_mine", "do": "reattack", "to": "me"}, {"when": "base_mine", "do": "free", "to": "me"}]'),
 # G. Lady Locke -> Orbrider (duelyst), Ruunin -> Meteor (faeria): a row that feeds its unit. My row, round end. Holds and takes: the big
 # unit grows from the line beside it. Early: one ally beside, +1 a round; late: a full row gives +2 a round; best answer:
 # kill the units beside it. A 2x2 counts the units beside its two rows.
@@ -146,9 +146,9 @@ K = [
 # G. Failed Experiment -> Shaytan Monstrosity (faeria), Cyclops -> Bleeding Effigy (gwent): a unit that grows on what it takes. My kills.
 # Removes and takes: each kill makes it able to kill bigger. Early: a 2|2 kills a 1|1, 3|2; late: a 2x2 grows each round it
 # kills; best answer: a unit it can't kill in one hit.
-('Swallow', 'sacrifice stat_multiply', 'When I kill an enemy, I gain +1 stat.', "G's and K's attackers", '', 'G', 'my unit kills', 'remove,take',
- 'stats for the keyword', '+1 stat a kill', 'three each grow a kill at a time', 'a unit, and the next one is harder to keep', 'each: stat 1 ; budget: 0.5',
- '[{"when": "kills", "do": "stat", "stat": "str", "n": 1, "to": "me"}]'),
+('Swallow', 'sacrifice stat_multiply', 'When I kill an enemy, I gain +2 stat.', "G's and K's attackers", '', 'G', 'my unit kills', 'remove,take',
+ 'stats for the keyword', '+2 stat a kill', 'three each grow a kill at a time', 'a unit, and the next one is harder to keep', 'each: stat 2 ; budget: 0.5',
+ '[{"when": "kills", "do": "stat", "stat": "str", "n": 2, "to": "me"}]'),
 # H. Blistering Skorn -> Gor (duelyst), Plague Bearer -> Annoying Gnat (faeria): units that survive hits on everything. Round end, shields.
 # Holds and takes: H's own hits on both sides are healed at round end, the enemy's are not. Early: a 2|3 hit for 2 is whole
 # again; late: three copies make every hit that does not kill wasted; best answer: kill in one action.
@@ -176,9 +176,9 @@ K = [
 # I. Mortar-maw -> Teleport (duelyst), Boulder Thrower -> Desert Twister (faeria): a move that readies an attack. Moves, reach. Takes and
 # removes: it moves into a cell from which it reaches more and attacks again. Early: a move is costly, so seldom; late:
 # supply pays the move and two attacks; best answer: no unit in its new reach.
-('Stride', 'attack_now movement', 'When I move to another cell, I can attack again this round.', "I's and J's moves; any faction's card that moves units", '', 'I', 'a unit moves', 'take,remove',
- 'stats for the keyword', 'a second attack after a move', 'three units move and attack twice where he expects one', 'a unit, a second time', 'each: action 3 ; budget: 0.5',
- '[{"when": "moves", "do": "reattack", "to": "me"}]'),
+('Stride', 'attack_now movement', 'When I move to another cell, I can attack again this round, at no cost.', "I's and J's moves; any faction's card that moves units", '', 'I', 'a unit moves', 'take,remove',
+ 'stats for the keyword', 'a free second attack after a move', 'three units move and attack twice where he expects one', 'a unit, a second time', 'each: action 3 ; budget: 0.5',
+ '[{"when": "moves", "do": "reattack", "to": "me"}, {"when": "moves", "do": "free", "to": "me"}]'),
 # I. Soul Grimwar -> Blistering Skorn (duelyst), Soulbound Sagami -> Doomsday (faeria): units that grow from damage. Shields. Holds and
 # removes: every hit that fails makes it bigger. Early: a 2|3 hit for 1 becomes 3|3; late: H's and I's own hits grow it;
 # best answer: kill it in one hit.
@@ -212,15 +212,15 @@ K = [
 # K. Aymara Healer -> Circle of Desiccation (duelyst), Earthfire Shaker -> Flying Piranha (faeria): a kill that sets off another. My kills.
 # Removes and holds: each kill readies another attack (paid again). Early: one more attack; late: a big unit clears a front
 # row; best answer: units it can't kill.
-('Rampage', 'damage destroy', 'When I kill an enemy, I can attack again this round.', "K's and G's attackers; partners' hits that weaken", '', 'K', 'my unit kills', 'remove,hold',
- 'stats for the keyword', 'another attack after a kill', 'three units chain kills', 'a second unit in one round', 'each: action 3 ; budget: 1',
- '[{"when": "kills", "do": "reattack", "to": "me"}]'),
+('Rampage', 'damage destroy', 'When I kill an enemy, I can attack again this round, at no cost.', "K's and G's attackers; partners' hits that weaken", '', 'K', 'my unit kills', 'remove,hold',
+ 'stats for the keyword', 'a free attack after a kill', 'three units chain kills', 'a second unit in one round', 'each: action 3 ; budget: 1',
+ '[{"when": "kills", "do": "reattack", "to": "me"}, {"when": "kills", "do": "free", "to": "me"}]'),
 # K. Monstrous Hydra -> Spirit Spice (faeria), Bloody Baron -> Siege Ladder (gwent): units that act again at once. The base. Takes and
 # holds: losing the base readies the unit to take it back. Early: the base turns, the unit moves and attacks again; late:
 # with supply it takes it back at once; best answer: take the base at round end.
-('Counter', 'haste movement', "When my lane's base becomes the enemy's, I can move and attack again this round.", "K's units; the enemy's attacks", '', 'K', 'a base changes owner', 'take,hold',
- 'stats for the keyword', 'a second move and attack when the base is lost', 'three units answer the loss at once', 'the base he just took', 'each: action 3 ; budget: 1',
- '[{"when": "base_lost", "do": "refresh", "to": "me"}]'),
+('Counter', 'haste movement', "When my lane's base becomes the enemy's, the enemy facing me takes damage equal to my strength.", "K's units; the enemy's attacks", '', 'K', 'a base changes owner', 'take,hold',
+ 'stats for the keyword', 'a hit on the facing enemy when the base is lost', 'three units hit back at once when the lane falls', 'the base he just took', 'each: damage 3 ; budget: 0.5',
+ '[{"when": "base_lost", "do": "damage", "n": "str", "to": "facing"}]'),
 # L. Halo Bulwark -> Sol Pontiff (duelyst), Ulani -> Verduran Emissary (faeria): units a spell protects grow. A spell of mine on my unit.
 # Holds and removes: each spell aimed at it gives +2 for good. Early: a spell of 1 on it gives +2 more; late: L's spells
 # grow it twice a round; best answer: kill it before the spells. Lands on the unit itself.
@@ -241,6 +241,23 @@ K = [
  '[{"when": "kills", "do": "damage", "n": "excess", "to": "behind_target"}]'),
 ]
 
+# each keyword's real-game test (kwtest.js): "add" test cards of kwtest_cards.json in both decks (old factions' cards copied
+# as data; Recall is Claude's), "also" what both decks' keyword-carrying units carry, "costs" which costs carry it,
+# "place" where its units go; a keyword not listed is tested in the plain deck
+FIRE = [["firebolt", 3]]
+BLEED = {"when": "placed", "do": "damage", "n": 1, "to": "me"}      # Bloodletting's self-hit, H's keyword
+TOUGH = [{"tough": 1}, BLEED]
+FILL = [["firebolt", 3], ["focus", 3]]
+DEATHS = [["marigold", 3], ["carrion", 3]]
+TEST = {
+    'Bulwark': {'also': [{'guard': 1}] + TOUGH, 'add': FIRE}, 'Toughen': {'also': TOUGH, 'add': FIRE}, 'Mend': {'also': TOUGH, 'add': FIRE},
+    'Tend': {'also': TOUGH, 'add': FIRE}, 'Butcher': {'also': TOUGH, 'add': FIRE}, 'Scorch': {'also': [{"tough": 1}]},
+    'Guard': {'costs': [4, 5, 6], 'place': 'front'}, 'Hungry': {'add': DEATHS},
+    'Last Word': {'add': [["marigold", 3]] + FILL}, 'Glutton': {'add': DEATHS},
+    'Remnant': {'add': [["marigold", 3]]}, 'Echo': {'add': [["marigold", 3]]}, 'Recall': {'add': [["recall", 3]] + FILL},
+    'Studied': {'add': [["study", 3]] + FILL}, 'Ward': {'add': [["focus", 3], ["old_ward", 3]]},
+}
+import json
 from keywords_assign import NOT, STAT
 S = list(csv.DictReader(open('work/synergies.tsv'), delimiter='\t'))
 syn = collections.defaultdict(set)
@@ -264,7 +281,7 @@ def fits(L, a, b):
     return (a in F[L] and rank[L].get(b, 999) <= TOP) or (b in F[L] and rank[L].get(a, 999) <= TOP)
 sigs = collections.Counter(L for name, pair, *_ in K for L in syn[tuple(sorted(pair.split()))])
 w = csv.writer(open('keywords.tsv', 'w'), delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_NONE, quotechar=None, escapechar='\\')
-w.writerow(['keyword', 'rule', 'synergy', 'home', 'moment', 'jobs', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for', 'pays', 'gets', 'three_copies', 'enemy_loses', 'stat', 'value', 'fx'])
+w.writerow(['keyword', 'rule', 'synergy', 'home', 'moment', 'jobs', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for', 'pays', 'gets', 'three_copies', 'enemy_loses', 'stat', 'value', 'fx', 'test'])
 for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses, value, fx in K:
     k = tuple(sorted(pair.split())); sig = ''.join(sorted(syn[k] - set(NOT.get(name, ''))))
     assert sig, name
@@ -274,4 +291,4 @@ for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses, v
     by = collections.OrderedDict()
     for r in src[k]:
         if r['game'] not in by: by[r['game']] = f"{r['game']}: {r['card_1']} -> {r['card_2']}"
-    w.writerow([name, rule, f"{k[0]} + {k[1]}", home, moment, jobs, sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, ''), pays, gets, three, loses, STAT.get(name, ''), value, fx])
+    w.writerow([name, rule, f"{k[0]} + {k[1]}", home, moment, jobs, sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, ''), pays, gets, three, loses, STAT.get(name, ''), value, fx, json.dumps(TEST[name]) if name in TEST else ''])

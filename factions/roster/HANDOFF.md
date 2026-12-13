@@ -17,9 +17,10 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work: step 8, from 8.3
-1. 8.3: remake the price test as step 8.3 says (decks that set each keyword off, the player told each keyword's worth,
-   early stop, halving), price all 36 again, and compare with the first prices (`work/keyword_prices.txt`); then fix or
-   remake each keyword that still fails.
+1. 8.3: 25 of 36 keywords pass the price test (`work/keyword_prices.txt`). Still failing: Searing (too strong at 1.5,
+   too weak at 2), Last Word, Recall, Studied (drawing is worth little while hands are full), Swallow, Rampage, Overflow
+   (kill keywords), Stride (units move 1.6 times a game), Butcher, Toughen, Tend (not yet tested in the third run).
+   Each is fixed or remade, then priced again.
 2. 8.4: who carries them, in `work/keywords_assign.py`; then `work/keyword_check.py`.
 3. 8.5: a separate agent reads them.
 4. 8.6: a fresh agent makes the cards of one faction with exactly 3 signature keywords, each played in real games

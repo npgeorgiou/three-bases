@@ -6,7 +6,11 @@
          "fx" column, its budget from its value line), or only the names given: a plain deck
          against the same deck where every unit of cost 2 or more has the keyword and gives up its budget in stats
          (budget in supply x 2 stat points, summary/09); prints the keyword deck's win rate
-     --price: for a keyword that does not pass, tries budgets 0.5 apart until one passes, and prints it.
+     --price: for a keyword that does not pass, finds by halving a budget (0.5 to 4, 0.5 apart) that passes.
+     The keyword's test (keywords_make.py TEST, the "test" column): its test cards in both decks ("add", from
+     kwtest_cards.json: old factions' cards copied as data and Claude's), what both decks' units of its costs carry
+     ("also"; {"tough": 1} puts a third of a unit's stat points in strength, the rest in defence), which costs carry it ("costs") and where its units are placed ("place": front, behind_ally). The player
+     counts a keyword as worth the stats its unit paid. Each result prints how often the keyword went off per game.
      node factions/roster/work/kwtest.js card <letter> [names] [--games N]     each card in keyword_cards.tsv of that
          faction (its "stats" and "fx", plus its keyword's fx): a plain deck with
          3 copies of the card against the same deck with 3 plain units of the card's cost and shape in their place
@@ -24,7 +28,8 @@
    MENU (each effect: when, do, to, n; optional "if"):
      when: placed, dies (me), ally_dies (an ally in my lane), hit (I'm hit and survive), struck (I hit an enemy and it
            survives), kills (I kill), attacks (I attack),
-           moves (I move to another cell), base_mine (my lane's base becomes mine), base_lost (becomes the enemy's),
+           moves (I move to another cell), returned (I go back to hand),
+           drawn (a card of mine makes me draw), spell_target (my spell targets me), base_mine (my lane's base becomes mine), base_lost (becomes the enemy's),
            pass (I pass), carry (my carry-over gains), round_end
      do:   stat (+n to "stat": str or def), damage (n, or "str" for my strength), heal (n, or "all"), supply (my lane +n,
            up to 12), carry (+n, up to 5), draw (n), token (a 1|1 of my shape, no supply, where I was), back (to hand),
@@ -50,7 +55,11 @@ const PATCH = [
   ["  log(s, `${unitName(u)} (${deckName(s, u.owner)}) dies${why ? ' — ' + why : ''}.`);", "  log(s, `${unitName(u)} (${deckName(s, u.owner)}) dies${why ? ' — ' + why : ''}.`);\n  __on(s, 'dies', u);"],
   ["  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); return { killed: true, t: target }; }",
    "  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); __on(s, 'kills', byId(s, sourceId), target, str - def); return { killed: true, t: target }; }"],
-  ['  const def = defenceOf(target), dies = str >= def;', '  if (cardOf(target).armor) { str -= 1; if (str <= 0) return null; }\n  const def = defenceOf(target), dies = str >= def;'],
+  ['  const def = defenceOf(target), dies = str >= def;', '  if (cardOf(target).armor) { str -= 1; if (cardOf(target).kwcard) s.fires = (s.fires || 0) + 1; if (str <= 0) return null; }\n  const def = defenceOf(target), dies = str >= def;'],
+  ['    const card = CARDS[k];\n', '    const card = CARDS[k];\n    if (card.spell) { __spellActs(s, p, k, hi, out); return; }\n'],
+  ['if (fits(s, p, lane, card.size, r, c, o)) out.push(', 'if (fits(s, p, lane, card.size, r, c, o) && __placeOk(s, p, card, lane, r, c, o)) out.push('],
+  ["  if (a.t === 'deploy') return CARDS[hand[a.hi]].cost;", "  if (a.t === 'deploy' || a.t === 'spell') return CARDS[hand[a.hi]].cost;"],
+  ["  if (a.t === 'pass' || a.t === 'deploy') return false;", "  if (a.t === 'pass' || a.t === 'deploy' || a.t === 'spell') return false;"],
   ['const attackCost = u => unitSupply(u);', 'const attackCost = u => (u.freeAtk ? 0 : unitSupply(u));'],
   ['  return reaches(a, t);\n}', '  if (!reaches(a, t)) return false;\n  return !(!cardOf(t).guard && s.units.some(g => g.owner === t.owner && g.lane === t.lane && cardOf(g).guard && reaches(a, g)));\n}'],
   ["  target.dmg = (target.dmg || 0) + str;", "  target.dmg = (target.dmg || 0) + str;\n  __on(s, 'hit', target, sourceId);"],
@@ -130,7 +139,7 @@ function runFx(s, u, e, x) {
     if (e.do === 'stat') { if (e.stat === 'str') t.bs = (t.bs || 0) + n; else t.bd = (t.bd || 0) + n; }
     else if (e.do === 'damage') hitUnit(s, n, t, 'effect', u.id);
     else if (e.do === 'heal') t.dmg = e.n === 'all' ? 0 : Math.max(0, (t.dmg || 0) - n);
-    else if (e.do === 'back') { s.units = s.units.filter(x => x.id !== t.id); s.players[t.owner].hand.push(t.card); }
+    else if (e.do === 'back') { fire(s, t, 'returned'); s.units = s.units.filter(x => x.id !== t.id); s.players[t.owner].hand.push(t.card); }
     else if (e.do === 'refresh') { t.attacked = false; t.moved = false; }
     else if (e.do === 'reattack') t.attacked = false;
     else if (e.do === 'eat') { const g = strengthOf(t); kill(s, t, 'eaten'); u.bs = (u.bs || 0) + g; }
@@ -138,7 +147,9 @@ function runFx(s, u, e, x) {
 }
 function fire(s, u, when, x) {
   const list = FX.get(u.card);
-  if (list) for (const e of list) if (e.when === when) runFx(s, u, e, x);
+  if (!list) return;
+  if (cardOf(u).kwcard && list.some(e => e.when === when && e.kw)) s.fires = (s.fires || 0) + 1;
+  for (const e of list) if (e.when === when) runFx(s, u, e, x);
 }
 function __on(s, ev, a, b, c) {
   if (FXDEPTH > 6) return;
@@ -158,6 +169,41 @@ function __on(s, ev, a, b, c) {
     else if (ev === 'round_end') { for (const u of s.units.slice()) if (byId(s, u.id)) fire(s, u, 'round_end'); }
   } finally { FXDEPTH--; }
 }
+// spells (cards with spell: true): cost, target ("ally", "enemy" or "none") and effects on the target
+function __spellActs(s, p, k, hi, out) {
+  const card = CARDS[k];
+  for (const lane of LANES) {
+    if (!canPay(s, lane, card.cost)) continue;
+    if (card.target === 'none') { out.push({ t: 'spell', hi, lane }); continue; }
+    for (const t of s.units) if (t.lane === lane && !cardOf(t).token && (card.target === 'ally') === (t.owner === p)) out.push({ t: 'spell', hi, lane, tid: t.id });
+  }
+}
+ACTIONS.spell = (s, p, a) => {
+  const k = s.players[p].hand.splice(a.hi, 1)[0], card = CARDS[k], t = a.tid != null ? byId(s, a.tid) : null;
+  pay(s, a.lane, card.cost);
+  s.players[p].discard.push(k);
+  log(s, deckName(s, p) + ' casts ' + card.name + '.');
+  for (const e of card.fx) {
+    if (e.do === 'draw') { drawCards(s, p, e.n); for (const u of s.units.filter(x => x.owner === p)) fire(s, u, 'drawn'); continue; }
+    if (!t || !byId(s, t.id)) continue;
+    if (e.do === 'damage') hitUnit(s, e.n, t, card.name);
+    else if (e.do === 'stat') { if (e.stat === 'str') t.bs = (t.bs || 0) + e.n; else t.bd = (t.bd || 0) + e.n; }
+    else if (e.do === 'heal') t.dmg = e.n === 'all' ? 0 : Math.max(0, (t.dmg || 0) - e.n);
+    else if (e.do === 'kill') kill(s, t, card.name);
+    else if (e.do === 'back') { fire(s, t, 'returned'); s.units = s.units.filter(x => x.id !== t.id); s.players[t.owner].hand.push(t.card); }
+    else if (e.do === 'adjacent_stat') for (const u of alliesOf(s, t).filter(u => touches(u, t))) { u.bs = (u.bs || 0) + e.n; u.bd = (u.bd || 0) + e.n; }
+  }
+  if (t && t.owner === p && byId(s, t.id)) fire(s, t, 'spell_target');
+};
+// where a keyword's unit may be placed: "front" (a cell in my front row), "behind_ally" (an ally of mine behind me)
+function __placeOk(s, p, card, lane, r, c, o) {
+  if (!card.place) return true;
+  const cells = cellsAt(card.size, r, c, o);
+  if (card.place === 'front') return cells.some(([R]) => R === myFront(p));
+  if (card.place === 'behind_ally') return behindOf(s, p, lane, cells, -1).length > 0;
+  return true;
+}
+KW_RULES.push(['kwt', 'the tested keyword', KW_ALWAYS]);
 globalThis.__api = { CARDS, CARD_MAP, DECKS, FX, newGame, aiMulligan, chooseIfelseAction, applyAction, BENCH_VALUES };
 `;
 const ctx = { console, Math: Object.create(Math) };
@@ -172,7 +218,8 @@ const SHAPES = { m: [1, 0, 0], r: [1, 3, 1], l2: [2, 1, 0], q: [4, 3, 0], l3: [3
 const SIZE_MINUS = { 1: 0, 2: 1, 3: 2, 4: 3 };
 function plain(kind, c, tag = '', minus = 0, fx = null, extra = {}) {
   const [size, sm, ranged] = SHAPES[kind], t = Math.max(1, B[c - 1] - sm - minus), k = `p_${kind}${c}${tag}`;
-  CARDS[k] = { name: k, fac: 'test', sup: c, cost: c, str: Math.floor(t / 2), def: Math.ceil(t / 2), size, ranged, ...extra };
+  const str = extra.tough ? Math.max(1, Math.floor(t / 3)) : Math.floor(t / 2);     // tough: a third strength, the rest defence
+  CARDS[k] = { name: k, fac: 'test', sup: c, cost: c, str, def: t - str, size, ranged, ...extra };
   CARD_MAP.set(k, CARDS[k]);
   if (fx) FX.set(k, fx);
   return k;
@@ -188,7 +235,8 @@ function deck(name, make) {
 }
 function play(d0, d1, games, depth) {
   const cfg = { ...BENCH_VALUES, depth };
-  let w = [0, 0], draws = 0;
+  cfg.kw_kwt = (cfg.uStr + cfg.uDef) / 2;      // the keyword is worth to the player the stat points its unit paid for it
+  let w = [0, 0], draws = 0, fires = 0;
   for (let g = 0; g < games; g++) {
     const [a, b] = g % 2 ? [d1, d0] : [d0, d1];
     const s = newGame(a, b);
@@ -197,13 +245,14 @@ function play(d0, d1, games, depth) {
     s.redrawDone = true;
     for (let i = 0; i < 3000 && s.winner === null && s.round <= 30; i++) applyAction(s, chooseIfelseAction(s, cfg));
     if (s.winner === 0 || s.winner === 1) w[(s.winner === 0) === (g % 2 === 0) ? 0 : 1]++; else draws++;
+    fires += s.fires || 0;
   }
-  return { first: w[0], second: w[1], draws };
+  return { first: w[0], second: w[1], draws, fires };
 }
-function verdict(name, r, games) {
-  const rate = (r.second + r.draws / 2) / games;
+function verdict(name, r) {
+  const games = r.games, rate = (r.second + r.draws / 2) / games;
   const v = rate > 0.6 ? 'TOO STRONG' : rate < 0.4 ? 'TOO WEAK' : 'PASS';
-  console.log(`${name}: wins ${(rate * 100).toFixed(0)}% of ${games} games (${r.second} won, ${r.first} lost, ${r.draws} neither) ${v}`);
+  console.log(`${name}: wins ${(rate * 100).toFixed(0)}% of ${games} games (${r.second} won, ${r.first} lost, ${r.draws} neither), goes off ${(r.fires / games).toFixed(1)} times a game ${v}`);
   return v;
 }
 const TSV = f => { const [h, ...rows] = fs.readFileSync(path.join(__dirname, f), 'utf8').trim().split('\n').map(l => l.split('\t')); return rows.map(r => Object.fromEntries(h.map((k, i) => [k, r[i] || '']))); };
@@ -214,7 +263,7 @@ function keywordsFrom(names) {
   return TSV('../keywords.tsv').filter(r => !names.length || names.includes(r.keyword)).map(r => {
     if (!r.fx) throw new Error(`${r.keyword}: no fx in keywords_make.py`);
     const fx = JSON.parse(r.fx);
-    return { name: r.keyword, budget: budgetOf(r.value), fx: acts(fx), ...flags(fx) };
+    return { name: r.keyword, budget: budgetOf(r.value), fx: acts(fx), ...flags(fx), test: r.test ? JSON.parse(r.test) : {} };
   });
 }
 function cardsFrom(L, names) {
@@ -225,13 +274,37 @@ function cardsFrom(L, names) {
     return { name: r.name, cost: +r.cost, size: { '1 cell': 1, 'line of 2': 2, 'line of 3': 3, '2x2': 4 }[r.size], str, def, fx: acts(fx), ...flags(fx) };
   });
 }
+// the cards that set keywords off (old factions' cards copied as data, and Claude's): kwtest_cards.json
+const TESTCARDS = JSON.parse(fs.readFileSync(path.join(__dirname, 'kwtest_cards.json'), 'utf8'));
+function testCard(key) {
+  const t = TESTCARDS[key], k = 'tc_' + key;
+  if (!t) throw new Error('no test card ' + key);
+  if (!CARDS[k]) {
+    CARDS[k] = t.spell ? { name: t.name, fac: 'test', cost: t.cost, spell: true, target: t.target, fx: t.fx }
+      : { name: t.name, fac: 'test', sup: t.cost, cost: t.cost, str: t.str, def: t.def, size: t.size || 1, ...(t.flags || {}) };
+    CARD_MAP.set(k, CARDS[k]);
+    if (!t.spell && t.fx) FX.set(k, t.fx);
+  }
+  return k;
+}
+const flagsOf = (x, k) => ({ fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, tough: x.tough ? 1 : 0 });
+// a keyword's test: the plain deck plus its test cards ("add"), and on the units of its costs ("costs", 2 to 6 if not
+// given) what both decks' units carry ("also": effects and flags); the keyword deck's units carry the keyword too, pay
+// its budget in stats, and are placed by its rule ("place")
+function keywordDecks(x) {
+  const t = x.test || {}, costs = t.costs || [2, 3, 4, 5, 6], also = t.also || [], minus = Math.round(x.budget * 2);
+  const alsoFx = acts(also), alsoFl = flags(also), tag = JSON.stringify(t).length + '_' + x.name;
+  const d0 = deck('plain ' + x.name, (k, c) => costs.includes(c) ? plain(k, c, '_also' + tag, 0, alsoFx.length ? alsoFx : null, flagsOf(alsoFl, k)) : plain(k, c));
+  const kwfx = [...alsoFx, ...x.fx.map(e => ({ ...e, kw: 1 }))];
+  const d1 = deck('with ' + x.name + x.budget, (k, c) => costs.includes(c) ? plain(k, c, '_' + tag + x.budget, minus, kwfx, { ...flagsOf({ ...alsoFl, ...x }, k), kwcard: 1, kwt: minus, place: t.place }) : plain(k, c));
+  for (const d of [d0, d1]) for (const [key, n] of t.add || []) DECKS[d].list.push([testCard(key), n]);
+  return [d0, d1];
+}
 function runOne(mode, x, games, depth) {
-  const d0 = deck('plain ' + x.name, (k, c) => plain(k, c));
-  let d1;
-  if (mode === 'keyword') {
-    const minus = Math.round(x.budget * 2);
-    d1 = deck('with ' + x.name + x.budget, (k, c) => c >= 2 ? plain(k, c, '_' + x.name + x.budget, minus, x.fx, { fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0 }) : plain(k, c));
-  } else {
+  let d0, d1;
+  if (mode === 'keyword') [d0, d1] = keywordDecks(x);
+  else {
+    d0 = deck('plain ' + x.name, (k, c) => plain(k, c));
     const k = 'card_' + x.name;
     CARDS[k] = { name: x.name, fac: 'test', sup: x.cost, cost: x.cost, str: x.str, def: x.def, size: x.size, ranged: x.ranged ? 1 : 0, fixed: x.fixed ? 1 : 0, guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0 };
     CARD_MAP.set(k, CARDS[k]); FX.set(k, x.fx || []);
@@ -244,12 +317,26 @@ function runOne(mode, x, games, depth) {
   }
   return play(d0, d1, games, depth);
 }
-// two processes, each half the games with its own seed; a child prints its counts as JSON
-function both(mode, x, games, depth) {
-  const { execFileSync } = require('child_process');
-  const half = Math.ceil(games / 2), run = part => new Promise((ok, no) => require('child_process').execFile(process.execPath,
-    [__filename, '__part', mode, JSON.stringify(x), String(half), String(depth), String(part)], { maxBuffer: 1 << 24 }, (e, out) => e ? no(e) : ok(JSON.parse(out))));
-  return Promise.all([run(0), run(1)]).then(([a, b]) => ({ first: a.first + b.first, second: a.second + b.second, draws: a.draws + b.draws, games: half * 2 }));
+// two processes, each half of a block of 40 games with its own seed; a child prints its counts as JSON. Blocks are played
+// until GAMES, or stop early from 80 games on when the win rate is under 25% or over 75% (a plain result).
+// Results are kept in kwtest_cache.json by everything that was tested, and played again only when that changes.
+const CACHE_FILE = path.join(__dirname, 'kwtest_cache.json');
+const cache = fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) : {};
+const BLOCK = 40;
+async function both(mode, x, games, depth) {
+  const key = require('crypto').createHash('md5').update(JSON.stringify([mode, x, games, depth, TESTCARDS, fs.readFileSync(__filename, 'utf8'), src])).digest('hex');
+  if (cache[key]) return cache[key];
+  const r = { first: 0, second: 0, draws: 0, fires: 0, games: 0 };
+  for (let b = 0; r.games < games; b++) {
+    const run = part => new Promise((ok, no) => require('child_process').execFile(process.execPath,
+      [__filename, '__part', mode, JSON.stringify(x), String(BLOCK / 2), String(depth), String(2 * b + part)], { maxBuffer: 1 << 24 }, (e, out) => e ? no(e) : ok(JSON.parse(out))));
+    for (const a of await Promise.all([run(0), run(1)])) { for (const f of ['first', 'second', 'draws', 'fires']) r[f] += a[f]; r.games += BLOCK / 2; }
+    const rate = (r.second + r.draws / 2) / r.games;
+    if (r.games >= 80 && (rate < 0.25 || rate > 0.75)) break;
+  }
+  cache[key] = r;
+  fs.writeFileSync(CACHE_FILE, JSON.stringify(cache));
+  return r;
 }
 const argv = process.argv.slice(2), mode = argv[0];
 const opt = (k, d) => { const i = argv.indexOf(k); return i < 0 ? d : +argv[i + 1]; };
@@ -269,17 +356,19 @@ if (mode === '__part') {
     const depth = opt('--depth', 1), bad = [];
     const list = mode === 'samples' ? JSON.parse(fs.readFileSync(path.join(__dirname, 'kwtest_samples.json'), 'utf8'))
       : mode === 'keyword' ? keywordsFrom(words) : cardsFrom(words[0], words.slice(1));
-    const m = mode === 'card' ? 'card' : 'keyword', games = opt('--games', m === 'card' ? 100 : 200);
+    const m = mode === 'card' ? 'card' : 'keyword', games = opt('--games', m === 'card' ? 80 : 200);
     for (const x of list) {
-      let v = verdict(x.name + (m === 'keyword' ? ` (budget ${x.budget})` : ''), await both(m, x, games, depth), games);
+      let v = verdict(x.name + (m === 'keyword' ? ` (budget ${x.budget})` : ''), await both(m, x, games, depth));
       if (v !== 'PASS' && m === 'keyword' && argv.includes('--price')) {
-        const step = v === 'TOO STRONG' ? 0.5 : -0.5;
-        for (let b = x.budget + step; b >= 0 && b <= 6 && v !== 'PASS'; b += step) {
-          const was = v;
-          v = verdict(`  ${x.name} at budget ${b}`, await both(m, { ...x, budget: b }, games, depth), games);
-          if (v !== 'PASS' && v !== was) { console.log(`  ${x.name}: no budget passes between ${b - step} and ${b}`); break; }
-          if (v === 'PASS') console.log(`  ${x.name}: a budget of ${b} fits (value line: budget: ${b})`);
+        // halving between the budgets left (0.5 apart, 0.5 to 4; a budget of 0 never passes)
+        let lo = v === 'TOO STRONG' ? x.budget + 0.5 : 0.5, hi = v === 'TOO STRONG' ? 4 : x.budget - 0.5, weakAt = v === 'TOO WEAK' ? x.budget : null, strongAt = v === 'TOO STRONG' ? x.budget : null;
+        while (lo <= hi && v !== 'PASS') {
+          const b = Math.round((lo + hi)) / 2;
+          v = verdict(`  ${x.name} at budget ${b}`, await both(m, { ...x, budget: b }, games, depth));
+          if (v === 'TOO STRONG') { strongAt = b; lo = b + 0.5; } else if (v === 'TOO WEAK') { weakAt = b; hi = b - 0.5; }
+          else console.log(`  ${x.name}: a budget of ${b} fits (value line: budget: ${b})`);
         }
+        if (v !== 'PASS') console.log(`  ${x.name}: no budget passes` + (weakAt === 0.5 ? ' (too weak at 0.5: worth less than one stat point)' : ` (too strong at ${strongAt}, too weak at ${weakAt})`));
       }
       if (mode === 'samples') { if (v !== x.expect) bad.push(`${x.name} (expected ${x.expect})`); }
       else if (v !== 'PASS') bad.push(x.name);

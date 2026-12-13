@@ -154,8 +154,8 @@ the library's names for concepts.
       (units and spells, from the four sets of the baseline), the roster's other keywords, and, where none fits, cards
       Claude makes from the keyword's other concept, marked as Claude's, costed by summary/09 and each passing its own
       test against a plain unit of its cost. The test player knows what each keyword is worth (one line per keyword) and
-      where to place it, looks two moves ahead for keywords that pay at round end, and the test prints how often the
-      keyword went off per game: one that rarely goes off is a broken test, fixed before judging. A test stops early when
+      where to place it (looking two moves ahead is 25 times slower, so the test player looks one), and the test prints
+      how often the keyword went off per game: one that rarely goes off is a broken test, fixed before judging. A test stops early when
       its result is plain, and a result is kept until the keyword or its deck changes. A budget of 0 never passes: a
       keyword that wins only when it costs nothing is weak, played badly or missing cards that set it off; Claude says
       which, with the numbers, fixes the test, then changes the amount (a rare moment gives more) or makes a new keyword
