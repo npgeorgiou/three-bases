@@ -18,18 +18,24 @@
    both sides (who starts alternates). The player is the game's computer player (Benchmark search) at DEPTH, the same
    on both sides; it plays an effect out where its search reaches it, so a keyword that pays later is played less well.
    A keyword's fx (keywords_make.py): [{"when": "round_end", "do": "stat", "stat": "def", "n": 1, "to": "me"}], plus
-   {"fixed": 1} or {"ranged": 1} as an effect for Immobile or Ranged. A card's stats are "strength|defence" from the
+   {"fixed": 1}, {"ranged": 1}, {"guard": 1} (enemies that can reach me must attack me) or {"armor": 1} (each hit on
+   me deals 1 less damage) as a flag. A card's stats are "strength|defence" from the
    budget (summary/09); its fx are its own text's effects, its keyword's are added.
    MENU (each effect: when, do, to, n; optional "if"):
-     when: placed, dies (me), ally_dies (an ally in my lane), hit (I'm hit and survive), kills (I kill), attacks (I attack),
+     when: placed, dies (me), ally_dies (an ally in my lane), hit (I'm hit and survive), struck (I hit an enemy and it
+           survives), kills (I kill), attacks (I attack),
            moves (I move to another cell), base_mine (my lane's base becomes mine), base_lost (becomes the enemy's),
            pass (I pass), carry (my carry-over gains), round_end
      do:   stat (+n to "stat": str or def), damage (n, or "str" for my strength), heal (n, or "all"), supply (my lane +n,
            up to 12), carry (+n, up to 5), draw (n), token (a 1|1 of my shape, no supply, where I was), back (to hand),
-           refresh (move and attack again)
+           refresh (move and attack again), reattack (attack again), free (my attack costs nothing until I attack, this
+           round), copy (a copy of my card with no keywords to my hand), eat (the target dies, I gain its strength);
+           token with "each": 1 puts a 1|1 in each of my cells
      to:   me, facing (the enemy facing me), reach (each enemy I can reach), adjacent (each ally adjacent to me),
-           beside (each ally beside me in my row), lane (each ally in my lane), owner (me as a player: supply, carry, draw)
-     n:    a number, "str" (my strength), or "deaths" (allies of mine that died in my lane this round)
+           beside (each ally beside me in my row), lane (each ally in my lane), owner (me as a player: supply, carry, draw),
+           target (the enemy I hit or killed), behind (the ally behind me), behind_target (the enemy behind the one I killed)
+     n:    a number, "str" (my strength), "def" (my defence), "beside" (allies beside me in my row), "excess" (the rest
+           of the hit that killed), or "deaths" (allies of mine that died in my lane this round)
      if:   attacked (I attacked this round), front (I'm in my front row)
    Effects the menu lacks (a spell aimed at a unit, a card in hand changing) cannot be tested here: say so, never fake it. */
 'use strict';
@@ -43,8 +49,11 @@ const PATCH = [
   ['const printedDef = u => cardOf(u).def;', 'const printedDef = u => cardOf(u).def + (u.bd || 0);'],
   ["  log(s, `${unitName(u)} (${deckName(s, u.owner)}) dies${why ? ' — ' + why : ''}.`);", "  log(s, `${unitName(u)} (${deckName(s, u.owner)}) dies${why ? ' — ' + why : ''}.`);\n  __on(s, 'dies', u);"],
   ["  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); return { killed: true, t: target }; }",
-   "  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); __on(s, 'kills', byId(s, sourceId), target); return { killed: true, t: target }; }"],
-  ["  target.dmg = (target.dmg || 0) + str;", "  target.dmg = (target.dmg || 0) + str;\n  __on(s, 'hit', target);"],
+   "  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); __on(s, 'kills', byId(s, sourceId), target, str - def); return { killed: true, t: target }; }"],
+  ['  const def = defenceOf(target), dies = str >= def;', '  if (cardOf(target).armor) { str -= 1; if (str <= 0) return null; }\n  const def = defenceOf(target), dies = str >= def;'],
+  ['const attackCost = u => unitSupply(u);', 'const attackCost = u => (u.freeAtk ? 0 : unitSupply(u));'],
+  ['  return reaches(a, t);\n}', '  if (!reaches(a, t)) return false;\n  return !(!cardOf(t).guard && s.units.some(g => g.owner === t.owner && g.lane === t.lane && cardOf(g).guard && reaches(a, g)));\n}'],
+  ["  target.dmg = (target.dmg || 0) + str;", "  target.dmg = (target.dmg || 0) + str;\n  __on(s, 'hit', target, sourceId);"],
   ["    s.units.push(u);", "    s.units.push(u);\n    __on(s, 'placed', u);"],
   ["    strike(s, u, t, unitName(u));", "    strike(s, u, t, unitName(u));\n    __on(s, 'attacks', byId(s, u.id));"],
   ["    Object.assign(u, { r: a.r, c: a.c, o, moved: true });", "    const moved = a.r !== u.r || a.c !== u.c;\n    Object.assign(u, { r: a.r, c: a.c, o, moved: true });\n    if (moved) __on(s, 'moves', u);"],
@@ -52,7 +61,7 @@ const PATCH = [
   ["    log(s, deckName(s, p) + ' passes.');", "    log(s, deckName(s, p) + ' passes.');\n    __on(s, 'pass', p);"],
   ["  for (const [, n] of moved) P.reserve += n;", "  for (const [, n] of moved) P.reserve += n;\n  if (P.reserve > before) __on(s, 'carry', p);"],
   ["  log(s, `Both sides pass. Round ${s.round} ends.`);", "  log(s, `Both sides pass. Round ${s.round} ends.`);\n  __on(s, 'round_end');"],
-  ["  for (const u of s.units) { u.moved = false; u.attacked = false; }", "  for (const u of s.units) { u.moved = false; u.attacked = false; }\n  s.deaths = [[0, 0, 0], [0, 0, 0]];"],
+  ["  for (const u of s.units) { u.moved = false; u.attacked = false; }", "  for (const u of s.units) { u.moved = false; u.attacked = false; u.freeAtk = false; }\n  s.deaths = [[0, 0, 0], [0, 0, 0]];"],
 ];
 for (const [a, b] of PATCH) { if (!src.includes(a)) throw new Error('a hook no longer fits the game rules: ' + a.trim().slice(0, 70)); src = src.replace(a, b); }
 
@@ -69,8 +78,16 @@ function facingOf(s, u) {
   e.sort((a, b) => Math.min(...cellsOf(a).map(([r]) => Math.abs(r - f))) - Math.min(...cellsOf(b).map(([r]) => Math.abs(r - f))));
   return e.slice(0, 1);
 }
-function targets(s, u, to) {
+const back1 = o => (o === 0 ? 1 : -1);
+function behindOf(s, owner, lane, cells, not) {
+  const want = new Set(cells.map(([r, c]) => (r + back1(owner)) + ',' + c));
+  return s.units.filter(t => t.owner === owner && t.lane === lane && t.id !== not && cellsOf(t).some(([r, c]) => want.has(r + ',' + c)));
+}
+function targets(s, u, to, x) {
   if (to === 'me') return [u];
+  if (to === 'target') return x && x.t && byId(s, x.t.id) ? [x.t] : [];
+  if (to === 'behind') return behindOf(s, u.owner, u.lane, cellsOf(u), u.id);
+  if (to === 'behind_target') return x && x.cells ? behindOf(s, x.t.owner, x.t.lane, x.cells, x.t.id) : [];
   if (to === 'facing') return facingOf(s, u);
   if (to === 'reach') return enemyOf(s, u).filter(t => reaches(u, t));
   if (to === 'adjacent') return alliesOf(s, u).filter(t => touches(u, t));
@@ -78,36 +95,50 @@ function targets(s, u, to) {
   if (to === 'lane') return alliesOf(s, u);
   return [];
 }
-function amount(s, u, n) {
+function amount(s, u, n, x) {
   if (n === 'str') return strengthOf(u);
+  if (n === 'def') return defenceOf(u);
+  if (n === 'beside') return targets(s, u, 'beside').length;
+  if (n === 'excess') return x && x.n > 0 ? x.n : 0;
   if (n === 'deaths') return (s.deaths || [[0, 0, 0], [0, 0, 0]])[u.owner][u.lane];
   return n;
 }
-function runFx(s, u, e) {
+function runFx(s, u, e, x) {
   if (e.if === 'attacked' && !u.attacked) return;
   if (e.if === 'front' && !cellsOf(u).some(([r]) => r === myFront(u.owner))) return;
-  const n = amount(s, u, e.n), p = u.owner;
+  const n = amount(s, u, e.n, x), p = u.owner;
+  if (e.do === 'free') { u.freeAtk = true; return; }
+  if (e.do === 'copy') { const k = 'nokw_' + u.card; if (!CARDS[k]) { CARDS[k] = { ...cardOf(u), name: k }; CARD_MAP.set(k, CARDS[k]); } if (s.players[p].hand.length < HAND_LIMIT) s.players[p].hand.push(k); return; }
   if (e.do === 'supply') { s.pool[p][u.lane] = Math.min(LANE_SUPPLY_MAX, s.pool[p][u.lane] + n); return; }
   if (e.do === 'carry') { s.players[p].reserve = Math.min(MAX_CARRY, s.players[p].reserve + n); __on(s, 'carry', p); return; }
   if (e.do === 'draw') { drawCards(s, p, n); return; }
+  if (e.do === 'token' && e.each) {
+    const k = 'tok_1';
+    if (!CARDS[k]) { CARDS[k] = { name: 'token', fac: 'test', sup: 0, cost: 0, str: 1, def: 1, size: 1, token: true }; CARD_MAP.set(k, CARDS[k]); }
+    for (const [r, c] of (x && x.cells) || []) if (!s.units.some(t => t.owner === p && t.lane === u.lane && cellsOf(t).some(([R, C]) => R === r && C === c)))
+      s.units.push({ id: s.nid++, card: k, owner: p, lane: u.lane, r, c, o: u.o, dmg: 0, born: s.round });
+    return;
+  }
   if (e.do === 'token') {
     const k = 'tok_' + JSON.stringify(cardOf(u).size);
     if (!CARDS[k]) { CARDS[k] = { name: 'token', fac: 'test', sup: 0, cost: 0, str: 1, def: 1, size: cardOf(u).size, token: true }; CARD_MAP.set(k, CARDS[k]); }
     if (fitsCells(s, p, u.lane, offsetsOf(u, u.o), u.r, u.c)) s.units.push({ id: s.nid++, card: k, owner: p, lane: u.lane, r: u.r, c: u.c, o: u.o, dmg: 0, born: s.round });
     return;
   }
-  for (const t of targets(s, u, e.to)) {
+  for (const t of targets(s, u, e.to, x)) {
     if (!byId(s, t.id) && e.do !== 'token') continue;
     if (e.do === 'stat') { if (e.stat === 'str') t.bs = (t.bs || 0) + n; else t.bd = (t.bd || 0) + n; }
     else if (e.do === 'damage') hitUnit(s, n, t, 'effect', u.id);
     else if (e.do === 'heal') t.dmg = e.n === 'all' ? 0 : Math.max(0, (t.dmg || 0) - n);
     else if (e.do === 'back') { s.units = s.units.filter(x => x.id !== t.id); s.players[t.owner].hand.push(t.card); }
     else if (e.do === 'refresh') { t.attacked = false; t.moved = false; }
+    else if (e.do === 'reattack') t.attacked = false;
+    else if (e.do === 'eat') { const g = strengthOf(t); kill(s, t, 'eaten'); u.bs = (u.bs || 0) + g; }
   }
 }
-function fire(s, u, when) {
+function fire(s, u, when, x) {
   const list = FX.get(u.card);
-  if (list) for (const e of list) if (e.when === when) runFx(s, u, e);
+  if (list) for (const e of list) if (e.when === when) runFx(s, u, e, x);
 }
 function __on(s, ev, a, b, c) {
   if (FXDEPTH > 6) return;
@@ -116,11 +147,11 @@ function __on(s, ev, a, b, c) {
     if (ev === 'dies') {
       s.deaths = s.deaths || [[0, 0, 0], [0, 0, 0]];
       s.deaths[a.owner][a.lane]++;
-      fire(s, a, 'dies');
+      fire(s, a, 'dies', { cells: cellsOf(a) });
       for (const u of alliesOf(s, a)) fire(s, u, 'ally_dies');
-    } else if (ev === 'kills') { if (a && byId(s, a.id)) fire(s, a, 'kills'); }
-    else if (ev === 'hit') { if (byId(s, a.id)) fire(s, a, 'hit'); }
-    else if (ev === 'placed' || ev === 'attacks' || ev === 'moves') { if (a && byId(s, a.id)) fire(s, a, ev); }
+    } else if (ev === 'kills') { if (a && byId(s, a.id)) fire(s, a, 'kills', { t: b, n: c, cells: cellsOf(b) }); }
+    else if (ev === 'hit') { if (byId(s, a.id)) fire(s, a, 'hit'); const src = b != null && byId(s, b); if (src && src.owner !== a.owner) fire(s, src, 'struck', { t: a }); }
+    else if (ev === 'placed' || ev === 'attacks' || ev === 'moves') { if (a && byId(s, a.id)) { if (ev === 'attacks') a.freeAtk = false; fire(s, a, ev); } }
     else if (ev === 'base') { for (const u of s.units.filter(x => x.lane === a)) { if (u.owner === b) fire(s, u, 'base_mine'); else if (u.owner === c) fire(s, u, 'base_lost'); } }
     else if (ev === 'pass') { for (const u of s.units.filter(x => x.owner === a)) fire(s, u, 'pass'); }
     else if (ev === 'carry') { for (const u of s.units.filter(x => x.owner === a)) fire(s, u, 'carry'); }
@@ -199,10 +230,10 @@ function runOne(mode, x, games, depth) {
   let d1;
   if (mode === 'keyword') {
     const minus = Math.round(x.budget * 2);
-    d1 = deck('with ' + x.name + x.budget, (k, c) => c >= 2 ? plain(k, c, '_' + x.name + x.budget, minus, x.fx, { fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2] }) : plain(k, c));
+    d1 = deck('with ' + x.name + x.budget, (k, c) => c >= 2 ? plain(k, c, '_' + x.name + x.budget, minus, x.fx, { fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0 }) : plain(k, c));
   } else {
     const k = 'card_' + x.name;
-    CARDS[k] = { name: x.name, fac: 'test', sup: x.cost, cost: x.cost, str: x.str, def: x.def, size: x.size, ranged: x.ranged ? 1 : 0, fixed: x.fixed ? 1 : 0 };
+    CARDS[k] = { name: x.name, fac: 'test', sup: x.cost, cost: x.cost, str: x.str, def: x.def, size: x.size, ranged: x.ranged ? 1 : 0, fixed: x.fixed ? 1 : 0, guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0 };
     CARD_MAP.set(k, CARDS[k]); FX.set(k, x.fx || []);
     d1 = deck('with ' + x.name, (kind, c) => plain(kind, c));
     const kind = { 1: x.ranged ? 'r' : 'm', 2: 'l2', 3: 'l3', 4: 'q' }[x.size], swap = plain(kind, x.cost);
