@@ -144,9 +144,15 @@ the library's names for concepts.
       `mistakes-to-avoid.md` ("The keywords"); NEW RULE where the game lacks a rule; four answers (what it pays, what it
       gets, what three copies do over three rounds, what the enemy loses that matters); and its value line
       (`work/value.py`): what it gives each time in supply, how often its moment happens while one unit lives (the
-      baseline, `work/moments/report.md`), and its budget, the stats its card gives up for it. What it gives over a
-      unit's life is 1 to 2 times its budget. `work/keyword_check.py 8.3` runs after each keyword, and a keyword it
-      fails is thrown out, never kept with a fix. No earlier rule text is read first.
+      baseline, `work/moments/report.md`), and its budget, the stats its card gives up for it; and its effects for
+      real games (`fx`, written with the menu of `work/kwtest.js`). `work/keyword_check.py 8.3` runs after each
+      keyword (the rules, and the value line as a quick first check: what it gives over a unit's life is a third to 3
+      times its budget); a keyword it fails is thrown out, never kept with a fix. Then real games decide its price:
+      `node factions/roster/work/kwtest.js keyword <name> --price` (about a minute) plays a deck of plain units against
+      the same deck with the keyword at its budget; it passes at a win rate of 40% to 60%, and `--price` finds the
+      budget that passes, which is written in the value line. A keyword no budget passes is thrown out. A keyword whose
+      effect the menu lacks gets a new menu entry and hook in `kwtest.js` (tested with `kwtest.js samples`), never a
+      stand-in effect that plays differently. No earlier rule text is read first.
    4. **Who carries the keywords** (the chat; file `work/keywords_assign.py`, check `work/keyword_check.py`). The
       factions that have a keyword's synergy carry it on many cards (it is their signature keyword); `keywords_make.py`
       works them out. Another faction carries it on a few cards where it fits: it has one of the keyword's two
@@ -171,7 +177,11 @@ the library's names for concepts.
       same card with other numbers); Kaptain judges. Each card's extra text comes from what the keyword needs, from the
       faction's list and from real cards (`src` names the real card, else `own` with the reason); it never just fills a
       slot. The cards follow `mistakes-to-avoid.md` ("The cards"); each has its value line (`work/value.py`: what it
-      gives, counting what it takes from the enemy, is 1 to 2 times what it pays). The agent reads
+      gives, counting what it takes from the enemy, is 1 to 2 times what it pays), its stats from the budget, and its
+      text's effects for real games (`fx`). Then real games: `node factions/roster/work/kwtest.js card <letter> <name>`
+      (about 15 seconds) plays a deck of plain units with 3 copies of the card against the same deck with plain units
+      of its cost and shape; it passes at 40% to 60%. A card that fails is changed (stats or text) and played again,
+      or cut. The agent reads
       `game-rules-for-designers.md`, `mistakes-to-avoid.md` and this step, writes the file, runs the script until it
       prints "checks OK", and reads each card's point against its text before it hands back. It does not change the
       keywords: a keyword that cannot be shown well on cards goes back to 8.3. The factions' real cards are made later,

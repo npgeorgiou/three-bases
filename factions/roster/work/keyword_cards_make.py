@@ -4,13 +4,14 @@ Run with a faction letter (or none for every faction that has a file): writes ke
 scripts) and ../keyword_cards-<letter>.md (for Kaptain); then the checks, per faction.
 Each card: keyword, name, cost, size, text, its extra effect as WHEN | WHAT | ON WHOM (empty when the card is only the
 keyword), the point (the decision a player makes), src (a library card the idea comes from, else 'own'), rule (NEW RULE note),
-value (value.py: "gives: body 2 + kill 2 ; pays: cost 2").
+value (value.py: "gives: body 2 + kill 2 ; pays: cost 2"), stats ("strength|defence", from the budget of summary/09),
+fx (its own text's effects for real games, kwtest.js MENU, as JSON; "[]" when the card is only the keyword).
 Checks: 12+ cards per keyword, costs 1 to 6 all present, the keyword is in the text, no card text names its own keyword's
 product ("the unit my keyword puts"), no two cards with the same WHEN+WHAT+ON WHOM, no WHEN+WHAT on more than 3 cards;
 what a card gives is 1 to 2 times what it pays (value.py); no effect at round start; a Place effect uses the unit itself
 (its strength, defence or keyword, or "I"), else it is a spell; no picking units by a keyword (tribal); no effect that
 writes out another keyword or one the game lacks (MISSING); no rare condition (RARE_IF)."""
-import collections, csv, os, re, sys
+import collections, csv, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import value
 
@@ -42,8 +43,8 @@ def load(L):
 
     def add(kw, cards):
         for r in cards:
-            r = list(r) + [''] * (11 - len(r))
-            rows.append((L, kw) + tuple(r[:11]))
+            r = list(r) + [''] * (13 - len(r))
+            rows.append((L, kw) + tuple(r[:13]))
     exec(open(os.path.join(here, 'keyword_cards', f'{L}.py')).read(), {'add': add, 'C1': C1, 'C2': C2, 'C3': C3, 'C4': C4})
     return rows
 
@@ -52,12 +53,22 @@ def check(L, rows):
     bad = []
     by_kw = collections.defaultdict(list)
     for r in rows:
-        _, kw, name, cost, size, text, when, what, whom, point, src, rule, val = r
+        _, kw, name, cost, size, text, when, what, whom, point, src, rule, val, stats, fx = r
         by_kw[kw].append(r)
         if kw not in text:
             bad.append(f'{name}: keyword {kw} not in its text')
         if re.search(rf'\b(my|the units? my) ({ALL})\b', text) and 'cards with' not in text:
             bad.append(f'{name}: names what its keyword makes')
+        m = re.match(r'^(\d+)\|(\d+)$', stats or '')
+        top = [3, 5, 7, 8, 10, 12, 14, 16, 18, 20][cost - 1] - {C1: 0, C2: 1, C3: 2, C4: 3}[size]
+        if not m:
+            bad.append(f'{name}: stats "{stats}" are not strength|defence')
+        elif int(m.group(1)) + int(m.group(2)) >= top:
+            bad.append(f'{name}: stats {stats} are the plain budget ({top}) or more: its keyword and text cost stats (summary/09)')
+        try:
+            json.loads(fx or '[]')
+        except ValueError:
+            bad.append(f'{name}: fx is not JSON')
         if not point:
             bad.append(f'{name}: no point')
         if re.search(r'of your choice|\bchoose\b', text) and re.search(r'^[^:]*\b(dies|die)\b[^:]*,|round end|When (I|an ally[^,]*) dies?,[^.]*(choice|choose)', text) and not text.split('.')[1:2][0:1] == ['Place']:
@@ -140,7 +151,7 @@ for L in sorted(f[0] for f in (os.listdir(os.path.join(here, 'keyword_cards')) i
 names = [r[2] for r in D]
 bad += [f'{n}: name twice' for n in set(names) if names.count(n) > 1]
 with open(os.path.join(here, 'keyword_cards.tsv'), 'w') as f:
-    f.write('faction\tkeyword\tname\tcost\tsize\ttext\twhen\twhat\ton_whom\tpoint\tsrc\tnew_rule\tvalue\n')
+    f.write('faction\tkeyword\tname\tcost\tsize\ttext\twhen\twhat\ton_whom\tpoint\tsrc\tnew_rule\tvalue\tstats\tfx\n')
     for r in D:
         f.write('\t'.join(str(x) for x in r) + '\n')
 print('\n'.join(bad) if bad else 'checks OK')

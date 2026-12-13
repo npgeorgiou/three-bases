@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Cost against benefit, in supply, for keywords (step 8.3) and cards (step 8.6). What something gives, counting what it
-takes from the enemy, is at most 2 times what it costs, and at least what it costs.
+"""Cost against benefit, in supply: the quick first check for keywords (step 8.3) and cards (step 8.6), before real games
+(kwtest.js), which decide. A card gives, counting what it takes from the enemy, 1 to 2 times what it pays (Kaptain's
+rule). A keyword gives over a unit's life a third to 3 times its budget: only the plainly wrong are caught here, and
+its budget is then set by real games (kwtest.js --price).
 A card's value line:    "gives: body 2 + unit 6 ; pays: cost 2"        (2 + 6 = 8 against 2: ratio 4, too strong)
 A keyword's value line: "each: supply 3 ; times: 0.5 ; budget: 1"   (what it gives each time its moment happens, how many
 times that happens while one unit lives, and the supply its card gives up in stats for it, summary/09: a stat point is
@@ -75,8 +77,7 @@ def card(line):
 
 
 def keyword(line, moment):
-    """A keyword's value line: (ratio, problems). The budget must be at least half of what it gives over a unit's life,
-    and at most all of it."""
+    """A keyword's value line: (ratio, problems). What it gives over a unit's life is a third to 3 times its budget."""
     p = parts(line)
     if 'each' not in p or 'budget' not in p:
         return 0, ['value line needs "each: ... ; budget: N" (and "times: N (reason)" to change TIMES)']
@@ -99,10 +100,10 @@ def keyword(line, moment):
     if budget <= 0:
         return 0, bad + ['budget must be above 0']
     r = g / budget
-    if r > 2:
-        bad.append(f'gives {g:g} over a unit\'s life for a budget of {budget:g}: {r:.1f} times, at most 2 (raise the budget to {g / 2:g} or give less)')
-    if r < 1:
-        bad.append(f'gives {g:g} over a unit\'s life for a budget of {budget:g}: less than it costs')
+    if r > 3:
+        bad.append(f'gives {g:g} over a unit\'s life for a budget of {budget:g}: {r:.1f} times, at most 3 (raise the budget to {g / 3:g} or give less)')
+    if r < 1 / 3:
+        bad.append(f'gives {g:g} over a unit\'s life for a budget of {budget:g}: under a third of what it costs')
     return r, bad
 
 
@@ -110,6 +111,6 @@ if __name__ == '__main__':
     assert card('gives: body 2 + unit 6 ; pays: cost 2')[1], 'Kaptain: a cost-2 copy of a cost-6 unit is too strong'
     assert card('gives: body 3 + return 5 ; pays: cost 3')[1], 'Kaptain: a cost-3 card that sends back a cost-5 unit is too strong'
     assert not card('gives: body 3 + return 3 ; pays: cost 3')[1]
-    assert keyword('each: supply 1 ; budget: 1', 'a base changes owner')[1], 'Kaptain: 1 supply when a base is taken is too little'
-    assert not keyword('each: supply 3 ; budget: 1', 'a base changes owner')[1]
+    assert keyword('each: supply 1 ; budget: 2', 'a base changes owner')[1], 'Kaptain: 1 supply when a base is taken is too little for its price'
+    assert not keyword('each: supply 3 ; budget: 2', 'a base changes owner')[1], 'real games: 3 supply when a base is taken fits a budget of 2'
     print(__doc__)

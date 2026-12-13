@@ -1,0 +1,35 @@
+[
+ {
+  "name": "Nothing (control)",
+  "budget": 0,
+  "fx": [],
+  "expect": "PASS"
+ },
+ {
+  "name": "Too strong on purpose",
+  "budget": 0.5,
+  "fx": [
+   {
+    "when": "placed",
+    "do": "damage",
+    "n": "str",
+    "to": "reach"
+   }
+  ],
+  "expect": "TOO STRONG"
+ },
+ {
+  "name": "Too weak on purpose",
+  "budget": 3,
+  "fx": [
+   {
+    "when": "placed",
+    "do": "stat",
+    "stat": "def",
+    "n": 1,
+    "to": "me"
+   }
+  ],
+  "expect": "TOO WEAK"
+ }
+]

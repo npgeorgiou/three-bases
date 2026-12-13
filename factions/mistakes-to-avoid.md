@@ -45,6 +45,8 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - The extra text works with the card's own keyword: "Drowned. Place: kill an adjacent ally, I gain its strength" has
   nothing to do with Drowned.
 - A condition happens often, by the baseline or by the faction's own cards: "each ally with no supply" is too rare.
+- A keyword's price and a card's strength are set by real games (`work/kwtest.js`), never by arithmetic alone: the
+  cost script guessed 1 for "3 supply when my base is taken", and games showed 2.
 - Every card's cost is weighed against what it gives (`work/value.py`): what it gives, counting what it takes from the
   enemy, is 1 to 2 times what it pays. A cost-2 card that copies a cost-6 unit gives 2 + 6 for 2; a cost-3 card that
   sends back a cost-5 unit gives 3 + 5 for 3: both too strong.

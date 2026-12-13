@@ -7,7 +7,7 @@ three rounds and what the enemy loses. The game plans (plans.tsv, ../steps-1-9-m
 keywords; each does 2 or more of the jobs take, hold, remove; its 3 differ in moment and in jobs; one of its 3 is at a moment
 only this game has (MOMENTS_OWN); its value line passes value.py (what it gives over a unit's life is 1 to 2 times its
 budget). Run with "8.3" after step 8.3 (skips step 8.4's strength or defence for "+1 stat"); with no argument after 8.4."""
-import csv, collections, os, re, sys
+import csv, collections, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import value
@@ -113,6 +113,11 @@ for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='
     if r['moment'] in RARE and SMALL.search(rule) and 'for each' not in rule: bad.append(f'{k}: a fixed +1 at a moment that comes about once every few rounds: worth a cost-2 card at least')
     names = [x for x in KW_NAMES if x != r['keyword']]
     if any(re.search(rf'\bwith {re.escape(x.lower())}\b', rule) for x in names + [r['keyword']]): bad.append(f'{k}: picks units by a keyword (tribal)')
+    try:
+        fx = json.loads(r.get('fx') or 'null')
+        if not isinstance(fx, list) or not fx: bad.append(f'{k}: no effects for real games (fx): add them, or a menu entry in kwtest.js')
+    except ValueError:
+        bad.append(f'{k}: fx is not JSON')
     _, vb = value.keyword(r.get('value', ''), r['moment'])
     bad += [f'{k}: value: {x}' for x in vb]
     for f in ('pays', 'gets', 'three_copies', 'enemy_loses'):

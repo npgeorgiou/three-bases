@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 # keyword, synergy (2 concepts), rule, how factions feed it, NEW RULE, home factions (each chose it as one of its 3), moment, jobs of the home factions' plans (plans.tsv),
 # what it pays, what it gets (never more than it pays), what three copies do over three rounds, what the enemy loses that matters,
-# its value line (value.py: "each: supply 3 ; budget: 1", checked in keyword_check.py);
+# its value line (value.py: "each: supply 3 ; budget: 1", checked in keyword_check.py), its effects for real games
+# (kwtest.js MENU, as JSON: '[{"when": "round_end", "do": "stat", "stat": "def", "n": 1, "to": "me"}]'; "" if the menu lacks it);
 # the line above each names its real card pairs, the game's thing it stands on, why it was chosen and how it plays.
 K = [
 ]
@@ -37,9 +38,9 @@ for L in F:
 def fits(L, a, b):
     return (a in F[L] and rank[L].get(b, 999) <= TOP) or (b in F[L] and rank[L].get(a, 999) <= TOP)
 sigs = collections.Counter(L for name, pair, *_ in K for L in syn[tuple(sorted(pair.split()))])
-w = csv.writer(open('keywords.tsv', 'w'), delimiter='\t', lineterminator='\n')
-w.writerow(['keyword', 'rule', 'synergy', 'home', 'moment', 'jobs', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for', 'pays', 'gets', 'three_copies', 'enemy_loses', 'stat', 'value'])
-for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses, value in K:
+w = csv.writer(open('keywords.tsv', 'w'), delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_NONE, quotechar=None, escapechar='\\')
+w.writerow(['keyword', 'rule', 'synergy', 'home', 'moment', 'jobs', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for', 'pays', 'gets', 'three_copies', 'enemy_loses', 'stat', 'value', 'fx'])
+for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses, value, fx in K:
     k = tuple(sorted(pair.split())); sig = ''.join(sorted(syn[k] - set(NOT.get(name, ''))))
     assert sig, name
     little = ''.join(L for L in sorted(F) if L not in sig and L not in NOT.get(name, '') and fits(L, *k))
@@ -48,4 +49,4 @@ for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses, v
     by = collections.OrderedDict()
     for r in src[k]:
         if r['game'] not in by: by[r['game']] = f"{r['game']}: {r['card_1']} -> {r['card_2']}"
-    w.writerow([name, rule, f"{k[0]} + {k[1]}", home, moment, jobs, sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, ''), pays, gets, three, loses, STAT.get(name, ''), value])
+    w.writerow([name, rule, f"{k[0]} + {k[1]}", home, moment, jobs, sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, ''), pays, gets, three, loses, STAT.get(name, ''), value, fx])
