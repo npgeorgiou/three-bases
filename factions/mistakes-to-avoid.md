@@ -145,6 +145,13 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   strength to 0 locks the lane. Effects on enemies reach only what the unit faces or touches, or happen once per card.
 - A cost paid in supply or a cheap card is no penalty late: players have much supply and three lanes to spend it in
   (a Junk card that costs 0 or 1 is played away at once).
+- A keyword is tested in a deck that makes it go off, never alone in plain decks: in plain decks hits usually kill (a
+  unit is hit and survives about 7 times a game, against 13 kills), so "when I'm hit and survive" keywords went off
+  once a game; with Guard units and tough units beside them they went off 6 times and passed.
+- A draw is worth little while hands are full: with 2 draws a round, plain decks hold 7 to 8 cards from round 4; a
+  drawing keyword is tested in a deck with cheap cards and spells that empty the hand.
+- An extra attack that is paid again is worth almost nothing (supply runs out first): an extra attack is free.
+- Units move about 1.6 times a game: a keyword set off by a move is tested with cards that move units.
 - An effect that uses up another unit scales with what it used: "I gain the strength of the ally I killed", never a
   fixed doubling.
 
@@ -200,3 +207,7 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
    case, early, on one cell, and never counted how often its moment happens. Why: a play-out that confirms the idea
    feels like a check. Stops it: the baseline of step 8.3 (`work/moment_counts.js`) and the three play-outs (early,
    late, best answer) on a 2x2 unit.
+21. **Keywords priced alone.** Claude gave each keyword to plain units in plain decks; 20 of 34 failed because nothing in
+   the deck set them off, and Claude lowered their price instead of asking why. Why: the test was built before the
+   decks, and a lower price is the fastest fix. Stops it: step 8.3 builds each keyword's deck to make it go off, prints
+   how often it goes off, and a price of 0 never passes.
