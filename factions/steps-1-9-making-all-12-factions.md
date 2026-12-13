@@ -58,15 +58,20 @@ the library's names for concepts.
       faction has no cap. A concept never goes where it would make two factions too alike. A concept no faction takes is
       listed with the reason. "When" concepts come later, from each faction's list.
    5. **The old ideas, handed out** (Kaptain; script `work/old_ideas.py`). Each old faction idea Kaptain kept
-      (`factions/13-old-ideas-*.txt`) is a whole faction idea and stays whole: all its mechanisms go together to one
-      faction. Each mechanism ("Fall Back: after I attack, I swap with the ally behind me") is tagged with the library
-      concepts it does; the example cards only show the mechanisms. An idea is scored against every faction with the fit
-      of 6.4 over the concepts of all its mechanisms (a concept the faction already has fits fully; the average over them,
-      Claude's), and goes to the faction it fits best if it passes the test of 6.4. An idea no faction fits well is left
-      out: not every idea is used. Mechanisms that are this game's own things (dots, rows, lanes, carry-over, Immobile)
-      are not in the library, are not scored and go with their idea. Each mechanism is also scored alone against its
-      faction; one that fits badly gets a change or a cut suggested by Claude. Each mechanism the game's rules can't do
-      is marked NEW RULE. **Kaptain agrees which idea each faction takes and each change to a mechanism.**
+      (`factions/13-old-ideas-*.txt`) is a whole faction idea and stays whole. Each mechanism ("Fall Back: after I attack,
+      I swap with the ally behind me") is tagged with the library concepts it does; the example cards only show the
+      mechanisms. Mechanisms that are this game's own things (dots, rows, lanes, carry-over, Immobile) are not in the
+      library; an idea whose heart is one of them is given the concepts that do the same job in real games (Claude's,
+      `DRESS`). Each idea is matched with the 12 factions two ways:
+      - A, the idea as it is: scored against every faction with the fit of 6.4 over its concepts (a concept the faction
+        already has fits fully; the average, Claude's); it goes to the best faction that passes the test of 6.4.
+      - B, the idea grown: its concepts are a kernel, grown alone by the placing of 6.4 and cut to the factions' average
+        size; each current faction is grown alone the same way. Each grown idea is compared with the factions: how
+        tight it is (the share of its concept pairs real cards or decks link) and which faction shares most concepts.
+      Where A and B agree, the idea fits that faction; an idea that is as tight as the 12 and close to none could be a
+      faction of its own. Not every idea is used. Each mechanism is also scored alone against its faction; one that fits
+      badly gets a change or a cut suggested by Claude. Each mechanism the game's rules can't do is marked NEW RULE.
+      **Kaptain agrees which idea each faction takes and each change to a mechanism.**
    6. **Its name and people**: named once its kernel and its old mechanics are known, the theme grown from both; its people live in the made-up world of Veyl, each
       modelled on a real people that is never shown (`work/kernel_factions.py`).
    7. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its

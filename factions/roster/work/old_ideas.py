@@ -1,19 +1,17 @@
 """Step 6.5 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words): the old faction ideas
-Kaptain kept (factions/13-old-ideas-*.txt), each given whole to the faction it fits best.
-1. Each mechanic (the "Mechanics" lines of each idea, and the named ones of its "Self-sufficiency" line) is tagged here
-   with the library concepts it does (MECHS, Claude's tagging; a mechanic whose effect is a "when" or a condition also
-   names what it ends in: "+1 strength for each ally" is variable_stats and attack_gain).
-2. Scored concepts: usable concepts that are not a "when" (step 6.4's pool). The game's own things (dots, rows, lanes,
-   carry-over, Immobile), "when"s and helpers are not scored; a mechanic made only of them goes with its idea.
-3. An idea's fit to a faction: the average, over all its mechanics' scored concepts, of 1 if the faction has the
-   concept, else step 6.4's fit (the share of the faction's concepts linked with it, the kernel counting 3 times).
-   It passes as 6.4: CUT+ kernel concepts linked with (or equal to) one of its concepts, and a fit of MIN_FIT or more.
-4. Each idea goes whole to the faction it fits best, if one passes; a faction may take several ideas; an idea no
-   faction passes is left out, with its best fit. Every mechanic gets its own fit to that faction: one under MIN_FIT
-   is marked, and Claude suggests a change or a cut for Kaptain to agree.
+Kaptain kept (factions/13-old-ideas-*.txt), each whole, matched with the 12 factions two ways.
+Each mechanic (the "Mechanics" lines of each idea, and the named ones of its "Self-sufficiency" line) is tagged with the
+library concepts it does (MECHS, Claude's; a mechanic whose effect is a "when" or a condition also names what it ends
+in). Scored concepts: usable, not a "when" (step 6.4's pool); an idea whose heart is this game's own things gets DRESS.
+A: an idea's fit to a faction is the average over its concepts of 1 if the faction has it, else step 6.4's fit; it goes
+   to the best faction passing 6.4's test (CUT+ kernel concepts linked, fit MIN_FIT+). Each mechanic's own fit to that
+   faction under MIN_FIT is marked for a change Claude suggests.
+B: grow() grows the idea's concepts alone by step 6.4's placing, cut to the factions' average size; the current
+   factions' kernels are grown the same way. tight(): the share of a set's pairs linked. Nearest: most concepts shared
+   (shared / together) with a current faction's concepts.
 python3 factions/roster/work/old_ideas.py (from the repo, a few seconds) -> old_ideas.md (one sheet for Kaptain),
-old_ideas.tsv (the numbers; each faction's mechanics are proposed beside the keywords at 8.3)."""
-import os, string, sys
+old_ideas.tsv (each mechanism and way A), old_ideas_grown.tsv (way B: each idea and current faction grown alone)."""
+import itertools, os, string, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
@@ -128,6 +126,30 @@ MECHS = [
     ('Rotborn', 'Decompose', 'draw a card when remains are eaten', ['sacrifice', 'draw'], False),
 ]
 SCORED = kf.usable - kf.WHEN
+# ideas whose heart is this game's own things (dots, Immobile, carry-over): the concepts that do the same job in real
+# games, added to the idea's own (Claude's)
+DRESS = {'Monoliths': ['defence_gain', 'positional'],  # never moves, so sturdier, and where it stands is everything
+         'Treasury': ['base_resource_gain', 'cost_reduction', 'defence_gain'],  # saves to buy big; survives until then
+         'Dot Brokers': ['positional', 'protection', 'ranged']}  # holds and cancels dots from behind, guarded
+
+
+def idea_concepts(idea):
+    return list(dict.fromkeys(sorted({c for m in MECHS if m[0] == idea for c in m[3] if c in SCORED}) + DRESS.get(idea, [])))
+
+
+def tight(cs):
+    """share of the set's concept pairs that real cards or decks link (step 6.4's link)"""
+    p = list(itertools.combinations(cs, 2))
+    return sum(kf.link(a, b) > 0 for a, b in p) / len(p) if p else 0.0
+
+
+def grow(kernel, size):
+    """B: a faction grown alone from these concepts by step 6.4's placing, cut to its best-fitting `size` concepts"""
+    keep = kf.KERNEL
+    kf.KERNEL = len(kernel)
+    try: _, _, fits = kf.place([{'kernel': list(kernel)}])[0]
+    finally: kf.KERNEL = keep
+    return list(kernel) + sorted(fits, key=lambda c: (-fits[c], c))[:max(0, size - len(kernel))]
 
 
 def run():
@@ -148,7 +170,7 @@ def run():
     rows, out = [], []
     for idea in ideas:
         ms = [m for m in MECHS if m[0] == idea]
-        cs = sorted({c for m in ms for c in m[3] if c in SCORED})
+        cs = idea_concepts(idea)
         ranked = sorted(((fit(cs, x), x['letter'], x) for x in fac), key=lambda t: (-t[0], t[1]))
         ok = [t for t in ranked if t[0] >= kf.MIN_FIT and passes(cs, t[2])]
         to = ok[0][2] if ok else None
@@ -165,21 +187,42 @@ def run():
             w.write('\t'.join([r['idea'], r['mech'], r['does'], ','.join(r['concepts']), ','.join(r['scored']), 'NEW RULE' if r['new'] else '',
                                r['to'], f"{o['fit']:.2f}", f"{o['second'][1]} {o['second'][0]:.2f}" if o['second'] else '',
                                '' if r['fit'] is None else f"{r['fit']:.2f}", 'weak' if r['weak'] else '']) + '\n')
-    page = ['# The old ideas, given to the factions', '',
-            'Each old idea goes whole to the faction it fits best. NEW RULE: the game can\'t do it yet. A weak mechanism fits its faction badly.', '']
-    for x in fac:
-        page += [f'## {x["name"]}', '']
-        mine = [o['idea'] for o in out if o['to'] is x]
-        if not mine: page += ['- no old idea', '']
-        for idea in mine:
-            page += [f'### {idea}', '']
-            page += [f'- {r["mech"]}: {r["does"]}' + ('. NEW RULE' if r['new'] else '') + ('. Weak' if r['weak'] else '')
-                     for r in rows if r['idea'] == idea] + ['']
-    left = [o for o in out if not o['to']]
-    page += ['## Old ideas no faction fits well', ''] + ([f'- {o["idea"]}: closest is {o["best"][2]["name"]}' for o in left] or ['- none']) + ['']
+    # B: each idea and each current faction grown alone to the current factions' average size, then compared
+    size = round(sum(len(x['about']) for x in fac) / len(fac))
+    for x in fac: x['grown'] = tight(grow(x['kernel'], size))
+    low = min(x['grown'] for x in fac)
+    for o in out:
+        g = grow(idea_concepts(o['idea']), size)
+        over = sorted(((len(set(g) & set(x['about'])) / len(set(g) | set(x['about'])), x['letter'], x) for x in fac), key=lambda t: (-t[0], t[1]))
+        o.update(grown=g, tight=tight(g), core=tight(idea_concepts(o['idea'])), near=over[0][2], near2=over[1][2], overlap=over[0][0])
+    with open(os.path.join(HERE, 'old_ideas_grown.tsv'), 'w', encoding='utf-8') as w:
+        w.write('name\tkind\tconcepts\tgrown_tight\tcore_tight\tA_faction\tA_fit\tB_nearest\tB_overlap\tgrown\n')
+        for x in fac: w.write('\t'.join([x['name'], 'current', ','.join(x['kernel']), f"{x['grown']:.2f}", f"{tight(x['kernel']):.2f}", '', '', '', '', '']) + '\n')
+        for o in out:
+            w.write('\t'.join([o['idea'], 'old idea', ','.join(idea_concepts(o['idea'])), f"{o['tight']:.2f}", f"{o['core']:.2f}",
+                               o['to']['name'] if o['to'] else '', f"{o['fit']:.2f}", o['near']['name'], f"{o['overlap']:.2f}", ','.join(o['grown'])]) + '\n')
+    page = ['# The old ideas and the factions', '',
+            'Two ways to match each old idea with the 12 factions. A: the idea as it is, against each faction. B: the idea grown into a whole faction the way the 12 were grown, then compared with them.', '',
+            '## Both ways agree', '']
+    same = [o for o in out if o['to'] is o['near']]
+    page += [f'- {o["idea"]}: {o["near"]["name"]}' for o in same] + ['']
+    page += ['## The two ways disagree', '']
+    page += [f'- {o["idea"]}: A says {o["to"]["name"] if o["to"] else "no faction"}, B says {o["near"]["name"]}' for o in out if o not in same] + ['']
+    page += ['## Grown into a faction, as tight as the 12', '']
+    page += [f'- {o["idea"]}' for o in out if o['tight'] >= low] + ['']
+    page += ['## Grown into a faction, looser than all 12', '']
+    page += [f'- {o["idea"]}' for o in out if o['tight'] < low] + ['']
+    page += ['## Given new concepts by Claude, because their heart is dots, Immobile or carry-over', '']
+    page += [f'- {i}: ' + ', '.join(kf.name(c).lower() for c in d) for i, d in DRESS.items()] + ['']
+    page += ['## Each idea\'s mechanisms, with the faction A gives it', '']
+    for o in out:
+        page += [f'### {o["idea"]}, to {o["to"]["name"] if o["to"] else "no faction"}', '']
+        page += [f'- {r["mech"]}: {r["does"]}' + ('. NEW RULE' if r['new'] else '') + ('. Fits that faction badly' if r['weak'] else '')
+                 for r in rows if r['idea'] == o['idea']] + ['']
     open(os.path.join(HERE, 'old_ideas.md'), 'w', encoding='utf-8').write('\n'.join(page))
     for o in out:
-        print(o['idea'], '->', o['to']['letter'] if o['to'] else '-', f"{o['fit']:.2f}", 'second', f"{o['second'][1]} {o['second'][0]:.2f}" if o['second'] else '-')
+        print(f"{o['idea']:12} A {o['to']['letter'] if o['to'] else '-'} {o['fit']:.2f}  B {o['near']['letter']} {o['overlap']:.2f} / {o['near2']['letter']}  tight {o['tight']:.2f} core {o['core']:.2f}")
+    print('current grown', ' '.join(f"{x['letter']}{x['grown']:.2f}" for x in fac))
 
 
 if __name__ == '__main__':

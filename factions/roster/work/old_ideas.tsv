@@ -29,11 +29,11 @@ Legion	Muster	+1 strength for each other ally in my camp	condition_count,variabl
 Legion	Rally	every unit of yours in a lane gains +1|+1 this round	temporary_buff	temporary_buff		B	0.90	D 0.80	1.00	
 Legion	Quartermaster	more supply while my camp is full	condition_count,base_resource_gain	base_resource_gain		B	0.90	D 0.80	1.00	
 Legion	Roll Call	draw a card if one of your camps is full	condition_count,draw	draw		B	0.90	D 0.80	0.45	weak
-Treasury	Vault	your carry-over can hold 2 more while I am in your back row	resource_banking,round_carryover		NEW RULE	H	0.84	I 0.71		
-Treasury	Hoard	round end: I gain +1|+1 for good for every 2 supply left unspent in my lane	resource_banking,turn_end,permanent_growth	permanent_growth		H	0.84	I 0.71	1.00	
-Treasury	Surplus	pay more when you play the card for its extra effect	kicker			H	0.84	I 0.71		
-Treasury	Interest	round end: +1 carry-over if you have 3 or more	round_carryover,resource_gain	resource_gain		H	0.84	I 0.71	1.00	
-Treasury	Big buys	units of 7-10 supply with plain strong stats	high_cost	high_cost		H	0.84	I 0.71	0.52	
+Treasury	Vault	your carry-over can hold 2 more while I am in your back row	resource_banking,round_carryover		NEW RULE	B	0.78	G 0.67		
+Treasury	Hoard	round end: I gain +1|+1 for good for every 2 supply left unspent in my lane	resource_banking,turn_end,permanent_growth	permanent_growth		B	0.78	G 0.67	0.42	weak
+Treasury	Surplus	pay more when you play the card for its extra effect	kicker			B	0.78	G 0.67		
+Treasury	Interest	round end: +1 carry-over if you have 3 or more	round_carryover,resource_gain	resource_gain		B	0.78	G 0.67	1.00	
+Treasury	Big buys	units of 7-10 supply with plain strong stats	high_cost	high_cost		B	0.78	G 0.67	0.45	weak
 Bastion	Palisades	walls of 0|3 that never move, made in front-row cells	summon,cant_attack	summon,cant_attack		J	0.63	B 0.62	0.76	
 Bastion	Screen	I can't be struck while an ally stands in front of me	immunity,positional	immunity,positional		J	0.63	B 0.62	0.56	
 Bastion	Hold	enemies placed or moved into the cells facing me can't attack this round	on_enemy_enter,attack_lock	attack_lock		J	0.63	B 0.62	1.00	
@@ -48,13 +48,13 @@ Ascendants	Ascend	when my strength reaches a number, my second text switches on	
 Ascendants	Inheritance	Death: an ally next to me gains what I gained	death_trigger,stat_gain	stat_gain		B	0.78	D 0.69	1.00	
 Ascendants	Granary	more supply while I am in your back row	rows,base_resource_gain	base_resource_gain		B	0.78	D 0.69	1.00	
 Ascendants	Lesson	draw a card when one of your units ascends	level_up,draw	level_up,draw		B	0.78	D 0.69	0.73	
-Monoliths	All Immobile	every unit is Immobile and sturdier for it	cant_move			J	0.58			
-Monoliths	Column Reach	my strikes reach every cell of my column in the enemy camp	ranged,piercing	ranged,piercing		J	0.58		0.15	weak
-Monoliths	Lock	enemies in my lane can't move	immobilize	immobilize		J	0.58		0.44	weak
-Monoliths	Foundations	+1|+1 for each Immobile ally next to me	adjacency,variable_stats,stat_gain	stat_gain		J	0.58		0.63	
-Monoliths	Placement as movement	the next unit you play this round may be placed in any lane or cell	placement_rules,lanes	placement_rules		J	0.58		1.00	
-Monoliths	Quarry	units that give more supply	base_resource_gain	base_resource_gain		J	0.58		1.00	
-Monoliths	Inscription	Place: draw a card if I am next to two allies	adjacency,draw	draw		J	0.58		0.70	
+Monoliths	All Immobile	every unit is Immobile and sturdier for it	cant_move			J	0.60	L 0.58		
+Monoliths	Column Reach	my strikes reach every cell of my column in the enemy camp	ranged,piercing	ranged,piercing		J	0.60	L 0.58	0.15	weak
+Monoliths	Lock	enemies in my lane can't move	immobilize	immobilize		J	0.60	L 0.58	0.44	weak
+Monoliths	Foundations	+1|+1 for each Immobile ally next to me	adjacency,variable_stats,stat_gain	stat_gain		J	0.60	L 0.58	0.63	
+Monoliths	Placement as movement	the next unit you play this round may be placed in any lane or cell	placement_rules,lanes	placement_rules		J	0.60	L 0.58	1.00	
+Monoliths	Quarry	units that give more supply	base_resource_gain	base_resource_gain		J	0.60	L 0.58	1.00	
+Monoliths	Inscription	Place: draw a card if I am next to two allies	adjacency,draw	draw		J	0.60	L 0.58	0.70	
 Forge	Parts and Assembly	parts standing in a recipe merge into the construct printed on them	merge_attach,link_formation	merge_attach	NEW RULE	D	0.78	B 0.74	1.00	
 Forge	Items	a third card kind, attached to a unit of yours for stats or keywords	merge_attach	merge_attach	NEW RULE	D	0.78	B 0.74	1.00	
 Forge	Item drop	a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer	merge_attach,recycle	merge_attach,recycle	NEW RULE	D	0.78	B 0.74	0.62	
@@ -75,12 +75,12 @@ Collision	Rams	Place: I move straight forward and push the first enemy in my way
 Collision	Anchored	I can't be pushed and take no collision damage	immunity	immunity		H	0.75	K 0.73	0.45	weak
 Collision	Scavenge	when a collision kills, +1 supply in its lane	forced_movement,resource_gain	forced_movement,resource_gain	NEW RULE	H	0.75	K 0.73	1.00	
 Collision	Push draw	spells that draw when a push moves 2 or more units	forced_movement,draw	forced_movement,draw		H	0.75	K 0.73	0.76	
-Dot Brokers	Long Claim	I hold the dot of my column from your second row	zone_control,rows		NEW RULE	H	0.77	C 0.72		
-Dot Brokers	Anchor	the dot in my column can't be cancelled	zone_control		NEW RULE	H	0.77	C 0.72		
-Dot Brokers	Contest	I cancel the enemy dot facing me from any row	zone_control		NEW RULE	H	0.77	C 0.72		
-Dot Brokers	Tribute	round end: +1 carry-over for each dot you hold in my lane	control_reward,round_carryover,resource_gain	resource_gain		H	0.77	C 0.72	1.00	
-Dot Brokers	Claims	spells that pay off a board state at this round's end	quests,delayed,draw	draw		H	0.77	C 0.72	0.52	
-Dot Brokers	Disputant	Place: damage equal to the dots you hold in my lane	zone_control,condition_count,damage	damage		H	0.77	C 0.72	0.79	
+Dot Brokers	Long Claim	I hold the dot of my column from your second row	zone_control,rows		NEW RULE	E	0.69	I 0.64		
+Dot Brokers	Anchor	the dot in my column can't be cancelled	zone_control		NEW RULE	E	0.69	I 0.64		
+Dot Brokers	Contest	I cancel the enemy dot facing me from any row	zone_control		NEW RULE	E	0.69	I 0.64		
+Dot Brokers	Tribute	round end: +1 carry-over for each dot you hold in my lane	control_reward,round_carryover,resource_gain	resource_gain		E	0.69	I 0.64	0.60	
+Dot Brokers	Claims	spells that pay off a board state at this round's end	quests,delayed,draw	draw		E	0.69	I 0.64	0.37	weak
+Dot Brokers	Disputant	Place: damage equal to the dots you hold in my lane	zone_control,condition_count,damage	damage		E	0.69	I 0.64	1.00	
 Thieves	Foresight	see the enemy's hand or top cards	information	information		F	0.73	B 0.66	0.37	weak
 Thieves	Theft	take or copy a card from the enemy's hand or deck and play it	steal,copy	steal,copy		F	0.73	B 0.66	0.74	
 Thieves	Infiltrate	placed into a free cell of the enemy camp; +2 damage striking from behind	placement_rules,flanking	placement_rules	NEW RULE	F	0.73	B 0.66	1.00	
