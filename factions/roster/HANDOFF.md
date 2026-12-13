@@ -31,5 +31,6 @@ below is updated, and this whole file is read again and every line that is false
    (`kwtest.js card <letter> <name>`); Kaptain judges.
 
 ## Open, for Kaptain to decide
+- Which old ideas Kaptain kept (`factions/13-old-ideas-*.txt`) go to which faction, and how steps 6-19 keep them.
 - Cards drawn each round: 2 now. With 1, plain decks hold about 4 cards at round end from round 3 on, instead of 6 to 8 (`kwtest.js hands --draws 1`), so a drawn card counts more.
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.

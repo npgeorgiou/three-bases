@@ -1,0 +1,135 @@
+OLD FACTION IDEAS KEPT BY KAPTAIN, PART 2 OF 3 (ideas 9-18)
+Claude's old suggestions, kept as ideas to give to the 12 roster factions; a faction may take ideas from several.
+Mechanics name library concepts in brackets: Claude's guesses, checked in the library before use. NEW RULE = the game can't do it yet.
+
+9. ASCENDANTS — grow in safety, then step forward (scaling)
+Idea: units grow while protected in the back rows and step into the front row when they are big.
+How it wins: a few units grow each round end in rows 2-3; once large they move to the front and hold dots nobody can break.
+Mechanics:
+- Nurture (2): round end: I gain +1|+1 (lasting) if I'm not in your front row. The back rows become the nursery. [permanent_growth, rows]
+- Mentors (text): round end, the ally directly in front of me gains +1|+1 (lasting). [buff, permanent_growth]
+- Veteran triggers (text): +1|+1 when I kill or survive damage. [on_kill, on_damaged, permanent_growth]
+- Ascend (text): when my strength reaches N, my second line of text switches on (a keyword, an aura). A condition, not a counter. [stat_condition, upgrade]
+- Inheritance (text): Death: an adjacent ally gains my lasting gains. Removal loses its sting. [death_trigger, donate]
+Self-sufficiency: holding (grown units), removal (grown attackers), supply (Granary: Supply +1 while in your back row), cards (Lesson: draw a card when one of your units ascends).
+Weak to: Silence, Exile, early aggression.
+Examples:
+- Seedling Squire  1 - 0|1  — Nurture.
+- Tutor            2 - 1|2  — Round end: the ally directly in front of me gains +1|+1.
+- Disciple         2 - 1|2  — Ascend at 4 strength: I gain Pike and +2 defence.
+- Heir             3 - 2|3  — Inheritance.
+- Growth Spurt (2) — Double a unit's lasting stat gains.
+Spells ~25%.
+
+12. MONOLITHS — never moves, owns its columns (every unit Immobile; Kaptain's idea)
+Idea: every unit is Immobile and sturdier for it; its units reach down whole columns and stop the enemy moving.
+How it wins: places each monolith once, in the right cell; they strike the whole facing enemy column and lock the lane, so the enemy can't fix its line.
+Mechanics:
+- Immobile on every unit (its -2 gives each unit +2 stats). [drawback, movement]
+- Column Reach (2): my strikes reach every cell of my column in the enemy camp. A back-row monolith attacks the enemy's back rows. [ranged, lanes]
+- Lock (text): enemies in my lane can't move. [disable, zone_of_control]
+- Foundations (text): +1|+1 for each adjacent Immobile ally. Monoliths are built in blocks. [adjacency, link_formation]
+- Placement as movement: Place effects that let the next unit you play this round be placed in any lane or any cell, the faction's only way to choose position late. [placement_rules, cross_lane]
+Self-sufficiency: holding (sturdy), removal (Column Reach), supply (Quarry: Supply +1), cards (Inscription: Place: draw a card if I'm adjacent to two allies).
+Weak to: units displaced to other lanes, pushes.
+Examples:
+- Standing Stone  1 - 1|4.
+- Keystone        3 - 3|4  — Foundations.
+- Obelisk         3 - 2|5  — Column Reach.
+- Warden Stone    4 - 2|6  — Lock.
+- Seal the Lane (1) — Pick a lane: enemies there can't move this round.
+Spells ~30%.
+
+13. FORGE — builds constructs, arms its units (assembly + items; Kaptain's items idea)
+Idea: builds big constructs out of parts and arms its units with items; parts and items keep their value when units die.
+How it wins: assembles constructs in its front rows (a construct covers 2-3 cells and holds a base), arms its holders, re-arms them when they fall.
+Mechanics:
+- Parts and Assembly (NEW RULE, like the Stitching Table): Part units name a recipe ("a Frame, an Engine and a Weapon in one row"); when the recipe stands complete, the parts merge in place into the Construct printed on them (their combined stats plus its ability). A board condition, not a counter. [merge_attach, card_crafting]
+- Items (NEW RULE: a third card kind): attached to one of your units, adding stats or keywords. [items_consumables, merge_attach]
+- Kaptain's drop rule: a unit killed by a spell or a ranged unit returns its items to their owner's hand; one killed by a melee unit gives them to the killer. [items_consumables, return_to_hand]
+- Salvage (text): Death: a Part returns to your hand, or leaves a Scrap token (0|1, supply 0) that counts as any part. [death_trigger, recycle]
+- Carriers (text): units that hold extra items or gain per item. [items_consumables, synergy_payoff]
+Self-sufficiency: holding (constructs), removal (weapons, construct abilities), supply (Furnace part: Supply +1), cards (Salvage).
+Weak to: Silence, Exile, pushes that break a row.
+Examples:
+- Iron Frame    1 - 0|3  — Part: Frame.
+- Boiler        2 - 1|2  — Part: Engine. Supply +1.
+- Ballista Arm  2 - 2|1  — Part: Weapon.
+- War Engine (construct of Frame + Engine + Weapon in one row) ▪▪▪ — their combined stats +2|+2, Ranged.
+- Iron Helm (item, 1) — +0|+2.
+- Barbed Spear (item, 2) — +2|+0, Pike.
+Items ~20%, spells ~15%.
+
+14. WANDERERS — decides which lane the fight is in (moving its own and enemy units between lanes)
+Idea: brings its units to where they are needed and sends enemy holders away to other lanes.
+How it wins: concentrates on two lanes and displaces the enemy's holders into the lane it has given up.
+Mechanics:
+- Outrider as the core keyword: its units move to another lane's camp. [movement, cross_lane]
+- Displace (text): move an enemy to the same cell in another lane's camp (if that cell is taken, the nearest free cell there). That base loses the holder without a fight. [forced_movement, cross_lane]
+- Arrival triggers (text): "whenever an ally arrives in my lane from another lane, it gains +1|+1 this round"; "when I arrive, I deal 1 damage to the nearest enemy in my column". [movement, synergy_payoff]
+- Swap (spells, Place): two of your units in different lanes trade places; or one of yours trades places with an enemy in another lane. [swap, cross_lane]
+- Waystations (text): back-row units that make allies' moves into my lane free. [movement, cost_reduction, rows]
+Self-sufficiency: holding (concentration), removal (displacement), supply (Caravan: when I arrive in a lane, +1 supply there this round), cards (Scout: when I arrive, draw a card). [Scout breaks the draw rule: it fires on every lane arrival]
+Weak to: Lock, Hold.
+Examples:
+- Courier     1 - 1|1  — Outrider.
+- Pathfinder  2 - 1|2  — Outrider. When I arrive in a lane, I deal 1 damage to the nearest enemy in my column.
+- Waystation  3 - 1|4  — Allies moving into my lane pay nothing.
+- Crosswind (2) — Displace an enemy unit.
+- Crossroads (1) — Two of your units in different lanes swap places.
+Spells ~30%.
+
+15. COLLISION — the lane is a battering ground (forced movement)
+Idea: pushes enemies out of the front row, where they lose their dots, and into each other, where they take damage.
+How it wins: pushes enemy holders back off the front row; collisions wear down the units behind them.
+Mechanics:
+- Shove (text): pushes one cell in any direction (sideways, back, forward), not only back like Push. [forced_movement]
+- Collision (NEW RULE): a unit pushed into a cell held by another unit doesn't move; both take 1 damage. Units only; the camp's edge stops a push without damage. [collision_damage]
+- Knock-on (text): when my push collides, the unit hit is pushed one cell further in the same direction if it can move; then the damage. [collision_damage, forced_movement]
+- Rams (text): Place: I move straight forward as far as I can and push the first enemy in my way (a Charge that pushes instead of striking). [on_play, forced_movement]
+- Anchored (1): I can't be pushed and take no collision damage. Its own holders stay put. [immunity]
+Self-sufficiency: holding (Anchored), removal (pushing off the dots, collisions), supply (Scavenge: when a collision kills, +1 supply in its lane), cards (spells that draw when a push moves 2 or more units).
+Weak to: Lock, full enemy back rows that stop pushes (but those collide).
+Examples:
+- Shover         1 - 1|1  — My strikes push the target one cell in the direction I choose.
+- Anchor Guard   2 - 1|3  — Anchored.
+- Battering Ram  3 - 2|3  — Push. My collisions deal 2 damage instead of 1.
+- Tremor (2) — Pick a lane: every enemy there is pushed one row back.
+- Head-on (1) — Push an enemy into the unit behind it.
+Spells ~35%.
+
+17. DOT BROKERS — changes who holds the dots (objectives + positional)
+Idea: bends the base rule: its dots are held from further back and can't be cancelled, and it is paid for holding them.
+How it wins: holds dots from row 2 behind other units (losing the front row doesn't lose the base), cancels enemy dots from anywhere, and turns held dots into supply.
+Mechanics (NEW RULE: dot exceptions):
+- Long Claim (1): I hold the dot in my column from your second row. Frees the front row for walls or attackers. [zone_control, rows]
+- Anchor (2): the dot in my column can't be cancelled. [zone_control, protection]
+- Contest (text): I cancel the enemy dot facing me from any row. [zone_control, disruption]
+- Tribute (text): round end: +1 carry-over for each dot you hold in my lane. [round_carryover, scoring_objectives]
+- Claims (spells): pay off a board state at this round's end. [delayed, scoring_objectives]
+Self-sufficiency: holding (Long Claim, Anchor), removal (Disputant: Place: deals damage equal to the dots you hold in my lane), supply (Tribute), cards (Claims).
+Weak to: removal of the row-2 holders (Column Reach, Pierce), displacement.
+Examples:
+- Surveyor       2 - 2|2  — Long Claim.
+- Flagbearer     2 - 1|2  — Anchor.
+- Tax Collector  3 - 1|4  — Tribute.
+- Claim the Field (1) — Pick a lane: if you hold all 3 of its dots at this round's end, draw 2.
+Spells ~30%.
+
+18. THIEVES — sees and takes what the enemy has (disruption + infiltration)
+Idea: plays with the enemy's resources: their hand, their deck, their units and their camp.
+How it wins: knows the enemy's hand, steals their best cards and plays them, and infiltrates their camp to take deploy space and dots.
+Mechanics:
+- Foresight (text, spells): see the enemy's hand or top cards; some units show the enemy hand while they stand. [information, reveal_order]
+- Theft: take or copy a card from the enemy's hand or deck; stolen cards are played normally. [steal, copy]
+- Infiltrate (NEW RULE, 2): placed into a free cell of the enemy camp, under the existing control rules: it takes cells the enemy can't deploy to and can hold dots from inside. Backstab: +2 damage when striking from the cell behind the target. [placement_rules, forced_placement]
+- Burdens (NEW RULE): your units placed into the enemy camp under their control, with harmful text. [forced_placement, junk_cards]
+Self-sufficiency: holding (infiltrators), removal (stolen cards, Backstab), supply (Burdens drain the enemy; Fence: +1 carry-over when you play a stolen card), cards (theft).
+Weak to: full enemy camps (no free cells), Hold.
+Examples:
+- Lookout               1 - 1|1  — While I'm on the board, you see the enemy's hand.
+- Sneak                 2 - 2|1  — Infiltrate.
+- Saboteur              3 - 2|2  — Infiltrate. While I'm in the enemy camp, their lane gives them 1 less supply.
+- Cursed Idol (burden)  1 - 2|2  — Placed into the enemy camp under their control. Their lane gives them 2 less supply.
+- Pickpocket (1) — Take a random card from the enemy's hand.
+Spells ~40%.

@@ -1,0 +1,141 @@
+OLD FACTION IDEAS KEPT BY KAPTAIN, PART 1 OF 3 (ideas 1-8)
+Claude's old suggestions, kept as ideas to give to the 12 roster factions; a faction may take ideas from several.
+Mechanics name library concepts in brackets: Claude's guesses, checked in the library before use. NEW RULE = the game can't do it yet.
+
+1. BLITZ — the relentless rotation (aggro + positional)
+Idea: wins before the enemy is set up, attacking every round with cheap units that cycle through the front row: strike, step back, the next one steps up.
+How it wins: kills front-row holders in rounds 1-3, takes two bases early, and keeps them by refilling the front row faster than the enemy can clear it.
+Mechanics:
+- Quick (1): attacking costs 1 supply instead of my supply. It can deploy and attack in the same round. [haste, tempo]
+- Fall Back (1): after I attack, I may swap places, for free, with the ally directly behind me. The fresh unit takes the dot, the attacker rests in row 2. Rows 2-3 are its queue. [swap, movement, rows]
+- Momentum (1): +1 strength this round for each attack your side already made this round. Cheap Quick attacks go first, the Momentum finisher last. [count_payoff, combo_sequence, temporary_buff]
+- Rampage (2): once per round, when my strike kills, I can attack again for free. [on_kill, multi_attack]
+- Spoils (text): when my strike kills a front-row unit, +1 supply in my lane this round. Kills pay for the next attack. [on_kill, resource_gain]
+Self-sufficiency: holding (rotation refills the dots), removal (attacks), supply (Quick, Spoils), cards (spells that draw after many attacks).
+Weak to: walls, Last Stand, Riposte.
+Examples:
+- Raider Scout    1 - 1|1  — Quick.
+- Line Runner     1 - 1|1  — Fall Back.
+- Looter          2 - 2|2  — Spoils.
+- Spear Runner    2 - 2|2  — Momentum.
+- Reaver Captain  3 - 3|2  — Rampage.
+- War Cry (1) — Pick a lane: your units there gain +2 strength this round.
+- Press the Attack (2) — Draw 2 if your side attacked 3 or more times this round.
+Spells ~25%.
+
+2. ARCANISTS — spells are the army (burn + card advantage)
+Idea: the units are spell engines; spells deal the damage, draw the cards and get cheaper the more casters stand in a lane.
+How it wins: clears front rows with damage spells while sturdy holders grow with every spell cast in their lane.
+Mechanics:
+- Spell Power N (N): your spells deal +N damage to targets in my lane. Works from any row, so casters stand in rows 2-3. [spell_power, rows]
+- Attunement (text): whenever you cast a spell in my lane, I gain +0|+1 (or +1|+0) this round. The holders get sturdier as you cast. [on_spell, temporary_buff]
+- Focus (2): your spells cast in my lane cost 1 less (never below 0). [cost_reduction, on_spell]
+- Chain: a spell does more if your previous action this round was also a spell. Actions alternate, so chaining gives up board actions. [combo_sequence, on_spell]
+- Cantrips: cheap spells that also draw a card, to keep the hand full of spells. [draw, card_flow]
+Self-sufficiency: holding (Attunement), removal (spells), supply (Focus), cards (cantrips).
+Weak to: hand theft, Toll.
+Examples:
+- Apprentice    1 - 1|1  — Spell Power 1.
+- Warded Adept  2 - 1|3  — Whenever you cast a spell in my lane, I gain +0|+1 this round.
+- Focus Lector  3 - 2|3  — Focus.
+- Bolt (1) — Deals 2 damage to a unit.
+- Arc (2) — Pick a lane: deals 1 damage to every enemy there. Chain: 2 instead.
+- Insight (1) — Draw a card. Chain: draw 2.
+Spells ~50%.
+
+3. WARDENS — lock and answer (control)
+Idea: stops threats instead of racing them.
+How it wins: lets the enemy commit, then binds, silences, bounces or exiles the key units; wins late in two lanes where the enemy can't act.
+Mechanics:
+- Bind: the unit can't move or attack this round. Buys a round in a contested lane. [disable, cant_attack]
+- Silence: the unit loses its card text and keywords, lasting (its stats stay). Shuts engines: Revenant, Plague, round-end abilities. [silence]
+- Exile: the unit leaves the game; no Death effects, no return, its card goes nowhere. [banish, removal]
+- Bounce: back to its owner's hand as the plain deck card; the owner pays again. [return_to_hand, tempo]
+- Toll (2): enemy actions in my lane cost 1 more supply. Slows a whole lane, from any row. [cost_increase, lane_rule]
+Self-sufficiency: holding (sturdy low-strength wardens), removal (exile, bounce), supply (Toll taxes the enemy), cards (Interrogate: when I bind a unit, draw a card). [Interrogate keeps the draw rule only if the unit binds once, on Place]
+Weak to: many cheap units, copies.
+Examples:
+- Gaoler       2 - 1|2  — Place: binds the enemy facing me.
+- Hushkeeper   3 - 2|3  — Place: silences an enemy in my lane.
+- Toll Warden  3 - 1|4  — Toll.
+- Shackles (1) — Bind an enemy unit.
+- Recall (2) — Return a unit with supply 3 or less to its owner's hand.
+- Banish (5) — Exile an enemy unit.
+Spells ~45%.
+
+4. MENDERS — refuse to die (sustain + fortress)
+Idea: units refuse to die and grow tougher from healing, and every restore also hurts the enemy.
+How it wins: its holders keep returning to full defence, so it holds two bases through whole rounds; healing triggers deal the damage.
+Mechanics:
+- Back-line healers: healers restore the ally directly in front of them (round end, or Place). Healers stand in rows 2-3, holders in front. [heal, rows, turn_end]
+- Overheal: defence restored beyond what was lost becomes extra defence above the card, up to +3 (as Drain does). [heal, shield]
+- Lifebond (2): when my strike deals damage, the most damaged ally in my lane restores that much defence. [lifesteal]
+- Mending triggers (text): whenever an ally in my lane restores defence, I deal 1 damage to the nearest enemy in my column. Healing is removal. [synergy_payoff, ping]
+- Last Stand (2): the first time each round I would die, I survive with 1 defence. [cheat_death]
+Self-sufficiency: holding, removal (triggers, Lifebond strikes), supply (Pilgrims: Supply 1 healers), cards (Blessing: draw when one action restores 3 or more).
+Weak to: lasting defence loss (can't be restored), Exile, Silence.
+Examples:
+- Field Medic        1 - 0|2  — Round end: the ally directly in front of me restores 1 defence.
+- Sister of Mending  2 - 1|2  — Whenever an ally in my lane restores defence, I deal 1 damage to the nearest enemy in my column.
+- Bonded Blade       3 - 3|2  — Lifebond.
+- Unyielding         3 - 2|3  — Last Stand.
+- Wellspring (2) — Pick a lane: your units there restore 2 defence (Overheal applies).
+Spells ~30%.
+
+5. LEGION — strength in numbers (swarm + formation)
+Idea: many cheap bodies that are strong together, measured by full rows and full columns of the 3x3 camp.
+How it wins: holds dots by numbers in all three lanes; full rows make each body sturdy, mass buffs turn the swarm into an attack.
+Mechanics:
+- Recruit N (N+1): Place: N Recruit tokens (1|1, supply 0) in free cells of my camp. [summon, fodder, board_presence]
+- Full Row (text): a bonus while all 3 cells of my row are filled ("+1|+1 while my row is full"). [row_effects, condition_count]
+- Deep Column (text): a bonus while all 3 cells of my column are filled ("the front unit of my column has +2 defence"). Rows 2-3 hold the units that make the front one strong. [link_formation, condition_count]
+- Muster (2): +1 strength for each other ally in my camp. [count_payoff, board_presence]
+- Rally: spells, every unit you control in a lane gains +1|+1 this round. [buff, temporary_buff, scope_multi]
+Self-sufficiency: holding (numbers, full rows), removal (Muster, Rally), supply (cheap bodies; Quartermaster: Supply +1 while my camp is full), cards (Roll Call: draw if one of your camps is full).
+Weak to: lane-wide damage, effects that kill the weakest unit.
+Examples:
+- Shield Brother      1 - 1|1  — +1|+1 while my row is full.
+- Conscript Sergeant  2 - 1|1  — Recruit 1.
+- Column Captain      3 - 2|3  — While my column is full, its front unit has +2 defence.
+- Drillmaster         3 - 2|3  — Muster.
+- Call to Arms (2) — Pick a lane: places 2 Recruits in free cells of your camp there.
+- Rally (1) — Pick a lane: your units there gain +1|+1 this round.
+Spells ~35%.
+
+7. TREASURY — save, then buy big (ramp + kicker)
+Idea: weak early, banks supply, then plays expensive cards or the paid-up version of cheap ones.
+How it wins: survives the first rounds with cheap defenders that grow while it saves, then spends the bank on 7-10 supply units or Surplus effects that swing two lanes.
+Mechanics:
+- Vault (2): your carry-over cap is 2 higher while I'm in your back row. [resource_banking, round_carryover]
+- Hoard (text): round end: I gain +1|+1 (lasting) for every 2 supply left unspent in my lane. Saving makes its holders grow. [resource_banking, permanent_growth]
+- Surplus N: when you play the card, you may pay N more; then its Surplus effect happens too. Each card is a cheap play now or a strong one later. [kicker]
+- Interest (text): round end: +1 carry-over if you have 3 or more. [round_carryover, resource_gain]
+- Big buys: units of 7-10 supply with plain strong stats. [finisher]
+Self-sufficiency: holding (Hoard units), removal (Surplus effects, big buys), supply (its core), cards (Buy Intelligence: draw 2; Surplus draws).
+Weak to: early aggression, theft.
+Examples:
+- Vault Keeper     2 - 0|3  — Vault.
+- Miser            2 - 1|3  — Hoard.
+- Hired Blade      2 - 2|3  — Surplus 2: Place: I deal 2 damage to the enemy facing me.
+- Moneylender      3 - 1|4  — Interest.
+- Gilded Colossus  8 - 8|8.
+- Windfall (1) — +2 carry-over.
+Spells ~30%.
+
+8. BASTION — the unbreakable line (fortress + punishment)
+Idea: you can't break through it, and trying hurts.
+How it wins: holds dots with walls and screened units, kills attackers with defence-based strikes; slow, wins by holding two bases through rounds.
+Mechanics:
+- Palisades: tokens 0|3, Immobile, supply 0, made in front-row cells; they hold dots. [summon, blocking]
+- Screen (2): I can't be struck while an ally stands directly in front of me. Strikers and supply sit safe in rows 2-3 behind the walls. [protection, rows]
+- Hold (2): enemies placed or moved into the cells facing me can't attack this round. [on_enemy_enter, cant_attack]
+- Brace (1): my strikes use my defence instead of my strength. Its high-defence units are its attackers. [stat_swap]
+- Unbroken (text): round end: if I took no damage this round, I gain +1 defence (lasting). [permanent_growth, turn_end]
+Self-sufficiency: holding, removal (Brace), supply (Garrison: Supply +1 for each Palisade in my lane, up to 2), cards (Fortify: draw a card and make a Palisade).
+Weak to: lasting defence loss, units displaced to other lanes, control.
+Examples:
+- Wallwright     2 - 1|2  — Place: a Palisade in a free cell of your front row.
+- Gate Sentinel  3 - 2|3  — Hold.
+- Tower Shield   3 - 1|5  — Brace.
+- Raise the Walls (2) — Pick a lane: a Palisade in each free cell of your front row there.
+Spells ~20%.

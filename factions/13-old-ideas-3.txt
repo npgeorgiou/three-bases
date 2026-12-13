@@ -1,0 +1,56 @@
+OLD FACTION IDEAS KEPT BY KAPTAIN, PART 3 OF 3 (ideas 19-22)
+Claude's old suggestions, kept as ideas to give to the 12 roster factions; a faction may take ideas from several.
+Mechanics name library concepts in brackets: Claude's guesses, checked in the library before use. NEW RULE = the game can't do it yet.
+
+19. ECHOES — everything happens twice (copies + Place value)
+Idea: every effect is played twice: Place effects repeat, cards copy themselves, units mirror the enemy.
+How it wins: builds lanes where each Place effect fires twice, keeps its hand full with copies, and mirrors the enemy's biggest threats.
+Mechanics:
+- Resonance (text): Place effects of your other units placed in my lane fire twice. [repeat_trigger, on_play]
+- Twins (text): Place: add a copy of my card to your hand (the copy without this text). [copy, generate_cards]
+- Mirror (text): Place: I take the strength and defence of the enemy facing me (lasting). [variable_stats, copy]
+- Reprise (spells): recast the last spell you played this round, or repeat an ally's Place effect. [repeat_trigger, copy]
+Self-sufficiency: holding (Mirror), removal (doubled Place damage), supply (copies cost 1 less), cards (Twins).
+Weak to: Silence, Exile, Bind.
+Examples:
+- Spark Thrower  1 - 1|1  — Place: I deal 1 damage to the enemy facing me.
+- Bellman        2 - 1|2  — Resonance.
+- Twin Blade     2 - 2|1  — Twins.
+- Mirror Knight  3 - 1|1  — Mirror.
+- Reprise (2) — Recast the last spell you played this round.
+Spells ~35%.
+
+20. BONDS — paired units share everything (new idea)
+Idea: units are bound in pairs that share gains, damage and fate; a pair is stronger than two singles.
+How it wins: pairs hold the front row together: damage is split between partners, gains land on both, and a fallen partner powers the survivor.
+Mechanics:
+- Bond (NEW RULE): Place: I bond with an ally in my lane (a line on the board shows it). A lasting gain on one bonded unit goes to both. [link_formation, synergy_payoff]
+- Shared Burden (text): damage to one bonded unit is split between the two (the extra point on the target). [damage_reduction, distribute]
+- Vow (text): Death: my partner gains my strength and defence (lasting). [death_trigger, donate]
+- Distance bonuses (text): "while my partner is in your back row, I have +2 strength". Rows 2-3 hold partners. [rows, condition]
+Self-sufficiency: holding (Shared Burden), removal (Vow-grown units), supply (Hearth: Supply +1 while bonded), cards (Letters: when my partner dies, draw a card).
+Weak to: area damage (hits both), Exile (no Vow).
+Examples:
+- Shieldmate   2 - 1|3  — Bond.
+- Blade-sworn  2 - 2|2  — Bond. Vow.
+- Twin Guard   3 - 2|3  — Bond. Shared Burden.
+- Pledge (1) — Bond two of your units in one lane.
+- Gift of Two (2) — A bonded unit gains +1|+1 (its partner too, through the Bond).
+Spells ~30%.
+
+22. ROTBORN — remains that feed growth (planned; part 2)
+Idea: every death leaves remains; remains hold dots, feed growth and sprout new units; the enemy starves.
+How it wins: trades units into remains that keep holding the dots, grows through its camps, and lowers enemy supply with Blight.
+Mechanics:
+- Remains: dying units leave a Fungal Corpse (0|0, Immobile, destroyed by any damage, holds dots). [death_trigger, summon]
+- Sprout (text): units placed onto remains (as Corpse Gnawer is placed onto Shades), gaining stats. [placement_rules, synergy_payoff]
+- Spreading (text): masses that spread into free cells (the existing spreading rules). [summon, board_clog]
+- Blight: lowers the supply of the enemy's lane. [disruption, economy]
+- Feeding (text): units that eat remains for lasting growth. [sacrifice, permanent_growth]
+Self-sufficiency: holding (remains), removal (masses, Blight), supply (Mycelium: +1 supply for each remains in my lane), cards (Decompose: draw a card when remains are eaten). [Decompose breaks the draw rule: it fires on every eaten remains]
+Weak to: Exile, area damage (remains die to any damage).
+Examples:
+- Spore Rat  1 - 2|1  — Death: leaves a Fungal Corpse.
+- Sprouter   2 - 1|2  — Can be placed only onto remains, which it consumes; I gain +2|+2.
+- Blighting Spores (1) — Blight an enemy unit.
+Spells ~30%.
