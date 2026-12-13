@@ -20,7 +20,7 @@ The second part holds the rules every step of 1-9 follows (Kaptain's).
 - **Fits**: how well a concept goes with a faction: the share of the faction's concepts that it is strongly linked with
   or shares decks with, the kernel counting 3 times.
 - **Identity**: what the faction does, in one plain sentence, read from its kernel ("can't be broken").
-- **Its list**: every other concept, ranked by how well it goes with the faction (step 6.8). Cards draw on it.
+- **Its list**: every other concept, ranked by how well it goes with the faction (step 6.9). Cards draw on it.
 - **Synergy**: two of a faction's concepts that real card pairs show working together: "my units die -> the other card
   brings them back (in 7 of 10 games)". Never written by hand.
 - **Partner**: one of the 5 factions a faction combines with best (step 7).

@@ -19,7 +19,8 @@ written here.
 3. Every real deck is measured: which concepts it is built on.
 4. Every two concepts: how much more often than chance real cards work together through them.
 5. A map page of the factions, only for looking at.
-6. The 12 factions, each from one real faction. **Kaptain agrees what each faction does and its concepts.**
+6. The 12 factions, each from one real faction, with the old faction ideas Kaptain kept handed to them. **Kaptain
+   agrees what each faction does, its concepts and its old mechanics.**
 7. Combos: every two factions rated, and each faction's 5 partners. **Kaptain agrees the partners.**
 8. Each faction's seven answers, its game plan, then the keywords of all factions:
    1. the seven answers, from its concepts, synergies and partners

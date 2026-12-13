@@ -57,15 +57,23 @@ the library's names for concepts.
       with it and it fits at least half, so a faction stays one idea as it grows. A concept ends in at most 3 factions; a
       faction has no cap. A concept never goes where it would make two factions too alike. A concept no faction takes is
       listed with the reason. "When" concepts come later, from each faction's list.
-   5. **Its name and people**: named once its kernel is known; its people live in the made-up world of Veyl, each
+   5. **The old ideas, handed out** (Kaptain; script `work/old_ideas.py`). Each mechanic of the old faction ideas Kaptain
+      kept (`factions/13-old-ideas-*.txt`, "Fall Back: after I attack, I swap with the ally behind me") is tagged with
+      the library concepts it does, each checked in the library (`asking-the-card-library.md`); its bracketed concepts
+      are guesses until then. Its usable concepts are scored with the fit of 6.4 and it goes to the faction it fits best
+      by the test of 6.4; a faction may take mechanics of several old ideas. Concepts that are the game's own things (rows,
+      dots, lanes, carry-over) say where a mechanic acts and are not scored. A mechanic no faction fits is listed with
+      the reason. Each mechanic the game's rules can't do is marked NEW RULE. **Kaptain agrees which old mechanics each
+      faction takes.**
+   6. **Its name and people**: named once its kernel and its old mechanics are known, the theme grown from both; its people live in the made-up world of Veyl, each
       modelled on a real people that is never shown (`work/kernel_factions.py`).
-   6. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its
+   7. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its
       design gives it a way to remove units.
-   7. **Its deck style**: from the real decks that play much of what it does.
-   8. **Its list** (`work/concept_list.py` -> `work/lists/<letter>.tsv`): every other concept on 5 or more cards, ranked
+   8. **Its deck style**: from the real decks that play much of what it does.
+   9. **Its list** (`work/concept_list.py` -> `work/lists/<letter>.tsv`): every other concept on 5 or more cards, ranked
       by how often real cards link it with what the faction does.
    **Kaptain agrees the factions**, seeing for each its name, people, kernel with its cards out of 100, the concepts
-   handed to it, how it hurts enemy units and its deck style. `work/make_faction.py` makes one more faction from
+   and old mechanics handed to it, how it hurts enemy units and its deck style. `work/make_faction.py` makes one more faction from
    concepts Kaptain gives, the same way, beside the 12.
 7. **Combos and partners** (`work/combo_rate.py` -> `roster/combos.tsv`), rated once, on this board. For every two
    factions: the strong links between something one does and something only the other does, seen in 2 or more games. A
@@ -113,7 +121,8 @@ the library's names for concepts.
       card pairs from 2 or more games: `work/keyword_pick.py` proposes, for each faction, its synergies with their
       factions (the synergy's two concepts linked by real cards, one card sets the other off, no other faction having
       it, its concepts in the kernel; never two stats only: a buff is no synergy), its moment and its real card pairs
-      (the rules: the script's header). The script only proposes; Claude chooses each faction's 3 keywords and writes
+      (the rules: the script's header). Each faction's old mechanics (6.5) are proposed beside them, with the real cards
+      found for them in 6.5. The script only proposes; Claude chooses each faction's 3 keywords and writes
       why for each, and may reject any proposal by saying what is wrong with it. The 3 together:
       - each works alone: anything that does its moment sets it off (a death from my spell, the enemy or a partner's
         card), never only another keyword of the faction;
