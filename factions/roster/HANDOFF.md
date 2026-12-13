@@ -11,15 +11,14 @@ below is updated, and this whole file is read again and every line that is false
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
 | 4. The links between concepts | done: 10660 concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
-| 6. The 16 factions | 6.1-6.5 done: 12 from the old ideas, 4 from real factions; Kaptain agrees them after 6.6 | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.py` |
+| 6. The 16 factions | 6.1-6.9 done: 12 from the old ideas, 4 from real factions; for Kaptain to agree | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.py` |
 | 7. Combos and partners | to do again after 6 | `combos.tsv` |
 | 8. Seven answers, game plan, keywords | to do again from 8.1; the baseline played and the price test of 8.3 built stay | `answers.tsv`, `plans.tsv`, `work/moments/report.md`, `tools/roster_table_check.py`, `work/kwtest_core.js`, `work/kwtest_page.js`, `work/kwtest_cards.json` |
 | 9. Kaptain agrees the 16 factions | to do | |
 
-## Next work: step 6.6, then everything after it
-1. 6.6-6.9 in `work/kernel_factions.py`: names, people and themes for the 12 old-idea factions and Wakes what sleeps,
-   grown from kernel and old ideas; then Kaptain agrees the 16 factions.
-2. Step 5's map again (`work/roster_map.py`), step 7 again (`combos.tsv`), then 8.1 and 8.2 again (`answers.tsv`,
+## Next work: Kaptain agrees step 6, then everything after it
+1. Kaptain agrees the 16 factions (`work/kernel_factions.md`).
+2. Step 7 again (`combos.tsv`), then 8.1 and 8.2 again (`answers.tsv`,
    `plans.tsv` remade, checked by `tools/roster_table_check.py`).
 3. 8.3 to 8.6 as the step file says: the 48 keywords from nothing, with each faction's old mechanisms proposed beside
    the script's; run `node factions/roster/work/kwtest.js samples` once first (must print "all PASS"); a new rule a

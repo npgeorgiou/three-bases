@@ -75,8 +75,11 @@ the library's names for concepts.
       mechanisms' concepts (a concept the faction has fits fully; the average, Claude's) and the same test. Each
       faction's whole set of concepts is measured: the share of its concept pairs real cards link, the share real decks
       play together, and how many real decks are built on it.
-   6. **Its name and people**: named once its kernel and its old mechanics are known, the theme grown from both; its people live in the made-up world of Veyl, each
-      modelled on a real people that is never shown (`work/kernel_factions.py`).
+   6. **Its name and people** (Claude's, `NAMED` in `work/kernel_factions.py`). An old-idea faction keeps its old
+      idea's name and its own "Idea:" line as what it does; a real faction gets a name of the same kind. Its people live
+      in the made-up world of Veyl, each modelled on a real people that is never shown. The people give every mechanism
+      of its old idea, and every part it takes, a reason in the theme ("they drive stakes in the front line" for
+      Palisades), keep the mechanisms' names and add no mechanism or concept; the script warns where a reason is missing.
    7. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its
       design gives it a way to remove units.
    8. **Its deck style**: from the real decks that play much of what it does.

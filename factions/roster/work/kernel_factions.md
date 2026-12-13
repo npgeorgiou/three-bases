@@ -6,6 +6,10 @@ The world: Veyl, a world of drowned continents, floating islands and storm-river
 
 Wins before the enemy is set up, attacking every round with cheap units that cycle through the front row: strike, step back, the next one steps up.
 
+### Who they are
+
+The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day (Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils). Their herds cross between valleys overnight, so they appear where the fight is and drive enemy camps off their ground (Wanderers).
+
 ### Made from
 
 - the old idea Blitz
@@ -68,6 +72,10 @@ Wins before the enemy is set up, attacking every round with cheap units that cyc
 
 The units are spell engines; spells deal the damage, draw the cards and get cheaper the more casters stand in a lane.
 
+### Who they are
+
+The Lantern College: scholars of the drowned towers who write their army in ink. Their apprentices sharpen every spell read nearby (Spell Power), their wardens grow sturdier with each reading (Attunement), their lecterns make the next spell cheaper (Focus), a spell read on the heels of another rings louder (Chain) and short verses copy the next page into the hand (Cantrips).
+
 ### Made from
 
 - the old idea Arcanists
@@ -129,6 +137,10 @@ The units are spell engines; spells deal the damage, draw the cards and get chea
 
 Stops threats instead of racing them.
 
+### Who they are
+
+The Lockmasters: keepers of the river-locks who decide who passes. They chain a boat at the gate (Bind), strip its banners (Silence), sink it without a trace (Exile), send it back upstream (Bounce), charge a toll on every move past their gate (Toll) and question every captain they chain (Interrogate).
+
 ### Made from
 
 - the old idea Wardens
@@ -187,6 +199,10 @@ Stops threats instead of racing them.
 
 Units refuse to die and grow tougher from healing, and every restore also hurts the enemy.
 
+### Who they are
+
+The Salt Sisters: healers of the tidal flats who will not let their own fall. They tend the front from the dunes behind (Back-line healers), heal past the wound into new skin (Overheal), drink the strength of what their blades cut (Lifebond), turn every healing into burning salt on the foe (Mending triggers), stand once more when struck down (Last Stand), are fed by the pilgrims who come for healing (Pilgrims) and read a great healing as a blessing (Blessing).
+
 ### Made from
 
 - the old idea Menders
@@ -244,6 +260,10 @@ Units refuse to die and grow tougher from healing, and every restore also hurts 
 ## Legion
 
 Many cheap bodies that are strong together, measured by full rows and full columns of the 3x3 camp.
+
+### Who they are
+
+The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Their war songs are sung by the front rank and echoed by the rear, so every order is done twice (Echoes).
 
 ### Made from
 
@@ -308,6 +328,10 @@ Many cheap bodies that are strong together, measured by full rows and full colum
 
 You can't break through it, and trying hurts.
 
+### Who they are
+
+The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself (Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and fortify by drill (Fortify).
+
 ### Made from
 
 - the old idea Bastion
@@ -359,6 +383,10 @@ You can't break through it, and trying hurts.
 ## Ascendants
 
 Units grow while protected in the back rows and step into the front row when they are big.
+
+### Who they are
+
+The Nursery Houses: a people who raise their champions in the sheltered back courts (Nurture), where each teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), at full height a second name wakes (Ascend), the fallen pass their strength to the next (Inheritance), the back courts keep the granaries (Granary) and every new name is a lesson (Lesson).
 
 ### Made from
 
@@ -415,6 +443,10 @@ Units grow while protected in the back rows and step into the front row when the
 
 Every unit is Immobile and sturdier for it; its units reach down whole columns and stop the enemy moving.
 
+### Who they are
+
+The Standing Folk: living stone that never moves once it is set (All Immobile). Each stone strikes down its whole line of sight (Column Reach), holds every foe in its valley still (Lock), grows stronger joined to other stones (Foundations) and chooses its ground only by where the next stone is raised (Placement as movement); their quarries feed them (Quarry) and their carvings tell them more where stones stand together (Inscription).
+
 ### Made from
 
 - the old idea Monoliths
@@ -465,6 +497,10 @@ Every unit is Immobile and sturdier for it; its units reach down whole columns a
 ## Collision
 
 Pushes enemies out of the front row, where they lose their dots, and into each other, where they take damage.
+
+### Who they are
+
+The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push draw).
 
 ### Made from
 
@@ -535,6 +571,10 @@ Pushes enemies out of the front row, where they lose their dots, and into each o
 
 Plays with the enemy's resources: their hand, their deck, their units and their camp.
 
+### Who they are
+
+The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot (Fence).
+
 ### Made from
 
 - the old idea Thieves
@@ -594,6 +634,10 @@ Plays with the enemy's resources: their hand, their deck, their units and their 
 
 Weak early, banks supply, then plays expensive cards or the paid-up version of cheap ones.
 
+### Who they are
+
+The Counting House: merchant princes who fight with what they saved. Their vaults hold more (Vault), their guards grow fat on coin left unspent (Hoard), they pay more for the better blade (Surplus), earn interest (Interest) and then hire giants (Big buys).
+
 ### Made from
 
 - the old idea Treasury
@@ -644,6 +688,10 @@ Weak early, banks supply, then plays expensive cards or the paid-up version of c
 ## Rotborn
 
 Every death leaves remains; remains hold dots, feed growth and sprout new units; the enemy starves.
+
+### Who they are
+
+The Mire Brood: fungus folk of the drowned forests. Their dead become mounds that still hold the ground (Remains), new sprouts grow from them (Sprout), their spores spread through the camp (Spreading) and sour the enemy's soil (Blight); they feed on the mounds to grow (Feeding), their roots draw water from every mound (Mycelium) and rot gives them knowledge (Decompose).
 
 ### Made from
 
@@ -706,9 +754,13 @@ Every death leaves remains; remains hold dots, feed growth and sprout new units;
 - Fragile for its cost
 - Mostly summoned units
 
-## Wakes what sleeps
+## Wakers
 
 Summons units, searches its deck for the card it needs, transforms and upgrades its cards, hides its units and hits several enemies at once.
+
+### Who they are
+
+The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers out of the sand, dig up the one relic they need, wake their warriors into greater forms and hide them under the sand. They build engines from buried parts and arm their warriors with relics that pass to whoever wins them (Forge).
 
 ### Made from
 
@@ -766,13 +818,13 @@ Summons units, searches its deck for the card it needs, transforms and upgrades 
 - Many buildings (stay in play, never move)
 - Mostly summoned units
 
-## Holds the ground
+## Growers
 
 Strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards.
 
 ### Who they are
 
-The Terrace Wardens: island farmers who raise living walls and plant their guards on them like crops.
+The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops.
 
 ### Made from
 
@@ -815,13 +867,13 @@ The Terrace Wardens: island farmers who raise living walls and plant their guard
 - Lasts more than it hits
 - Plain cards (little text)
 
-## Devours
+## Devourers
 
 Sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back.
 
 ### Who they are
 
-The Ember Cult: fire-worshippers who feed their own to the furnace for power.
+The Ember Cult: fire-worshippers who feed their own to the furnace for power. Their priests claim the ground from behind the lines with smoke markers that no one may put out (Dot Brokers), and every acolyte is sworn to a partner: when one is fed to the furnace, the other takes his strength (Bonds).
 
 ### Made from
 
@@ -886,7 +938,7 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - Many spells
 - Weak for its cost
 
-## Shelters and mends
+## Wellkeepers
 
 Shields and heals its units, makes them tougher, picks its cards and silences enemy units.
 

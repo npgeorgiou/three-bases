@@ -42,46 +42,87 @@ SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fir
 EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
-NAMED = {  # per real faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's
-    ('runeterra', 'Demacia'): ('Meets you head on',
-        'toughens and shields its units, takes extra turns, and sends them at chosen enemies at once',
-        'The Oathbound of the White Steps: duelling orders who never refuse a challenge', 'the knightly orders of Burgundy'),
-    ('runeterra', 'Targon'): ('Shelters and mends',
+NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's. An old
+    # idea keeps its name and its own "Idea:" line (what it does is left empty here); the people give each of its
+    # mechanisms, and of the parts it takes, a reason, and add none.
+    ('old idea', 'Blitz'): ('Blitz', '',
+        'The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back '
+        'behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day '
+        '(Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils). Their herds '
+        'cross between valleys overnight, so they appear where the fight is and drive enemy camps off their ground '
+        '(Wanderers)', 'the Mongol horse squadrons'),
+    ('old idea', 'Arcanists'): ('Arcanists', '',
+        'The Lantern College: scholars of the drowned towers who write their army in ink. Their apprentices sharpen every '
+        'spell read nearby (Spell Power), their wardens grow sturdier with each reading (Attunement), their lecterns make '
+        'the next spell cheaper (Focus), a spell read on the heels of another rings louder (Chain) and short verses copy '
+        'the next page into the hand (Cantrips)', 'the scholars of the House of Wisdom in Baghdad'),
+    ('old idea', 'Wardens'): ('Wardens', '',
+        'The Lockmasters: keepers of the river-locks who decide who passes. They chain a boat at the gate (Bind), strip '
+        'its banners (Silence), sink it without a trace (Exile), send it back upstream (Bounce), charge a toll on every '
+        'move past their gate (Toll) and question every captain they chain (Interrogate)', 'the Venetian Council of Ten'),
+    ('old idea', 'Menders'): ('Menders', '',
+        'The Salt Sisters: healers of the tidal flats who will not let their own fall. They tend the front from the dunes '
+        'behind (Back-line healers), heal past the wound into new skin (Overheal), drink the strength of what their blades '
+        'cut (Lifebond), turn every healing into burning salt on the foe (Mending triggers), stand once more when struck '
+        'down (Last Stand), are fed by the pilgrims who come for healing (Pilgrims) and read a great healing as a blessing '
+        '(Blessing)', 'the Knights Hospitaller'),
+    ('old idea', 'Legion'): ('Legion', '',
+        'The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full '
+        'rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next '
+        'braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster '
+        '(Quartermaster) and the roll call is read over a full camp (Roll Call). Their war songs are sung by the front '
+        'rank and echoed by the rear, so every order is done twice (Echoes)', 'the Roman citizen legions'),
+    ('old idea', 'Bastion'): ('Bastion', '',
+        'The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), '
+        'shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself '
+        '(Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and '
+        'fortify by drill (Fortify)', 'the garrisons of the Great Wall of China'),
+    ('old idea', 'Ascendants'): ('Ascendants', '',
+        'The Nursery Houses: a people who raise their champions in the sheltered back courts (Nurture), where each '
+        'teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), at '
+        'full height a second name wakes (Ascend), the fallen pass their strength to the next (Inheritance), the back '
+        'courts keep the granaries (Granary) and every new name is a lesson (Lesson)', 'the Spartan schools of the agoge'),
+    ('old idea', 'Monoliths'): ('Monoliths', '',
+        'The Standing Folk: living stone that never moves once it is set (All Immobile). Each stone strikes down its '
+        'whole line of sight (Column Reach), holds every foe in its valley still (Lock), grows stronger joined to other '
+        'stones (Foundations) and chooses its ground only by where the next stone is raised (Placement as movement); '
+        'their quarries feed them (Quarry) and their carvings tell them more where stones stand together (Inscription)',
+        'the megalith builders of Carnac'),
+    ('old idea', 'Collision'): ('Collision', '',
+        'The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each '
+        'other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own '
+        'engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push '
+        'draw)', 'the Assyrian siege engineers'),
+    ('old idea', 'Thieves'): ('Thieves', '',
+        'The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play '
+        'them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot '
+        '(Fence)', 'the shinobi of Iga'),
+    ('old idea', 'Treasury'): ('Treasury', '',
+        'The Counting House: merchant princes who fight with what they saved. Their vaults hold more (Vault), their '
+        'guards grow fat on coin left unspent (Hoard), they pay more for the better blade (Surplus), earn interest '
+        '(Interest) and then hire giants (Big buys)', 'the Medici bankers of Florence'),
+    ('old idea', 'Rotborn'): ('Rotborn', '',
+        'The Mire Brood: fungus folk of the drowned forests. Their dead become mounds that still hold the ground '
+        '(Remains), new sprouts grow from them (Sprout), their spores spread through the camp (Spreading) and sour the '
+        "enemy's soil (Blight); they feed on the mounds to grow (Feeding), their roots draw water from every mound "
+        '(Mycelium) and rot gives them knowledge (Decompose)', 'the bog peoples of Iron Age Denmark'),
+    ('runeterra', 'Shurima'): ('Wakers',
+        'summons units, searches its deck for the card it needs, transforms and upgrades its cards, hides its units and hits several enemies at once',
+        'The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers out of the sand, dig up the '
+        'one relic they need, wake their warriors into greater forms and hide them under the sand. They build engines '
+        'from buried parts and arm their warriors with relics that pass to whoever wins them (Forge)',
+        'the kingdom of Kush'),
+    ('faeria', 'Green'): ('Growers',
+        'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
+        'The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops', 'the hill-fort builders of Iron Age Britain'),
+    ('gwent', 'Monster'): ('Devourers',
+        'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
+        'The Ember Cult: fire-worshippers who feed their own to the furnace for power. Their priests claim the ground '
+        'from behind the lines with smoke markers that no one may put out (Dot Brokers), and every acolyte is sworn to '
+        'a partner: when one is fed to the furnace, the other takes his strength (Bonds)', 'the sacrifice priests of Tenochtitlan'),
+    ('runeterra', 'Targon'): ('Wellkeepers',
         'shields and heals its units, makes them tougher, picks its cards and silences enemy units',
         'The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded', 'the Delphic priesthood'),
-    ('runeterra', 'Shadow Isles'): ('Spends the dead',
-        'kills its own units, summons and copies units, and wipes the board',
-        'The Returning Tide: drowned sailors the sea sends back to the shore every dawn', 'the embalmers of ancient Egypt'),
-    ('duelyst', 'Magmar Aspects'): ('Grows and changes shape',
-        'makes its units bigger for good, keeps them from dying and has them act at once',
-        'The Cinderkin: scaled folk of the smoking islands who shed their skin and rise larger', 'the Aztec eagle and jaguar warriors'),
-    ('gwent', 'Skellige'): ('Bleeds to win',
-        'hurts everything, its own units too, with many small hits, heals and brings the dead back',
-        'The Salt Reavers: storm-river raiders who cut themselves before a fight and bind the wounds after', 'the Norse raiders'),
-    ('sts1', 'Silent'): ('Sweeps the lane',
-        'draws and discards cards, takes its units back to place them again, and hits every enemy unit in a lane many times',
-        'The Reed Stalkers: marsh hunters who sweep whole reed banks with their nets and slip back into the water to strike again', 'the blowpipe hunters of Borneo'),
-    ('faeria', 'Red'): ('Burns from afar',
-        'damages your units from a distance, one or many at a time',
-        'The Deep Bell: an old order inside the mountain that winds clockwork guns for years, then flattens the valley', 'World War I artillery'),
-    ('gwent', 'Monster'): ('Devours',
-        'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
-        'The Ember Cult: fire-worshippers who feed their own to the furnace for power', 'the sacrifice priests of Tenochtitlan'),
-    ('duelyst', 'Vetruvian Imperium'): ('Strikes at once',
-        'summons units that act the turn they appear, gives them up freely, steals and moves units',
-        'The Hive of Many Mouths: insect folk who hatch by the thousand from amber nests and cover the ground at once', 'the Zulu regiments'),
-    ('gwent', 'Nilfgaard'): ('More than you can answer',
-        'puts cards into play for free, creates and copies cards, repeats effects, silences yours and clogs your hand with junk',
-        'The Echo Choir: masked singers whose songs come back doubled, again and again, until the hall is full and no other voice is heard', 'the chant guilds of the cathedral towns'),
-    ('faeria', 'Green'): ('Holds the ground',
-        'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
-        'The Terrace Wardens: island farmers who raise living walls and plant their guards on them like crops', 'the hill-fort builders of Iron Age Britain'),
-    ('runeterra', 'Shurima'): ('Wakes what sleeps',
-        'summons units, searches its deck for the card it needs, transforms and upgrades its cards, hides its units and hits several enemies at once',
-        '', ''),
-    ('runeterra', 'Ionia'): ('Sends you back',
-        'returns units to hand, yours and its own, silences, copies and swaps places',
-        'The Drift Clans: sky-raft nomads who ride the winds between floating islands and shove their foes off the edges', 'the Comanche horse raiders'),
 }
 D = json.load(open(os.path.join(HERE, 'deck_scores.json'), encoding='utf-8'))
 plain, decks, UNIT = dict(D['plain']), D['decks'], set(D['unit'])
@@ -271,8 +312,8 @@ def run():
     for old in glob.glob(os.path.join(HERE, 'lists', '*.tsv')): os.remove(old)
     for i, x in enumerate(fac):
         x['letter'] = string.ascii_uppercase[i]
-        x['name'], x['does'], x['theme'], _ = (NAMED[x['source']] if x['source'] in NAMED
-                                               else (x['old'], old_ideas.idea_line(x['old']), '', '') if x.get('old') else (' / '.join(name(c) for c in x['kernel'][:2]), '', '', ''))
+        x['name'], x['does'], x['theme'], _ = NAMED.get(x['source'], (' / '.join(name(c) for c in x['kernel'][:2]), '', '', ''))
+        if x.get('old') and not x['does']: x['does'] = old_ideas.idea_line(x['old'])
         x['measure'] = old_ideas.measure(x['about'])
         ds = kernel_decks(x['about'])
         x['ndecks'], x['markers'] = len(ds), markers_of(ds)
@@ -282,6 +323,9 @@ def run():
             for k, (sc, lv, gm) in sorted(lib.scores(x['about']).items(), key=lambda t: (-t[1][0], t[0])): w.write(f'{k}\t{sc}\t{lv}\t{gm}\n')
     taken = old_ideas.parts(fac)
     for x in fac: x['parts'] = [p for p, y in taken.items() if y is x]
+    for x in fac:  # the people give every mechanism of its old idea, and every part it takes, a reason
+        miss = [m[1] for m in old_ideas.MECHS if m[0] == x.get('old') and f'({m[1]})' not in x['theme']] + [p for p in x['parts'] if f'({p})' not in x['theme']]
+        if miss: print('WARNING:', x['name'], 'has no reason in its people for', miss)
     with open(os.path.join(HERE, 'kernel_factions.tsv'), 'w', encoding='utf-8') as w:
         w.write('letter\tname\tsource\tdoes\ttheme\tkernel\tsignatures\tadded\tenemy\tdecks\tmarkers\tparts\tpairs_cards\tpairs_decks\treal_decks\n')
         for i, x in enumerate(fac):
