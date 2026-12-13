@@ -170,7 +170,10 @@ the library's names for concepts.
       from the faction's list and from real cards (`src` names the real card, else `own` with the reason); it never
       just fills a slot. The cards follow `mistakes-to-avoid.md` ("The cards"); they are written in
       `work/keyword_cards/<letter>.py`, and `work/keyword_cards_make.py <letter>` makes their table and page and checks
-      them. The factions' real cards are made later, in steps 10-19.
+      them. The cards are made by a fresh agent that has not seen the keywords being made: it reads
+      `game-rules-for-designers.md`, `mistakes-to-avoid.md` and this step, writes the file, runs the script until it
+      prints "checks OK", and reads each card's point against its text before it hands back. The factions' real cards
+      are made later, in steps 10-19.
 9. **Kaptain agrees the 12 factions.** One page per faction for Kaptain (`roster/agree-<letter>.md`, under 150 lines,
    easy and lively to read): its identity, concepts and synergies, theme, the seven answers (one line each), game plan,
    keywords, and one line per partner saying how the combo plays.

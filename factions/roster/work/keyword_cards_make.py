@@ -18,6 +18,14 @@ letters = sys.argv[1:] or sorted(f[0] for f in (os.listdir(os.path.join(here, 'k
 D = []
 
 
+EVENTS = {'an ally dies': r'\ball(y|ies)\b[^.,]*\bd(ie[sd]?|eath)|\bdeath\b', 'I die': r'\bI (die|would die)\b', 'hit': r'hit and surviv', 'draw': r'\bdraws?\b|\bdrawn?\b',
+          'carry-over': r'carry-over', 'base': r'base becomes', 'move': r'\bmoves?\b', 'back to hand': r'back to your hand', 'spell': r'spells? targets'}
+
+
+def events(t):
+    return {e for e, rx in EVENTS.items() if re.search(rx, t, re.I)}
+
+
 def load(L):
     rows = []
 
@@ -47,6 +55,13 @@ def check(L, rows):
             bad.append(f'{name}: marks a unit')
         if re.search(r'\b(every|each|all)\b.*\b(combined|total)\b|\b(combined|total)\b.*\b(every|each|all)\b', text):
             bad.append(f'{name}: added-up stats on many units')
+        if re.search(r'(in a|in the|in my|in that|in this) lane[^.]*\bcost|\bcost[^.]*\bin (a|the|my|that|this) lane', text, re.I):
+            bad.append(f'{name}: a cost that depends on the lane')
+        ev_k, ev_c = events(RULES[kw]), events(when + ' ' + text)
+        if ev_k & ev_c and re.search(r'gain|give|supply|draw|cheaper|damage|heal|strength|defence|push', what):
+            bad.append(f'{name}: pays again for what {kw} already pays for ({", ".join(sorted(ev_k & ev_c))})')
+        if re.search(r'^when i die', RULES[kw].lower()) and re.search(rf'with {kw}[^.]*(gain|heal)|(gain|heal)[^.]*with {kw}', text):
+            bad.append(f'{name}: keeps alive the units {kw} wants to die')
         if '1 damage' in text or 'flat' in text:
             bad.append(f'{name}: flat number')
     sig = [r['keyword'] for r in KWS if L in r['signature']]

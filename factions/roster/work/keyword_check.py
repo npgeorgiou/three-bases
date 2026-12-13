@@ -38,6 +38,7 @@ FORBID = [
     (r'touching', '"touching" is no game word: adjacent, I can reach, facing, beside me in my row'),
     (r'my first attack', 'a unit attacks once a round: no first-time words'),
     (r'\bwhen i move\b(?! to another cell)', 'turning in place is a move: say "when I move to another cell"'),
+    (r'(in a|in the|in my|in that|in this) lane[^.]*\bcost|\bcost[^.]*\bin (a|the|my|that|this) lane', 'a cost is printed on the card: it never depends on the lane'),
     (r'(lose|loses) (my|its) last shield', 'losing the last shield is dying: say "when I die"'),
     (r'(a|put) 1\|1 [a-z]+[^.]*(base|round)', 'a 1|1 put on the board by a base change or the round changes nothing'),
 ]
@@ -52,6 +53,7 @@ CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to
          "When your carry-over gains supply, each ally touching me heals all damage.",
          "While I'm in your hand, I cost 1 less each time your carry-over gains supply.",
          "While your carry-over is full, I cost 2 less.",
+         "In a lane where an ally of yours died this round, I cost 2 less, never below 1.",
          "In a lane where your allies died this round, I cost 1 less for each of them.",
          "When I kill an enemy, each enemy touching it takes damage equal to my supply.",
          "The first time I go back to your hand, my strength doubles.",

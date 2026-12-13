@@ -38,6 +38,15 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - The keyword's job: the extra text makes the keyword's trigger happen, readies the unit for it, pays out its result
   another way, or helps the other cards with the keyword. Loose effects added for variety ("I strike the enemy facing
   me" on a death keyword) are cut.
+- Extra text never works against the keyword: a keyword that pays when its unit dies is never on a card that keeps
+  units alive (stats or heals for allies with that keyword), and a keyword that pays when allies die is never on a card
+  that protects them.
+- One payout per moment: when the keyword pays for something (an ally dies, I'm hit), the card's text never pays
+  again for the same thing ("Tithe" with "when an ally in my lane dies, my lane gains supply" is two rewards for one
+  death). The text makes the moment happen, or pays out at another moment.
+- The point follows from the card's own text and keyword, read as a player would: no step the card does not do. If
+  the point needs another card (an ally with Drowned), it names it.
+- A cost is printed on the card and shown on screen: no card or keyword changes its cost by lane.
 - No condition the keyword already guarantees ("if an ally died to it" on a keyword that always kills an
   ally).
 - Two keywords on one card only when the card does something neither does alone, shown in a played sequence. Each
@@ -108,7 +117,8 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - Passing does not end the round, and players pass about twice a round each: a keyword set off by passing can fire
   more than once a round, so check it for loops with the faction's other keywords.
 - A unit a keyword puts on the board says "with no keywords", or it may set off the same keyword again.
-- A cost cut never makes a card free: it says "never below 1".
+- A cost cut never makes a card free: it says "never below 1". A cost never depends on the lane: the cost is printed
+  on the card.
 - A unit's shields are its defence: each point of damage breaks one, and losing the last one is dying. "When I lose my
   last shield" means "when I die".
 - Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3, and at most 2 of the keywords a
