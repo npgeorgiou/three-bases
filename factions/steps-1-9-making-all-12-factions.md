@@ -144,7 +144,7 @@ the library's names for concepts.
       on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
       supply"). Before the rule, Claude writes four answers for the keyword in `work/keywords_make.py`: what it pays, what it gets
       (never more than it pays), what three copies of it do over three rounds, and what the enemy loses that matters; then
-      `work/keyword_check.py` runs on that one keyword, and a keyword it fails is dropped, never kept with a fix. Each
+      `work/keyword_check.py` runs on that one keyword, and a keyword it fails is thrown out, never kept with a fix. Each
       rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
       moment, the game's thing it stands on, the plan's jobs it does and why it was chosen; no earlier rule text is read first. Every rule follows the card rules
       of `mistakes-to-avoid.md`, "The keywords" (short, one idea, grows with the card, works on every unit shape).
