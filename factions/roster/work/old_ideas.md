@@ -4,17 +4,17 @@ Full factions are measured exactly like the 12: how often real cards put the con
 
 ## Full factions as tight as the 12
 
-- Blitz: act the turn it arrives, attack more than once, swap positions, temporary bonus, move enemy units, stat loss
-- Arcanists: my spells and abilities get stronger, draw cards, cards cost less, put into play for free, damage to several separate targets, return my unit from the board to hand
-- Wardens: can't act at all, silence, banish / exile, send an enemy unit back, make the opponent's cards cost more, position and space
-- Menders: restore health, lifesteal / drain, cheat death, small repeatable damage, row-wide lasting effects, bring back dead units
-- Legion: summon units / tokens, temporary bonus, attack gain, double or multiply stats, make a unit stronger, excess damage carries on
-- Bastion: can't attack, strikes with its defence, can't attack, immune / can't be targeted, move enemy units, defence gain
-- Ascendants: grows again and again, a unit levels up on the board, stat gain, double or multiply stats, extra turns or actions, put into play for free
-- Monoliths: can't move, ranged attack / long reach, defence gain, position and space, attack gain, double or multiply stats
-- Collision: move enemy units, deal damage, move my units, damage to many at once, attack right away, position and space
-- Thieves: steal from the opponent, hidden and revealed information, copy cards or units, put into play for free, summon units / tokens, where units can be placed
-- Treasury: gain resources, more or faster base resource, expensive card, cards cost less, put into play for free, damage to several separate targets
+- Blitz: act the turn it arrives, attack more than once, swap positions, temporary bonus, attack right away, attack gain
+- Arcanists: my spells and abilities get stronger, draw cards, cards cost less, create new cards, repeat or double triggers, damage to many at once
+- Wardens: can't act at all, silence, banish / exile, send an enemy unit back, can't attack, destroy outright
+- Menders: restore health, lifesteal / drain, cheat death, small repeatable damage, bring back dead units, heal every turn
+- Legion: summon units / tokens, temporary bonus, attack gain, make a unit stronger, take less damage, my unit fights a chosen enemy
+- Bastion: can't attack, strikes with its defence, can't attack, immune / can't be targeted, defence gain, absorb one hit
+- Ascendants: grows again and again, a unit levels up on the board, stat gain, attack gain, defence gain, take less damage
+- Monoliths: can't move, ranged attack / long reach, defence gain, position and space, stat gain, taunt
+- Collision: move enemy units, deal damage, move my units, damage to many at once, position and space, swap positions
+- Thieves: steal from the opponent, hidden and revealed information, copy cards or units, where units can be placed, clog the opponent's board, attack the opponent's hand
+- Treasury: gain resources, more or faster base resource, expensive card, cards cost less, grows again and again, defence gain
 - Rotborn: summon units / tokens, sacrifice my own units, grows again and again, disrupt the opponent's plans, gain resources, defence gain
 
 ## Full factions looser than the 12
@@ -25,8 +25,8 @@ Full factions are measured exactly like the 12: how often real cards put the con
 - Forge: Meets you head on
 - Wanderers: Bleeds to win
 - Dot Brokers: Burns from afar
-- Echoes: More than you can answer
-- Bonds: Spends the dead
+- Echoes: Arcanists (a new faction)
+- Bonds: Bastion (a new faction)
 
 ## Each idea's mechanisms
 

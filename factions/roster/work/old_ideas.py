@@ -1,7 +1,7 @@
 """Step 6.5 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words): the old faction ideas
 Kaptain kept (factions/13-old-ideas-*.txt), each whole, as full factions or as parts of a fuller faction.
 Each mechanic is tagged with the library concepts it does (MECHS, Claude's). Scored concepts: usable, not a "when".
-Full factions (FULL, Claude's heart): pad() fills the heart up to KERNEL, grow() grows the core alone by step 6.4's
+Full factions (FULL, Claude's: a heart and the concepts added to make a core of 6), grow() grows the core alone by step 6.4's
 placing, cut to the 12's average size; tight() is the share of a set's pairs linked. A full faction is as tight as the
 12 when its core and grown set reach the loosest of the 12's kernels and grown sets.
 Parts: step 6.4's fit (average over the part's concepts; a concept the faction has fits fully) against the 12 and the
@@ -123,21 +123,22 @@ MECHS = [
     ('Rotborn', 'Decompose', 'draw a card when remains are eaten', ['sacrifice', 'draw'], False),
 ]
 SCORED = kf.usable - kf.WHEN
-# Full factions: the heart of each, the concepts its mechanisms are about (Claude's). Their dots, Immobile and carry-over
-# are not in the library: the heart names the concepts that do that job in real games.
+# Full factions: the heart of each (the concepts its mechanisms are about), then the concepts added to make a core of 6,
+# each serving the heart and linked by real cards with most of it (Claude's, chosen by hand from the most linked). Dots,
+# Immobile and carry-over are not in the library: the heart names the concepts that do that job in real games.
 FULL = {
-    'Blitz': ['haste', 'multi_attack', 'swap', 'temporary_buff'],
-    'Arcanists': ['spell_power', 'draw', 'cost_reduction'],
-    'Wardens': ['disable', 'silence', 'banish', 'bounce_enemy', 'cost_increase'],
-    'Menders': ['heal', 'lifesteal', 'cheat_death', 'ping'],
-    'Legion': ['summon', 'temporary_buff', 'attack_gain'],
-    'Bastion': ['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'],
-    'Ascendants': ['permanent_growth', 'level_up', 'stat_gain'],
-    'Monoliths': ['immobilize', 'ranged', 'defence_gain', 'positional'],  # never moves: sturdier, where it stands is everything
-    'Collision': ['forced_movement', 'damage', 'movement'],
-    'Thieves': ['steal', 'information', 'copy'],
-    'Treasury': ['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'],  # saves supply, then buys big
-    'Rotborn': ['summon', 'sacrifice', 'permanent_growth', 'disruption'],
+    'Blitz': (['haste', 'multi_attack', 'swap', 'temporary_buff'], ['attack_now', 'attack_gain']),
+    'Arcanists': (['spell_power', 'draw', 'cost_reduction'], ['generate_cards', 'repeat_trigger', 'aoe_damage']),  # cantrips, Chain, Arc
+    'Wardens': (['disable', 'silence', 'banish', 'bounce_enemy'], ['attack_lock', 'destroy']),  # Hold; Toll stays a mechanism
+    'Menders': (['heal', 'lifesteal', 'cheat_death', 'ping'], ['revive', 'regeneration']),  # refuse to die
+    'Legion': (['summon', 'temporary_buff', 'attack_gain'], ['buff', 'damage_reduction', 'fight_enemy']),  # Rally, full rows, mass attack
+    'Bastion': (['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'], ['defence_gain', 'shield']),
+    'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'defence_gain', 'damage_reduction']),  # safe while growing
+    'Monoliths': (['immobilize', 'ranged', 'defence_gain', 'positional'], ['stat_gain', 'taunt']),  # Foundations, walls
+    'Collision': (['forced_movement', 'damage', 'movement'], ['aoe_damage', 'positional', 'swap']),  # Tremor, cells, Shove
+    'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'hand_disruption']),  # Infiltrate, Burdens, Pickpocket
+    'Treasury': (['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'], ['permanent_growth', 'defence_gain']),  # Hoard, survive early
+    'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'defence_gain']),  # Mycelium, remains hold
 }
 # Parts of a fuller faction: one strong twist each; scored with its mechanisms' concepts plus, where its heart is this
 # game's own things, the concepts that do that job in real games (Claude's)
@@ -152,18 +153,6 @@ def tight(cs):
     """share of the set's concept pairs that real cards or decks link (step 6.4's link)"""
     p = list(itertools.combinations(cs, 2))
     return sum(kf.link(a, b) > 0 for a, b in p) / len(p) if p else 0.0
-
-
-def pad(heart):
-    """the heart filled up to a core of KERNEL: each time the concept linked with most of the core so far (ties: the
-    strongest links, then alphabetical); never a "when", a drawback or a concept on under 5 real cards"""
-    core = list(heart)
-    pool = sorted(SCORED - kf.drawbacks - set(core))
-    strength = lambda c: sum(max(kf.score(kf.together.get(frozenset((c, q)), 0)), kf.score(kf.in_decks.get(frozenset((c, q)), 0))) for q in core)
-    while len(core) < kf.KERNEL:
-        core.append(max(pool, key=lambda c: (sum(kf.link(c, q) > 0 for q in core), strength(c), [-ord(ch) for ch in c])))
-        pool.remove(core[-1])
-    return core
 
 
 def grow(kernel, size):
@@ -183,8 +172,8 @@ def run():
     for x in fac: x['core_tight'], x['grown_tight'] = tight(x['kernel']), tight(grow(x['kernel'], size))
     # 1. full factions: heart padded to a core of 6, grown alone, measured like the 12
     new = []
-    for idea, heart in FULL.items():
-        core = pad(heart)
+    for idea, (heart, added) in FULL.items():
+        core = heart + added
         g = grow(core, size)
         near = max(fac, key=lambda x: (len(set(g) & set(x['about'])) / len(set(g) | set(x['about'])), x['letter']))
         new.append(dict(name=idea, kernel=core, heart=heart, about=g, new=True, core_tight=tight(core), grown_tight=tight(g),
