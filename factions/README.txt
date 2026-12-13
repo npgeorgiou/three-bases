@@ -16,9 +16,9 @@ lessons-from-playtests.md               17  lessons for future factions from bui
 7-ideas-kept-for-later.txt              15  ideas kept for later
 8-rejected-and-cut.txt                   5  rejected and cut ideas (never brought back without asking)
 10-outside-design-guides.txt            78  what outside design guides teach (Hearthstone, Rosewater, Slay the Spire...) and what they mean here
-13-old-ideas-1.txt                     142  old faction ideas Kaptain kept, part 1: Blitz, Arcanists, Wardens, Menders, Legion, Treasury, Bastion
-13-old-ideas-2.txt                     136  part 2: Ascendants, Monoliths, Forge, Wanderers, Collision, Dot Brokers, Thieves
-13-old-ideas-3.txt                      57  part 3: Echoes, Bonds, Rotborn
+13-old-ideas-1.txt                     141  old faction ideas Kaptain kept, part 1: Blitz, Arcanists, Wardens, Menders, Legion, Treasury, Bastion
+13-old-ideas-2.txt                     135  part 2: Ascendants, Monoliths, Forge, Wanderers, Collision, Dot Brokers, Thieves
+13-old-ideas-3.txt                      56  part 3: Echoes, Bonds, Rotborn
 12-roster.txt                           24  why all 12 factions are made together, and the principles of it
 roster-map.html                             the map page of step 5, for Kaptain to look at
 roster/README.txt                       21  the files of steps 1-9: where the work stands (roster/HANDOFF.md), commands (roster/PIPELINE.md), work files
