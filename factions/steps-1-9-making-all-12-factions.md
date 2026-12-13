@@ -96,11 +96,14 @@ the library's names for concepts.
       and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
       draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
       card pairs of that synergy from 2 or more games as its sources.
-      The baseline comes first: `work/moment_counts.js` plays games of plain units (one per cost, no text) and
-      counts per game how often each moment happens (a unit moves, 2 or more units die in
-      one action, a base changes owner, a unit is hit and survives, a unit returns to hand), by round. A keyword is made
-      only at a moment that happens often in these games, or that the faction's own cards make happen often (units
-      rarely move: a keyword that needs a move is a few cards, never a signature).
+      The baseline comes first: `work/moments/report.md`, made by `work/moment_counts.js`, which plays four sets of
+      games apart, each on its own version of the game: plain units of every cost and shape; Tagma, Ashfang Horde and
+      Exanimati; the five factions of 3 November; the seven of 4 November. It counts per game and per round how often
+      each moment happens (a unit moves, 2 or more units die in one action, a base changes owner, a unit is hit and
+      survives, a unit returns to hand, a card is drawn by a card...) and what the board holds at each round end. A
+      keyword is made only at a moment that happens often in these games, or that the faction's own cards make happen
+      often (units rarely move: a keyword that needs a move is a few cards, never a signature). The old factions show
+      what cards with text make happen; plain units show what the board does without them.
       Research next: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,

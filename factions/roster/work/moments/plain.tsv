@@ -1,0 +1,27 @@
+# set	plain	plain units of every cost and shape, today's game
+# decks	plain small, plain middle, plain big, plain mixed
+# games	100 (10 deck pairs x 10; 0 stopped by an error of that version and left out), Benchmark depth 2, 555 s
+# ends	100 won, 0 both lose, 0 no winner, 0 stopped at round 30 or 4000 actions; rounds per game 9.6; actions per game 80.6, choices inside cards per game 0.0
+# games reaching round 1 to 7, then rounds played from 8 on	100 100 99 94 92 85 68 318
+# per game and per round: both players together; r1-r7: per game that reached that round; r8+: per round played from round 8 on
+moment	per game	per round	r1	r2	r3	r4	r5	r6	r7	r8+
+a base changes owner	16.41	1.72	0.81	0.97	1.07	1.28	1.52	1.78	1.90	2.57
+a player passes	30.52	3.19	2.47	2.43	2.52	2.69	3.00	3.28	3.38	4.01
+a round ends	8.56	0.90	1.00	0.99	0.95	0.98	0.92	0.80	0.84	0.82
+a unit attacks	20.32	2.13	0.03	0.60	0.62	1.03	1.51	1.94	2.62	4.18
+a unit dies, the enemy's	13.46	1.41	0.00	0.47	0.41	0.68	0.96	1.33	1.72	2.75
+a unit is hit and survives, the enemy's	6.86	0.72	0.03	0.13	0.20	0.35	0.55	0.61	0.90	1.42
+a unit is placed from hand	25.34	2.65	2.96	1.30	1.72	2.22	2.61	2.87	3.15	3.24
+a unit moves (its own move action)	4.43	0.46	0.04	0.12	0.26	0.14	0.29	0.40	0.32	0.96
+actions in which a unit dies	13.46	1.41	0.00	0.47	0.41	0.68	0.96	1.33	1.72	2.75
+units that die in one action, when any die	13.46	1.41	0.00	0.47	0.41	0.68	0.96	1.33	1.72	2.75
+# the board at round end (an average over the games that reached that round)
+state			r1	r2	r3	r4	r5	r6	r7	r8+
+units on the board, each player			1.5	1.9	2.6	3.3	4.1	4.9	5.7	7.8
+front cells filled, each player (of 9; a cancelled dot counts)			1.8	2.3	3.1	4.0	4.7	5.1	5.5	5.7
+lanes with a unit, each player (of 3)			1.4	1.4	1.6	1.8	2.1	2.2	2.3	2.5
+supply a lane gave at round start, each lane			0.0	1.0	1.4	2.0	3.0	4.2	5.6	8.6
+supply left unspent at round end, each player			0.0	1.2	1.9	2.5	3.5	4.7	6.1	7.8
+cards in hand at round end, each player			3.5	4.9	6.0	6.9	7.5	7.6	7.6	6.5
+cards left in the deck, each player			32.3	30.3	28.3	26.2	24.3	22.7	21.0	12.0
+bases held at round end (of 3, both players)			0.4	0.8	1.4	1.7	1.9	2.0	1.8	1.9

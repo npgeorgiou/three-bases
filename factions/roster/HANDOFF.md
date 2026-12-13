@@ -17,8 +17,8 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Work for the next chat: step 8, from 8.3
-1. 8.3: write `work/moment_counts.js` (the baseline: how often each moment happens in games of plain units) and run
-   it; then run `work/real_links.py` and `work/keyword_pick.py` for every faction; Claude chooses each faction's 3
+1. 8.3: read `work/moments/report.md` whole (the baseline: how often each moment happens, four sets of games); then
+   run `work/real_links.py` and `work/keyword_pick.py` for every faction; Claude chooses each faction's 3
    keywords as 8.3 and `mistakes-to-avoid.md` ("The keywords") say, each with its four answers first and
    `work/keyword_check.py` passing before the next one is written.
 2. 8.4-8.5: which factions carry each keyword; `work/keyword_check.py`; the separate agent's reading.
