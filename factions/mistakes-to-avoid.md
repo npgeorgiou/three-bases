@@ -93,8 +93,10 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   it, whether the stat is strength or defence, by the faction's plan.
 - Before a keyword that adds up each time its moment happens, look up in the baseline (work/moments/report.md) how
   often the moment happens by round 5, and add it up: supply is left unspent at almost every round end, so "1 less each
-  time carry-over gains" makes a card free in a few rounds. A cost never falls by a lasting amount each time; it may
-  fall while a state holds ("while your carry-over is full").
+  time carry-over gains" makes a card free in a few rounds. A cost never falls by a lasting amount each time.
+- A condition that is true in most games from round 5 on asks for nothing: before writing "while" or "if", look the
+  state up in the baseline for rounds 2 to 8 (unspent supply reaches 3.5 by round 5 and 4.7 by round 6, so carry-over
+  is full almost always late). A cost may fall only while a state holds that the player must work for.
 - A unit's shields are its defence: each point of damage breaks one, and losing the last one is dying. "When I lose my
   last shield" means "when I die".
 - Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3. The others act at

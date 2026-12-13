@@ -34,6 +34,7 @@ FORBID = [
     (r'^(when one of your spells targets me|when your carry-over gains)[^.]*(each ally|touching|beside)', 'two things must happen: when the moment needs another card of mine, the effect lands on the unit itself'),
     (r'gains? \+\d+ (strength|defence)', 'a growing keyword says "+1 stat"; step 8.4 sets strength or defence for each faction'),
     (r'less each time|cost \d+ less (for each|each)', 'a cost that falls by a lasting amount each time makes the card free in a few rounds (baseline: supply is left unspent almost every round)'),
+    (r'(while|if) your carry-over is full', 'carry-over is full almost always from round 5 on (baseline): a condition that asks for nothing'),
     (r'(lose|loses) (my|its) last shield', 'losing the last shield is dying: say "when I die"'),
     (r'(a|put) 1\|1 [a-z]+[^.]*(base|round)', 'a 1|1 put on the board by a base change or the round changes nothing'),
 ]
@@ -47,6 +48,7 @@ CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to
          "When one of your spells targets me, each ally touching me gains +1 defence.",
          "When your carry-over gains supply, each ally touching me heals all damage.",
          "While I'm in your hand, I cost 1 less each time your carry-over gains supply.",
+         "While your carry-over is full, I cost 2 less.",
          "In a lane where your allies died this round, I cost 1 less for each of them.",
          "When I kill an enemy, each enemy touching it takes damage equal to my supply.",
          "The first time I go back to your hand, my strength doubles.",
@@ -54,7 +56,7 @@ CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to
 for c in CASES: assert any(re.search(rx, c.lower()) for rx, _ in FORBID), 'FORBID misses: ' + c
 BAD = ['move first', 'strikes first', 'placed at round end', 'player', 'random', 'another lane', 'nexus', 'hero']
 NEW = {'from your discard pile': 'placing from the discard pile'}
-MOMENTS_OWN = {'round start', 'round end', 'carry-over is gained', 'a base changes owner', 'a player passes'}
+MOMENTS_OWN = {'round start', 'round end', 'carry-over is gained', 'carry-over is spent', 'a base changes owner', 'a player passes'}
 # moments that must each be the moment of at least one keyword, so the keywords are not mostly hits
 MOMENTS_WANTED = {'a spell of mine targets my unit', 'a card is drawn', 'carry-over is gained'}
 # a keyword that deals damage or strikes: at most HITS of all, at most 2 of a faction's 3
