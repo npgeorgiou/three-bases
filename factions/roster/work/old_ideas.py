@@ -164,10 +164,31 @@ def grow(kernel, size):
     return list(kernel) + sorted(fits, key=lambda c: (-fits[c], c))[:max(0, size - len(kernel))]
 
 
+def choose(cands):
+    """the 12 of the current and full factions, the way step 6.3 chose the 12 (strength: the average of core and grown
+    tightness, the same measure for all, Claude's; what it does itself: a current faction's signatures, a full faction's
+    core): of two sharing half or more of the smaller of what they do themselves, the
+    stronger stays; then the strongest first, then each time the one with the most strength (against the strongest's)
+    minus its biggest share of concepts and of core concepts with the ones already chosen"""
+    for x in cands: x['strength'] = (x['core_tight'] + x['grown_tight']) / 2
+    share = lambda a, b: len(set(a['own']) & set(b['own'])) / min(len(a['own']), len(b['own']))
+    stay = []
+    for x in sorted(cands, key=lambda x: (-x['strength'], x['name'])):
+        x['twin'] = next((y for y in stay if 2 * share(x, y) >= 1), None)
+        if not x['twin']: stay.append(x)
+    top = max(x['strength'] for x in stay)
+    chosen = [max(stay, key=lambda x: (x['strength'], x['name']))]
+    while len(chosen) < min(kf.KEEP, len(stay)):
+        chosen.append(max((x for x in stay if x not in chosen), key=lambda x: (x['strength'] / top
+                          - max(share(x, c) + len(set(x['kernel']) & set(c['kernel'])) / kf.KERNEL for c in chosen), x['name'])))
+    for x in cands: x['chosen'] = x in chosen
+    return chosen
+
+
 def run():
     fac = list(kf.real_factions()[0])
     for i, (x, (bycards, bydecks, _)) in enumerate(zip(fac, kf.place(fac))):
-        x.update(about=list(x['kernel']) + bycards + bydecks, letter=string.ascii_uppercase[i], name=kf.NAMED.get(x['source'], ('?',))[0], new=False)
+        x.update(about=list(x['kernel']) + bycards + bydecks, own=list(x['sigs']), letter=string.ascii_uppercase[i], name=kf.NAMED.get(x['source'], ('?',))[0], new=False)
     size = round(sum(len(x['about']) for x in fac) / len(fac))
     for x in fac: x['core_tight'], x['grown_tight'] = tight(x['kernel']), tight(grow(x['kernel'], size))
     # 1. full factions: heart padded to a core of 6, grown alone, measured like the 12
@@ -176,17 +197,18 @@ def run():
         core = heart + added
         g = grow(core, size)
         near = max(fac, key=lambda x: (len(set(g) & set(x['about'])) / len(set(g) | set(x['about'])), x['letter']))
-        new.append(dict(name=idea, kernel=core, heart=heart, about=g, new=True, core_tight=tight(core), grown_tight=tight(g),
+        new.append(dict(name=idea, kernel=core, heart=heart, about=g, new=True, own=core, core_tight=tight(core), grown_tight=tight(g),
                         near=near, overlap=len(set(g) & set(near['about'])) / len(set(g) | set(near['about']))))
     lo_core, lo_grown = min(x['core_tight'] for x in fac), min(x['grown_tight'] for x in fac)
     for n in new: n['ok'] = n['core_tight'] >= lo_core and n['grown_tight'] >= lo_grown
+    chosen = choose(fac + [n for n in new if n['ok']])
     # 2. parts: scored with step 6.4's fit against the 12 and the new full factions; whole to the best that passes
     def fit1(c, x):
         if c in x['about']: return 1.0
         w = [kf.KERNEL_COUNTS if k < len(x['kernel']) else 1 for k in range(len(x['about']))]
         return sum(wk * (kf.link(c, q) > 0) for wk, q in zip(w, x['about'])) / sum(w)
     def passes(cs, x): return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT
-    homes = fac + [n for n in new if n['ok']]
+    homes = chosen
     parts = []
     for idea in dict.fromkeys(m[0] for m in MECHS):
         if idea in FULL: continue
@@ -202,14 +224,16 @@ def run():
         for q in parts: w.write('\t'.join([q['name'], 'part', ','.join(q['concepts']), '', '', '', '', '', q['to']['name'] if q['to'] else '', f"{q['fit']:.2f}",
                                             q['second']['name'] if q['second'] else '', '']) + '\n')
     nm = lambda c: kf.name(c).lower()
-    page = ['# The old ideas', '', 'Full factions are measured exactly like the 12: how often real cards put the concepts of their core together, and of the faction grown from it. Parts go whole to the faction they make fuller.', '']
-    page += ['## Full factions as tight as the 12', '']
-    for n in new:
-        if n['ok']: page += [f'- {n["name"]}: ' + ', '.join(nm(c) for c in n['kernel'])]
-    page += ['', '## Full factions looser than the 12', '']
-    for n in new:
-        if not n['ok']: page += [f'- {n["name"]}: ' + ', '.join(nm(c) for c in n['kernel'])]
-    page += ['', '## Parts, and the faction each makes fuller', '']
+    page = ['# The old ideas', '', 'Full factions are measured like the 12: how often real cards put the concepts of their core together, and of the faction grown from it. Then 12 are chosen from all of them the way the first 12 were. Parts go whole to the chosen faction they make fuller.', '']
+    nm2 = lambda x: x['name'] + (', from an old idea' if x['new'] else '')
+    page += ['## The 12, chosen from the current and the new full factions', ''] + [f'- {nm2(x)}' for x in chosen]
+    page += ['', '## Left out', '']
+    page += [f'- {nm2(x)}: ' + (f'does half the same as {x["twin"]["name"]}, which is tighter' if x.get('twin')
+             else 'looser than the 12 factions' if not x.get('ok', True) else 'less tight or less different than the 12 chosen')
+             for x in sorted(fac + new, key=lambda x: x['name']) if not x.get('chosen')]
+    page += ['', '## The cores of the new full factions', '']
+    page += [f'- {n["name"]}: ' + ', '.join(nm(c) for c in n['kernel']) for n in new]
+    page += ['', '## Parts, and the chosen faction each makes fuller', '']
     page += [f'- {q["name"]}: ' + (q['to']['name'] + (' (a new faction)' if q['to']['new'] else '') if q['to'] else 'no faction fits well') for q in parts]
     page += ['', '## Each idea\'s mechanisms', '']
     for idea in dict.fromkeys(m[0] for m in MECHS):

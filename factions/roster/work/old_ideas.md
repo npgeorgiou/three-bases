@@ -1,8 +1,38 @@
 # The old ideas
 
-Full factions are measured exactly like the 12: how often real cards put the concepts of their core together, and of the faction grown from it. Parts go whole to the faction they make fuller.
+Full factions are measured like the 12: how often real cards put the concepts of their core together, and of the faction grown from it. Then 12 are chosen from all of them the way the first 12 were. Parts go whole to the chosen faction they make fuller.
 
-## Full factions as tight as the 12
+## The 12, chosen from the current and the new full factions
+
+- Meets you head on
+- Bleeds to win
+- Spends the dead
+- Collision, from an old idea
+- More than you can answer
+- Devours
+- Monoliths, from an old idea
+- Sends you back
+- Strikes at once
+- Rotborn, from an old idea
+- Sweeps the lane
+- Burns from afar
+
+## Left out
+
+- Arcanists, from an old idea: less tight or less different than the 12 chosen
+- Ascendants, from an old idea: does half the same as Meets you head on, which is tighter
+- Bastion, from an old idea: does half the same as Meets you head on, which is tighter
+- Blitz, from an old idea: does half the same as Meets you head on, which is tighter
+- Grows and changes shape: less tight or less different than the 12 chosen
+- Holds the ground: does half the same as Monoliths, which is tighter
+- Legion, from an old idea: does half the same as Meets you head on, which is tighter
+- Menders, from an old idea: does half the same as Bleeds to win, which is tighter
+- Shelters and mends: less tight or less different than the 12 chosen
+- Thieves, from an old idea: does half the same as More than you can answer, which is tighter
+- Treasury, from an old idea: does half the same as Rotborn, which is tighter
+- Wardens, from an old idea: does half the same as Sends you back, which is tighter
+
+## The cores of the new full factions
 
 - Blitz: act the turn it arrives, attack more than once, swap positions, temporary bonus, attack right away, attack gain
 - Arcanists: my spells and abilities get stronger, draw cards, cards cost less, create new cards, repeat or double triggers, damage to many at once
@@ -17,16 +47,13 @@ Full factions are measured exactly like the 12: how often real cards put the con
 - Treasury: gain resources, more or faster base resource, expensive card, cards cost less, grows again and again, defence gain
 - Rotborn: summon units / tokens, sacrifice my own units, grows again and again, disrupt the opponent's plans, gain resources, defence gain
 
-## Full factions looser than the 12
-
-
-## Parts, and the faction each makes fuller
+## Parts, and the chosen faction each makes fuller
 
 - Forge: Meets you head on
 - Wanderers: Bleeds to win
 - Dot Brokers: Burns from afar
-- Echoes: Arcanists (a new faction)
-- Bonds: Bastion (a new faction)
+- Echoes: More than you can answer
+- Bonds: Spends the dead
 
 ## Each idea's mechanisms
 
