@@ -17,9 +17,9 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work: step 8, from 8.3
-1. 8.3: 20 keywords fail their price (`work/keyword_prices.txt`): for each, find whether the rule is weak, the test
-   player can't use it, or it needs other cards in the deck; change the rule or the test, then price again. Studied
-   and Ward need test decks with drawing cards and spells.
+1. 8.3: remake the price test as step 8.3 says (decks that set each keyword off, the player told each keyword's worth,
+   early stop, halving), price all 36 again, and compare with the first prices (`work/keyword_prices.txt`); then fix or
+   remake each keyword that still fails.
 2. 8.4: who carries them, in `work/keywords_assign.py`; then `work/keyword_check.py`.
 3. 8.5: a separate agent reads them.
 4. 8.6: a fresh agent makes the cards of one faction with exactly 3 signature keywords, each played in real games

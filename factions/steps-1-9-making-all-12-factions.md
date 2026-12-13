@@ -148,12 +148,20 @@ the library's names for concepts.
       real games (`fx`, written with the menu of `work/kwtest.js`). `work/keyword_check.py 8.3` runs after each
       keyword (the rules, and the value line as a quick first check: what it gives over a unit's life is a third to 3
       times its budget); a keyword it fails is thrown out, never kept with a fix. Then real games decide its price:
-      `node factions/roster/work/kwtest.js keyword <name> --price` (about a minute) plays a deck of plain units against
-      the same deck with the keyword at its budget; it passes at a win rate of 40% to 60%, and `--price` finds the
-      budget that passes, which is written in the value line. A budget of 0 never passes: a keyword that wins only when it
-      costs nothing is weak, or played badly by the test player, or needs other cards in the deck; Claude says which, with
-      the numbers, and changes the rule or the test before pricing it again. A keyword no budget passes is thrown out. A keyword whose
-      effect the menu lacks gets a new menu entry and hook in `kwtest.js` (tested with `kwtest.js samples`), never a
+      `node factions/roster/work/kwtest.js keyword <name> --price` plays a deck against the same deck with the keyword at its
+      budget; it passes at a win rate of 40% to 60%, and `--price` finds the budget that passes by halving, which is
+      written in the value line. The deck holds what sets the keyword off: cards of the old factions copied as data
+      (units and spells, from the four sets of the baseline), the roster's other keywords, and, where none fits, cards
+      Claude makes from the keyword's other concept, marked as Claude's, costed by summary/09 and each passing its own
+      test against a plain unit of its cost. The test player knows what each keyword is worth (one line per keyword) and
+      where to place it, looks two moves ahead for keywords that pay at round end, and the test prints how often the
+      keyword went off per game: one that rarely goes off is a broken test, fixed before judging. A test stops early when
+      its result is plain, and a result is kept until the keyword or its deck changes. A budget of 0 never passes: a
+      keyword that wins only when it costs nothing is weak, played badly or missing cards that set it off; Claude says
+      which, with the numbers, fixes the test, then changes the amount (a rare moment gives more) or makes a new keyword
+      from the faction's real card pairs where the idea doesn't work on this board. Kaptain does not judge each keyword;
+      Claude does this alone and reports results. A keyword no budget passes is thrown out. A keyword whose effect the
+      menu lacks gets a new menu entry and hook in `kwtest.js` (tested with `kwtest.js samples`), never a
       stand-in effect that plays differently. No earlier rule text is read first.
    4. **Who carries the keywords** (the chat; file `work/keywords_assign.py`, check `work/keyword_check.py`). The
       factions that have a keyword's synergy carry it on many cards (it is their signature keyword); `keywords_make.py`
