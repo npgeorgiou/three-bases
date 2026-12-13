@@ -17,8 +17,7 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work: step 8.6
-1. Saved Up and Vigil (carry-over keywords): carry-over is full and unused from round 5 on, so Saved Up's price is free late and Vigil stops firing; Kaptain decides.
-2. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
+1. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.

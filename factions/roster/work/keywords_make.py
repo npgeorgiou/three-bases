@@ -39,7 +39,7 @@ K = [
      "it must be placed after an enemy died in that lane", "one card, once per card", "three Harvests draw 3 cards over three rounds, each needing a kill first", "each of his units that dies to the sweeps gives C a card"),
     # C. Ebb. Moment: a player passes. Game thing: passing, the hand. Jobs: take (placed again in the lane that needs it), hold (taken back before it dies). Why: real cards take their own unit back to play its Place effect again; passing is a moment only this game has.
     # Play: R2 a cost-2 drawing unit: C passes, takes it back, he acts, C places it again and its Place draws. R5 plenty of supply: its Place again each round. Best answer: he answers in that lane after C passes, while it is in hand. 2x2: same.
-    ("Ebb", "draw return_from_board", "When you pass, you may take me back to your hand if I was placed in an earlier round.", "C's units with Place effects that draw or hit; partner I's units that grow in hand", "", "C", "a player passes", "take,hold",
+    ("Ebb", "draw return_from_board", "When you pass, you may take me back to your hand.", "C's units with Place effects that draw or hit; partner I's units that grow in hand", "", "C", "a player passes", "take,hold",
      "its cell, its dot and the supply to place it again", "the unit back in hand, safe, its Place effect ready again", "three Ebbs give three Place effects again each round, each paid again", "his kill misses, and C's Place effects come back"),
     # C. Sweep. Moment: a unit attacks or strikes. Game thing: rows and front cells. Jobs: hold (the front cells he would retake are cleared), remove. Why: C's remove synergy; many hits from one attack.
     # Play: R2 a cost-2 Sweep in front-middle attacks his front-left unit and also strikes his front-middle. R5 a strong Sweep clears all three front cells. Best answer: he keeps one tough unit or leaves the cells beside it empty. 2x2: same attack, more cells in reach.
@@ -69,10 +69,10 @@ K = [
     # Play: R2 a cost-3 gun in hand: two draws at round start, +2 strength before it is placed. R5 kept 3 rounds in hand: +6. Best answer: he kills it when placed, before it shoots twice. 2x2: the same.
     ("Stoked", "attack_now in_hand_buff", "When you draw me, I gain +2 stat.", "every draw: the 2 of each round, partner C's and F's draws", "NEW RULE: a card in hand keeps what happened to it", "E", "a card is drawn", "take,hold,remove",
      "it must be drawn, not in the starting hand", "+2 stat once per card", "three Stoked cards drawn over three rounds each arrive with +2", "E's guns arrive bigger than their cost"),
-    # F. Saved Up. Moment: carry-over is spent. Game thing: carry-over. Jobs: take (one big unit lands early), hold. Why: F turns saved supply into one big card (cost_reduction + high_cost: real cards let a big card be paid with what was saved).
-    # Play: R2 carry-over is 2 (baseline: unspent supply 1.2 at round 1 end): Saved Up placed, carry-over empties, +2 stat. R6 carry-over 5: +5 stat, but F has no carry-over left for its other lanes that round. Best answer: he presses another lane, where F now has nothing to spare. 2x2: the same.
-    ("Saved Up", "cost_reduction high_cost", "When I'm placed, your carry-over empties and I gain +1 stat for each supply it held.", "F's cheap and free plays leave supply unspent; partners B and G save supply too", "", "F", "carry-over is spent", "take,hold",
-     "all its carry-over, which could have paid in any lane", "+1 stat for each supply it held, once per card", "three Saved Up each need the carry-over filled again first, about two rounds each", "he faces one big unit, but F has nothing saved for the other lanes"),
+    # F. Second Wind. Moment: carry-over is gained. Game thing: carry-over, one move and one attack per round. Jobs: take, hold (it can move back to a cell it must keep), remove. Why: F acts again and again (free_play + repeat_trigger); Kaptain's keyword.
+    # Play: R2 a 2|2 Second Wind attacks; partner L places a Spring unit, carry-over gains 1: it can move and attack again. At round end carry-over gains too, but the round is over. Baseline: carry-over is full from about round 5, and a full carry-over gains nothing, so late it fires only after carry-over was spent. Best answer: kill it after its first attack. 2x2: the same.
+    ("Second Wind", "free_play repeat_trigger", "When your carry-over gains supply, I can move and attack again this round.", "Spring units and cards that give carry-over during the round; partner B and the Strikes at once faction", "NEW RULE: a unit that can move and attack again in the same round", "F", "carry-over is gained", "take,hold,remove",
+     "carry-over must gain during the round, and each new move and attack is paid as usual", "its move and attack back, each time", "three Second Winds act again with every carry-over gained during the round", "his units face a second attack in the same round"),
     # F. Encore. Moment: a spell of mine targets my unit. Game thing: spells, Place. Jobs: take, remove. Why: F repeats effects (high_cost + repeat_trigger).
     # Play: R2 a cost-2 unit whose Place makes a card; a cost-1 spell on it makes another. R5 a cost-6 unit's big Place happens again with each spell on it. Best answer: he kills it before the spell. 2x2: the same.
     ("Encore", "high_cost repeat_trigger", "When one of your spells targets me, my Place effect happens again.", "F's spells; partners C and G cast spells on their own units", "", "F", "a spell of mine targets my unit", "take,remove",
@@ -145,10 +145,10 @@ K = [
     # Play: R2 a 4|2 kills his 2|2; 2 more hits the unit behind it. R5 the same. Best answer: he keeps his rows apart. 2x2: the same.
     ("Overflow", "defence_gain excess_damage", "When my strike kills an enemy, the rest of the strike hits the enemy behind it.", "partners A and J weaken his front", "", "L", "my unit kills", "take,remove",
      "its strength", "the rest of the strike on the unit behind, once per kill", "three Overflows reach his back row three times", "his back row is not safe behind the front"),
-    # L. Vigil. Moment: carry-over is gained. Game thing: carry-over. Jobs: take, hold. Why: L's units grow tougher while L keeps supply back (shield + stat_gain).
-    # Play: R2 L leaves 1 unspent: Vigil gains +1. Baseline: supply is left unspent at almost every round end, so it grows about 1 a round, like Rooted, without being rooted. Best answer: kill it early. 2x2: the same.
-    ("Vigil", "shield stat_gain", "When your carry-over gains supply, I gain +1 stat.", "L's and partner D's cards that leave supply unspent", "", "L", "carry-over is gained", "take,hold",
-     "L must leave supply unspent", "+1 stat each round end it saves", "three Vigils each grow by 1 a round while L saves", "his attacks must grow each round to keep up"),
+    # L. Spring. Moment: carry-over is gained. Game thing: carry-over. Jobs: take (supply for any lane), hold. Why: L's cards play for free and gain resources (free_play + resource_gain, 4 games); Kaptain's keyword.
+    # Play: R2 a cost-2 Spring placed: carry-over gains 1, paid into another lane this round. Late carry-over is full (baseline), so it gains nothing unless carry-over was spent. Best answer: none on placing; he kills it later. 2x2: the same.
+    ("Spring", "free_play resource_gain", "When I'm placed, your carry-over gains 1, up to 5.", "L's units; partners with Second Wind act again", "", "L", "carry-over is gained", "take,hold",
+     "its card", "1 carry-over each placement", "three Springs give 3 carry-over over their placings, never above 5", "L's supply reaches the lane that needs it"),
     # L. Blessed. Moment: a spell of mine targets my unit. Game thing: spells. Jobs: hold, remove (protected units keep removing). Why: L mends its units with its spells (defence_gain + heal).
     # Play: R2 his attack leaves a 2|4 Blessed at 1; L's cost-1 spell on it gives its effect and heals it whole. R5 every spell on it. Best answer: kill it in one action. 2x2: the same.
     ("Blessed", "defence_gain heal", "When one of your spells targets me, I heal all damage.", "L's spells; partners A and D cast on their units", "", "L", "a spell of mine targets my unit", "hold,remove",
@@ -173,13 +173,11 @@ STAT = {
     'Rooted': 'A defence, D defence',
     'Heirloom': 'A defence',
     'Stoked': 'D strength, E strength',
-    'Saved Up': 'B strength, F strength',
     'Kin': 'G strength, K strength',
     'Regrow': 'A defence, D strength, E strength, G strength',
     'Scarred': 'H strength',
     'Tithe': 'B strength, L defence',
     'Molt': 'D strength, I strength',
-    'Vigil': 'L defence',
 }
 S = list(csv.DictReader(open('work/synergies.tsv'), delimiter='\t'))
 syn = collections.defaultdict(set)
