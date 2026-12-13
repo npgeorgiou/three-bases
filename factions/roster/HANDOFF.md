@@ -16,8 +16,8 @@ below is updated, and this whole file is read again and every line that is false
 | 8. Seven answers, game plan, keywords | 8.1-8.5 done: the seven answers, the game plans, the 36 keywords and who carries them, checked and read by a separate agent; the baseline played (four sets of games) | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Next work: step 8.6
-1. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
+## Next work
+1. 8.6: the test cards of Spends the dead are made (`keyword_cards-B.md`); Kaptain judges whether the method works. Then step 9.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
