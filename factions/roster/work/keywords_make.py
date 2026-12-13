@@ -156,7 +156,28 @@ K = [
 ]
 
 # a faction a keyword is not for: it neither has it as signature nor carries it (the faction already has a keyword with nearly the same result)
-NOT = {}
+NOT = {
+    'Kin': 'IL',      # I has Molt and L has Vigil: both grow units at round end, so Kin is G's only
+    'Rooted': 'L',    # L has Vigil: a unit that grows each round end
+    'Lunge': 'K',     # K has Pounce: a move that sets off a hit
+    'Duel': 'E',      # E has Salvo: placed, hits the enemy at once
+    'Salvo': 'H',     # H has Bloodletting: placed, hurts what it touches
+    'Blessed': 'G',   # G has Salve: heals all damage
+    'Drift': 'G',     # G has Regrow: a unit going back to hand
+    'Rally': 'J',     # J has Drift: its lane gains supply when the base changes owner
+}
+# "+1 stat": strength or defence for each faction that carries it, by its plan (plans.tsv): defence where it holds, strength where it removes
+STAT = {
+    'Rooted': 'A defence, D defence',
+    'Heirloom': 'A defence',
+    'Stoked': 'D strength, E strength',
+    'Saved Up': 'B strength, F strength',
+    'Kin': 'G strength, K strength',
+    'Regrow': 'A defence, D strength, E strength, G strength',
+    'Scarred': 'H strength',
+    'Molt': 'I strength',
+    'Vigil': 'L defence',
+}
 S = list(csv.DictReader(open('work/synergies.tsv'), delimiter='\t'))
 syn = collections.defaultdict(set)
 for r in S: syn[tuple(sorted((r['a'], r['b'])))].add(r['letter'])
@@ -179,7 +200,7 @@ def fits(L, a, b):
     return (a in F[L] and rank[L].get(b, 999) <= TOP) or (b in F[L] and rank[L].get(a, 999) <= TOP)
 sigs = collections.Counter(L for name, pair, *_ in K for L in syn[tuple(sorted(pair.split()))])
 w = csv.writer(open('keywords.tsv', 'w'), delimiter='\t', lineterminator='\n')
-w.writerow(['keyword', 'rule', 'synergy', 'home', 'moment', 'jobs', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for', 'pays', 'gets', 'three_copies', 'enemy_loses'])
+w.writerow(['keyword', 'rule', 'synergy', 'home', 'moment', 'jobs', 'signature', 'a_little', 'partners_carrying', 'how_factions_feed_it', 'sources', 'new_rule', 'not_for', 'pays', 'gets', 'three_copies', 'enemy_loses', 'stat'])
 for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses in K:
     k = tuple(sorted(pair.split())); sig = ''.join(sorted(syn[k] - set(NOT.get(name, ''))))
     assert sig, name
@@ -189,4 +210,4 @@ for name, pair, rule, feed, new, home, moment, jobs, pays, gets, three, loses in
     by = collections.OrderedDict()
     for r in src[k]:
         if r['game'] not in by: by[r['game']] = f"{r['game']}: {r['card_1']} -> {r['card_2']}"
-    w.writerow([name, rule, f"{k[0]} + {k[1]}", home, moment, jobs, sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, ''), pays, gets, three, loses])
+    w.writerow([name, rule, f"{k[0]} + {k[1]}", home, moment, jobs, sig, little, ', '.join(pc), feed, ' | '.join(list(by.values())[:4]), new, NOT.get(name, ''), pays, gets, three, loses, STAT.get(name, '')])

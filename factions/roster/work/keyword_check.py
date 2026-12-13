@@ -90,6 +90,10 @@ for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='
     if re.search(r'gains? \d+ supply|supply \+', rule) and 'up to 12' not in rule: bad.append(f'{k}: adds supply without "up to 12"')
     for rx, why in FORBID:
         if re.search(rx, rule): bad.append(f'{k}: {why}')
+    if ' stat' in rule:
+        got = {x.split()[0]: x.split()[1] for x in r.get('stat', '').split(', ') if x}
+        for L in sig + little:
+            if got.get(L) not in ('strength', 'defence'): bad.append(f'{k}: "+1 stat" has no strength or defence set for {L}')
     if r['moment'] in RARE and SMALL.search(rule) and 'for each' not in rule: bad.append(f'{k}: a fixed +1 at a moment that comes about once every few rounds: worth a cost-2 card at least')
     for f in ('pays', 'gets', 'three_copies', 'enemy_loses'):
         if not r.get(f, '').strip(): bad.append(f'{k}: "{f}" is empty')
