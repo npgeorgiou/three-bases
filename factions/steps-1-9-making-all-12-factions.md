@@ -126,8 +126,11 @@ the library's names for concepts.
       - each does at least 2 jobs of the game plan (8.2), so it fits more than one way to play;
       - the 3 differ in moment and in job, so they open different ways to play, never one chain;
       - each can be set off by a partner's cards;
-      - one is at a moment only this game has (round start or who starts it, round end and carry-over, a base changing
-        owner, passing); real cards seldom link through these, so the script rarely proposes them, and Claude makes
+      - one is at a moment only this game has (round start or who starts it, round end, carry-over gained, a base
+        changing owner, passing);
+      - across all factions, at most 10 of the 36 keywords deal damage or strike (at most 2 of a faction's 3); the
+        rest use the game's other moments, among them a spell of mine targets my unit, a card is drawn and
+        carry-over is gained, each on at least one faction; real cards seldom link through these, so the script rarely proposes them, and Claude makes
         that keyword from the nearest real cards, named as its sources.
       Before a keyword is written, Claude plays it out like a player (`asking-the-card-library.md`, "Search wide"):
       when it is in hand, where it stands and what it reaches, what the enemy does with his one action, and whether it
@@ -137,7 +140,7 @@ the library's names for concepts.
       make one unit huge or lock a whole lane from the back row, it is cut or limited to once per round and to what the
       unit faces. Each keyword
       happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and survives, is
-      healed, kills, dies or returns to hand; a spell is cast; a card is drawn, made, discarded or made cheaper; an
+      healed, kills, dies or returns to hand; a spell is cast; a spell of mine targets my unit; a card is drawn, made, discarded or made cheaper; carry-over is gained; an
       effect repeats; round start (supply, draws, who starts the round); round end (carry-over); a base changes owner; a
       player passes. The script names the moment its real cards link through; where they name none, or a moment only
       this game has fits better (real cards' "each turn" is round start or end here), the rule takes that one. It stands

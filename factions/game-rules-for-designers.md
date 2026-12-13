@@ -105,7 +105,7 @@ Costing: `summary/09-card-design-rules.txt`. Ideas to use: `factions/4-kaptains-
   (its own way, step 11.2). Extra supply and extra draw are strengths a faction may have or lack: placed units already
   give supply and every player draws 2 cards a round.
 - Draw, when a faction has it: a plain "draw 1", or a condition the player makes happen with the faction's cards ("Place:
-  if an ally died this round, draw 1"; "the first time each round I kill an enemy, draw 1"). Never a condition only the
+  if an ally died this round, draw 1"). Never a condition only the
   enemy decides (the enemy casting a spell, the enemy passing). Only on effects that happen once per card (a spell,
   Place, its own death) or once per round; never "whenever an ally dies, draw".
 - At least 1 card that acts between lanes: moves a unit to another lane, throws something there, or uses one lane's

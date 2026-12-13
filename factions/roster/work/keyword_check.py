@@ -28,22 +28,38 @@ FORBID = [
     (r'(round (start|end)|each round|every round)[^.]*\bdraw', 'draws every round: three copies empty the deck'),
     (r'(round (start|end)|each round|every round)[^.]*\bdiscard', 'discards every round: three copies empty the hand'),
     (r"can't be played|leaves (his|your|the enemy's) hand", 'a card for the enemy that can\'t be played only fills a place in his hand: a Junk card must cost him something when he holds or plays it'),
+    (r'equal to my supply|gains my supply|my supply as', 'a unit\'s supply is its cost, never the size of an effect: use strength, defence, a count, the lane\'s supply or carry-over'),
+    (r'the first time|first time each|once per round|once a round', 'a keyword acts every time its moment happens: size it with a small fixed amount instead'),
+    (r'doubles?\b', 'doubling: a keyword gives a fixed, small amount each time'),
+    (r'(lose|loses) (my|its) last shield', 'losing the last shield is dying: say "when I die"'),
+    (r'(a|put) 1\|1 [a-z]+[^.]*(base|round)', 'a 1|1 put on the board by a base change or the round changes nothing'),
 ]
 # Kaptain's cases: each rule must be caught by FORBID
 CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to my strength, no supply.",
          "Place: you may kill an ally touching me. Each enemy in my column takes damage equal to that ally's defence.",
          "At round end, if I'm in the back row, discard your cheapest card and draw 1.",
          "When the enemy passes and holds no Junk, he gets a Junk card: it can't be played and leaves his hand at the end of the next round.",
-         "At round end, the first time I have died, I come back to my cells if they are empty."]
+         "At round end, the first time I have died, I come back to my cells if they are empty.",
+         "When I lose my last shield, each ally touching me gains a shield.",
+         "When I kill an enemy, each enemy touching it takes damage equal to my supply.",
+         "The first time I go back to your hand, my strength doubles.",
+         "The first time each round my lane's base becomes yours, a 1|1 Hatchling that gives no supply is put in a free cell of my camp."]
 for c in CASES: assert any(re.search(rx, c.lower()) for rx, _ in FORBID), 'FORBID misses: ' + c
 BAD = ['move first', 'strikes first', 'placed at round end', 'player', 'random', 'another lane', 'nexus', 'hero']
 NEW = {'from your discard pile': 'placing from the discard pile'}
-MOMENTS_OWN = {'round start', 'round end', 'a base changes owner', 'a player passes'}
+MOMENTS_OWN = {'round start', 'round end', 'carry-over is gained', 'a base changes owner', 'a player passes'}
+# moments that must each be the moment of at least one keyword, so the keywords are not mostly hits
+MOMENTS_WANTED = {'a spell of mine targets my unit', 'a card is drawn', 'carry-over is gained'}
+# a keyword that deals damage or strikes: at most HITS of all, at most 2 of a faction's 3
+HIT = re.compile(r'takes? damage|deals? damage|strikes?\b|\battack (in|this)')
+HITS = 10
 JOBS = {'take', 'hold', 'remove'}
 bad, own = [], collections.Counter()
 home = collections.defaultdict(list)
+rules = {}
 for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='\t'):
     k, sig, little, rule = r['keyword'], r['signature'], r['a_little'], r['rule'].lower()
+    rules[k] = rule
     jobs = set(r['jobs'].split(','))
     if len(jobs & JOBS) < 2 or jobs - JOBS: bad.append(f'{k}: jobs "{r["jobs"]}", 2 or more of take, hold, remove wanted')
     for L in r['home']:
@@ -73,5 +89,9 @@ for L in sorted(letters):
     if len({m for _, m, _ in h}) < len(h): bad.append(f'{L}: two of its keywords share a moment')
     if len({j for _, _, j in h}) < len(h): bad.append(f'{L}: two of its keywords do the same jobs')
     if not any(m in MOMENTS_OWN for _, m, _ in h): bad.append(f'{L}: none of its keywords is at a moment only this game has')
+hits = [(k, L) for L, h in home.items() for k, m, j in h if HIT.search(rules[k])]
+if len(hits) > HITS: bad.append(f'{len(hits)} keywords deal damage or strike, at most {HITS}: ' + ', '.join(k for k, _ in hits))
+for L, n in collections.Counter(L for _, L in hits).items(): (n > 2) and bad.append(f'{L}: {n} of its keywords deal damage or strike, at most 2')
+for m in sorted(MOMENTS_WANTED - {m for h in home.values() for _, m, _ in h}): bad.append(f'no keyword at the moment "{m}"')
 for L in sorted(letters): (own[L] < 2) and bad.append(f'{L}: {own[L]} signature keyword(s) no other faction has as signature, 2 or more wanted')
 print('\n'.join(bad) if bad else 'OK')

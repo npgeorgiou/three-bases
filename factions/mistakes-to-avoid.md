@@ -52,8 +52,9 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - A card never marks a unit: its text uses only what the board shows (place, strength, defence, supply, keywords).
 - An effect that hits many units never uses added-up stats (the combined defence of dead allies): it uses the card's
   own strength or defence, or a count of units (cards: Salt Banker, Grasp Priest, Reaper Choir).
-- A keyword's own effect (damage, supply, units put) grows with the card (its defence, its cost, the number of units it
-  touches): never a flat 1 (a fixed 1 damage is nothing late). A small stat bonus to allies is fine. Numbers stay plain,
+- A unit's supply is what it costs and what its lane earns, never the size of an effect: no damage, heal or supply gained
+  "equal to my supply". An effect's size comes from strength, defence, a count of units, the lane's supply or the
+  carry-over. A small stat bonus to allies is fine. Numbers stay plain,
   so a player never does arithmetic: "equal to my supply", "+2"; no halves, no rounding.
 - A card and a keyword work on every unit shape (a unit of several cells does it in each cell); size changes where a
   unit stands and what it covers, nothing else.
@@ -83,8 +84,16 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   because those cards were few: it is never called rare from the counts.
 - The moment must happen often in real games (the baseline of step 8.3): units rarely move, and 2 units seldom die in
   one action, so "if I didn't move" rewards nothing and "2 or more die at once" seldom fires.
-- Growth with no limit is too strong: "when another unit dies, I gain its supply as defence" or "at round end, gain the
-  damage healed as strength" makes one huge unit in two rounds. Growth is once per round, or one stat, small.
+- Every keyword acts every time its moment happens: no "the first time", no "once per round"; the game is about building
+  engines. What it gives each time is a fixed, small amount (+1 strength, +2 strength), so repeating it is fair; never
+  what another unit had ("gain its supply as defence") and never doubling.
+- A unit's shields are its defence: each point of damage breaks one, and losing the last one is dying. "When I lose my
+  last shield" means "when I die".
+- Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3. The others act at
+  the game's other moments: a spell of mine targets my unit, a card is drawn, carry-over is gained, a unit returns to
+  hand, a unit is placed, moves or dies, round start and end, passing.
+- A keyword makes something happen that changes the game; a 1|1 put in a free cell when a base changes owner changes
+  nothing and is cut.
 - A passive effect on enemy units from anywhere in the lane is too strong: a back-row unit that sets every hit enemy's
   strength to 0 locks the lane. Effects on enemies reach only what the unit faces or touches, or happen once per card.
 - A cost paid in supply or a cheap card is no penalty late: players have much supply and three lanes to spend it in
