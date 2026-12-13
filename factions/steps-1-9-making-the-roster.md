@@ -1,6 +1,6 @@
-# Steps 1-9: making all 16 factions together
+# Steps 1-9: making all 12 factions together
 Read when: every chat of steps 1-9, whole, after `factions/roster/HANDOFF.md`.
-The game's 16 factions are made by scripts from Kaptain's old faction ideas and from real factions of other card games,
+The game's 12 factions are made by scripts from Kaptain's old faction ideas and from real factions of other card games,
 so the factions are different from each other and combine well in pairs. This file says what each step does and what Kaptain agrees. The
 words are explained in `steps-1-9-words-and-rules.md`; the command of each step is in `roster/PIPELINE.md`; the exact
 numbers and formulas are at the top of each step's script.
@@ -42,7 +42,7 @@ the library's names for concepts.
 5. **The map** (`work/roster_map.py`, run after step 6 -> `factions/roster-map.html`): a page for Kaptain to look at;
    no step reads it. Each concept is a dot near the concepts real decks play with it; ticking a faction lights its
    concepts, its strong links and its deck style.
-6. **The 16 factions** (`work/kernel_factions.py`, with `work/old_ideas.py`; one sheet per faction for Kaptain in
+6. **The 12 factions** (`work/kernel_factions.py`, with `work/old_ideas.py`; one sheet per faction for Kaptain in
    `work/kernel_factions.md`). The scripts decide everything in this step but the cores of the old ideas; ties are broken
    alphabetically, so every run gives the same result.
    1. **Signatures**: for each real faction, the things it does clearly more than its game, each with its number of
@@ -52,22 +52,22 @@ the library's names for concepts.
       extra, so these play styles stay in the game (Kaptain).
    3. **The old ideas** (Kaptain; `work/old_ideas.py`). Each old faction idea Kaptain kept (`factions/13-old-ideas-*.txt`)
       stays whole; its example cards only show its mechanisms. Each mechanism ("Fall Back: after I attack, I swap with
-      the ally behind me") is tagged with the library concepts it does. Claude sorts the ideas into two kinds:
-      - Full factions, with their own way to hold bases and remove enemies: each is a faction. Its heart is the concepts
-        its mechanisms are about (Claude's; where the heart is dots, Immobile or carry-over, the concepts that do that
-        job in real games). Claude fills the heart up to a core of 6 by hand, from the concepts real cards link with most
-        of the heart, taking only those that serve it; the core is its kernel. Two cores never share half their concepts
-        (the script stops).
-      - Parts of a fuller faction: one strong twist each, handed out in 6.5.
+      the ally behind me") is tagged with the library concepts it does. Each idea is a full faction or a part:
+      - A full faction has its own way to hold bases and remove enemies. Its heart is the concepts its mechanisms are
+        about (Claude's). Claude fills the heart up to a core of 6 by hand, from the concepts real cards link with most
+        of the heart, taking only those that serve it; the core is its kernel. Two cores never share half their
+        concepts (the script stops). It stays full only if, grown, it keeps 4 or more concepts beyond its core.
+      - A part is one strong twist, or an idea too narrow or too crowded to fill a faction (Blitz, Wardens, Monoliths,
+        Treasury); it is handed out whole in 6.5.
       Each mechanism the game's rules can't do is marked NEW RULE.
-   4. **Which 16 stay** (Kaptain: 16). Every old-idea faction stays. Slay the Spire's Watcher is no faction (Kaptain). A
-      real faction with fewer than 6 signatures is no faction (Claude's). Of two real factions that share half their
-      signatures or more, the stronger stays; a real faction whose kernel shares half with an old-idea core goes. The
-      rest fill the roster up to 16, the way of playing the old ideas miss most first: the real faction whose kernel the
-      old-idea factions hold least of, once grown. Every faction keeps 12 or more concepts once grown (Claude's; the
-      script warns).
+   4. **Which 12 stay** (Kaptain: 12). Every full old-idea faction stays. Slay the Spire's Watcher is no faction
+      (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's). Of two real factions that share
+      half their signatures or more, the stronger stays; a real faction whose kernel shares half with an old-idea core
+      goes. The rest fill the roster up to 12, the way of playing the old ideas miss most first: the real faction whose
+      kernel the old-idea factions hold least of, once grown. Every faction keeps 4 or more concepts beyond its kernel
+      once grown (Claude's; the script warns).
    5. **The other concepts, handed out** (Kaptain): in 3 rounds, every usable concept that is not a "when" goes, one at
-      a time, to the faction it fits best that doesn't have it yet. It goes only where at least 2 kernel concepts link
+      a time, to the faction it fits best that doesn't have it yet. It goes only where at least 4 of the faction's 6 kernel concepts link
       with it and it fits at least half, so a faction stays one idea as it grows. A concept ends in at most 3 factions; a
       faction has no cap. A concept never goes where it would make two factions share more than 3 tenths of the smaller
       one's concepts, nor into a faction whose never list names it: the concepts its idea gives no reason for, each with
@@ -92,7 +92,7 @@ the library's names for concepts.
       by how often real cards link it with what the faction does.
    **Kaptain agrees the factions**, seeing for each what it is made from, its old mechanisms, name, people, kernel (a
    real faction's with its cards out of 100), the concepts handed to it, how it hurts enemy units and its deck style.
-   `work/make_faction.py` makes one more faction from concepts Kaptain gives, the same way, beside the 16.
+   `work/make_faction.py` makes one more faction from concepts Kaptain gives, the same way, beside the 12.
 7. **Combos and partners** (`work/combo_rate.py` -> `roster/combos.tsv`), rated once, on this board. For every two
    factions: the strong links between something one does and something only the other does, seen in 2 or more games. A
    link where one card sets off or feeds the other counts more than one that only makes a card stronger. Each pair is
@@ -130,7 +130,7 @@ the library's names for concepts.
    Steps 8.3 to 8.6 split the work three ways: 8.3 makes the keywords (what each does and what it is worth), 8.4
    decides who carries them, 8.6 shows them on example cards. Each step changes only its own file and leaves the
    others' decisions alone.
-   3. **Making the keywords** (the chat; file `work/keywords_make.py`, check `work/keyword_check.py 8.3`). All 48 are
+   3. **Making the keywords** (the chat; file `work/keywords_make.py`, check `work/keyword_check.py 8.3`). All 36 are
       made together, 3 with each faction as home. Before any keyword, read `factions/4-kaptains-ideas.txt` whole:
       Kaptain's ideas are used where they fit a synergy. The keywords stand on this game's own things (dots and front
       cells, rows, columns, lanes, bases changing owner, the 3x3 camp, unit size, supply per lane and gaining it,
@@ -147,7 +147,7 @@ the library's names for concepts.
       - the 3 differ in moment and in job, so they open different ways to play, never one chain;
       - each can be set off by a partner's cards;
       - one is at a moment only this game has (round end, carry-over gained or spent, a base changing owner, passing);
-      - across all factions, at most 10 of every 36 keywords (13 of the 48) deal damage or strike (at most 2 of a faction's 3, and at
+      - across all factions, at most 10 of the 36 keywords deal damage or strike (at most 2 of a faction's 3, and at
         most 2 of the keywords a faction carries as signature); the rest use the game's other moments, among them a
         spell of mine targets my unit, a card is drawn and carry-over is gained, each on at least one faction; real
         cards seldom link through these, so the script rarely proposes them, and Claude makes that keyword from the
@@ -227,6 +227,6 @@ the library's names for concepts.
       prints "checks OK", and reads each card's point against its text before it hands back. It does not change the
       keywords: a keyword that cannot be shown well on cards goes back to 8.3. The factions' real cards are made later,
       in steps 10-19.
-9. **Kaptain agrees the 16 factions.** One page per faction for Kaptain (`roster/agree-<letter>.md`, under 150 lines,
+9. **Kaptain agrees the 12 factions.** One page per faction for Kaptain (`roster/agree-<letter>.md`, under 150 lines,
    easy and lively to read): its identity, concepts and synergies, theme, the seven answers (one line each), game plan,
    keywords, and one line per partner saying how the combo plays.

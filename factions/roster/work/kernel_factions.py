@@ -10,8 +10,8 @@
    factions that share half or more of the shorter signature list (Claude's reading), the one whose kernel has more cards
    above normal, out of 100 of its cards, stays; a real faction whose kernel shares half or more with an old-idea core
    goes. The rest are added up to KEEP, the least covered first: covered = the most of its kernel concepts one old-idea
-   faction holds once the old-idea factions are grown (ties: more cards above normal). Every faction must keep MIN_SIZE
-   or more concepts once grown.
+   faction holds once the old-idea factions are grown (ties: more cards above normal). Every faction must keep MIN_KEPT
+   or more concepts beyond its kernel once grown.
 5. Placing the other concepts (place): ROUNDS rounds; in each, every usable concept that is not a trigger or a condition,
    in alphabetical order, goes to the faction it fits best that does not have it yet. Fit: the share of the faction's
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
@@ -36,9 +36,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, FULL = 5, 1.5, 6, 8  # KERNEL: Kaptain; the rest Claude's
-MIN_DECKS, DECK_SHARE, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.2, 16, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
-MIN_SIZE = 12  # Claude's
-ROUNDS, CUT, MIN_FIT = 3, 2, 0.5  # Kaptain
+MIN_DECKS, DECK_SHARE, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
+MIN_KEPT = 4  # a full faction keeps this many concepts beyond its kernel once grown (Claude's)
+ROUNDS, CUT, MIN_FIT = 3, 4, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
@@ -46,20 +46,12 @@ WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers
 NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's. An old
     # idea keeps its name and its own "Idea:" line (what it does is left empty here); the people give each of its
     # mechanisms, and of the parts it takes, a reason, and add none.
-    ('old idea', 'Blitz'): ('Blitz', '',
-        'The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back '
-        'behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day '
-        '(Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils)', 'the Mongol horse squadrons'),
     ('old idea', 'Arcanists'): ('Arcanists', '',
         'The Lantern College: scholars of the drowned towers who write their army in ink. Their apprentices sharpen every '
         'spell read nearby (Spell Power), their wardens grow sturdier with each reading (Attunement), their lecterns make '
         'the next spell cheaper (Focus), a spell read on the heels of another rings louder (Chain) and short verses copy '
         'the next page into the hand (Cantrips). Their towers ring like bells, so every reading is heard twice, and '
         'they copy a spell as easily as a page (Echoes)', 'the scholars of the House of Wisdom in Baghdad'),
-    ('old idea', 'Wardens'): ('Wardens', '',
-        'The Lockmasters: keepers of the river-locks who decide who passes. They chain a boat at the gate (Bind), strip '
-        'its banners (Silence), sink it without a trace (Exile), send it back upstream (Bounce), charge a toll on every '
-        'move past their gate (Toll) and question every captain they chain (Interrogate)', 'the Venetian Council of Ten'),
     ('old idea', 'Menders'): ('Menders', '',
         'The Salt Sisters: healers of the tidal flats who will not let their own fall. They tend the front from the dunes '
         'behind (Back-line healers), heal past the wound into new skin (Overheal), drink the strength of what their blades '
@@ -72,7 +64,7 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster '
         '(Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield '
         'brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one\'s '
-        'strength (Bonds)', 'the Roman citizen legions'),
+        'strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz)', 'the Roman citizen legions'),
     ('old idea', 'Bastion'): ('Bastion', '',
         'The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), '
         'shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself '
@@ -84,26 +76,17 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), at '
         'full height a second name wakes (Ascend), the fallen pass their strength to the next (Inheritance), the back '
         'courts keep the granaries (Granary) and every new name is a lesson (Lesson)', 'the Spartan schools of the agoge'),
-    ('old idea', 'Monoliths'): ('Monoliths', '',
-        'The Standing Folk: living stone that never moves once it is set (All Immobile). Each stone strikes down its '
-        'whole line of sight (Column Reach), holds every foe in its valley still (Lock), grows stronger joined to other '
-        'stones (Foundations) and chooses its ground only by where the next stone is raised (Placement as movement); '
-        'their quarries feed them (Quarry) and their carvings tell them more where stones stand together (Inscription)',
-        'the megalith builders of Carnac'),
     ('old idea', 'Collision'): ('Collision', '',
         'The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each '
         'other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own '
         'engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push '
         'draw). Their engines roll on river barges, so they shift their crews to the valley where the fight is and '
-        'shove enemy camps into the valley they gave up (Wanderers)', 'the Assyrian siege engineers'),
+        'shove enemy camps into the valley they gave up (Wanderers). They also keep the river-locks: what they shove '
+        'into a lock is chained, stripped of its banners, sunk or sent back upstream, and every boat pays a toll (Wardens)', 'the Assyrian siege engineers'),
     ('old idea', 'Thieves'): ('Thieves', '',
         'The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play '
         'them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot '
         '(Fence)', 'the shinobi of Iga'),
-    ('old idea', 'Treasury'): ('Treasury', '',
-        'The Counting House: merchant princes who fight with what they saved. Their vaults hold more (Vault), their '
-        'guards grow fat on coin left unspent (Hoard), they pay more for the better blade (Surplus), earn interest '
-        '(Interest) and then hire giants (Big buys)', 'the Medici bankers of Florence'),
     ('old idea', 'Rotborn'): ('Rotborn', '',
         'The Mire Brood: fungus folk of the drowned forests. Their dead become mounds that still hold the ground '
         '(Remains), new sprouts grow from them (Sprout), their spores spread through the camp (Spreading) and sour the '
@@ -118,7 +101,13 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
     ('runeterra', 'Freljord'): ('Frostborn',
         'plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply',
         'The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, '
-        'mend in the cold and then march out with giants', 'the Sami reindeer herders'),
+        'mend in the cold and then march out with giants. Through the winter they store everything in their ice vaults '
+        'and spend it all on the spring march (Treasury)', 'the Sami reindeer herders'),
+    ('faeria', 'Green'): ('Growers',
+        'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
+        'The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops. Their '
+        'oldest guards turn to standing stone where they are planted and never move again, strike down their whole line '
+        'of sight and root every foe in the valley (Monoliths)', 'the hill-fort builders of Iron Age Britain'),
     ('gwent', 'Monster'): ('Devourers',
         'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
         'The Ember Cult: fire-worshippers who feed their own to the furnace for power', 'the sacrifice priests of Tenochtitlan'),
@@ -312,8 +301,8 @@ def run():
     fac, dropped = roster()
     for x, (bycards, bydecks, _) in zip(fac, place(fac)):
         x['bycards'], x['bydecks'], x['about'] = bycards, bydecks, list(x['kernel']) + bycards + bydecks
-    small = [x['source'] for x in fac if len(x['about']) < MIN_SIZE]
-    if small: print('WARNING: under', MIN_SIZE, 'concepts:', small)
+    small = [x['source'] for x in fac if len(x['about']) - len(x['kernel']) < MIN_KEPT]
+    if small: print('WARNING: fewer than', MIN_KEPT, 'concepts beyond the kernel:', small)
     os.makedirs(os.path.join(HERE, 'lists'), exist_ok=True)
     for old in glob.glob(os.path.join(HERE, 'lists', '*.tsv')): os.remove(old)
     for i, x in enumerate(fac):

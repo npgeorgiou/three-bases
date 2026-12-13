@@ -5,7 +5,7 @@ work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, wi
                 deck_scores.py (step 3: the real decks' scores);
                 make_faction.py (one faction from concepts Kaptain gives, the way step 6 makes them; made/: its outputs);
                 roster_map.py and roster_map_template.html (step 5: the map page);
-                kernel_factions.py (step 6: the 16 factions, their concepts placed one by one), old_ideas.py (step 6: the old ideas' mechanisms, cores and parts, read by kernel_factions.py), concept_list.py (step 6: each faction's list);
+                kernel_factions.py (step 6: the 12 factions, their concepts placed one by one), old_ideas.py (step 6: the old ideas' mechanisms, cores and parts, read by kernel_factions.py), concept_list.py (step 6: each faction's list);
                 deck_gap.py (what decks play with a faction's concepts that real cards do not link, and where those concepts landed);
                 combo_numbers.py (step 7: the links between two factions' concepts, read by combo_rate.py), combo_rate.py (step 7: every pair rated and each faction's 5 partners -> ../combos.tsv);
                 synergies.py (step 8: each faction's synergies, the strong links between two of its concepts seen in 2+ games -> synergies.tsv);

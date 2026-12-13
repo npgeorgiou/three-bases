@@ -4,7 +4,7 @@ Read only the file a task needs; how-factions-are-made.md says which files each 
 
 Files, in reading order (lines, then contents):
 how-factions-are-made.md                47  start here: every step of making factions in order, where Kaptain agrees, which files each chat reads
-steps-1-9-making-the-roster.md    118  steps 1-9: all 16 factions made together from the old ideas and real card games, by scripts
+steps-1-9-making-the-roster.md    118  steps 1-9: all 12 factions made together from the old ideas and real card games, by scripts
 steps-1-9-words-and-rules.md            66  the words the design docs use, each explained once, and the rules of steps 1-9
 steps-10-19-making-one-faction.md      107  steps 10-19: one faction made in its own chat, from its plan to its 100 cards
 step-17-making-the-100-cards.md         36  step 17: the order in which the 100 cards are made
@@ -19,6 +19,6 @@ lessons-from-playtests.md               17  lessons for future factions from bui
 13-old-ideas-1.txt                     141  old faction ideas Kaptain kept, part 1: Blitz, Arcanists, Wardens, Menders, Legion, Treasury, Bastion
 13-old-ideas-2.txt                     135  part 2: Ascendants, Monoliths, Forge, Wanderers, Collision, Dot Brokers, Thieves
 13-old-ideas-3.txt                      56  part 3: Echoes, Bonds, Rotborn
-12-roster.txt                           24  why all 16 factions are made together, and the principles of it
+12-roster.txt                           24  why all 12 factions are made together, and the principles of it
 roster-map.html                             the map page of step 5, for Kaptain to look at
 roster/README.txt                       21  the files of steps 1-9: where the work stands (roster/HANDOFF.md), commands (roster/PIPELINE.md), work files

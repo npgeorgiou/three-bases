@@ -5,7 +5,7 @@ done in this order and none is skipped. Kaptain does not check cards in batches:
 gets the finished faction (step 19).
 
 What the faction does, its concepts, synergies, theme, seven answers, partners, game plan and keywords were decided in
-steps 1-9 for all 16 factions together (the roster), never here: `factions/roster/work/kernel_factions.md`,
+steps 1-9 for all 12 factions together (the roster), never here: `factions/roster/work/kernel_factions.md`,
 `factions/roster/answers.tsv`, `factions/roster/agree-<letter>.md`.
 Steps 10-15 come from the card library, never from memory. Each step's searches run on all games (`ask.py all ...` from
 `library/cards_db/`; a faction name used by two games, such as Ironclad, needs the game: `ask.py sts1 lacks Ironclad`).

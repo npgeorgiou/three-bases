@@ -2,63 +2,6 @@
 
 The world: Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three Wells that still give water.
 
-## Blitz
-
-Wins before the enemy is set up, attacking every round with cheap units that cycle through the front row: strike, step back, the next one steps up.
-
-### Who they are
-
-The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day (Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils).
-
-### Made from
-
-- the old idea Blitz
-
-### Mechanisms of the old idea
-
-- Quick: attacking costs me 1 supply; I can be placed and attack in the same round
-- Fall Back: after I attack, I may swap, for free, with the ally behind me
-- Momentum: +1 strength this round for each attack my side made this round
-- Rampage: once per round, when my strike kills, I attack again for free
-- Spoils: when my strike kills a front-row unit, my lane gains 1 supply this round
-
-### Kernel
-
-- Act the turn it arrives
-- Attack more than once
-- Swap positions
-- Temporary bonus
-- Attack right away
-- Make a unit stronger
-
-### Placed, linked mostly by real cards
-
-- Cards cost less
-- Bring back dead units
-- Stat loss
-- Move enemy units
-- Extra turns or actions
-
-### Placed, linked mostly by real decks
-
-- nothing
-
-### Never, its idea has no reason for it
-
-- Attach or merge onto a unit: nothing is attached to its cheap riders
-- Sacrifice my own units: it cycles its cheap units through the front row, it does not give them up
-- Strikes with its defence: its units are cheap attackers, not walls
-- Transform my card into another: nothing in it changes what a unit is
-
-### What of it acts on enemy units
-
-- Stat loss
-- Move enemy units
-
-### Deck style: what its decks are like
-
-- nothing stands out
-
 ## Arcanists
 
 The units are spell engines; spells deal the damage, draw the cards and get cheaper the more casters stand in a lane.
@@ -97,94 +40,38 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 
 ### Placed, linked mostly by real cards
 
+- Copy cards or units
+- Discard my own cards
 - Put into play for free
-- Silence
-- Send an enemy unit back
+- Sacrifice my own units
+- Deal damage
 
 ### Placed, linked mostly by real decks
 
-- Discard my own cards
 - Attack the opponent's hand
-- Reuse my cards
+- More or faster base resource
+- Junk cards into a deck or hand
+- Silence
+- Board wipe
 
 ### Never, its idea has no reason for it
 
-- Any damage kills: its spells deal damage by amount, not killing touches
-- Sacrifice my own units: its army is spells; it never gives up units
 - Clog the opponent's board: its spells hit enemies; nothing puts units into the enemy camp
+- Bring back dead units: its army is spells; nothing in it brings units back
 
 ### What of it acts on enemy units
 
 - Damage to many at once
-- Silence
-- Send an enemy unit back
+- Deal damage
 - Attack the opponent's hand
+- Junk cards into a deck or hand
+- Silence
+- Board wipe
 
 ### Deck style: what its decks are like
 
 - Many spells
-
-## Wardens
-
-Stops threats instead of racing them.
-
-### Who they are
-
-The Lockmasters: keepers of the river-locks who decide who passes. They chain a boat at the gate (Bind), strip its banners (Silence), sink it without a trace (Exile), send it back upstream (Bounce), charge a toll on every move past their gate (Toll) and question every captain they chain (Interrogate).
-
-### Made from
-
-- the old idea Wardens
-
-### Mechanisms of the old idea
-
-- Bind: a unit can't move or attack this round
-- Silence: a unit loses its text and keywords for good
-- Exile: a unit leaves the game: no Death effect, no return
-- Bounce: an enemy unit goes back to its owner's hand
-- Toll: enemy actions in my lane cost 1 more supply
-- Interrogate: Place: I bind a unit and you draw a card
-
-### Kernel
-
-- Can't act at all
-- Silence
-- Banish / exile
-- Send an enemy unit back
-- Can't attack
-- Destroy outright
-
-### Placed, linked mostly by real cards
-
-- My unit fights a chosen enemy
-- Move my units
-- Return my unit from the board to hand
-
-### Placed, linked mostly by real decks
-
-- More or faster base resource
-- Disrupt the opponent's plans
-- Hidden and revealed information
-
-### Never, its idea has no reason for it
-
-- nothing
-
-### What of it acts on enemy units
-
-- Can't act at all
-- Silence
-- Banish / exile
-- Send an enemy unit back
-- Can't attack
-- Destroy outright
-- My unit fights a chosen enemy
-- Disrupt the opponent's plans
-
-### Deck style: what its decks are like
-
 - Few big units
-- Mostly units played from hand
 
 ## Menders
 
@@ -219,28 +106,25 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 
 ### Placed, linked mostly by real cards
 
+- Block points that wear off
 - A unit levels up on the board
-- Improve cards in hand or deck
+- Stat gain
 
 ### Placed, linked mostly by real decks
 
-- Block points that wear off
-- Clog the opponent's board
-- Make a unit stronger
 - Back to hand when it dies or leaves play
 - Row-wide lasting effects
 - Damage over time
 
 ### Never, its idea has no reason for it
 
-- Hits my own side too: it refuses to let its own units fall; it never hurts them
+- Hits my own side too: it never hurts its own units
 - Discard my own cards: nothing in it throws cards away
 
 ### What of it acts on enemy units
 
 - Lifesteal / drain
 - Small repeatable damage
-- Clog the opponent's board
 - Damage over time
 
 ### Deck style: what its decks are like
@@ -253,7 +137,7 @@ Many cheap bodies that are strong together, measured by full rows and full colum
 
 ### Who they are
 
-The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one's strength (Bonds).
+The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one's strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz).
 
 ### Made from
 
@@ -278,6 +162,14 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 - Hearth: more supply while bonded. NEW RULE
 - Letters: when my partner dies, draw a card. NEW RULE
 
+### Mechanisms of the old idea Blitz, taken whole
+
+- Quick: attacking costs me 1 supply; I can be placed and attack in the same round
+- Fall Back: after I attack, I may swap, for free, with the ally behind me
+- Momentum: +1 strength this round for each attack my side made this round
+- Rampage: once per round, when my strike kills, I attack again for free
+- Spoils: when my strike kills a front-row unit, my lane gains 1 supply this round
+
 ### Kernel
 
 - Summon units / tokens
@@ -291,34 +183,38 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 
 - Excess damage carries on
 - Improve cards in hand or deck
-- Return my unit from the board to hand
-- Set stats to a number
-- Double or multiply stats
 - Attack more than once
-- Repeat or double triggers
+- Grows again and again
+- Heal every turn
+- Set stats to a number
+- Move enemy units
+- A unit levels up on the board
+- Small repeatable damage
+- Return my unit from the board to hand
+- Absorb one hit
 
 ### Placed, linked mostly by real decks
 
-- Absorb one hit
-- Strikes with its defence
+- Swap positions
 
 ### Never, its idea has no reason for it
 
-- Transform my card into another: nothing in it changes what a unit is
-- Hits my own side too: it never hurts its own ranks
-- Board wipe: clearing the board kills its own swarm first
-- Any damage kills: its strength is numbers, not single killing blows
-- Attach or merge onto a unit: it fights in ranks; nothing is attached to its units
+- Sacrifice my own units: it never gives up its own ranks
+- Attach or merge onto a unit: nothing is attached to its units
 - Extra turns or actions: nothing in it acts twice in a row
+- Destroys itself / temporary unit: its ranks stand, they do not destroy themselves
+- Hits my own side too: it never hurts its own ranks
 
 ### What of it acts on enemy units
 
 - My unit fights a chosen enemy
 - Excess damage carries on
+- Move enemy units
+- Small repeatable damage
 
 ### Deck style: what its decks are like
 
-- Mostly summoned units
+- Cheap units
 
 ## Bastion
 
@@ -364,6 +260,7 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 
 - Move enemy units
 - Stat gain
+- Attack right away
 
 ### Placed, linked mostly by real decks
 
@@ -372,9 +269,7 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 
 ### Never, its idea has no reason for it
 
-- Back to hand when it dies or leaves play: its walls stay; nothing comes back when it leaves
-- Board wipe: it holds the line; clearing the board clears its own walls
-- Hidden and revealed information: nothing in it looks at hidden cards
+- Board wipe: clearing the board clears its own walls
 
 ### What of it acts on enemy units
 
@@ -421,24 +316,27 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 ### Placed, linked mostly by real cards
 
 - Defence gain
+- Extra turns or actions
 - Move my units
-- Temporary bonus
+- Gain resources
+- Absorb one hit
 - Double or multiply stats
-- Attach or merge onto a unit
+- Copy cards or units
+- Put into play for free
+- Expensive card
 
 ### Placed, linked mostly by real decks
 
 - Restore health
-- Gain resources
+- Stat loss
 - Ready a used unit again
-- Stat loss
+- Discard my own cards
 
 ### Never, its idea has no reason for it
 
-- Extra turns or actions: it grows round by round, never by acting twice
-- Destroys itself / temporary unit: its units grow over many rounds; one that destroys itself loses all it grew
-- Discard my own cards: nothing in it throws cards away
-- My spells and abilities get stronger: its growth comes from its units, not from spells
+- Destroys itself / temporary unit: a unit that destroys itself loses all it grew
+- My spells and abilities get stronger: its growth comes from its units, not spells
+- Sacrifice my own units: it never gives up the units it grows
 
 ### What of it acts on enemy units
 
@@ -446,64 +344,7 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 
 ### Deck style: what its decks are like
 
-- nothing stands out
-
-## Monoliths
-
-Every unit is Immobile and sturdier for it; its units reach down whole columns and stop the enemy moving.
-
-### Who they are
-
-The Standing Folk: living stone that never moves once it is set (All Immobile). Each stone strikes down its whole line of sight (Column Reach), holds every foe in its valley still (Lock), grows stronger joined to other stones (Foundations) and chooses its ground only by where the next stone is raised (Placement as movement); their quarries feed them (Quarry) and their carvings tell them more where stones stand together (Inscription).
-
-### Made from
-
-- the old idea Monoliths
-
-### Mechanisms of the old idea
-
-- All Immobile: every unit is Immobile and sturdier for it
-- Column Reach: my strikes reach every cell of my column in the enemy camp
-- Lock: enemies in my lane can't move
-- Foundations: +1|+1 for each Immobile ally next to me
-- Placement as movement: the next unit you play this round may be placed in any lane or cell
-- Quarry: units that give more supply
-- Inscription: Place: draw a card if I am next to two allies
-
-### Kernel
-
-- Can't move
-- Ranged attack / long reach
-- Defence gain
-- Position and space
-- Stat gain
-- Taunt
-
-### Placed, linked mostly by real cards
-
-- nothing
-
-### Placed, linked mostly by real decks
-
-- Can't attack
-- Heal every turn
-- Attach or merge onto a unit
-- Where units can be placed
-- Back to hand when it dies or leaves play
-
-### Never, its idea has no reason for it
-
-- Destroys itself / temporary unit: its stones stand for good
-- Reuse my cards: nothing in it takes used cards back
-
-### What of it acts on enemy units
-
-- Can't move
-- Can't attack
-
-### Deck style: what its decks are like
-
-- nothing stands out
+- Many spells
 
 ## Collision
 
@@ -511,7 +352,7 @@ Pushes enemies out of the front row, where they lose their dots, and into each o
 
 ### Who they are
 
-The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push draw). Their engines roll on river barges, so they shift their crews to the valley where the fight is and shove enemy camps into the valley they gave up (Wanderers).
+The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push draw). Their engines roll on river barges, so they shift their crews to the valley where the fight is and shove enemy camps into the valley they gave up (Wanderers). They also keep the river-locks: what they shove into a lock is chained, stripped of its banners, sunk or sent back upstream, and every boat pays a toll (Wardens).
 
 ### Made from
 
@@ -526,6 +367,15 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Anchored: I can't be pushed and take no collision damage
 - Scavenge: when a collision kills, +1 supply in its lane. NEW RULE
 - Push draw: spells that draw when a push moves 2 or more units
+
+### Mechanisms of the old idea Wardens, taken whole
+
+- Bind: a unit can't move or attack this round
+- Silence: a unit loses its text and keywords for good
+- Exile: a unit leaves the game: no Death effect, no return
+- Bounce: an enemy unit goes back to its owner's hand
+- Toll: enemy actions in my lane cost 1 more supply
+- Interrogate: Place: I bind a unit and you draw a card
 
 ### Mechanisms of the old idea Wanderers, taken whole
 
@@ -548,12 +398,12 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 ### Placed, linked mostly by real cards
 
+- Attack right away
 - Damage over time
 - Take less damage
 - Hits my own side too
 - Small repeatable damage
-- Sacrifice my own units
-- Attack right away
+- Draw cards
 - Block points that wear off
 
 ### Placed, linked mostly by real decks
@@ -561,12 +411,15 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Can't attack
 - Send an enemy unit back
 - Make a unit weaker
-- Damage to several separate targets
+- Can't act at all
 - Ranged attack / long reach
+- Silence
+- Make a unit stronger
+- Damage to several separate targets
 
 ### Never, its idea has no reason for it
 
-- Steal from the opponent: it pushes enemies; it never takes them
+- Steal from the opponent: it pushes enemies, it never takes them
 - Terrain / board features: it moves units, it does not shape the board
 
 ### What of it acts on enemy units
@@ -579,6 +432,8 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Can't attack
 - Send an enemy unit back
 - Make a unit weaker
+- Can't act at all
+- Silence
 - Damage to several separate targets
 
 ### Deck style: what its decks are like
@@ -617,22 +472,23 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 
 ### Placed, linked mostly by real cards
 
-- Put into play for free
+- nothing
 
 ### Placed, linked mostly by real decks
 
 - Banish / exile
+- Destroy outright
 - Give my units or cards to the opponent
 - Draw cards
-- Swap or replace hands or decks
 - Junk cards into a deck or hand
 - Change the game's rules
 - Look at cards and pick
 - Search the deck for a card
+- Send an enemy unit back
 
 ### Never, its idea has no reason for it
 
-- nothing
+- Destroys itself / temporary unit: nothing in it destroys its own units
 
 ### What of it acts on enemy units
 
@@ -640,72 +496,13 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 - Clog the opponent's board
 - Attack the opponent's hand
 - Banish / exile
+- Destroy outright
 - Junk cards into a deck or hand
+- Send an enemy unit back
 
 ### Deck style: what its decks are like
 
-- nothing stands out
-
-## Treasury
-
-Weak early, banks supply, then plays expensive cards or the paid-up version of cheap ones.
-
-### Who they are
-
-The Counting House: merchant princes who fight with what they saved. Their vaults hold more (Vault), their guards grow fat on coin left unspent (Hoard), they pay more for the better blade (Surplus), earn interest (Interest) and then hire giants (Big buys).
-
-### Made from
-
-- the old idea Treasury
-
-### Mechanisms of the old idea
-
-- Vault: your carry-over can hold 2 more while I am in your back row. NEW RULE
-- Hoard: round end: I gain +1|+1 for good for every 2 supply left unspent in my lane
-- Surplus: pay more when you play the card for its extra effect
-- Interest: round end: +1 carry-over if you have 3 or more
-- Big buys: units of 7-10 supply with plain strong stats
-
-### Kernel
-
-- Gain resources
-- More or faster base resource
-- Expensive card
-- Cards cost less
-- Grows again and again
-- Block points that wear off
-
-### Placed, linked mostly by real cards
-
-- Put into play for free
-- Look at cards and pick
-- Destroys itself / temporary unit
-
-### Placed, linked mostly by real decks
-
-- Set a cost to a fixed number
-- Hidden and revealed information
-
-### Never, its idea has no reason for it
-
-- Extra turns or actions: it saves, then buys; nothing in it acts twice
-- Discard my own cards: it keeps everything it has
-- Damage over time: its big buys hit, they do not poison
-- Bring back dead units: it saves supply and buys big; nothing in it brings the dead back
-- Damage to several separate targets: its big buys are plain strong units
-- Transform my card into another: nothing in it changes what a unit is
-- My spells and abilities get stronger: its strength is supply, not spells
-
-### What of it acts on enemy units
-
-- nothing: design must give it a way
-
-### Deck style: what its decks are like
-
-- High curve
-- Expensive units
-- Expensive spells
-- Few big units
+- Many spells
 
 ## Rotborn
 
@@ -741,201 +538,38 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 ### Placed, linked mostly by real cards
 
 - My unit fights a chosen enemy
-- Transform my card into another
-- Deal damage
+- Position and space
+- Bring back dead units
+- Defence gain
+- Hits my own side too
+- Restore health
+- Return my unit from the board to hand
 
 ### Placed, linked mostly by real decks
 
+- More or faster base resource
 - Board wipe
-- Hits my own side too
-- Destroys itself / temporary unit
-- Fill my own discard pile
-- Clog the opponent's board
+- Set a cost to a fixed number
 
 ### Never, its idea has no reason for it
 
-- Mill the opponent's deck: it spreads on the board, not in the enemy deck
-- Cheat death: its units die and leave remains; the remains do the job of surviving
-- Steal from the opponent: it spreads and feeds; it never takes enemy units
 - Hidden and revealed information: nothing in it looks at hidden cards
+- Cheat death: its remains do the job of surviving
+- Steal from the opponent: it spreads and feeds, it never takes enemy units
 
 ### What of it acts on enemy units
 
 - Disrupt the opponent's plans
 - Destroy outright
 - My unit fights a chosen enemy
-- Deal damage
-- Board wipe
-- Clog the opponent's board
-
-### Deck style: what its decks are like
-
-- Few big units
-- Mostly summoned units
-
-## Frostborn
-
-Plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply.
-
-### Who they are
-
-The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, mend in the cold and then march out with giants.
-
-### Made from
-
-- the real faction Freljord (runeterra)
-
-### Kernel
-
-- Expensive card: 27 of 100 cards
-- Attack set to 0: 10 of 100 cards
-- Damage to many at once: 10 of 100 cards
-- Heal every turn: 7 of 100 cards
-- Improve cards in hand or deck: 7 of 100 cards
-- More or faster base resource: 5 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- A unit levels up on the board
-
-### Placed, linked mostly by real decks
-
-- Can't move
-- Attack more than once
-- Board wipe
-- Damage to several separate targets
-- Set stats to a number
-- Hits my own side too
-- Stat loss
-
-### Never, its idea has no reason for it
-
-- Attach or merge onto a unit: nothing is attached to its units
-- Steal from the opponent: it freezes enemies, it never takes them
-
-### What of it acts on enemy units
-
-- Attack set to 0
-- Damage to many at once
-- Can't move
-- Board wipe
-- Damage to several separate targets
-- Stat loss
-
-### Deck style: what its decks are like
-
-- Many spells
-- High curve
-- Expensive units
-- Expensive spells
-- Few big units
-
-## Devourers
-
-Sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back.
-
-### Who they are
-
-The Ember Cult: fire-worshippers who feed their own to the furnace for power.
-
-### Made from
-
-- the real faction Monster (gwent)
-
-### Kernel
-
-- Double or multiply stats: 16 of 100 cards
-- Sacrifice my own units: 17 of 100 cards
-- Row-wide lasting effects: 8 of 100 cards
-- Position and space: 7 of 100 cards
-- Banish / exile: 3 of 100 cards
-- Bring back dead units: 3 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- Attack gain
-- Deal damage
-- Copy cards or units
-- Small repeatable damage
-- Return my unit from the board to hand
-- Discard my own cards
-
-### Placed, linked mostly by real decks
-
-- Cheat death
-- Expensive card
-- Repeat or double triggers
-- Destroys itself / temporary unit
-- Steal from the opponent
-- Draw cards
-- Board wipe
-
-### Never, its idea has no reason for it
-
-- Hidden and revealed information: nothing in it looks at hidden cards
-- Clog the opponent's board: it feeds its own; nothing goes into the enemy camp
-- Attach or merge onto a unit: it feeds its own to the furnace; nothing is attached to its units
-
-### What of it acts on enemy units
-
-- Banish / exile
-- Deal damage
-- Small repeatable damage
-- Steal from the opponent
 - Board wipe
 
 ### Deck style: what its decks are like
 
 - Many spells
 - Few big units
-- Weak for its cost
 - Fragile for its cost
 - Mostly summoned units
-
-## Wellkeepers
-
-Shields and heals its units, makes them tougher, picks its cards and silences enemy units.
-
-### Who they are
-
-The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded.
-
-### Made from
-
-- the real faction Targon (runeterra)
-
-### Kernel
-
-- Defence gain: 29 of 100 cards
-- Look at cards and pick: 12 of 100 cards
-- Excess damage carries on: 13 of 100 cards
-- Absorb one hit: 10 of 100 cards
-- Restore health: 5 of 100 cards
-- Silence: 2 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- Extra turns or actions
-
-### Placed, linked mostly by real decks
-
-- Copy cards or units
-- Create new cards
-- Immune / can't be targeted
-- Search the deck for a card
-
-### Never, its idea has no reason for it
-
-- nothing
-
-### What of it acts on enemy units
-
-- Excess damage carries on
-- Silence
-
-### Deck style: what its decks are like
-
-- nothing stands out
 
 ## Wakers
 
@@ -969,59 +603,231 @@ The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers 
 
 ### Placed, linked mostly by real cards
 
+- Attach or merge onto a unit
 - Attack right away
 - Excess damage carries on
 - Extra turns or actions
 - Set stats to a number
+- Double or multiply stats
 
 ### Placed, linked mostly by real decks
 
-- Can't act at all
-- Attach or merge onto a unit
 - Fill my own discard pile
 - Swap positions
 - Can't attack
+- Can't act at all
+- My unit fights a chosen enemy
 - Back to hand when it dies or leaves play
 
 ### Never, its idea has no reason for it
 
-- Steal from the opponent: it digs up its own relics; it never takes enemy cards
-- Clog the opponent's board: it wakes units for itself, never into the enemy camp
 - Give my units or cards to the opponent: it wakes units for itself; it never gives them to the enemy
+- Steal from the opponent: it digs up its own relics, it never takes enemy cards
 
 ### What of it acts on enemy units
 
 - Damage to several separate targets
 - Excess damage carries on
+- Can't attack
 - Can't act at all
+- My unit fights a chosen enemy
+
+### Deck style: what its decks are like
+
+- Mostly summoned units
+
+## Growers
+
+Strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards.
+
+### Who they are
+
+The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops. Their oldest guards turn to standing stone where they are planted and never move again, strike down their whole line of sight and root every foe in the valley (Monoliths).
+
+### Made from
+
+- the real faction Green (faeria)
+
+### Mechanisms of the old idea Monoliths, taken whole
+
+- All Immobile: every unit is Immobile and sturdier for it
+- Column Reach: my strikes reach every cell of my column in the enemy camp
+- Lock: enemies in my lane can't move
+- Foundations: +1|+1 for each Immobile ally next to me
+- Placement as movement: the next unit you play this round may be placed in any lane or cell
+- Quarry: units that give more supply
+- Inscription: Place: draw a card if I am next to two allies
+
+### Kernel
+
+- Defence gain: 49 of 100 cards
+- Attack gain: 42 of 100 cards
+- Taunt: 17 of 100 cards
+- Can't move: 17 of 100 cards
+- Terrain / board features: 22 of 100 cards
+- Improve cards in hand or deck: 7 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- Can't attack
+- Hits my own side too
+- Attack more than once
+
+### Placed, linked mostly by real decks
+
+- Strikes with its defence
+
+### Never, its idea has no reason for it
+
+- Bring back dead units: it roots and grows its living walls; nothing comes back from the dead
+- Destroys itself / temporary unit: its walls and stones stand for good
+
+### What of it acts on enemy units
+
+- Can't move
 - Can't attack
 
 ### Deck style: what its decks are like
 
-- Many buildings (stay in play, never move)
+- Weak for its cost
+- Lasts more than it hits
+
+## Frostborn
+
+Plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply.
+
+### Who they are
+
+The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, mend in the cold and then march out with giants. Through the winter they store everything in their ice vaults and spend it all on the spring march (Treasury).
+
+### Made from
+
+- the real faction Freljord (runeterra)
+
+### Mechanisms of the old idea Treasury, taken whole
+
+- Vault: your carry-over can hold 2 more while I am in your back row. NEW RULE
+- Hoard: round end: I gain +1|+1 for good for every 2 supply left unspent in my lane
+- Surplus: pay more when you play the card for its extra effect
+- Interest: round end: +1 carry-over if you have 3 or more
+- Big buys: units of 7-10 supply with plain strong stats
+
+### Kernel
+
+- Expensive card: 27 of 100 cards
+- Attack set to 0: 10 of 100 cards
+- Damage to many at once: 10 of 100 cards
+- Heal every turn: 7 of 100 cards
+- Improve cards in hand or deck: 7 of 100 cards
+- More or faster base resource: 5 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- Block points that wear off
+- Gain resources
+
+### Placed, linked mostly by real decks
+
+- Can't move
+- Damage to several separate targets
+- Board wipe
+- Attack more than once
+
+### Never, its idea has no reason for it
+
+- nothing
+
+### What of it acts on enemy units
+
+- Attack set to 0
+- Damage to many at once
+- Can't move
+- Damage to several separate targets
+- Board wipe
+
+### Deck style: what its decks are like
+
+- High curve
+- Expensive units
+- Expensive spells
+- Few big units
+
+## Devourers
+
+Sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back.
+
+### Who they are
+
+The Ember Cult: fire-worshippers who feed their own to the furnace for power.
+
+### Made from
+
+- the real faction Monster (gwent)
+
+### Kernel
+
+- Double or multiply stats: 16 of 100 cards
+- Sacrifice my own units: 17 of 100 cards
+- Row-wide lasting effects: 8 of 100 cards
+- Position and space: 7 of 100 cards
+- Banish / exile: 3 of 100 cards
+- Bring back dead units: 3 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- Make a unit stronger
+- Deal damage
+- Repeat or double triggers
+- Return my unit from the board to hand
+- Move my units
+- Put into play for free
+
+### Placed, linked mostly by real decks
+
+- Cheat death
+- Expensive card
+- Destroys itself / temporary unit
+
+### Never, its idea has no reason for it
+
+- Hidden and revealed information: nothing in it looks at hidden cards
+
+### What of it acts on enemy units
+
+- Banish / exile
+- Deal damage
+
+### Deck style: what its decks are like
+
+- Many spells
+- High curve
+- Expensive units
+- Few big units
 - Mostly summoned units
 
 ## Concepts no faction has
-
-Because every faction it fits shares too many concepts with another:
-
-- Terrain / board features
 
 Because it links with at most 1 of any faction's 6 kernel concepts:
 
 - Pay later
 - Ignore armour or defence
 
-Because it links with under half of the concepts of every faction it could join:
+Because it links with at most 2 of any faction's 6 kernel concepts:
 
 - Better or chosen cards
 - Make the opponent's cards cost more
-- Alternative costs
 - Strike back when attacked
+- Switch stances or forms
+
+Because it links with at most 3 of any faction's 6 kernel concepts:
+
+- Alternative costs
 - Any damage kills
+- Swap or replace hands or decks
+- Act the turn it arrives
 - Mark a target for later hits
 - Mill the opponent's deck
 - Turn an enemy into something weaker
 - Keep my units alive
-- Switch stances or forms
+- Reuse my cards
 
