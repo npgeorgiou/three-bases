@@ -17,12 +17,9 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work: step 8, from 8.3
-1. 8.3: Kaptain decides what a failed price means. 16 keywords pass only at budget 0 (worth less than one stat point
-   in real games): Bulwark, Guard, Hungry, Last Word, Vanguard, Scorch, Again, Glutton, Swallow, Mend, Butcher, Stride,
-   Toughen, Rampage, Counter, Tend, Overflow (Withdraw loses even at 0; Tithe and Searing pass at no step of 0.5). By
-   the rule each is thrown out and made again. Studied (a card makes you draw) and Ward (my spell targets my unit) need
-   a test deck with drawing cards and spells. All prices: `work/keyword_prices.txt`. Then the thrown-out keywords are
-   made again in `work/keywords_make.py` and priced (`node factions/roster/work/kwtest.js keyword <name> --price`).
+1. 8.3: 20 keywords fail their price (`work/keyword_prices.txt`): for each, find whether the rule is weak, the test
+   player can't use it, or it needs other cards in the deck; change the rule or the test, then price again. Studied
+   and Ward need test decks with drawing cards and spells.
 2. 8.4: who carries them, in `work/keywords_assign.py`; then `work/keyword_check.py`.
 3. 8.5: a separate agent reads them.
 4. 8.6: a fresh agent makes the cards of one faction with exactly 3 signature keywords, each played in real games
