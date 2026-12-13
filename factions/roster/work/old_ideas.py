@@ -11,7 +11,7 @@ ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 import kernel_factions as kf
 
-N = True  # NEW RULE: the game's rules can't do it yet (Claude's reading of summary/; the idea files' own marks kept)
+N = True  # NEW RULE: it needs a rule summary/ and src/game/js/rules/ lack or break, or acts only on such a mechanism (Claude's)
 # (idea, mechanic, what it does in plain words, concepts, NEW RULE)
 MECHS = [
     ('Blitz', 'Quick', 'attacking costs me 1 supply; I can be placed and attack in the same round', ['haste'], False),
@@ -31,7 +31,7 @@ MECHS = [
     ('Wardens', 'Toll', 'enemy actions in my lane cost 1 more supply', ['cost_increase'], False),
     ('Wardens', 'Interrogate', 'Place: I bind a unit and you draw a card', ['disable', 'draw'], False),
     ('Menders', 'Back-line healers', 'healers in rows 2-3 heal the ally in front of them', ['heal', 'rows', 'turn_end'], False),
-    ('Menders', 'Overheal', 'healing beyond what was lost becomes extra defence, up to 3', ['heal', 'defence_gain'], N),
+    ('Menders', 'Overheal', 'healing beyond what was lost becomes extra defence, up to 3', ['heal', 'defence_gain'], False),
     ('Menders', 'Lifebond', 'damage my strike deals heals the most damaged ally in my lane', ['lifesteal', 'heal'], False),
     ('Menders', 'Mending triggers', 'whenever an ally in my lane is healed, I deal 1 damage to the facing enemy', ['on_lifegain', 'ping'], False),
     ('Menders', 'Last Stand', 'the first time each round I would die, I survive with 1 defence', ['cheat_death'], False),
@@ -44,7 +44,7 @@ MECHS = [
     ('Legion', 'Rally', 'every unit of yours in a lane gains +1|+1 this round', ['temporary_buff'], False),
     ('Legion', 'Quartermaster', 'more supply while my camp is full', ['condition_count', 'base_resource_gain'], False),
     ('Legion', 'Roll Call', 'draw a card if one of your camps is full', ['condition_count', 'draw'], False),
-    ('Treasury', 'Vault', 'your carry-over can hold 2 more while I am in your back row', ['resource_banking', 'round_carryover'], N),
+    ('Treasury', 'Vault', 'your carry-over can hold 2 more while I am in your back row', ['resource_banking', 'round_carryover'], False),
     ('Treasury', 'Hoard', 'round end: I gain +1|+1 for good for every 2 supply left unspent in my lane', ['resource_banking', 'turn_end', 'permanent_growth'], False),
     ('Treasury', 'Surplus', 'pay more when you play the card for its extra effect', ['kicker'], False),
     ('Treasury', 'Interest', 'round end: +1 carry-over if you have 3 or more', ['round_carryover', 'resource_gain'], False),
@@ -76,13 +76,13 @@ MECHS = [
     ('Forge', 'Salvage', 'Death: a part returns to hand, or leaves a 0|1 scrap', ['death_trigger', 'recycle', 'summon'], False),
     ('Forge', 'Carriers', 'units that hold more items or grow per item', ['merge_attach', 'condition_count'], N),
     ('Forge', 'Furnace', 'a part that gives more supply', ['base_resource_gain'], False),
-    ('Wanderers', 'Outrider', "my units move to another lane's camp", ['movement', 'lanes'], False),
-    ('Wanderers', 'Displace', "move an enemy to the same cell in another lane's camp", ['forced_movement', 'lanes'], False),
-    ('Wanderers', 'Arrival', 'when an ally arrives from another lane it gains strength this round, or I deal 1 damage', ['movement', 'temporary_buff', 'ping'], False),
-    ('Wanderers', 'Swap', 'two units in different lanes trade places', ['swap', 'lanes'], False),
-    ('Wanderers', 'Waystations', "back-row units that make allies' moves into my lane free", ['movement', 'cost_reduction', 'rows'], False),
-    ('Wanderers', 'Caravan', 'when I arrive in a lane, +1 supply there this round', ['movement', 'resource_gain'], False),
-    ('Wanderers', 'Scout', 'when I arrive in a lane, draw a card', ['movement', 'draw'], False),
+    ('Wanderers', 'Outrider', "my units move to another lane's camp", ['movement', 'lanes'], N),
+    ('Wanderers', 'Displace', "move an enemy to the same cell in another lane's camp", ['forced_movement', 'lanes'], N),
+    ('Wanderers', 'Arrival', 'when an ally arrives from another lane it gains strength this round, or I deal 1 damage', ['movement', 'temporary_buff', 'ping'], N),
+    ('Wanderers', 'Swap', 'two units in different lanes trade places', ['swap', 'lanes'], N),
+    ('Wanderers', 'Waystations', "back-row units that make allies' moves into my lane free", ['movement', 'cost_reduction', 'rows'], N),
+    ('Wanderers', 'Caravan', 'when I arrive in a lane, +1 supply there this round', ['movement', 'resource_gain'], N),
+    ('Wanderers', 'Scout', 'when I arrive in a lane, draw a card', ['movement', 'draw'], N),
     ('Collision', 'Shove', 'push one cell in any direction', ['forced_movement'], False),
     ('Collision', 'Collision', 'a unit pushed into a taken cell stays; both take 1 damage', ['forced_movement', 'damage'], N),
     ('Collision', 'Knock-on', 'the unit hit by a collision is pushed one cell further', ['forced_movement', 'damage'], N),
@@ -111,13 +111,13 @@ MECHS = [
     ('Bonds', 'Distance bonus', 'more strength while my partner is in your back row', ['positional', 'attack_gain'], N),
     ('Bonds', 'Hearth', 'more supply while bonded', ['base_resource_gain'], N),
     ('Bonds', 'Letters', 'when my partner dies, draw a card', ['other_death_trigger', 'draw'], N),
-    ('Rotborn', 'Remains', 'dying units leave a 0|0 corpse that holds dots and dies to any damage', ['death_trigger', 'summon'], False),
-    ('Rotborn', 'Sprout', 'units placed onto remains, eating them for stats', ['placement_rules', 'stat_gain'], False),
+    ('Rotborn', 'Remains', 'dying units leave a 0|0 corpse that holds dots and dies to any damage', ['death_trigger', 'summon'], N),
+    ('Rotborn', 'Sprout', 'units placed onto remains, eating them for stats', ['placement_rules', 'stat_gain'], N),
     ('Rotborn', 'Spreading', 'masses that spread into free cells', ['summon'], False),
     ('Rotborn', 'Blight', "lowers the supply of the enemy's lane", ['disruption'], False),
-    ('Rotborn', 'Feeding', 'units that eat remains to grow for good', ['sacrifice', 'permanent_growth'], False),
-    ('Rotborn', 'Mycelium', 'more supply for each remains in my lane', ['condition_count', 'base_resource_gain'], False),
-    ('Rotborn', 'Decompose', 'draw a card when remains are eaten', ['sacrifice', 'draw'], False),
+    ('Rotborn', 'Feeding', 'units that eat remains to grow for good', ['sacrifice', 'permanent_growth'], N),
+    ('Rotborn', 'Mycelium', 'more supply for each remains in my lane', ['condition_count', 'base_resource_gain'], N),
+    ('Rotborn', 'Decompose', 'draw a card when remains are eaten', ['sacrifice', 'draw'], N),
 ]
 SCORED = kf.usable - kf.WHEN
 # Full factions: the heart of each (the concepts its mechanisms are about), then the concepts added to make a core of 6,

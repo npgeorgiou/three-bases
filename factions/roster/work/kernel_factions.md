@@ -91,7 +91,7 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 ### Mechanisms of the old idea
 
 - Back-line healers: healers in rows 2-3 heal the ally in front of them
-- Overheal: healing beyond what was lost becomes extra defence, up to 3. NEW RULE
+- Overheal: healing beyond what was lost becomes extra defence, up to 3
 - Lifebond: damage my strike deals heals the most damaged ally in my lane
 - Mending triggers: whenever an ally in my lane is healed, I deal 1 damage to the facing enemy
 - Last Stand: the first time each round I would die, I survive with 1 defence
@@ -377,13 +377,13 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 ### Mechanisms of the old idea Wanderers, taken whole
 
-- Outrider: my units move to another lane's camp
-- Displace: move an enemy to the same cell in another lane's camp
-- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage
-- Swap: two units in different lanes trade places
-- Waystations: back-row units that make allies' moves into my lane free
-- Caravan: when I arrive in a lane, +1 supply there this round
-- Scout: when I arrive in a lane, draw a card
+- Outrider: my units move to another lane's camp. NEW RULE
+- Displace: move an enemy to the same cell in another lane's camp. NEW RULE
+- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage. NEW RULE
+- Swap: two units in different lanes trade places. NEW RULE
+- Waystations: back-row units that make allies' moves into my lane free. NEW RULE
+- Caravan: when I arrive in a lane, +1 supply there this round. NEW RULE
+- Scout: when I arrive in a lane, draw a card. NEW RULE
 
 ### Kernel
 
@@ -523,13 +523,13 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 
 ### Mechanisms of the old idea
 
-- Remains: dying units leave a 0|0 corpse that holds dots and dies to any damage
-- Sprout: units placed onto remains, eating them for stats
+- Remains: dying units leave a 0|0 corpse that holds dots and dies to any damage. NEW RULE
+- Sprout: units placed onto remains, eating them for stats. NEW RULE
 - Spreading: masses that spread into free cells
 - Blight: lowers the supply of the enemy's lane
-- Feeding: units that eat remains to grow for good
-- Mycelium: more supply for each remains in my lane
-- Decompose: draw a card when remains are eaten
+- Feeding: units that eat remains to grow for good. NEW RULE
+- Mycelium: more supply for each remains in my lane. NEW RULE
+- Decompose: draw a card when remains are eaten. NEW RULE
 
 ### Kernel
 
@@ -698,7 +698,7 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 
 ### Mechanisms of the old idea Treasury, taken whole
 
-- Vault: your carry-over can hold 2 more while I am in your back row. NEW RULE
+- Vault: your carry-over can hold 2 more while I am in your back row
 - Hoard: round end: I gain +1|+1 for good for every 2 supply left unspent in my lane
 - Surplus: pay more when you play the card for its extra effect
 - Interest: round end: +1 carry-over if you have 3 or more
