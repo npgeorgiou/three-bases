@@ -90,7 +90,8 @@ the library's names for concepts.
       in the made-up world of Veyl, each modelled on a real people that is never shown. The people give every mechanism
       of its old idea, and every part it takes, a reason in the theme ("they drive stakes in the front line" for
       Palisades), keep the mechanisms' names and add no mechanism or concept; the script warns where a reason is missing.
-   7. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its
+   7. **How it hurts enemy units**: which of its concepts act on enemy units (those under "hurts the enemy" in
+      `library/concept_tree.txt`, and ranged attacks). A faction with none is flagged, so its
       design gives it a way to remove units.
    8. **Its deck style**: from the real decks that play much of what it does.
    9. **Its list** (`work/concept_list.py` -> `work/lists/<letter>.tsv`): every other concept on 5 or more cards, ranked

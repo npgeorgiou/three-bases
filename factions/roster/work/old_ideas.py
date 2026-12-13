@@ -50,7 +50,6 @@ MECHS = [
     ('Treasury', 'Interest', 'round end: +1 carry-over if you have 3 or more', ['round_carryover', 'resource_gain'], False),
     ('Treasury', 'Big buys', 'units of 7-10 supply with plain strong stats', ['high_cost'], False),
     ('Bastion', 'Palisades', 'walls of 0|3 that never move, made in front-row cells', ['summon', 'cant_attack'], False),
-    ('Bastion', 'Screen', "I can't be struck while an ally stands in front of me", ['immunity', 'positional'], False),
     ('Bastion', 'Hold', "enemies placed or moved into the cells facing me can't attack this round", ['on_enemy_enter', 'attack_lock'], False),
     ('Bastion', 'Brace', 'my strikes use my defence instead of my strength', ['strikes_with_defence'], False),
     ('Bastion', 'Unbroken', 'round end: if I took no damage this round, +1 defence for good', ['turn_end', 'permanent_growth'], False),
@@ -59,10 +58,9 @@ MECHS = [
     ('Ascendants', 'Nurture', 'round end: +1|+1 for good if I am not in your front row', ['turn_end', 'permanent_growth', 'rows'], False),
     ('Ascendants', 'Mentors', 'round end: the ally in front of me gains +1|+1 for good', ['turn_end', 'permanent_growth', 'adjacency'], False),
     ('Ascendants', 'Veteran', '+1|+1 for good when I kill or survive damage', ['on_kill', 'on_damaged', 'permanent_growth'], False),
-    ('Ascendants', 'Ascend', 'when my strength reaches a number, my second text switches on', ['stat_condition', 'level_up'], False),
+    ('Ascendants', 'Far Reach', 'I can attack the enemy in the cell that mirrors mine in the enemy camp (same column, same row)', ['ranged'], False),
     ('Ascendants', 'Inheritance', 'Death: an ally next to me gains what I gained', ['death_trigger', 'stat_gain'], False),
     ('Ascendants', 'Granary', 'more supply while I am in your back row', ['rows', 'base_resource_gain'], False),
-    ('Ascendants', 'Lesson', 'draw a card when one of your units ascends', ['level_up', 'draw'], False),
     ('Monoliths', 'All Immobile', 'every unit is Immobile and sturdier for it', ['cant_move'], False),
     ('Monoliths', 'Column Reach', 'my strikes reach every cell of my column in the enemy camp', ['ranged', 'piercing'], False),
     ('Monoliths', 'Lock', "enemies in my lane can't move", ['immobilize'], False),
@@ -128,7 +126,7 @@ FULL = {
     'Menders': (['heal', 'lifesteal', 'cheat_death', 'ping'], ['revive', 'regeneration']),  # refuse to die
     'Legion': (['summon', 'temporary_buff', 'attack_gain'], ['buff', 'damage_reduction', 'fight_enemy']),  # Rally, full rows, mass attack
     'Bastion': (['defence_gain', 'taunt', 'cant_attack', 'strikes_with_defence'], ['shield', 'regeneration']),  # walls in the way of every attack; trying hurts; walls mend
-    'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'shield', 'damage_reduction']),  # protected while it grows
+    'Ascendants': (['permanent_growth', 'stat_gain', 'ranged'], ['attack_gain', 'shield', 'damage_reduction']),  # protected while it grows
     'Collision': (['forced_movement', 'damage', 'movement'], ['friendly_fire', 'positional', 'swap']),  # collisions hurt both units, cells, Shove
     'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'junk_cards']),  # Infiltrate, Burdens, cursed cards
     'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill

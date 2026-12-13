@@ -36,7 +36,7 @@ damage_over_time	99	gwent,into_the_breach,monster_train,stormbound,sts1	usable
 damage_reduction	204	duelyst,faeria,gwent,inscryption,into_the_breach,monster_train,runeterra	usable	
 death_count	51	faeria,gwent,marvel_snap,monster_train,runeterra,stormbound	usable	
 deathtouch	12	faeria,inscryption	usable	
-debuff	141	duelyst,gwent,inscryption,into_the_breach,monster_train,runeterra,stormbound,sts1	usable	
+debuff	168	duelyst,gwent,inscryption,into_the_breach,monster_train,runeterra,stormbound,sts1	usable	
 deck_condition	43	gwent,runeterra	usable	
 deck_position	10	runeterra	usable	
 defence_gain	1202	duelyst,faeria,gwent,inscryption,into_the_breach,monster_train,runeterra,stormbound	usable	

@@ -12,7 +12,7 @@ of a given size (14, 1); Order of my plays matters (combo) (74, 6); Counts / thr
 less (287, 9); Set a cost to a fixed number (92, 8); Alternative costs (25, 2); Grows with what happened this game
 (132, 9); Countdown (133, 4); Strike back when attacked (counterattack, thorns) (15, 3); Deal damage (561, 8); Damage
 over time (poison, burn) (99, 5); Take less damage (armour) (204, 7); Counts deaths (51, 6); Any damage kills
-(deathtouch, poisonous) (12, 2); Make a unit weaker (debuff) (141, 8); Deck contents matter (43, 2); Top or bottom of
+(deathtouch, poisonous) (12, 2); Make a unit weaker (debuff) (168, 8); Deck contents matter (43, 2); Top or bottom of
 the deck matters (10, 1); Defence gain (+health) (1202, 8); Destroy outright (240, 10); Can't act at all (stun,
 freeze) (113, 6); Discard my own cards (213, 7); Disrupt the opponent's plans (6, 3); Give my units or cards to the
 opponent (36, 4); Draw cards (503, 9); Excess damage carries on (trample) (154, 3); Extra turns or actions (47, 4); My

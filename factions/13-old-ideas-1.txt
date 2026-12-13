@@ -132,10 +132,9 @@ Spells ~30%.
 8. BASTION — the unbreakable line (fortress + punishment)
 In the roster: a faction of its own, taking Wardens whole.
 Idea: you can't break through it, and trying hurts.
-How it wins: holds dots with walls and screened units, kills attackers with defence-based strikes; slow, wins by holding two bases through rounds.
+How it wins: holds dots with walls, kills attackers with defence-based strikes; slow, wins by holding two bases through rounds.
 Mechanics:
 - Palisades: tokens 0|3, Immobile, supply 0, made in front-row cells; they hold dots.
-- Screen (2): I can't be struck while an ally stands directly in front of me. Strikers and supply sit safe in rows 2-3 behind the walls.
 - Hold (2): enemies placed or moved into the cells facing me can't attack this round.
 - Brace (1): my strikes use my defence instead of my strength. Its high-defence units are its attackers.
 - Unbroken (text): round end: if I took no damage this round, I gain +1 defence (lasting).

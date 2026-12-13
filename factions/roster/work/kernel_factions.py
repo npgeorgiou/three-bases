@@ -69,15 +69,15 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'their smiths arm every recruit and bolt the camp\'s war engines together from spare parts (Forge)', 'the Roman citizen legions'),
     ('old idea', 'Bastion'): ('Bastion', '',
         'The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), '
-        'shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself '
+        'pin whoever comes through the gate (Hold), push back with the shield wall itself '
         '(Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and '
         'fortify by drill (Fortify). Behind the walls their gaolers chain, silence, cast out or send back whoever '
         'breaks through, and every traveller pays a toll at the gate (Wardens)', 'the garrisons of the Great Wall of China'),
     ('old idea', 'Ascendants'): ('Ascendants', '',
         'The Nursery Houses: a people who raise their champions in the sheltered back courts (Nurture), where each '
-        'teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), at '
-        'full height a second name wakes (Ascend), the fallen pass their strength to the next (Inheritance), the back '
-        'courts keep the granaries (Granary) and every new name is a lesson (Lesson)', 'the Spartan schools of the agoge'),
+        'teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), their '
+        'grown archers shoot the foe standing in the mirror of their own place (Far Reach), the fallen pass their strength to the next (Inheritance), the back '
+        'courts keep the granaries (Granary)', 'the Spartan schools of the agoge'),
     ('old idea', 'Collision'): ('Collision', '',
         'The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each '
         'other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own '
@@ -129,6 +129,8 @@ def under(x):
             if k not in out and any(p in out for p in ps): out.add(k); grew = True
     return out
 drawbacks, hurts = under('drawback'), under('hurts_enemy')
+assert 'cant_attack' not in hurts  # my own unit that can't attack (a wall) never hurts the enemy
+REACH = {'ranged'}  # units that strike enemies from afar act on enemy units too
 # the play styles Kaptain wants kept: drawing, creating, copying and searching cards, spells, repeats, stealing, silencing, disrupting
 STYLE = ({'draw', 'generate_cards', 'copy', 'tutor', 'spell_power', 'repeat_trigger', 'steal', 'silence'} | under('disruption')) & usable
 strong, together = {}, {}
@@ -321,7 +323,7 @@ def run():
         x['measure'] = old_ideas.measure(x['about'])
         ds = kernel_decks(x['about'])
         x['ndecks'], x['markers'] = len(ds), markers_of(ds)
-        x['enemy'] = [c for c in x['about'] if c in hurts]
+        x['enemy'] = [c for c in x['about'] if c in hurts or c in REACH]
         with open(os.path.join(HERE, 'lists', x['letter'] + '.tsv'), 'w', encoding='utf-8') as w:
             w.write('concept\tscore\tlevel\tgames\n')
             for k, (sc, lv, gm) in sorted(lib.scores(x['about']).items(), key=lambda t: (-t[1][0], t[0])): w.write(f'{k}\t{sc}\t{lv}\t{gm}\n')
