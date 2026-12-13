@@ -127,18 +127,18 @@ SCORED = kf.usable - kf.WHEN
 # each serving the heart and linked by real cards with most of it (Claude's, chosen by hand from the most linked). Dots,
 # Immobile and carry-over are not in the library: the heart names the concepts that do that job in real games.
 FULL = {
-    'Blitz': (['haste', 'multi_attack', 'swap', 'temporary_buff'], ['attack_now', 'attack_gain']),
+    'Blitz': (['haste', 'multi_attack', 'swap', 'temporary_buff'], ['attack_now', 'buff']),  # War Cry
     'Arcanists': (['spell_power', 'draw', 'cost_reduction'], ['generate_cards', 'repeat_trigger', 'aoe_damage']),  # cantrips, Chain, Arc
     'Wardens': (['disable', 'silence', 'banish', 'bounce_enemy'], ['attack_lock', 'destroy']),  # Hold; Toll stays a mechanism
     'Menders': (['heal', 'lifesteal', 'cheat_death', 'ping'], ['revive', 'regeneration']),  # refuse to die
     'Legion': (['summon', 'temporary_buff', 'attack_gain'], ['buff', 'damage_reduction', 'fight_enemy']),  # Rally, full rows, mass attack
-    'Bastion': (['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'], ['defence_gain', 'shield']),
+    'Bastion': (['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'], ['defence_gain', 'destroy']),  # trying hurts
     'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'defence_gain', 'damage_reduction']),  # safe while growing
-    'Monoliths': (['immobilize', 'ranged', 'defence_gain', 'positional'], ['stat_gain', 'taunt']),  # Foundations, walls
+    'Monoliths': (['immobilize', 'ranged', 'defence_gain', 'positional'], ['stat_gain', 'aoe_damage']),  # Foundations, Column Reach
     'Collision': (['forced_movement', 'damage', 'movement'], ['aoe_damage', 'positional', 'swap']),  # Tremor, cells, Shove
     'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'hand_disruption']),  # Infiltrate, Burdens, Pickpocket
     'Treasury': (['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'], ['permanent_growth', 'defence_gain']),  # Hoard, survive early
-    'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'defence_gain']),  # Mycelium, remains hold
+    'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
 }
 # Parts of a fuller faction: one strong twist each; scored with its mechanisms' concepts plus, where its heart is this
 # game's own things, the concepts that do that job in real games (Claude's)
@@ -167,6 +167,8 @@ def run():
     new = [dict(name=idea, kernel=heart + added) for idea, (heart, added) in FULL.items()]
     for x, (bycards, bydecks, _) in zip(new, kf.place(new)): x['about'] = list(x['kernel']) + bycards + bydecks
     for x in fac + new: x['core'], x['full'] = measure(x['kernel']), measure(x['about'])
+    twins = [(x['name'], y['name']) for x, y in itertools.combinations(new, 2) if 2 * len(set(x['kernel']) & set(y['kernel'])) >= kf.KERNEL]
+    if twins: sys.exit(f'cores sharing half or more (step 6.3 keeps only one): {twins}; change a core in FULL')
     # 2. parts: step 6.4's fit against the factions made from the old ideas; whole to the best that passes
     def fit1(c, x):
         if c in x['about']: return 1.0

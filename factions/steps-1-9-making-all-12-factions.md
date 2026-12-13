@@ -64,8 +64,9 @@ the library's names for concepts.
       - Full factions, with their own way to hold bases and remove enemies. Each gets a heart: the concepts its
         mechanisms are about (Claude's; where the heart is dots, Immobile or carry-over, the concepts that do that job in
         real games). Claude fills the heart up to a core of 6 by hand, from the concepts real cards link with most of
-        the heart, taking only those that serve it. The cores are grown into whole sets of concepts together, by the
-        placing of 6.4, as the 12 from real factions were.
+        the heart, taking only those that serve it. Two cores never share half their concepts (as in 6.3; the script
+        stops). The cores are grown into whole sets of concepts together, by the placing of 6.4, as the 12 from real
+        factions were, so no two share more than 3 tenths of the smaller one's concepts.
       - Parts of a fuller faction: one strong twist. Each goes whole, with the fit of 6.4 over its mechanisms' concepts,
         to the old-idea faction it fits best that passes the test of 6.4.
       Every core and whole set, of the old-idea factions and of the 12 from real factions, is measured the same way: the

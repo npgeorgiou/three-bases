@@ -6,23 +6,23 @@ Each full old idea is a faction: its core of 6 grown into its whole set of conce
 
 - pairs real cards put together: old ideas 4 in 10, current 4 in 10
 - pairs real decks play together: old ideas 4 in 10, current 4 in 10
-- pairs either puts together: old ideas 7 in 10, current 6 in 10
-- real decks built on the set, middle faction: old ideas 110, current 98
+- pairs either puts together: old ideas 6 in 10, current 6 in 10
+- real decks built on the set, middle faction: old ideas 101, current 98
 
 ## Each of the old-idea factions
 
-- Blitz: 17 concepts; cards 4 in 10, decks 3 in 10, real decks 4
-- Arcanists: 18 concepts; cards 5 in 10, decks 4 in 10, real decks 37
-- Wardens: 15 concepts; cards 2 in 10, decks 5 in 10, real decks 247
-- Menders: 22 concepts; cards 4 in 10, decks 3 in 10, real decks 110
-- Legion: 21 concepts; cards 4 in 10, decks 4 in 10, real decks 33
-- Bastion: 8 concepts; cards 2 in 10, decks 4 in 10, real decks 286
-- Ascendants: 18 concepts; cards 5 in 10, decks 3 in 10, real decks 76
-- Monoliths: 12 concepts; cards 3 in 10, decks 5 in 10, real decks 198
-- Collision: 23 concepts; cards 4 in 10, decks 3 in 10, real decks 72
-- Thieves: 20 concepts; cards 1 in 10, decks 6 in 10, real decks 170
-- Treasury: 17 concepts; cards 4 in 10, decks 4 in 10, real decks 46
-- Rotborn: 11 concepts; cards 5 in 10, decks 4 in 10, real decks 142
+- Blitz: 18 concepts; cards 4 in 10, decks 3 in 10, real decks 50
+- Arcanists: 18 concepts; cards 4 in 10, decks 4 in 10, real decks 57
+- Wardens: 15 concepts; cards 2 in 10, decks 5 in 10, real decks 150
+- Menders: 22 concepts; cards 3 in 10, decks 4 in 10, real decks 181
+- Legion: 20 concepts; cards 5 in 10, decks 3 in 10, real decks 109
+- Bastion: 12 concepts; cards 3 in 10, decks 4 in 10, real decks 156
+- Ascendants: 21 concepts; cards 5 in 10, decks 3 in 10, real decks 42
+- Monoliths: 15 concepts; cards 3 in 10, decks 3 in 10, real decks 76
+- Collision: 24 concepts; cards 4 in 10, decks 3 in 10, real decks 18
+- Thieves: 20 concepts; cards 2 in 10, decks 5 in 10, real decks 166
+- Treasury: 21 concepts; cards 4 in 10, decks 4 in 10, real decks 40
+- Rotborn: 15 concepts; cards 4 in 10, decks 4 in 10, real decks 101
 
 ## Each of the current factions
 
@@ -41,26 +41,26 @@ Each full old idea is a faction: its core of 6 grown into its whole set of conce
 
 ## Parts, and the old-idea faction each makes fuller
 
-- Forge: Monoliths
+- Forge: Legion
 - Wanderers: Collision
 - Dot Brokers: Collision
 - Echoes: Arcanists
-- Bonds: Legion
+- Bonds: Monoliths
 
 ## The cores of the old-idea factions
 
-- Blitz: act the turn it arrives, attack more than once, swap positions, temporary bonus, attack right away, attack gain
+- Blitz: act the turn it arrives, attack more than once, swap positions, temporary bonus, attack right away, make a unit stronger
 - Arcanists: my spells and abilities get stronger, draw cards, cards cost less, create new cards, repeat or double triggers, damage to many at once
 - Wardens: can't act at all, silence, banish / exile, send an enemy unit back, can't attack, destroy outright
 - Menders: restore health, lifesteal / drain, cheat death, small repeatable damage, bring back dead units, heal every turn
 - Legion: summon units / tokens, temporary bonus, attack gain, make a unit stronger, take less damage, my unit fights a chosen enemy
-- Bastion: can't attack, strikes with its defence, can't attack, immune / can't be targeted, defence gain, absorb one hit
+- Bastion: can't attack, strikes with its defence, can't attack, immune / can't be targeted, defence gain, destroy outright
 - Ascendants: grows again and again, a unit levels up on the board, stat gain, attack gain, defence gain, take less damage
-- Monoliths: can't move, ranged attack / long reach, defence gain, position and space, stat gain, taunt
+- Monoliths: can't move, ranged attack / long reach, defence gain, position and space, stat gain, damage to many at once
 - Collision: move enemy units, deal damage, move my units, damage to many at once, position and space, swap positions
 - Thieves: steal from the opponent, hidden and revealed information, copy cards or units, where units can be placed, clog the opponent's board, attack the opponent's hand
 - Treasury: gain resources, more or faster base resource, expensive card, cards cost less, grows again and again, defence gain
-- Rotborn: summon units / tokens, sacrifice my own units, grows again and again, disrupt the opponent's plans, gain resources, defence gain
+- Rotborn: summon units / tokens, sacrifice my own units, grows again and again, disrupt the opponent's plans, gain resources, destroy outright
 
 ## Each idea's mechanisms
 

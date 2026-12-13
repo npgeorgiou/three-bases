@@ -26,5 +26,7 @@ below is updated, and this whole file is read again and every line that is false
    needs gets its effect in `work/kwtest_core.js` before it is priced.
 
 ## Open, for Kaptain to decide
+- More factions than 12: the 12 from the old ideas plus Devours, Holds the ground, Shelters and mends and Strikes at once
+  (from real factions) grow together with every faction keeping 12 or more concepts; past 16 some fall to 8.
 - Cards drawn each round: 2 now. With 1, plain decks hold about 4 cards at round end from round 3 on, instead of 6 to 8 (`kwtest.js hands --draws 1`), so a drawn card counts more.
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
