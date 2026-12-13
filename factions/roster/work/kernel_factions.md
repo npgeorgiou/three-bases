@@ -8,7 +8,7 @@ Wins before the enemy is set up, attacking every round with cheap units that cyc
 
 ### Who they are
 
-The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day (Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils). Their herds cross between valleys overnight, so they appear where the fight is and drive enemy camps off their ground (Wanderers).
+The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day (Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils).
 
 ### Made from
 
@@ -21,16 +21,6 @@ The Wind Riders: horse clans of the long plains who strike in waves; a squadron 
 - Momentum: +1 strength this round for each attack my side made this round
 - Rampage: once per round, when my strike kills, I attack again for free
 - Spoils: when my strike kills a front-row unit, my lane gains 1 supply this round
-
-### Mechanisms of the old idea Wanderers, taken whole
-
-- Outrider: my units move to another lane's camp
-- Displace: move an enemy to the same cell in another lane's camp
-- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage
-- Swap: two units in different lanes trade places
-- Waystations: back-row units that make allies' moves into my lane free
-- Caravan: when I arrive in a lane, +1 supply there this round
-- Scout: when I arrive in a lane, draw a card
 
 ### Kernel
 
@@ -74,7 +64,7 @@ The units are spell engines; spells deal the damage, draw the cards and get chea
 
 ### Who they are
 
-The Lantern College: scholars of the drowned towers who write their army in ink. Their apprentices sharpen every spell read nearby (Spell Power), their wardens grow sturdier with each reading (Attunement), their lecterns make the next spell cheaper (Focus), a spell read on the heels of another rings louder (Chain) and short verses copy the next page into the hand (Cantrips).
+The Lantern College: scholars of the drowned towers who write their army in ink. Their apprentices sharpen every spell read nearby (Spell Power), their wardens grow sturdier with each reading (Attunement), their lecterns make the next spell cheaper (Focus), a spell read on the heels of another rings louder (Chain) and short verses copy the next page into the hand (Cantrips). Their towers ring like bells, so every reading is heard twice, and they copy a spell as easily as a page (Echoes).
 
 ### Made from
 
@@ -87,6 +77,13 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 - Focus: your spells cast in my lane cost 1 less
 - Chain: a spell does more if your last action this round was a spell too
 - Cantrips: cheap spells that also draw a card
+
+### Mechanisms of the old idea Echoes, taken whole
+
+- Resonance: Place effects of your other units placed in my lane happen twice
+- Twins: Place: a copy of my card goes to your hand
+- Mirror: Place: I take the strength and defence of the enemy facing me
+- Reprise: recast your last spell this round, or repeat an ally's Place effect
 
 ### Kernel
 
@@ -263,7 +260,7 @@ Many cheap bodies that are strong together, measured by full rows and full colum
 
 ### Who they are
 
-The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Their war songs are sung by the front rank and echoed by the rear, so every order is done twice (Echoes).
+The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one's strength (Bonds).
 
 ### Made from
 
@@ -279,12 +276,14 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 - Quartermaster: more supply while my camp is full
 - Roll Call: draw a card if one of your camps is full
 
-### Mechanisms of the old idea Echoes, taken whole
+### Mechanisms of the old idea Bonds, taken whole
 
-- Resonance: Place effects of your other units placed in my lane happen twice
-- Twins: Place: a copy of my card goes to your hand
-- Mirror: Place: I take the strength and defence of the enemy facing me
-- Reprise: recast your last spell this round, or repeat an ally's Place effect
+- Bond: Place: I bond with an ally in my lane; a lasting gain on one goes to both. NEW RULE
+- Shared Burden: damage to one bonded unit is split between the two. NEW RULE
+- Vow: Death: my partner gains my strength and defence. NEW RULE
+- Distance bonus: more strength while my partner is in your back row. NEW RULE
+- Hearth: more supply while bonded. NEW RULE
+- Letters: when my partner dies, draw a card. NEW RULE
 
 ### Kernel
 
@@ -330,7 +329,7 @@ You can't break through it, and trying hurts.
 
 ### Who they are
 
-The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself (Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and fortify by drill (Fortify).
+The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself (Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and fortify by drill (Fortify). Their banners stand on the second wall, so the pass stays theirs while the front wall takes the blows, and they collect a toll for every pass they hold (Dot Brokers).
 
 ### Made from
 
@@ -345,6 +344,15 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 - Unbroken: round end: if I took no damage this round, +1 defence for good
 - Garrison: more supply for each wall in my lane
 - Fortify: draw a card and make a wall
+
+### Mechanisms of the old idea Dot Brokers, taken whole
+
+- Long Claim: I hold the dot of my column from your second row. NEW RULE
+- Anchor: the dot in my column can't be cancelled. NEW RULE
+- Contest: I cancel the enemy dot facing me from any row. NEW RULE
+- Tribute: round end: +1 carry-over for each dot you hold in my lane
+- Claims: spells that pay off a board state at this round's end
+- Disputant: Place: damage equal to the dots you hold in my lane
 
 ### Kernel
 
@@ -500,7 +508,7 @@ Pushes enemies out of the front row, where they lose their dots, and into each o
 
 ### Who they are
 
-The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push draw).
+The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push draw). Their engines roll on river barges, so they shift their crews to the valley where the fight is and shove enemy camps into the valley they gave up (Wanderers).
 
 ### Made from
 
@@ -515,6 +523,16 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Anchored: I can't be pushed and take no collision damage
 - Scavenge: when a collision kills, +1 supply in its lane. NEW RULE
 - Push draw: spells that draw when a push moves 2 or more units
+
+### Mechanisms of the old idea Wanderers, taken whole
+
+- Outrider: my units move to another lane's camp
+- Displace: move an enemy to the same cell in another lane's camp
+- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage
+- Swap: two units in different lanes trade places
+- Waystations: back-row units that make allies' moves into my lane free
+- Caravan: when I arrive in a lane, +1 supply there this round
+- Scout: when I arrive in a lane, draw a card
 
 ### Kernel
 
@@ -873,29 +891,11 @@ Sacrifices its own units, multiplies the strength of the rest, banishes enemies 
 
 ### Who they are
 
-The Ember Cult: fire-worshippers who feed their own to the furnace for power. Their priests claim the ground from behind the lines with smoke markers that no one may put out (Dot Brokers), and every acolyte is sworn to a partner: when one is fed to the furnace, the other takes his strength (Bonds).
+The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
 ### Made from
 
 - the real faction Monster (gwent)
-
-### Mechanisms of the old idea Dot Brokers, taken whole
-
-- Long Claim: I hold the dot of my column from your second row. NEW RULE
-- Anchor: the dot in my column can't be cancelled. NEW RULE
-- Contest: I cancel the enemy dot facing me from any row. NEW RULE
-- Tribute: round end: +1 carry-over for each dot you hold in my lane
-- Claims: spells that pay off a board state at this round's end
-- Disputant: Place: damage equal to the dots you hold in my lane
-
-### Mechanisms of the old idea Bonds, taken whole
-
-- Bond: Place: I bond with an ally in my lane; a lasting gain on one goes to both. NEW RULE
-- Shared Burden: damage to one bonded unit is split between the two. NEW RULE
-- Vow: Death: my partner gains my strength and defence. NEW RULE
-- Distance bonus: more strength while my partner is in your back row. NEW RULE
-- Hearth: more supply while bonded. NEW RULE
-- Letters: when my partner dies, draw a card. NEW RULE
 
 ### Kernel
 

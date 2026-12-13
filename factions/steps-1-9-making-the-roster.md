@@ -71,8 +71,10 @@ the library's names for concepts.
       with it and it fits at least half, so a faction stays one idea as it grows. A concept ends in at most 3 factions; a
       faction has no cap. A concept never goes where it would make two factions share more than 3 tenths of the smaller
       one's concepts. A concept no faction takes is listed with the reason. "When" concepts come later, from each
-      faction's list. Each part of an old idea goes whole to the faction it fits best, by the same fit over its
-      mechanisms' concepts (a concept the faction has fits fully; the average, Claude's) and the same test. Each
+      faction's list. Each part of an old idea goes whole to the faction its heart fits best: the concepts of its
+      twist only (Claude's), by the same fit (a concept the faction has fits fully; the average, Claude's) and the
+      same test. A part whose heart the library can't measure (dots; pairs, on 10 real cards) is placed by Claude by
+      hand, with the reason written beside it. Each
       faction's whole set of concepts is measured: the share of its concept pairs real cards link, the share real decks
       play together, and how many real decks are built on it. Before any result goes to Kaptain, Claude reads why each
       part and each faction matched (which concepts gave the fit): a match made by common concepts (damage, draw,

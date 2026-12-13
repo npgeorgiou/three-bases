@@ -21,7 +21,7 @@
    with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
    its reason.
    What a faction is about: its kernel and the concepts placed in it. Each part of an old idea goes whole to the faction it
-   fits best (old_ideas.parts).
+   fits best by its heart, or by hand (old_ideas.parts).
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
 design markers (the decks whose cards with what it is about make up DECK_SHARE times their game's average share or
 more) and its list (concept_list.Library -> lists/<letter>.tsv: every other concept with its score). Partners are chosen in
@@ -48,14 +48,13 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
     ('old idea', 'Blitz'): ('Blitz', '',
         'The Wind Riders: horse clans of the long plains who strike in waves; a squadron charges, strikes and wheels back '
         'behind the next (Fall Back), rides in and strikes the same day (Quick), grows bolder with every blow of the day '
-        '(Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils). Their herds '
-        'cross between valleys overnight, so they appear where the fight is and drive enemy camps off their ground '
-        '(Wanderers)', 'the Mongol horse squadrons'),
+        '(Momentum), rides on through a broken foe (Rampage) and pays its next charge with the loot (Spoils)', 'the Mongol horse squadrons'),
     ('old idea', 'Arcanists'): ('Arcanists', '',
         'The Lantern College: scholars of the drowned towers who write their army in ink. Their apprentices sharpen every '
         'spell read nearby (Spell Power), their wardens grow sturdier with each reading (Attunement), their lecterns make '
         'the next spell cheaper (Focus), a spell read on the heels of another rings louder (Chain) and short verses copy '
-        'the next page into the hand (Cantrips)', 'the scholars of the House of Wisdom in Baghdad'),
+        'the next page into the hand (Cantrips). Their towers ring like bells, so every reading is heard twice, and '
+        'they copy a spell as easily as a page (Echoes)', 'the scholars of the House of Wisdom in Baghdad'),
     ('old idea', 'Wardens'): ('Wardens', '',
         'The Lockmasters: keepers of the river-locks who decide who passes. They chain a boat at the gate (Bind), strip '
         'its banners (Silence), sink it without a trace (Exile), send it back upstream (Bounce), charge a toll on every '
@@ -70,13 +69,15 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full '
         'rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next '
         'braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster '
-        '(Quartermaster) and the roll call is read over a full camp (Roll Call). Their war songs are sung by the front '
-        'rank and echoed by the rear, so every order is done twice (Echoes)', 'the Roman citizen legions'),
+        '(Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield '
+        'brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one\'s '
+        'strength (Bonds)', 'the Roman citizen legions'),
     ('old idea', 'Bastion'): ('Bastion', '',
         'The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), '
         'shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself '
         '(Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and '
-        'fortify by drill (Fortify)', 'the garrisons of the Great Wall of China'),
+        'fortify by drill (Fortify). Their banners stand on the second wall, so the pass stays theirs while the front '
+        'wall takes the blows, and they collect a toll for every pass they hold (Dot Brokers)', 'the garrisons of the Great Wall of China'),
     ('old idea', 'Ascendants'): ('Ascendants', '',
         'The Nursery Houses: a people who raise their champions in the sheltered back courts (Nurture), where each '
         'teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), at '
@@ -92,7 +93,8 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each '
         'other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own '
         'engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push '
-        'draw)', 'the Assyrian siege engineers'),
+        'draw). Their engines roll on river barges, so they shift their crews to the valley where the fight is and '
+        'shove enemy camps into the valley they gave up (Wanderers)', 'the Assyrian siege engineers'),
     ('old idea', 'Thieves'): ('Thieves', '',
         'The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play '
         'them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot '
@@ -117,9 +119,7 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops', 'the hill-fort builders of Iron Age Britain'),
     ('gwent', 'Monster'): ('Devourers',
         'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
-        'The Ember Cult: fire-worshippers who feed their own to the furnace for power. Their priests claim the ground '
-        'from behind the lines with smoke markers that no one may put out (Dot Brokers), and every acolyte is sworn to '
-        'a partner: when one is fed to the furnace, the other takes his strength (Bonds)', 'the sacrifice priests of Tenochtitlan'),
+        'The Ember Cult: fire-worshippers who feed their own to the furnace for power', 'the sacrifice priests of Tenochtitlan'),
     ('runeterra', 'Targon'): ('Wellkeepers',
         'shields and heals its units, makes them tougher, picks its cards and silences enemy units',
         'The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded', 'the Delphic priesthood'),
@@ -322,7 +322,7 @@ def run():
             w.write('concept\tscore\tlevel\tgames\n')
             for k, (sc, lv, gm) in sorted(lib.scores(x['about']).items(), key=lambda t: (-t[1][0], t[0])): w.write(f'{k}\t{sc}\t{lv}\t{gm}\n')
     taken = old_ideas.parts(fac)
-    for x in fac: x['parts'] = [p for p, y in taken.items() if y is x]
+    for x in fac: x['parts'] = [p for p, (y, _) in taken.items() if y is x]
     for x in fac:  # the people give every mechanism of its old idea, and every part it takes, a reason
         miss = [m[1] for m in old_ideas.MECHS if m[0] == x.get('old') and f'({m[1]})' not in x['theme']] + [p for p in x['parts'] if f'({p})' not in x['theme']]
         if miss: print('WARNING:', x['name'], 'has no reason in its people for', miss)
@@ -350,7 +350,7 @@ def run():
         page += [f'Because {why}:', ''] + [f'- {name(c)}' for c in sorted(HOMELESS) if HOMELESS[c] == why] + ['']
     open(os.path.join(HERE, 'kernel_factions.md'), 'w', encoding='utf-8').write('\n'.join(page) + '\n')
     for x, y in dropped: print('dropped:', x['source'], '(shares with %s)' % (y['source'],) if y else '(not chosen)')
-    print('parts:', {p: (y['letter'] if y else None) for p, y in taken.items()})
+    for p, (y, why) in taken.items(): print('part', p, '->', y['name'] if y else None, '|', why)
     for i, x in enumerate(fac):
         print(x['letter'], x['source'], 'decks', x['ndecks'], 'K', x['kernel'], 'sigs+', [c for c in x['sigs'] if c not in x['kernel']],
               'cards', x['bycards'], 'decks', x['bydecks'], 'enemy', len(x['enemy']))

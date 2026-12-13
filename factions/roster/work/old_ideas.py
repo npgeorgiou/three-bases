@@ -3,7 +3,7 @@ factions/steps-1-9-making-the-roster.md, 6.3 and 6.5). Each mechanic is tagged w
 (MECHS, Claude's; a mechanic whose effect is a "when" or a condition also names what it ends in). Scored concepts:
 usable, not a "when". Full old ideas (FULL, Claude's): a heart, the concepts its mechanisms are about, and the concepts
 added by hand to make a core of 6, each serving the heart and linked by real cards with most of it; no two cores share
-half. Parts (every other idea) go whole to the faction they fit best (parts). measure(): for a concept set, the share
+half. Parts (every other idea) go whole to the faction their heart fits best, or by hand (parts). measure(): for a concept set, the share
 of its pairs real cards link, the share real decks hold together, and the real decks built on it."""
 import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -137,13 +137,17 @@ FULL = {
     'Treasury': (['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'], ['permanent_growth', 'defence_gain']),  # Hoard, survive early
     'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
 }
-# Parts of a fuller faction: one strong twist each; scored with its mechanisms' concepts plus, where its heart is this
-# game's own things, the concepts that do that job in real games (Claude's)
-PART_DRESS = {'Dot Brokers': ['positional', 'protection', 'ranged']}  # holds and cancels dots from behind, guarded
-
-
-def idea_concepts(idea):
-    return list(dict.fromkeys(sorted({c for m in MECHS if m[0] == idea for c in m[3] if c in SCORED}) + PART_DRESS.get(idea, [])))
+# Parts of a fuller faction: one strong twist each, judged only by its heart (Claude's): the concepts of its twist
+PART_HEART = {'Echoes': ['repeat_trigger', 'copy'],  # everything happens twice
+              'Wanderers': ['movement', 'forced_movement', 'swap'],  # its own and enemy units moved between lanes
+              'Forge': ['merge_attach', 'transform']}  # items attached; parts merge into a construct
+# parts whose heart the library can't measure, placed by hand with the reason (Claude's)
+PART_BY_HAND = {
+    'Dot Brokers': ('Bastion', 'its dots are held from behind the front row, which frees the front for walls: Bastion '
+                               'builds the walls and keeps the units behind them safe'),
+    'Bonds': ('Legion', 'its heart is units bound in pairs (on 10 real cards only): Legion is the faction of units that '
+                        'are strong standing together in set patterns, full rows and full columns'),
+}
 
 
 def measure(cs):
@@ -157,19 +161,21 @@ def measure(cs):
 
 
 def parts(fac):
-    """each part of an old idea, whole, to the faction of fac it fits best that passes step 6.5's test: the average over
-    its concepts of 1 if the faction has the concept, else step 6.5's fit -> {part: faction or None}"""
+    """each part of an old idea, whole, to a faction of fac -> {part: (faction or None, why)}: by hand (PART_BY_HAND), or
+    by its heart only: the average over PART_HEART of 1 if the faction has the concept, else step 6.5's fit, to the best
+    faction passing step 6.5's test; why names each heart concept's fit there"""
     def fit1(c, x):
         if c in x['about']: return 1.0
         w = [kf.KERNEL_COUNTS if k < len(x['kernel']) else 1 for k in range(len(x['about']))]
         return sum(wk * (kf.link(c, q) > 0) for wk, q in zip(w, x['about'])) / sum(w)
     def passes(cs, x): return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT
     out = {}
-    for idea in dict.fromkeys(m[0] for m in MECHS):
-        if idea in FULL: continue
-        cs = idea_concepts(idea)
+    for idea, (to, why) in PART_BY_HAND.items():
+        out[idea] = (next(x for x in fac if x.get('old') == to), 'by hand: ' + why)
+    for idea, cs in PART_HEART.items():
         ok = sorted(((sum(fit1(c, x) for c in cs) / len(cs), x['letter'], x) for x in fac if passes(cs, x)), key=lambda t: (-t[0], t[1]))
-        out[idea] = ok[0][2] if ok and ok[0][0] >= kf.MIN_FIT else None
+        x = ok[0][2] if ok and ok[0][0] >= kf.MIN_FIT else None
+        out[idea] = (x, ', '.join(f'{kf.name(c).lower()} {fit1(c, x):.2f}' for c in cs) if x else 'no faction fits its heart')
     return out
 
 
