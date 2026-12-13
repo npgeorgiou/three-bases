@@ -33,8 +33,21 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   defence); a card paid twice (placed, then thrown) is cheaper for it.
 - Only the game's own words ("dies", not "breaks"; no "wall"). No flavour text.
 - No combo with itself: a card's text never feeds on what its own keyword just made (a keyword that puts a unit into a
-  cell, on a card whose text makes that unit strike); a card works with other cards (a keyword, with "allies with this
-  keyword beside me have +1 strength", is fine).
+  cell, on a card whose text makes that unit strike).
+- A unit's text uses the unit itself: its strength, its defence, its cell or its keyword ("I gain", "I strike", "the
+  enemy facing me takes damage equal to my strength"). An effect on other units that uses nothing of the unit ("Place:
+  kill an adjacent ally and the enemy facing me", "Place: each adjacent ally gains a keyword") is a spell: on a unit it
+  is a spell with a free body.
+- No picking units by a keyword ("each ally with Drowned"): that is tribal, which this game does not have.
+- A card never writes out another keyword's effect in its own words: it uses the keyword's name (damage carried into
+  the unit behind is a keyword). An effect that no keyword has yet ("enemies that can reach me must attack me") shows a
+  keyword is missing: Kaptain decides it.
+- The extra text works with the card's own keyword: "Drowned. Place: kill an adjacent ally, I gain its strength" has
+  nothing to do with Drowned.
+- A condition happens often, by the baseline or by the faction's own cards: "each ally with no supply" is too rare.
+- Every card's cost is weighed against what it gives (`work/value.py`): what it gives, counting what it takes from the
+  enemy, is 1 to 2 times what it pays. A cost-2 card that copies a cost-6 unit gives 2 + 6 for 2; a cost-3 card that
+  sends back a cost-5 unit gives 3 + 5 for 3: both too strong.
 - The keyword's job: the extra text makes the keyword's trigger happen, readies the unit for it, pays out its result
   another way, or helps the other cards with the keyword. Loose effects added for variety ("I strike the enemy facing
   me" on a death keyword) are cut.
@@ -85,8 +98,7 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   keyword" mixes three ideas.
 - A unit of several cells does it in each cell: a death keyword leaves a unit in each cell, never "in the cell nearest
   the front".
-- Nothing happens between round end and round start. A round-start keyword acts on round-start things (supply, draws,
-  who starts); one about what happened in the round acts at round end, never "at round start, for each ... last round".
+- Nothing happens at round start: an effect that would come then comes at round end.
 - A game plan's timings come from the baseline: front cells are never all full (5 to 6 of 9 late), two bases are
   not held in round 2, hands with real cards hold 2 to 5, and a lane with units gives about 2 supply in round 2.
 - A moment that few measured cards make (a unit coming back, a unit sent back to hand) is low in the baseline only
@@ -124,7 +136,7 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3, and at most 2 of the keywords a
   faction carries as its signature. The others act at
   the game's other moments: a spell of mine targets my unit, a card is drawn, carry-over is gained, a unit returns to
-  hand, a unit is placed, moves or dies, round start and end, passing.
+  hand, a unit is placed, moves or dies, round end, passing.
 - A keyword makes something happen that changes the game; a 1|1 put in a free cell when a base changes owner changes
   nothing and is cut.
 - A passive effect on enemy units from anywhere in the lane is too strong: a back-row unit that sets every hit enemy's

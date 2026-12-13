@@ -34,9 +34,8 @@ MOMENT = [('my unit kills', 'kills enemy|enemy units die|weak units for its kill
           ('a card is discarded', 'discard|empties your hand'),
           ('a card is made cheaper', 'cheaper|gain mana|resource|land cost'),
           ('an effect repeats', 'repeats'),
-          ('round start (supply, draws, who starts)', 'round start|turn start|start of'),
           ('carry-over is gained', 'unspent|carry|leftover|banked'),
-          ('round end', 'round end|turn end|end of'),
+          ('round end', 'round end|turn end|end of|round start|turn start|start of'),  # nothing happens at round start here
           ('a base changes owner', 'base|captur'),
           ('a player passes', 'pass')]
 import re

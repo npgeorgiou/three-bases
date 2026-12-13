@@ -101,79 +101,81 @@ the library's names for concepts.
       fails a plan that needs more than the best of the four sets holds in that round, or key cards a lane with units
       can't pay for then (in round 2 a lane gives about 2: "its spells in round 2" fails for spells of 4). A walk on the board, cell by cell with the enemy's one action between, comes last and only checks the
       plan, with a supply sheet (`game-rules-for-designers.md`, 1b).
-   3. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
-      The keywords of all factions are made together, on this game's own things (dots and front cells, rows, columns,
-      lanes, bases changing owner, the 3x3 camp, unit size, supply per lane and gaining it, carry-over, round start
-      and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
-      draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
-      card pairs of that synergy from 2 or more games as its sources.
-      The moments come from the baseline read before the plan (8.2): a keyword is made only at a moment that happens
-      often in those games, or that the faction's own cards make happen often (units rarely move: a keyword that needs
-      a move is a few cards, never a signature). A moment counts as rare only when units could make it happen and
-      seldom did (plain units can move and seldom do); a moment that few of the measured cards make (a unit coming back,
-      a unit sent back to hand) is low only because those cards were few, and says nothing about a faction built on it.
-      Research next: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
-      or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
-      the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
-      `ask.py all compare`, `palette`, `fed`, `feeds` and `both` show how real cards do it and what sets it off.
-      Then `work/keyword_pick.py` proposes each faction's 8 best synergies, each with its score (games, links where
-      one card sets the other off, no other faction having it, its concepts in the kernel; never two stats only: a
-      buff is no synergy), its moment and its real card pairs (the rules: the script's header). The script only
-      proposes; Claude chooses each faction's 3 keywords and writes why for each, and may reject any proposal by saying
-      what is wrong with it. The 3 together:
+   Steps 8.3 to 8.6 split the work three ways: 8.3 makes the keywords (what each does and what it is worth), 8.4
+   decides who carries them, 8.6 shows them on example cards. Each step changes only its own file and leaves the
+   others' decisions alone.
+   3. **Making the keywords** (the chat; file `work/keywords_make.py`, check `work/keyword_check.py 8.3`). All 36 are
+      made together, 3 with each faction as home. Before any keyword, read `factions/4-kaptains-ideas.txt` whole:
+      Kaptain's ideas are used where they fit a synergy. The keywords stand on this game's own things (dots and front
+      cells, rows, columns, lanes, bases changing owner, the 3x3 camp, unit size, supply per lane and gaining it,
+      carry-over, round end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed
+      damage, draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
+      card pairs from 2 or more games: `work/keyword_pick.py` proposes, for each faction, its synergies with their
+      factions (the synergy's two concepts linked by real cards, one card sets the other off, no other faction having
+      it, its concepts in the kernel; never two stats only: a buff is no synergy), its moment and its real card pairs
+      (the rules: the script's header). The script only proposes; Claude chooses each faction's 3 keywords and writes
+      why for each, and may reject any proposal by saying what is wrong with it. The 3 together:
       - each works alone: anything that does its moment sets it off (a death from my spell, the enemy or a partner's
         card), never only another keyword of the faction;
       - each does at least 2 jobs of the game plan (8.2), so it fits more than one way to play;
       - the 3 differ in moment and in job, so they open different ways to play, never one chain;
       - each can be set off by a partner's cards;
-      - one is at a moment only this game has (round start or who starts it, round end, carry-over gained or spent, a base
-        changing owner, passing);
-      - across all factions, at most 10 of the 36 keywords deal damage or strike (at most 2 of a faction's 3); the
-        rest use the game's other moments, among them a spell of mine targets my unit, a card is drawn and
-        carry-over is gained, each on at least one faction; real cards seldom link through these, so the script rarely proposes them, and Claude makes
-        that keyword from the nearest real cards, named as its sources.
+      - one is at a moment only this game has (round end, carry-over gained or spent, a base changing owner, passing);
+      - across all factions, at most 10 of the 36 keywords deal damage or strike (at most 2 of a faction's 3, and at
+        most 2 of the keywords a faction carries as signature); the rest use the game's other moments, among them a
+        spell of mine targets my unit, a card is drawn and carry-over is gained, each on at least one faction; real
+        cards seldom link through these, so the script rarely proposes them, and Claude makes that keyword from the
+        nearest real cards, named as its sources.
+      Each keyword happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and
+      survives, is healed, kills, dies or returns to hand; a spell is cast; a spell of mine targets my unit; a card is
+      drawn, made, discarded or made cheaper; carry-over is gained or spent; an effect repeats; round end; a base
+      changes owner; a player passes. Nothing happens at round start. The script names the moment its real cards link
+      through; where they name none, or a moment only this game has fits better (real cards' "each turn" is round end
+      here), the rule takes that one. It stands on at least one of this game's own things above ("kill gives
+      resource" becomes "my lane gains supply").
       Before a keyword is written, Claude plays it out like a player (`asking-the-card-library.md`, "Search wide"):
       when it is in hand, where it stands and what it reaches, what the enemy does with his one action, and whether it
       beats a plain unit of the same cost. Each play-out is done three times: early (round 2, little supply), late
       (round 5, a lot of supply in three lanes, so a supply cost hurts nobody) and with the enemy's best answer; and
       on a 2x2 unit. A keyword that grows a unit, makes cards or punishes the enemy is played over 3 rounds: if it can
-      make one unit huge or lock a whole lane from the back row, it is cut or limited to once per round and to what the
-      unit faces. Each keyword
-      happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and survives, is
-      healed, kills, dies or returns to hand; a spell is cast; a spell of mine targets my unit; a card is drawn, made, discarded or made cheaper; carry-over is gained or spent; an
-      effect repeats; round start (supply, draws, who starts the round); round end (carry-over); a base changes owner; a
-      player passes. The script names the moment its real cards link through; where they name none, or a moment only
-      this game has fits better (real cards' "each turn" is round start or end here), the rule takes that one. It stands
-      on at least one of this game's own things above ("kill gives resource" becomes "my lane gains
-      supply"). Before the rule, Claude writes four answers for the keyword in `work/keywords_make.py`: what it pays, what it gets
-      (never more than it pays), what three copies of it do over three rounds, and what the enemy loses that matters; then
-      `work/keyword_check.py` runs on that one keyword, and a keyword it fails is thrown out, never kept with a fix. Each
-      rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
-      moment, the game's thing it stands on, the plan's jobs it does and why it was chosen; no earlier rule text is read first. Every rule follows the card rules
-      of `mistakes-to-avoid.md`, "The keywords" (short, one idea, grows with the card, works on every unit shape).
-   4. Which factions carry a keyword, and for a keyword that gives "+1 stat", whether each faction that carries it gets
-      strength or defence (by its plan: a faction that holds gets defence, one that removes gets strength). The factions that have its synergy carry it on many cards (it is their
-      signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
+      make one unit huge or lock a whole lane from the back row, it is cut or given less each time.
+      Each keyword in `work/keywords_make.py` has: a line above it naming its real card pairs, the moment, the game's
+      thing it stands on, the plan's jobs it does and why it was chosen; its rule in the game's words, following
+      `mistakes-to-avoid.md` ("The keywords"); NEW RULE where the game lacks a rule; four answers (what it pays, what it
+      gets, what three copies do over three rounds, what the enemy loses that matters); and its value line
+      (`work/value.py`): what it gives each time in supply, how often its moment happens while one unit lives (the
+      baseline, `work/moments/report.md`), and its budget, the stats its card gives up for it. What it gives over a
+      unit's life is 1 to 2 times its budget. `work/keyword_check.py 8.3` runs after each keyword, and a keyword it
+      fails is thrown out, never kept with a fix. No earlier rule text is read first.
+   4. **Who carries the keywords** (the chat; file `work/keywords_assign.py`, check `work/keyword_check.py`). The
+      factions that have a keyword's synergy carry it on many cards (it is their signature keyword); `keywords_make.py`
+      works them out. Another faction carries it on a few cards where it fits: it has one of the keyword's two
       concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).
-      No keyword is barred by rule; one that doesn't fit is simply not there (a keyword that puts a unit into the cell of a
-      unit that dies fits a faction that puts units into play, not one that burns from afar). If two keywords of one
-      faction do nearly the same (both put units into cells), the one that fits another faction better is not carried by the first faction at all; `work/keywords_make.py`
-      lists it as "not for". Where it can, one faction makes what a keyword needs and a partner gains from it.
-   5. `work/keyword_check.py` checks: every keyword does a job of its faction's game plan; every faction has 2 or more signature keywords no other faction has as
-      signature; a keyword's signature factions are exactly those with its synergy, minus its "not for"; every faction
-      that carries it a little fits it as 8.4 says; its sources come from 2+ games; a rule that adds supply stops at 12
-      (summary/05); a rule the game doesn't have yet is marked NEW RULE; no words that break the game's rules. Then a
-      separate agent, which has not seen the keywords being made, reads them against `game-rules-for-designers.md`,
+      No keyword is barred by rule; one that doesn't fit is simply not there (a keyword that puts a unit into the cell of
+      a unit that dies fits a faction that puts units into play, not one that burns from afar). If two keywords a
+      faction carries do nearly the same (both put units into cells), the one that fits another faction better is not
+      carried by the first faction at all: `NOT` in `keywords_assign.py`, with the keyword it already has. For each
+      keyword that gives "+1 stat", `STAT` sets strength or defence for each faction that carries it, by its plan: a
+      faction that holds gets defence, one that removes gets strength. Where it can, one faction makes what a keyword
+      needs and a partner gains from it.
+   5. **Checks and a fresh reading.** `work/keyword_check.py` checks: every keyword does a job of its faction's game
+      plan; every faction has 2 or more signature keywords no other faction has as signature; a keyword's signature
+      factions are exactly those with its synergy, minus its "not for"; every faction that carries it a little fits it
+      as 8.4 says; its sources come from 2+ games; a rule that adds supply stops at 12 (summary/05); a rule the game
+      doesn't have yet is marked NEW RULE; no words that break the game's rules; its value line passes. Then a separate
+      agent, which has not seen the keywords being made, reads them against `game-rules-for-designers.md`,
       `mistakes-to-avoid.md` and 8.3, and lists every keyword that breaks a rule, with the rule.
-   6. Once, on one faction only, to judge the method: each of its keywords on 12 or more different cards (costs 1 to 6,
-      never the same card with other numbers); Kaptain judges. Each card's extra text comes from what the keyword needs,
-      from the faction's list and from real cards (`src` names the real card, else `own` with the reason); it never
-      just fills a slot. The cards follow `mistakes-to-avoid.md` ("The cards"); they are written in
-      `work/keyword_cards/<letter>.py`, and `work/keyword_cards_make.py <letter>` makes their table and page and checks
-      them. The cards are made by a fresh agent that has not seen the keywords being made: it reads
+   6. **Example cards** (a fresh agent that has not seen the keywords being made; file
+      `work/keyword_cards/<letter>.py`, check `work/keyword_cards_make.py <letter>`). Once, on one faction with exactly
+      3 signature keywords, to judge the method: each keyword on 12 or more different cards (costs 1 to 6, never the
+      same card with other numbers); Kaptain judges. Each card's extra text comes from what the keyword needs, from the
+      faction's list and from real cards (`src` names the real card, else `own` with the reason); it never just fills a
+      slot. The cards follow `mistakes-to-avoid.md` ("The cards"); each has its value line (`work/value.py`: what it
+      gives, counting what it takes from the enemy, is 1 to 2 times what it pays). The agent reads
       `game-rules-for-designers.md`, `mistakes-to-avoid.md` and this step, writes the file, runs the script until it
-      prints "checks OK", and reads each card's point against its text before it hands back. The factions' real cards
-      are made later, in steps 10-19.
+      prints "checks OK", and reads each card's point against its text before it hands back. It does not change the
+      keywords: a keyword that cannot be shown well on cards goes back to 8.3. The factions' real cards are made later,
+      in steps 10-19.
 9. **Kaptain agrees the 12 factions.** One page per faction for Kaptain (`roster/agree-<letter>.md`, under 150 lines,
    easy and lively to read): its identity, concepts and synergies, theme, the seven answers (one line each), game plan,
    keywords, and one line per partner saying how the combo plays.

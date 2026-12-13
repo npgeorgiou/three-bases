@@ -13,11 +13,17 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1-8.5 done: the seven answers, the game plans, the 36 keywords and who carries them, checked and read by a separate agent; the baseline played (four sets of games) | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
+| 8. Seven answers, game plan, keywords | 8.1-8.2 done: the seven answers and the game plans, checked; the baseline played (four sets of games) | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Next work
-1. 8.6: the test cards of Spends the dead are made (`keyword_cards-B.md`); Kaptain judges whether the method works. Then step 9.
+## Next work: step 8, from 8.3, from scratch
+1. 8.3: make the 36 keywords again from nothing, by `../steps-1-9-making-all-12-factions.md` 8.3, with a value line each
+   (`work/value.py`), checked by `work/keyword_check.py 8.3`. The first try is in git (commit 6944675:
+   `factions/roster/keywords.tsv`, `factions/roster/work/keywords_make.py`); its mistakes are all in
+   `../mistakes-to-avoid.md` and the checks, so its rules are not copied.
+2. 8.4: who carries them, in `work/keywords_assign.py`; then `work/keyword_check.py`.
+3. 8.5: a separate agent reads them.
+4. 8.6: a fresh agent makes the cards of one faction with exactly 3 signature keywords; Kaptain judges.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
