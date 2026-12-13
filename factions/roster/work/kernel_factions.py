@@ -41,7 +41,7 @@ MIN_KEPT = 4  # a full faction keeps this many concepts beyond its kernel once g
 APART = -0.15  # a concept real factions keep apart from a faction's kernel this much on average never joins it (Claude's)
 ROUNDS, CUT, MIN_FIT = 3, 4, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
-EXCLUDED = {('sts1', 'Watcher'), ('runeterra', 'Shurima')}  # real factions that make no faction (Kaptain)
+EXCLUDED = {('sts1', 'Watcher'), ('runeterra', 'Shurima'), ('runeterra', 'Targon')}  # real factions that make no faction (Kaptain)
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
 NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's. An old
@@ -66,7 +66,7 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         '(Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield '
         'brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one\'s '
         'strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz), and '
-        'their smiths arm every recruit and bolt the camp\'s war engines together from spare parts (Forge)', 'the Roman citizen legions'),
+        'their smiths bolt the camp\'s war engines together from parts (Forge)', 'the Roman citizen legions'),
     ('old idea', 'Bastion'): ('Bastion', '',
         'The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), '
         'pin whoever comes through the gate (Hold), push back with the shield wall itself '
@@ -80,23 +80,22 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'courts keep the granaries (Granary)', 'the Spartan schools of the agoge'),
     ('old idea', 'Collision'): ('Collision', '',
         'The Ram Crews: siege engineers who fight by shoving. They push in any direction (Shove), smash foes into each '
-        'other (Collision) and on into the next (Knock-on), roll rams straight down the lane (Rams), chain their own '
-        'engines down (Anchored), strip the wrecks they make (Scavenge) and plan the next push from a good one (Push '
+        'other (Collision), roll rams straight down the lane (Rams), chain their own '
+        'engines down (Anchored) and plan the next push from a good one (Push '
         'draw). Their engines roll on river barges, so they shift their crews to the valley where the fight is and '
         'shove enemy camps into the valley they gave up (Wanderers). They also keep the river-locks: what they shove '
         'into a lock is chained, stripped of its banners, sunk or sent back upstream, and every boat pays a toll (Wardens)', 'the Assyrian siege engineers'),
     ('old idea', 'Thieves'): ('Thieves', '',
         'The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play '
-        'them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot '
+        'them (Theft), slip into your camp (Infiltrate), slip cursed goods into your packs (Burdens) and sell the loot '
         '(Fence). They forge the claims on every base: their marks hold a base from behind, cannot be struck out, '
         'strike out yours and pay them for every base they hold (Dot Brokers)', 'the shinobi of Iga'),
     ('old idea', 'Rotborn'): ('Rotborn', '',
         'The Mire Brood: fungus folk of the drowned forests. Their dead become mounds that still hold the ground '
-        '(Remains), new sprouts grow from them (Sprout), their spores spread through the camp (Spreading) and sour the '
-        "enemy's soil (Blight); they feed on the mounds to grow (Feeding), their roots draw water from every mound "
-        '(Mycelium) and rot gives them knowledge (Decompose)', 'the bog peoples of Iron Age Denmark'),
+        '(Remains), their spores spread through the camp (Spreading) and sour the '
+        "enemy's soil (Blight)", 'the bog peoples of Iron Age Denmark'),
     ('runeterra', 'Freljord'): ('Frostborn',
-        'plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply',
+        'plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and has units that give more supply',
         'The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, '
         'mend in the cold and then march out with giants. Through the winter they store everything in their ice vaults '
         'and spend it all on the spring march (Treasury)', 'the Sami reindeer herders'),

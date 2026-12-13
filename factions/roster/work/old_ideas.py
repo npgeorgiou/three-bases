@@ -14,7 +14,7 @@ import kernel_factions as kf
 N = True  # NEW RULE: it needs a rule summary/ and src/game/js/rules/ lack or break, or acts only on such a mechanism (Claude's)
 # (idea, mechanic, what it does in plain words, concepts, NEW RULE)
 MECHS = [
-    ('Blitz', 'Quick', 'attacking costs me 1 supply; I can be placed and attack in the same round', ['haste'], False),
+    ('Blitz', 'Quick', 'attacking costs me 1 supply', ['haste'], False),
     ('Blitz', 'Fall Back', 'after I attack, I may swap, for free, with the ally behind me', ['on_attack', 'swap', 'rows'], False),
     ('Blitz', 'Momentum', '+1 strength this round for each attack my side made this round', ['condition_count', 'temporary_buff'], False),
     ('Blitz', 'Rampage', 'once per round, when my strike kills, I attack again for free', ['on_kill', 'multi_attack'], False),
@@ -65,15 +65,9 @@ MECHS = [
     ('Monoliths', 'Column Reach', 'my strikes reach every cell of my column in the enemy camp', ['ranged', 'piercing'], False),
     ('Monoliths', 'Lock', "enemies in my lane can't move", ['immobilize'], False),
     ('Monoliths', 'Foundations', '+1|+1 for each Immobile ally next to me', ['adjacency', 'variable_stats', 'stat_gain'], False),
-    ('Monoliths', 'Placement as movement', 'the next unit you play this round may be placed in any lane or cell', ['placement_rules', 'lanes'], False),
     ('Monoliths', 'Quarry', 'units that give more supply', ['base_resource_gain'], False),
     ('Monoliths', 'Inscription', 'Place: draw a card if I am next to two allies', ['adjacency', 'draw'], False),
     ('Forge', 'Parts and Assembly', 'parts standing in a recipe merge into the construct printed on them', ['merge_attach', 'link_formation'], N),
-    ('Forge', 'Items', 'a third card kind, attached to a unit of yours for stats or keywords', ['merge_attach'], N),
-    ('Forge', 'Item drop', "a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer", ['merge_attach', 'recycle'], N),
-    ('Forge', 'Salvage', 'Death: a part returns to hand, or leaves a 0|1 scrap', ['death_trigger', 'recycle', 'summon'], False),
-    ('Forge', 'Carriers', 'units that hold more items or grow per item', ['merge_attach', 'condition_count'], N),
-    ('Forge', 'Furnace', 'a part that gives more supply', ['base_resource_gain'], False),
     ('Wanderers', 'Outrider', "my units move to another lane's camp", ['movement', 'lanes'], False),
     ('Wanderers', 'Displace', "move an enemy to the same cell in another lane's camp", ['forced_movement', 'lanes'], False),
     ('Wanderers', 'Arrival', 'when an ally arrives from another lane it gains strength this round, or I deal 1 damage', ['movement', 'temporary_buff', 'ping'], False),
@@ -82,11 +76,9 @@ MECHS = [
     ('Wanderers', 'Caravan', 'when I arrive in a lane, +1 supply there this round', ['movement', 'resource_gain'], False),
     ('Wanderers', 'Scout', 'when I arrive in a lane, draw a card', ['movement', 'draw'], False),
     ('Collision', 'Shove', 'push one cell in any direction', ['forced_movement'], False),
-    ('Collision', 'Collision', 'a unit pushed into a taken cell stays; both take 1 damage', ['forced_movement', 'damage'], N),
-    ('Collision', 'Knock-on', 'the unit hit by a collision is pushed one cell further', ['forced_movement', 'damage'], N),
+    ('Collision', 'Collision', 'a unit pushed into a taken cell stays; both take damage equal to the strength of the unit that pushed', ['forced_movement', 'damage'], N),
     ('Collision', 'Rams', 'Place: I move straight forward and push the first enemy in my way', ['movement', 'forced_movement'], False),
     ('Collision', 'Anchored', "I can't be pushed and take no collision damage", ['immunity'], False),
-    ('Collision', 'Scavenge', 'when a collision kills, +1 supply in its lane', ['forced_movement', 'resource_gain'], N),
     ('Collision', 'Push draw', 'spells that draw when a push moves 2 or more units', ['forced_movement', 'draw'], False),
     ('Dot Brokers', 'Long Claim', 'I hold the dot of my column from your second row', ['zone_control', 'rows'], N),
     ('Dot Brokers', 'Anchor', "the dot in my column can't be cancelled", ['zone_control'], N),
@@ -97,7 +89,7 @@ MECHS = [
     ('Thieves', 'Foresight', "see the enemy's hand or top cards", ['information'], False),
     ('Thieves', 'Theft', "take or copy a card from the enemy's hand or deck and play it", ['steal', 'copy'], False),
     ('Thieves', 'Infiltrate', 'placed into a free cell of the enemy camp; +2 damage striking from behind', ['placement_rules', 'flanking'], N),
-    ('Thieves', 'Burdens', 'your units placed into the enemy camp under their control, with harmful text', ['board_clog', 'donate'], N),
+    ('Thieves', 'Burdens', "junk cards put into the enemy's hand or deck", ['junk_cards'], False),
     ('Thieves', 'Fence', '+1 carry-over when you play a stolen card', ['steal', 'resource_gain'], False),
     ('Echoes', 'Resonance', 'Place effects of your other units placed in my lane happen twice', ['on_ally_play', 'repeat_trigger'], False),
     ('Echoes', 'Twins', 'Place: a copy of my card goes to your hand', ['copy', 'generate_cards'], False),
@@ -109,13 +101,9 @@ MECHS = [
     ('Bonds', 'Distance bonus', 'more strength while my partner is in your back row', ['positional', 'attack_gain'], N),
     ('Bonds', 'Hearth', 'more supply while bonded', ['base_resource_gain'], N),
     ('Bonds', 'Letters', 'when my partner dies, draw a card', ['other_death_trigger', 'draw'], N),
-    ('Rotborn', 'Remains', 'a dying unit leaves a 0|1 corpse in each cell it covered; corpses hold dots and die to any damage', ['death_trigger', 'summon'], False),
-    ('Rotborn', 'Sprout', 'units placed onto remains, one remains per cell they cover, eating them for stats', ['placement_rules', 'stat_gain'], N),
+    ('Rotborn', 'Remains', 'a dying unit may leave a 0|1 corpse in each cell it covered; corpses hold dots; no card needs a corpse', ['death_trigger', 'summon'], False),
     ('Rotborn', 'Spreading', 'masses that spread into free cells', ['summon'], False),
     ('Rotborn', 'Blight', "lowers the supply of the enemy's lane", ['disruption'], False),
-    ('Rotborn', 'Feeding', 'units that eat remains to grow for good', ['sacrifice', 'permanent_growth'], False),
-    ('Rotborn', 'Mycelium', 'more supply for each remains in my lane', ['condition_count', 'base_resource_gain'], False),
-    ('Rotborn', 'Decompose', 'draw a card when remains are eaten', ['sacrifice', 'draw'], False),
 ]
 SCORED = kf.usable - kf.WHEN
 # Full factions: the heart of each (the concepts its mechanisms are about), then the concepts added to make a core of 6,
@@ -129,7 +117,7 @@ FULL = {
     'Ascendants': (['permanent_growth', 'stat_gain', 'ranged'], ['attack_gain', 'shield', 'damage_reduction']),  # protected while it grows
     'Collision': (['forced_movement', 'damage', 'movement'], ['friendly_fire', 'positional', 'swap']),  # collisions hurt both units, cells, Shove
     'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'junk_cards']),  # Infiltrate, Burdens, cursed cards
-    'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
+    'Rotborn': (['summon', 'disruption'], ['sacrifice', 'permanent_growth', 'resource_gain', 'destroy']),  # deaths leave units, masses kill
 }
 # Concepts Kaptain keeps out of a faction, with the reason: never placed in it; the concept goes to the next faction
 # that fits. Keyed by the faction's name.
@@ -141,17 +129,17 @@ NEVER = {
 # Parts of a fuller faction: one strong twist each, judged only by its heart (Claude's): the concepts of its twist
 PART_HEART = {
               'Blitz': ['haste', 'multi_attack', 'swap', 'temporary_buff'],
-              'Monoliths': ['immobilize', 'ranged', 'defence_gain', 'positional'],
               'Treasury': ['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'],
               'Echoes': ['repeat_trigger', 'copy'],  # everything happens twice
               'Wanderers': ['movement', 'forced_movement', 'swap'],  # its own and enemy units moved between lanes
-              'Forge': ['merge_attach', 'transform']}  # items attached; parts merge into a construct
+              'Forge': ['merge_attach', 'transform']}  # parts merge into a construct
 # parts whose heart the library can't measure, placed by hand with the reason (Claude's)
 PART_BY_HAND = {
     'Dot Brokers': ('Thieves', 'it breaks the dot rules to wreck the enemy plan; Thieves already plays against the enemy plan, '
                                'bends the rules, and its infiltrators hold dots from inside the enemy camp'),
     'Bonds': ('Legion', 'its heart is units bound in pairs (on 10 real cards only): Legion is the faction of units that '
                         'are strong standing together in set patterns, full rows and full columns'),
+    'Monoliths': ('Growers', 'its units never move, so it cannot go to a faction whose units move forward (Kaptain)'),
     'Wardens': ('Bastion', 'it locks, silences and sends back threats: the answering half of a faction that cannot be broken '
                            '(Kaptain)'),
 }
@@ -178,7 +166,7 @@ def parts(fac):
     def passes(cs, x): return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT
     out = {}
     for idea, (to, why) in PART_BY_HAND.items():
-        out[idea] = (next(x for x in fac if x.get('old') == to), 'by hand: ' + why)
+        out[idea] = (next(x for x in fac if to in (x.get('old'), kf.NAMED.get(x['source'], ('',))[0])), 'by hand: ' + why)
     for idea, cs in PART_HEART.items():
         ok = sorted(((sum(fit1(c, x) for c in cs) / len(cs), x['letter'], x) for x in fac if passes(cs, x)), key=lambda t: (-t[0], t[1]))
         x = ok[0][2] if ok and ok[0][0] >= kf.MIN_FIT else None

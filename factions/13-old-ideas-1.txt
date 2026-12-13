@@ -8,7 +8,7 @@ In the roster: a part, taken whole by Legion.
 Idea: wins before the enemy is set up, attacking every round with cheap units that cycle through the front row: strike, step back, the next one steps up.
 How it wins: kills front-row holders in rounds 1-3, takes two bases early, and keeps them by refilling the front row faster than the enemy can clear it.
 Mechanics:
-- Quick (1): attacking costs 1 supply instead of my supply. It can deploy and attack in the same round.
+- Quick (1): attacking costs 1 supply instead of my supply.
 - Fall Back (1): after I attack, I may swap places, for free, with the ally directly behind me. The fresh unit takes the dot, the attacker rests in row 2. Rows 2-3 are its queue.
 - Momentum (1): +1 strength this round for each attack your side already made this round. Cheap Quick attacks go first, the Momentum finisher last.
 - Rampage (2): once per round, when my strike kills, I can attack again for free.

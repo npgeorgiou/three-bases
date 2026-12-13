@@ -44,10 +44,8 @@ destroy	240	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster
 disable	113	duelyst,inscryption,into_the_breach,monster_train,runeterra,stormbound	usable	
 discard	213	gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
 disruption	6	duelyst,faeria,marvel_snap	usable	
-donate	36	duelyst,gwent,marvel_snap,stormbound	usable	
 draw	503	duelyst,faeria,gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
 excess_damage	154	gwent,monster_train,runeterra	usable	
-extra_turn	47	faeria,marvel_snap,runeterra,sts1	usable	
 fight_enemy	64	duelyst,faeria,runeterra,stormbound	usable	
 forced_movement	292	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_train,stormbound	usable	
 free_play	223	duelyst,gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
@@ -123,7 +121,6 @@ summon	747	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_
 swap	41	duelyst,gwent,inscryption,into_the_breach,marvel_snap,monster_train,runeterra	usable	
 taunt	81	duelyst,faeria,gwent	usable	
 temporary_buff	196	duelyst,faeria,into_the_breach,monster_train,runeterra	usable	
-terrain	149	duelyst,faeria,into_the_breach,marvel_snap	usable	
 transform	268	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_train,runeterra,stormbound,sts1	usable	
 tutor	54	faeria,gwent,inscryption,marvel_snap,monster_train,runeterra,sts1	usable	
 untap	11	duelyst,into_the_breach	usable	
@@ -175,6 +172,8 @@ on_kill	160	duelyst,faeria,gwent,inscryption,into_the_breach,monster_train,runet
 on_targeted	72	gwent,inscryption,runeterra	helper	when a card acts: about the card itself (Kaptain)
 territory_trigger	29	duelyst,faeria,inscryption	helper	when a card acts: about the card itself (Kaptain)
 removal	0		out	a parent: its children carry its cards
+donate	36	duelyst,gwent,marvel_snap,stormbound	out	never give the enemy units or cards to control (Kaptain)
+terrain	149	duelyst,faeria,into_the_breach,marvel_snap	out	no board features or terrain (Kaptain)
 deck_modification	15	duelyst,gwent,sts1	out	not in this game: a deck changed between battles
 hero_power	47	duelyst	out	not in this game: a hero with its own power
 run_structure	66	sts1	out	not in this game: a run of fights
@@ -204,6 +203,7 @@ max_mana_condition	17	marvel_snap,runeterra	out	not in this game: supply that gr
 tribal	792	duelyst,faeria,gwent,inscryption,into_the_breach,marvel_snap,monster_train,runeterra,stormbound,sts1	out	not in this game: unit types
 type_grant	52	duelyst,gwent,runeterra	out	not in this game: unit types
 coin_economy	21	gwent	out	not in this game: units have no abilities you press (Claude's)
+extra_turn	47	faeria,marvel_snap,runeterra,sts1	out	one action each in turn; a second action in a row breaks it (Kaptain)
 random_ability	28	duelyst,inscryption,marvel_snap,runeterra,stormbound	out	ruled out by Kaptain: no randomness
 random_effect	522	duelyst,faeria,gwent,inscryption,marvel_snap,monster_train,runeterra,stormbound,sts1	out	ruled out by Kaptain: no randomness
 random_target	174	duelyst,faeria,gwent,marvel_snap,monster_train,runeterra,stormbound,sts1	out	ruled out by Kaptain: no randomness

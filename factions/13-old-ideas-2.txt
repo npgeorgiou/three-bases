@@ -31,7 +31,6 @@ Mechanics:
 - Column Reach (2): my strikes reach every cell of my column in the enemy camp. A back-row monolith attacks the enemy's back rows.
 - Lock (text): enemies in my lane can't move.
 - Foundations (text): +1|+1 for each adjacent Immobile ally. Monoliths are built in blocks.
-- Placement as movement: Place effects that let the next unit you play this round be placed in any lane or any cell, the faction's only way to choose position late.
 Self-sufficiency: holding (sturdy), removal (Column Reach), supply (Quarry: Supply +1), cards (Inscription: Place: draw a card if I'm adjacent to two allies).
 Weak to: units displaced to other lanes, pushes.
 Examples:
@@ -42,26 +41,20 @@ Examples:
 - Seal the Lane (1) — Pick a lane: enemies there can't move this round.
 Spells ~30%.
 
-13. FORGE — builds constructs, arms its units (assembly + items; Kaptain's items idea)
+13. FORGE — builds constructs from parts (assembly)
 In the roster: a part, taken whole by Legion.
-Idea: builds big constructs out of parts and arms its units with items; parts and items keep their value when units die.
-How it wins: assembles constructs in its front rows (a construct covers 2-3 cells and holds a base), arms its holders, re-arms them when they fall.
+Idea: builds big constructs out of parts.
+How it wins: assembles constructs in its front rows (a construct covers 2-3 cells and holds a base).
 Mechanics:
 - Parts and Assembly (NEW RULE): Part units name a recipe ("a Frame, an Engine and a Weapon in one row"); when the recipe stands complete, the parts merge in place into the Construct printed on them (their combined stats plus its ability). A board condition, not a counter.
-- Items (NEW RULE: a third card kind): attached to one of your units, adding stats or keywords.
-- Kaptain's drop rule: a unit killed by a spell or a ranged unit returns its items to their owner's hand; one killed by a melee unit gives them to the killer.
-- Salvage (text): Death: a Part returns to your hand, or leaves a Scrap token (0|1, supply 0) that counts as any part.
-- Carriers (text): units that hold extra items or gain per item.
-Self-sufficiency: holding (constructs), removal (weapons, construct abilities), supply (Furnace part: Supply +1), cards (Salvage).
+Self-sufficiency: holding (constructs), removal (construct abilities).
 Weak to: Silence, Exile, pushes that break a row.
 Examples:
 - Iron Frame    1 - 0|3  — Part: Frame.
 - Boiler        2 - 1|2  — Part: Engine. Supply +1.
 - Ballista Arm  2 - 2|1  — Part: Weapon.
 - War Engine (construct of Frame + Engine + Weapon in one row) ▪▪▪ — their combined stats +2|+2, Ranged.
-- Iron Helm (item, 1) — +0|+2.
-- Barbed Spear (item, 2) — +2|+0.
-Items ~20%, spells ~15%.
+Spells ~15%.
 
 14. WANDERERS — decides which lane the fight is in (moving its own and enemy units between lanes)
 In the roster: a part, taken whole by Collision.
@@ -89,16 +82,15 @@ Idea: pushes enemies out of the front row, where they lose their dots, and into 
 How it wins: pushes enemy holders back off the front row; collisions wear down the units behind them.
 Mechanics:
 - Shove (text): pushes one cell in any direction (sideways, back, forward), not only straight back.
-- Collision (NEW RULE): a unit pushed into a cell held by another unit doesn't move; both take 1 damage. Units only; the camp's edge stops a push without damage.
-- Knock-on (text): when my push collides, the unit hit is pushed one cell further in the same direction if it can move; then the damage.
+- Collision (NEW RULE): a unit pushed into a cell held by another unit doesn't move; both take damage equal to the strength of the unit that pushed. Units only; the camp's edge stops a push without damage.
 - Rams (text): Place: I move straight forward as far as I can and push the first enemy in my way (a rush forward that pushes instead of striking).
 - Anchored (1): I can't be pushed and take no collision damage. Its own holders stay put.
-Self-sufficiency: holding (Anchored), removal (pushing off the dots, collisions), supply (Scavenge: when a collision kills, +1 supply in its lane), cards (spells that draw when a push moves 2 or more units).
+Self-sufficiency: holding (Anchored), removal (pushing off the dots, collisions), cards (spells that draw when a push moves 2 or more units).
 Weak to: Lock, full enemy back rows that stop pushes (but those collide).
 Examples:
 - Shover         1 - 1|1  — My strikes push the target one cell in the direction I choose.
 - Anchor Guard   2 - 1|3  — Anchored.
-- Battering Ram  3 - 2|3  — My strikes push the target one cell back. My collisions deal 2 damage instead of 1.
+- Battering Ram  3 - 2|3  — My strikes push the target one cell back.
 - Tremor (2) — Pick a lane: every enemy there is pushed one row back.
 - Head-on (1) — Push an enemy into the unit behind it.
 Spells ~35%.
@@ -130,13 +122,12 @@ Mechanics:
 - Foresight (text, spells): see the enemy's hand or top cards; some units show the enemy hand while they stand.
 - Theft: take or copy a card from the enemy's hand or deck; stolen cards are played normally.
 - Infiltrate (NEW RULE, 2): placed into a free cell of the enemy camp, under the existing control rules: it takes cells the enemy can't deploy to and can hold dots from inside. Backstab: +2 damage when striking from the cell behind the target.
-- Burdens (NEW RULE): your units placed into the enemy camp under their control, with harmful text.
-Self-sufficiency: holding (infiltrators), removal (stolen cards, Backstab), supply (Burdens drain the enemy; Fence: +1 carry-over when you play a stolen card), cards (theft).
+- Burdens (text): junk cards put into the enemy's hand or deck.
+Self-sufficiency: holding (infiltrators), removal (stolen cards, Backstab), supply (Fence: +1 carry-over when you play a stolen card), cards (theft).
 Weak to: full enemy camps (no free cells), Hold.
 Examples:
 - Lookout               1 - 1|1  — While I'm on the board, you see the enemy's hand.
 - Sneak                 2 - 2|1  — Infiltrate.
 - Saboteur              3 - 2|2  — Infiltrate. While I'm in the enemy camp, their lane gives them 1 less supply.
-- Cursed Idol (burden)  1 - 2|2  — Placed into the enemy camp under their control. Their lane gives them 2 less supply.
 - Pickpocket (1) — Take a random card from the enemy's hand.
 Spells ~40%.

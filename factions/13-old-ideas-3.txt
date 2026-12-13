@@ -41,20 +41,17 @@ Examples:
 - Gift of Two (2) — A bonded unit gains +1|+1 (its partner too, through the Bond).
 Spells ~30%.
 
-22. ROTBORN — remains that feed growth (planned; part 2)
+22. ROTBORN — deaths leave remains, masses spread (planned; part 2)
 In the roster: a faction of its own.
-Idea: every death leaves remains; remains hold dots, feed growth and sprout new units; the enemy starves.
-How it wins: trades units into remains that keep holding the dots, grows through its camps, and lowers enemy supply with Blight.
+Idea: deaths may leave remains that hold dots; masses spread through the camp; the enemy starves.
+How it wins: trades units into remains that keep holding the dots, spreads through its camps, and lowers enemy supply with Blight.
 Mechanics:
-- Remains: a dying unit leaves a Fungal Corpse in each cell it covered (1 cell, 0|1, Immobile, destroyed by any damage, holds dots).
-- Sprout (text): units placed onto remains, one remains per cell they cover, gaining stats.
+- Remains: a dying unit may leave a Fungal Corpse in each cell it covered (1 cell, 0|1, Immobile, holds dots). No card needs a corpse to exist.
 - Spreading (text): masses that spread into free cells.
 - Blight: lowers the supply of the enemy's lane.
-- Feeding (text): units that eat remains for lasting growth.
-Self-sufficiency: holding (remains), removal (masses, Blight), supply (Mycelium: +1 supply for each remains in my lane), cards (Decompose: draw a card when remains are eaten). [Decompose breaks the draw rule: it fires on every eaten remains]
+Self-sufficiency: holding (remains), removal (masses, Blight).
 Weak to: Exile, area damage (remains die to any damage).
 Examples:
 - Spore Rat  1 - 2|1  — Death: leaves a Fungal Corpse.
-- Sprouter   2 - 1|2  — Can be placed only onto remains, which it consumes; I gain +2|+2.
 - Blighting Spores (1) — Blight an enemy unit.
 Spells ~30%.
