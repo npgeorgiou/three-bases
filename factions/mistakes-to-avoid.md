@@ -77,6 +77,8 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   the front".
 - Nothing happens between round end and round start. A round-start keyword acts on round-start things (supply, draws,
   who starts); one about what happened in the round acts at round end, never "at round start, for each ... last round".
+- A moment that few measured cards make (a unit coming back, a unit sent back to hand) is low in the baseline only
+  because those cards were few: it is never called rare from the counts.
 - The moment must happen often in real games (the baseline of step 8.3): units rarely move, and 2 units seldom die in
   one action, so "if I didn't move" rewards nothing and "2 or more die at once" seldom fires.
 - Growth with no limit is too strong: "when another unit dies, I gain its supply as defence" or "at round end, gain the

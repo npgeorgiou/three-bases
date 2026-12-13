@@ -103,7 +103,10 @@ the library's names for concepts.
       survives, a unit returns to hand, a card is drawn by a card...) and what the board holds at each round end. A
       keyword is made only at a moment that happens often in these games, or that the faction's own cards make happen
       often (units rarely move: a keyword that needs a move is a few cards, never a signature). The old factions show
-      what cards with text make happen; plain units show what the board does without them.
+      what cards with text make happen; plain units show what the board does without them. A moment counts as rare only
+      when units could make it happen and seldom did (plain units can move and seldom do); a moment that few of the
+      measured cards make (a unit coming back, a unit sent back to hand) is low only because those cards were few, and
+      says nothing about a faction built on it.
       Research next: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
