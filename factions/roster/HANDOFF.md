@@ -1,6 +1,6 @@
 # The roster: where it stands
 Read when: first in every roster chat, whole; then the files `factions/how-factions-are-made.md` names for the step. Clone with the
-library and run `gunzip -kf links.sqlite.gz` in `library/cards_db`. One chat does one step; at its end, the step's line
+library and run `gunzip -kf links.sqlite.gz` in `library/cards_db`. At the end of each step, its line
 below is updated, and this whole file is read again and every line that is false goes.
 
 ## The steps
@@ -16,7 +16,7 @@ below is updated, and this whole file is read again and every line that is false
 | 8. Seven answers, game plan, keywords | 8.1-8.2 done: the seven answers and the game plans, checked; the baseline played (four sets of games) | `answers.tsv`, `plans.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Work for the next chat: step 8, from 8.3
+## Next work: step 8, from 8.3
 1. 8.3: read `factions/4-kaptains-ideas.txt` whole; run `work/real_links.py` and `work/keyword_pick.py` for every
    faction; Claude chooses each faction's 3 keywords as 8.3 and `mistakes-to-avoid.md` ("The keywords") say, each with
    its four answers first and `work/keyword_check.py` passing before the next one is written.

@@ -13,11 +13,11 @@ Kaptain's browser card game. Work on the clone; commit to `main` and push after 
 - Ask only when a decision is Kaptain's and the work can't go on without it; never end a reply with a question by habit. Then one question, answerable with yes/no or a choice, last and alone.
 - No recaps, no lists of everything done, no caveats unless they change what Kaptain must decide.
 - When a mistake is found, fix its cause in the docs (this file or the entry file the task uses) in the same turn, then say in one line what changed; never only admit it.
-- A chat is long only when Claude's context is close to its limit, never by how much work was done; never offer a new chat in the middle of a step: finish the step first.
+- The work stays in this chat. Suggest a new chat only when Claude's context is close to its limit, never because a step or a piece of work ended.
 - Never end a reply with a question, not even when a decision is Kaptain's: end with the results, or with what the choice would change, and wait.
-- Every reply carries Claude's own suggestions for the next move, marked as Claude's. A suggestion says exactly what happens next and who does it ("start a new chat and paste the handover below; it will make the 3 keywords of each faction"), never a step name or a label ("go on to the keywords").
+- Every reply carries Claude's own suggestions for the next move, marked as Claude's. A suggestion says exactly what happens next and who does it ("say go and I will make the 3 keywords of each faction here"), never a step name or a label ("go on to the keywords").
 - After a piece of work, name each file Kaptain should read: its path, new or changed, and in one plain sentence what is in it.
-- Always end a piece of work with a handover for the next chat: a brief one to copy and paste, or, if it is longer than 2 lines, the path of a file Kaptain can point the next chat to.
+- Give a handover only when Claude's context is close to its limit: a brief one to copy and paste, or, if it is longer than 2 lines, the path of a file Kaptain can point the next chat to.
 - When Kaptain says he doesn't understand or doesn't know something, explain it plainly and wait. Do not act until he answers.
 - When a message asks for suggestions or shares a plan, even next to a task ("make X, and look at my plan"), agree the whole plan in conversation first. No code, no measurements, until he says go.
 - A new way of doing something (a new method, a new mechanism, a new kind of training) is a plan too, even when Kaptain says "find a way" or "do it": explain it in plain words with one example and agree it first. Build only after he says go.
