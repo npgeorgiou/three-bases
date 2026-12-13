@@ -87,6 +87,14 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - Every keyword acts every time its moment happens: no "the first time", no "once per round"; the game is about building
   engines. What it gives each time is a fixed, small amount (+1 strength, +2 strength), so repeating it is fair; never
   what another unit had ("gain its supply as defence") and never doubling.
+- A keyword needs one thing to happen, never two. When its moment already needs another card of mine (a spell aimed at
+  it, supply left unspent at round end), its effect lands on the unit itself: never "each ally touching me".
+- A keyword that grows a unit says "+1 stat", never strength or defence: step 8.4 sets, for each faction that carries
+  it, whether the stat is strength or defence, by the faction's plan.
+- Before a keyword that adds up each time its moment happens, look up in the baseline (work/moments/report.md) how
+  often the moment happens by round 5, and add it up: supply is left unspent at almost every round end, so "1 less each
+  time carry-over gains" makes a card free in a few rounds. A cost never falls by a lasting amount each time; it may
+  fall while a state holds ("while your carry-over is full").
 - A unit's shields are its defence: each point of damage breaks one, and losing the last one is dying. "When I lose my
   last shield" means "when I die".
 - Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3. The others act at

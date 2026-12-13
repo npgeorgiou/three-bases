@@ -31,6 +31,9 @@ FORBID = [
     (r'equal to my supply|gains my supply|my supply as', 'a unit\'s supply is its cost, never the size of an effect: use strength, defence, a count, the lane\'s supply or carry-over'),
     (r'the first time|first time each|once per round|once a round', 'a keyword acts every time its moment happens: size it with a small fixed amount instead'),
     (r'doubles?\b', 'doubling: a keyword gives a fixed, small amount each time'),
+    (r'^(when one of your spells targets me|when your carry-over gains)[^.]*(each ally|touching|beside)', 'two things must happen: when the moment needs another card of mine, the effect lands on the unit itself'),
+    (r'gains? \+\d+ (strength|defence)', 'a growing keyword says "+1 stat"; step 8.4 sets strength or defence for each faction'),
+    (r'less each time|cost \d+ less (for each|each)', 'a cost that falls by a lasting amount each time makes the card free in a few rounds (baseline: supply is left unspent almost every round)'),
     (r'(lose|loses) (my|its) last shield', 'losing the last shield is dying: say "when I die"'),
     (r'(a|put) 1\|1 [a-z]+[^.]*(base|round)', 'a 1|1 put on the board by a base change or the round changes nothing'),
 ]
@@ -41,6 +44,10 @@ CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to
          "When the enemy passes and holds no Junk, he gets a Junk card: it can't be played and leaves his hand at the end of the next round.",
          "At round end, the first time I have died, I come back to my cells if they are empty.",
          "When I lose my last shield, each ally touching me gains a shield.",
+         "When one of your spells targets me, each ally touching me gains +1 defence.",
+         "When your carry-over gains supply, each ally touching me heals all damage.",
+         "While I'm in your hand, I cost 1 less each time your carry-over gains supply.",
+         "In a lane where your allies died this round, I cost 1 less for each of them.",
          "When I kill an enemy, each enemy touching it takes damage equal to my supply.",
          "The first time I go back to your hand, my strength doubles.",
          "The first time each round my lane's base becomes yours, a 1|1 Hatchling that gives no supply is put in a free cell of my camp."]

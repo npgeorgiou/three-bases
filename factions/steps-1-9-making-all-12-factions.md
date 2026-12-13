@@ -151,7 +151,8 @@ the library's names for concepts.
       rule is written in `work/keywords_make.py` with a line above it naming its real card pairs, the
       moment, the game's thing it stands on, the plan's jobs it does and why it was chosen; no earlier rule text is read first. Every rule follows the card rules
       of `mistakes-to-avoid.md`, "The keywords" (short, one idea, grows with the card, works on every unit shape).
-   4. Which factions carry a keyword: the factions that have its synergy carry it on many cards (it is their
+   4. Which factions carry a keyword, and for a keyword that gives "+1 stat", whether each faction that carries it gets
+      strength or defence (by its plan: a faction that holds gets defence, one that removes gets strength). The factions that have its synergy carry it on many cards (it is their
       signature keyword). Another faction carries it on a few cards where it fits: it has one of the keyword's two
       concepts, and the other is among the 30 of its list that go best with it (seen in 2+ games; the 30 is Claude's).
       No keyword is barred by rule; one that doesn't fit is simply not there (a keyword that puts a unit into the cell of a
