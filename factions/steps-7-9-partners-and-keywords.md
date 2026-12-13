@@ -2,13 +2,15 @@
 Read when: every chat of steps 7-9, whole, after `steps-1-6-making-the-factions.md`, which has the intro and the
 rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
 
-7. **Combos and partners** (`work/combo_rate.py` -> `roster/combos.tsv`), rated once, on this board. For every two
-   factions: the strong links between something one does and something only the other does, seen in 2 or more games. A
-   link where one card sets off or feeds the other counts more than one that only makes a card stronger. Each pair is
-   STRONG, OK, WEAK or NONE (the numbers: top of `combo_rate.py`, Claude's). AGAINST (one faction's kernel works
-   against the other's) is marked by hand when seen. Each faction picks its 5 best pairs as partners, STRONG before OK
-   (Kaptain: 5). Each pair shows its three strongest links; how the combo plays on the board is walked through in
-   step 8. The test column is filled by playtests; a combo that doesn't work in play is removed.
+7. **Combos and partners** (`work/combo_rate.py` -> `roster/combos.tsv`), rated once, from the library alone. For every
+   two factions, only what one does and the other doesn't counts: the real card links between them, seen in 2 or more
+   games (a link where one card sets off or feeds the other counts more than one that only makes a card stronger), and
+   the concepts real decks play together that no card links. The score is these per 100 possible concept pairs, so a
+   faction with many concepts gains nothing from their number. Of the pairs with a link, the top third is STRONG, the
+   middle OK, the rest WEAK (Claude's). Every faction has exactly 5 partners (Kaptain: 5): the 30 pairs with the highest
+   total score. The library is the best proxy, not proof: this game makes combos no other game has, which show only in
+   play; the test column is filled by playtests, and a combo that doesn't work in play is removed. Each pair shows its
+   three strongest card links; how the combo plays on the board is walked through in step 8.
 8. **The seven answers, the game plan, then the keywords** (`roster/answers.tsv`, `roster/plans.tsv`,
    `roster/keywords.tsv`).
    1. The seven answers (`roster/answers.tsv`), written from each faction's concepts, synergies (`work/synergies.tsv`)
