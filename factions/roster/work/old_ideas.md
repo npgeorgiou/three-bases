@@ -1,38 +1,53 @@
-# The old ideas
+# The factions made from the old ideas
 
-Full factions are measured like the 12: how often real cards put the concepts of their core together, and of the faction grown from it. Then 12 are chosen from all of them the way the first 12 were. Parts go whole to the chosen faction they make fuller.
+Each full old idea is a faction: its core of 6 grown into its whole set of concepts together with the others, the way the current 12 were grown. Each part goes whole to the faction it makes fuller.
 
-## The 12, chosen from the current and the new full factions
+## Old-idea factions against the current 12, whole sets of concepts
 
-- Meets you head on
-- Bleeds to win
-- Spends the dead
-- Collision, from an old idea
-- More than you can answer
-- Devours
-- Monoliths, from an old idea
-- Sends you back
-- Strikes at once
-- Rotborn, from an old idea
-- Sweeps the lane
-- Burns from afar
+- pairs real cards put together: old ideas 4 in 10, current 4 in 10
+- pairs real decks play together: old ideas 4 in 10, current 4 in 10
+- pairs either puts together: old ideas 7 in 10, current 6 in 10
+- real decks built on the set, middle faction: old ideas 110, current 98
 
-## Left out
+## Each of the old-idea factions
 
-- Arcanists, from an old idea: less tight or less different than the 12 chosen
-- Ascendants, from an old idea: does half the same as Meets you head on, which is tighter
-- Bastion, from an old idea: does half the same as Meets you head on, which is tighter
-- Blitz, from an old idea: does half the same as Meets you head on, which is tighter
-- Grows and changes shape: less tight or less different than the 12 chosen
-- Holds the ground: does half the same as Monoliths, which is tighter
-- Legion, from an old idea: does half the same as Meets you head on, which is tighter
-- Menders, from an old idea: does half the same as Bleeds to win, which is tighter
-- Shelters and mends: less tight or less different than the 12 chosen
-- Thieves, from an old idea: does half the same as More than you can answer, which is tighter
-- Treasury, from an old idea: does half the same as Rotborn, which is tighter
-- Wardens, from an old idea: does half the same as Sends you back, which is tighter
+- Blitz: 17 concepts; cards 4 in 10, decks 3 in 10, real decks 4
+- Arcanists: 18 concepts; cards 5 in 10, decks 4 in 10, real decks 37
+- Wardens: 15 concepts; cards 2 in 10, decks 5 in 10, real decks 247
+- Menders: 22 concepts; cards 4 in 10, decks 3 in 10, real decks 110
+- Legion: 21 concepts; cards 4 in 10, decks 4 in 10, real decks 33
+- Bastion: 8 concepts; cards 2 in 10, decks 4 in 10, real decks 286
+- Ascendants: 18 concepts; cards 5 in 10, decks 3 in 10, real decks 76
+- Monoliths: 12 concepts; cards 3 in 10, decks 5 in 10, real decks 198
+- Collision: 23 concepts; cards 4 in 10, decks 3 in 10, real decks 72
+- Thieves: 20 concepts; cards 1 in 10, decks 6 in 10, real decks 170
+- Treasury: 17 concepts; cards 4 in 10, decks 4 in 10, real decks 46
+- Rotborn: 11 concepts; cards 5 in 10, decks 4 in 10, real decks 142
 
-## The cores of the new full factions
+## Each of the current factions
+
+- Holds the ground: 19 concepts; cards 4 in 10, decks 3 in 10, real decks 10
+- Spends the dead: 21 concepts; cards 4 in 10, decks 4 in 10, real decks 15
+- Sweeps the lane: 17 concepts; cards 2 in 10, decks 4 in 10, real decks 262
+- Meets you head on: 18 concepts; cards 5 in 10, decks 3 in 10, real decks 44
+- Burns from afar: 18 concepts; cards 4 in 10, decks 3 in 10, real decks 98
+- More than you can answer: 23 concepts; cards 2 in 10, decks 5 in 10, real decks 155
+- Devours: 15 concepts; cards 4 in 10, decks 4 in 10, real decks 49
+- Bleeds to win: 21 concepts; cards 4 in 10, decks 3 in 10, real decks 113
+- Grows and changes shape: 18 concepts; cards 4 in 10, decks 3 in 10, real decks 75
+- Sends you back: 15 concepts; cards 4 in 10, decks 4 in 10, real decks 177
+- Strikes at once: 23 concepts; cards 5 in 10, decks 3 in 10, real decks 37
+- Shelters and mends: 22 concepts; cards 3 in 10, decks 4 in 10, real decks 116
+
+## Parts, and the old-idea faction each makes fuller
+
+- Forge: Monoliths
+- Wanderers: Collision
+- Dot Brokers: Collision
+- Echoes: Arcanists
+- Bonds: Legion
+
+## The cores of the old-idea factions
 
 - Blitz: act the turn it arrives, attack more than once, swap positions, temporary bonus, attack right away, attack gain
 - Arcanists: my spells and abilities get stronger, draw cards, cards cost less, create new cards, repeat or double triggers, damage to many at once
@@ -46,14 +61,6 @@ Full factions are measured like the 12: how often real cards put the concepts of
 - Thieves: steal from the opponent, hidden and revealed information, copy cards or units, where units can be placed, clog the opponent's board, attack the opponent's hand
 - Treasury: gain resources, more or faster base resource, expensive card, cards cost less, grows again and again, defence gain
 - Rotborn: summon units / tokens, sacrifice my own units, grows again and again, disrupt the opponent's plans, gain resources, defence gain
-
-## Parts, and the chosen faction each makes fuller
-
-- Forge: Meets you head on
-- Wanderers: Bleeds to win
-- Dot Brokers: Burns from afar
-- Echoes: More than you can answer
-- Bonds: Spends the dead
 
 ## Each idea's mechanisms
 

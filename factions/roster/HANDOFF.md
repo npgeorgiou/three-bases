@@ -11,14 +11,14 @@ below is updated, and this whole file is read again and every line that is false
 | 3. The real decks' scores | done: 3027 decks of 10 games | `work/deck_scores.json` |
 | 4. The links between concepts | done: 10660 concept pairs | `library/cards_db/roster/concept_links.tsv` |
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
-| 6. The factions, from the real factions | 6.1-6.4 done: 12 factions; 6.5 made, for Kaptain to agree; 6.6 on to do | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.md`, `.tsv` |
+| 6. The factions, from the real factions | 6.1-6.4 done: 12 factions; 6.5 made: the factions from the old ideas, for Kaptain to agree; 6.6 on to do | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.md`, `.tsv` |
 | 7. Combos and partners | to do again after 6 | `combos.tsv` |
 | 8. Seven answers, game plan, keywords | to do again from 8.1; the baseline played and the price test of 8.3 built stay | `answers.tsv`, `plans.tsv`, `work/moments/report.md`, `tools/roster_table_check.py`, `work/kwtest_core.js`, `work/kwtest_page.js`, `work/kwtest_cards.json` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work: step 6.5, then everything after it
-1. 6.5: Kaptain agrees which old ideas become full factions and where each part goes (`work/old_ideas.md`, made by
-   `work/old_ideas.py`); then how the new full factions join the roster.
+1. 6.5: Kaptain agrees the factions made from the old ideas, measured against the 12 from real factions
+   (`work/old_ideas.md`, made by `work/old_ideas.py`).
 2. 6.6-6.9 again in `work/kernel_factions.py` (names, people and themes grown from kernel and old ideas), then step 7
    again (`combos.tsv`), then 8.1 and 8.2 again (`answers.tsv`, `plans.tsv` remade, checked by `tools/roster_table_check.py`).
 3. 8.3 to 8.6 as the step file says: the 36 keywords from nothing, with each faction's old mechanics proposed beside the

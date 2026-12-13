@@ -1,13 +1,13 @@
-"""Step 6.5 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words): the old faction ideas
-Kaptain kept (factions/13-old-ideas-*.txt), each whole, as full factions or as parts of a fuller faction.
+"""Step 6.5 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words): the factions made from
+the old faction ideas Kaptain kept (factions/13-old-ideas-*.txt), each idea whole, as a full faction or a part.
 Each mechanic is tagged with the library concepts it does (MECHS, Claude's). Scored concepts: usable, not a "when".
-Full factions (FULL, Claude's: a heart and the concepts added to make a core of 6), grow() grows the core alone by step 6.4's
-placing, cut to the 12's average size; tight() is the share of a set's pairs linked. A full faction is as tight as the
-12 when its core and grown set reach the loosest of the 12's kernels and grown sets.
-Parts: step 6.4's fit (average over the part's concepts; a concept the faction has fits fully) against the 12 and the
-full factions that are as tight; it goes to the best passing 6.4's test.
+Full factions (FULL, Claude's: a heart and the concepts added to make a core of 6) are grown together by step 6.4's
+placing (kf.place), as the current 12 were. measure(): for a concept set, the share of its pairs real cards link, the
+share real decks hold together, and the real decks built on it; for each core and each whole set, old and current.
+Parts: step 6.4's fit (average over the part's concepts; a concept the faction has fits fully) against the old-idea
+factions; it goes to the best passing 6.4's test.
 python3 factions/roster/work/old_ideas.py (from the repo, a few seconds) -> old_ideas.md (one sheet for Kaptain),
-old_ideas.tsv (each current faction, full faction and part with its numbers)."""
+old_ideas.tsv (each current and old-idea faction and part, with its measures and concept set)."""
 import itertools, os, string, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
@@ -149,99 +149,65 @@ def idea_concepts(idea):
     return list(dict.fromkeys(sorted({c for m in MECHS if m[0] == idea for c in m[3] if c in SCORED}) + PART_DRESS.get(idea, [])))
 
 
-def tight(cs):
-    """share of the set's concept pairs that real cards or decks link (step 6.4's link)"""
-    p = list(itertools.combinations(cs, 2))
-    return sum(kf.link(a, b) > 0 for a, b in p) / len(p) if p else 0.0
-
-
-def grow(kernel, size):
-    """a faction grown alone from this kernel by step 6.4's placing, cut to its best-fitting `size` concepts"""
-    keep = kf.KERNEL
-    kf.KERNEL = len(kernel)
-    try: _, _, fits = kf.place([{'kernel': list(kernel)}])[0]
-    finally: kf.KERNEL = keep
-    return list(kernel) + sorted(fits, key=lambda c: (-fits[c], c))[:max(0, size - len(kernel))]
-
-
-def choose(cands):
-    """the 12 of the current and full factions, the way step 6.3 chose the 12 (strength: the average of core and grown
-    tightness, the same measure for all, Claude's; what it does itself: a current faction's signatures, a full faction's
-    core): of two sharing half or more of the smaller of what they do themselves, the
-    stronger stays; then the strongest first, then each time the one with the most strength (against the strongest's)
-    minus its biggest share of concepts and of core concepts with the ones already chosen"""
-    for x in cands: x['strength'] = (x['core_tight'] + x['grown_tight']) / 2
-    share = lambda a, b: len(set(a['own']) & set(b['own'])) / min(len(a['own']), len(b['own']))
-    stay = []
-    for x in sorted(cands, key=lambda x: (-x['strength'], x['name'])):
-        x['twin'] = next((y for y in stay if 2 * share(x, y) >= 1), None)
-        if not x['twin']: stay.append(x)
-    top = max(x['strength'] for x in stay)
-    chosen = [max(stay, key=lambda x: (x['strength'], x['name']))]
-    while len(chosen) < min(kf.KEEP, len(stay)):
-        chosen.append(max((x for x in stay if x not in chosen), key=lambda x: (x['strength'] / top
-                          - max(share(x, c) + len(set(x['kernel']) & set(c['kernel'])) / kf.KERNEL for c in chosen), x['name'])))
-    for x in cands: x['chosen'] = x in chosen
-    return chosen
+def measure(cs):
+    """a concept set against real cards and decks: the share of its concept pairs real cards link (1.2 times chance or
+    more), the share real decks of one game hold together (1.2 times chance or more), either, and the number of real
+    decks built on it (kernel_factions.kernel_decks)"""
+    links = [kf.link(a, b) for a, b in itertools.combinations(cs, 2)]
+    n = len(links) or 1
+    return dict(cards=sum(l & 1 > 0 for l in links) / n, decks=sum(l & 2 > 0 for l in links) / n, either=sum(l > 0 for l in links) / n,
+                real_decks=len(kf.kernel_decks(cs)))
 
 
 def run():
     fac = list(kf.real_factions()[0])
     for i, (x, (bycards, bydecks, _)) in enumerate(zip(fac, kf.place(fac))):
-        x.update(about=list(x['kernel']) + bycards + bydecks, own=list(x['sigs']), letter=string.ascii_uppercase[i], name=kf.NAMED.get(x['source'], ('?',))[0], new=False)
-    size = round(sum(len(x['about']) for x in fac) / len(fac))
-    for x in fac: x['core_tight'], x['grown_tight'] = tight(x['kernel']), tight(grow(x['kernel'], size))
-    # 1. full factions: heart padded to a core of 6, grown alone, measured like the 12
-    new = []
-    for idea, (heart, added) in FULL.items():
-        core = heart + added
-        g = grow(core, size)
-        near = max(fac, key=lambda x: (len(set(g) & set(x['about'])) / len(set(g) | set(x['about'])), x['letter']))
-        new.append(dict(name=idea, kernel=core, heart=heart, about=g, new=True, own=core, core_tight=tight(core), grown_tight=tight(g),
-                        near=near, overlap=len(set(g) & set(near['about'])) / len(set(g) | set(near['about']))))
-    lo_core, lo_grown = min(x['core_tight'] for x in fac), min(x['grown_tight'] for x in fac)
-    for n in new: n['ok'] = n['core_tight'] >= lo_core and n['grown_tight'] >= lo_grown
-    chosen = choose(fac + [n for n in new if n['ok']])
-    # 2. parts: scored with step 6.4's fit against the 12 and the new full factions; whole to the best that passes
+        x.update(about=list(x['kernel']) + bycards + bydecks, name=kf.NAMED.get(x['source'], ('?',))[0])
+    # 1. the factions made from the old ideas: each core grown into its full concept set together, as step 6.4 grew the 12
+    new = [dict(name=idea, kernel=heart + added) for idea, (heart, added) in FULL.items()]
+    for x, (bycards, bydecks, _) in zip(new, kf.place(new)): x['about'] = list(x['kernel']) + bycards + bydecks
+    for x in fac + new: x['core'], x['full'] = measure(x['kernel']), measure(x['about'])
+    # 2. parts: step 6.4's fit against the factions made from the old ideas; whole to the best that passes
     def fit1(c, x):
         if c in x['about']: return 1.0
         w = [kf.KERNEL_COUNTS if k < len(x['kernel']) else 1 for k in range(len(x['about']))]
         return sum(wk * (kf.link(c, q) > 0) for wk, q in zip(w, x['about'])) / sum(w)
     def passes(cs, x): return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT
-    homes = chosen
     parts = []
     for idea in dict.fromkeys(m[0] for m in MECHS):
         if idea in FULL: continue
         cs = idea_concepts(idea)
-        ranked = sorted(((sum(fit1(c, x) for c in cs) / len(cs), x['name'], x) for x in homes), key=lambda t: (-t[0], t[1]))
+        ranked = sorted(((sum(fit1(c, x) for c in cs) / len(cs), x['name'], x) for x in new), key=lambda t: (-t[0], t[1]))
         ok = [t for t in ranked if t[0] >= kf.MIN_FIT and passes(cs, t[2])]
         parts.append(dict(name=idea, concepts=cs, to=ok[0][2] if ok else None, fit=(ok or ranked)[0][0], second=ok[1][2] if len(ok) > 1 else None))
+    f2 = lambda m: [f"{m['cards']:.2f}", f"{m['decks']:.2f}", f"{m['either']:.2f}", str(m['real_decks'])]
     with open(os.path.join(HERE, 'old_ideas.tsv'), 'w', encoding='utf-8') as w:
-        w.write('name\tkind\tcore\tcore_tight\tgrown_tight\tas_tight_as_the_12\tnearest_current\tshared\tgoes_to\tfit\tsecond\tgrown\n')
-        for x in fac: w.write('\t'.join([x['name'], 'current', ','.join(x['kernel']), f"{x['core_tight']:.2f}", f"{x['grown_tight']:.2f}", '', '', '', '', '', '', ','.join(x['about'])]) + '\n')
-        for n in new: w.write('\t'.join([n['name'], 'full', ','.join(n['kernel']), f"{n['core_tight']:.2f}", f"{n['grown_tight']:.2f}", 'yes' if n['ok'] else 'no',
-                                          n['near']['name'], f"{n['overlap']:.2f}", '', '', '', ','.join(n['about'])]) + '\n')
-        for q in parts: w.write('\t'.join([q['name'], 'part', ','.join(q['concepts']), '', '', '', '', '', q['to']['name'] if q['to'] else '', f"{q['fit']:.2f}",
-                                            q['second']['name'] if q['second'] else '', '']) + '\n')
+        w.write('name\tkind\tcore\tcore_cards\tcore_decks\tcore_either\tcore_real_decks\tconcepts\tfull_cards\tfull_decks\tfull_either\tfull_real_decks\tfull_set\n')
+        for kind, grp in (('current', fac), ('old idea', new)):
+            for x in grp: w.write('\t'.join([x['name'], kind, ','.join(x['kernel'])] + f2(x['core']) + [str(len(x['about']))] + f2(x['full']) + [','.join(x['about'])]) + '\n')
+        for q in parts: w.write('\t'.join([q['name'], 'part', ','.join(q['concepts'])] + [''] * 4 + [str(len(q['concepts']))] + [''] * 4 + [q['to']['name'] if q['to'] else '']) + '\n')
     nm = lambda c: kf.name(c).lower()
-    page = ['# The old ideas', '', 'Full factions are measured like the 12: how often real cards put the concepts of their core together, and of the faction grown from it. Then 12 are chosen from all of them the way the first 12 were. Parts go whole to the chosen faction they make fuller.', '']
-    nm2 = lambda x: x['name'] + (', from an old idea' if x['new'] else '')
-    page += ['## The 12, chosen from the current and the new full factions', ''] + [f'- {nm2(x)}' for x in chosen]
-    page += ['', '## Left out', '']
-    page += [f'- {nm2(x)}: ' + (f'does half the same as {x["twin"]["name"]}, which is tighter' if x.get('twin')
-             else 'looser than the 12 factions' if not x.get('ok', True) else 'less tight or less different than the 12 chosen')
-             for x in sorted(fac + new, key=lambda x: x['name']) if not x.get('chosen')]
-    page += ['', '## The cores of the new full factions', '']
-    page += [f'- {n["name"]}: ' + ', '.join(nm(c) for c in n['kernel']) for n in new]
-    page += ['', '## Parts, and the chosen faction each makes fuller', '']
-    page += [f'- {q["name"]}: ' + (q['to']['name'] + (' (a new faction)' if q['to']['new'] else '') if q['to'] else 'no faction fits well') for q in parts]
-    page += ['', '## Each idea\'s mechanisms', '']
+    avg = lambda grp, part, k: sum(x[part][k] for x in grp) / len(grp)
+    med = lambda grp: sorted(x['full']['real_decks'] for x in grp)[len(grp) // 2]
+    pct = lambda v: f'{round(10 * v)} in 10'
+    page = ['# The factions made from the old ideas', '',
+            'Each full old idea is a faction: its core of 6 grown into its whole set of concepts together with the others, the way the current 12 were grown. Each part goes whole to the faction it makes fuller.', '']
+    page += ['## Old-idea factions against the current 12, whole sets of concepts', '']
+    for label, k in (('pairs real cards put together', 'cards'), ('pairs real decks play together', 'decks'), ('pairs either puts together', 'either')):
+        page += [f'- {label}: old ideas {pct(avg(new, "full", k))}, current {pct(avg(fac, "full", k))}']
+    page += [f'- real decks built on the set, middle faction: old ideas {med(new)}, current {med(fac)}', '']
+    for kind, grp in (('old-idea factions', new), ('current factions', fac)):
+        page += [f'## Each of the {kind}', '']
+        page += [f'- {x["name"]}: {len(x["about"])} concepts; cards {pct(x["full"]["cards"])}, decks {pct(x["full"]["decks"])}, real decks {x["full"]["real_decks"]}' for x in grp] + ['']
+    page += ['## Parts, and the old-idea faction each makes fuller', '']
+    page += [f'- {q["name"]}: ' + (q['to']['name'] if q['to'] else 'no faction fits well') for q in parts] + ['']
+    page += ['## The cores of the old-idea factions', ''] + [f'- {n["name"]}: ' + ', '.join(nm(c) for c in n['kernel']) for n in new] + ['']
+    page += ['## Each idea\'s mechanisms', '']
     for idea in dict.fromkeys(m[0] for m in MECHS):
         page += [f'### {idea}', ''] + [f'- {m[1]}: {m[2]}' + ('. NEW RULE' if m[4] else '') for m in MECHS if m[0] == idea] + ['']
     open(os.path.join(HERE, 'old_ideas.md'), 'w', encoding='utf-8').write('\n'.join(page))
-    print('12 core', ' '.join(f"{x['core_tight']:.2f}" for x in fac), 'grown', ' '.join(f"{x['grown_tight']:.2f}" for x in fac))
-    for n in new: print(f"{n['name']:11} core {n['core_tight']:.2f} grown {n['grown_tight']:.2f} {'OK' if n['ok'] else '--'} near {n['near']['letter']} {n['overlap']:.2f} added {n['kernel'][len(n['heart']):]}")
-    for q in parts: print(f"{q['name']:11} -> {q['to']['name'] if q['to'] else '-'} {q['fit']:.2f} second {q['second']['name'] if q['second'] else '-'}")
+    for x in fac + new: print(f"{x['name'][:24]:24} n{len(x['about']):2} cards {x['full']['cards']:.2f} decks {x['full']['decks']:.2f} real {x['full']['real_decks']}")
+    for q in parts: print(q['name'], '->', q['to']['name'] if q['to'] else '-')
 
 
 if __name__ == '__main__':

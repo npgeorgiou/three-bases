@@ -57,24 +57,20 @@ the library's names for concepts.
       with it and it fits at least half, so a faction stays one idea as it grows. A concept ends in at most 3 factions; a
       faction has no cap. A concept never goes where it would make two factions too alike. A concept no faction takes is
       listed with the reason. "When" concepts come later, from each faction's list.
-   5. **The old ideas** (Kaptain; script `work/old_ideas.py`). Each old faction idea Kaptain kept
+   5. **The factions made from the old ideas** (Kaptain; script `work/old_ideas.py`). Each old faction idea Kaptain kept
       (`factions/13-old-ideas-*.txt`) stays whole; its example cards only show its mechanisms. Each mechanism ("Fall
       Back: after I attack, I swap with the ally behind me") is tagged with the library concepts it does. Claude sorts
       the ideas into two kinds:
       - Full factions, with their own way to hold bases and remove enemies. Each gets a heart: the concepts its
         mechanisms are about (Claude's; where the heart is dots, Immobile or carry-over, the concepts that do that job in
         real games). Claude fills the heart up to a core of 6 by hand, from the concepts real cards link with most of
-        the heart, taking only those that serve it. The core is measured like the 12 kernels (the share of its pairs real cards or decks link), and the
-        faction grown from it alone by the placing of 6.4 is measured like the 12 grown the same way. One at least as
-        tight as the loosest of the 12 on both can be a faction.
-      The 12 are then chosen again from the current factions and the full factions that passed, as in 6.3: strength is
-      the average of the two tightness measures, the same for all (Claude's); what a faction does itself is its
-      signatures, or a full faction's core; of two sharing half of that or more, the stronger stays; then the strongest,
-      then each time the one most unlike those chosen.
+        the heart, taking only those that serve it. The cores are grown into whole sets of concepts together, by the
+        placing of 6.4, as the 12 from real factions were.
       - Parts of a fuller faction: one strong twist. Each goes whole, with the fit of 6.4 over its mechanisms' concepts,
-        to the chosen faction it fits best that passes the test of 6.4.
-      Each mechanism the game's rules can't do is marked NEW RULE. **Kaptain agrees the 12, which faction takes each part,
-      and any change to a mechanism.**
+        to the old-idea faction it fits best that passes the test of 6.4.
+      Every core and whole set, of the old-idea factions and of the 12 from real factions, is measured the same way: the
+      share of its concept pairs real cards link, the share real decks play together, and how many real decks are built
+      on it. Each mechanism the game's rules can't do is marked NEW RULE. **Kaptain agrees the old-idea factions.**
    6. **Its name and people**: named once its kernel and its old mechanics are known, the theme grown from both; its people live in the made-up world of Veyl, each
       modelled on a real people that is never shown (`work/kernel_factions.py`).
    7. **How it hurts enemy units**: which of its concepts act on enemy units. A faction with none is flagged, so its
