@@ -6,13 +6,13 @@ files each kind of chat reads. Where the work stands right now: `factions/roster
 ## Which files a chat reads, whole, before it starts
 | chat | files |
 |---|---|
-| Steps 1-9: making all 12 factions together | `roster/HANDOFF.md`, `steps-1-9-making-the-roster.md`, `steps-1-9-words-and-rules.md`, `game-rules-for-designers.md`; at steps 8-9 also `mistakes-to-avoid.md` and `asking-the-card-library.md` |
+| Steps 1-9: making all 12 factions together | `roster/HANDOFF.md`, `steps-1-6-making-the-factions.md`, `steps-7-9-partners-and-keywords.md`, `steps-1-9-words-and-rules.md`, `game-rules-for-designers.md`; at steps 8-9 also `mistakes-to-avoid.md` and `asking-the-card-library.md` |
 | Steps 10-19: making one faction | `steps-10-19-making-one-faction.md`, "The words" of `steps-1-9-words-and-rules.md`, `game-rules-for-designers.md`, `mistakes-to-avoid.md`, `asking-the-card-library.md`; at step 17 also `step-17-making-the-100-cards.md` |
 | A question to the card library | "The words" of `steps-1-9-words-and-rules.md`, `game-rules-for-designers.md`, `mistakes-to-avoid.md`, `asking-the-card-library.md` |
 | A change to the card library itself | `library/cards_db/START_DATABASE.md` |
 
 ## Part 1: all 12 factions, made together
-How: `steps-1-9-making-the-roster.md`. Every faction is made by scripts from Kaptain's old ideas and what real card games do; no cards are
+How: `steps-1-6-making-the-factions.md` and `steps-7-9-partners-and-keywords.md`. Every faction is made by scripts from Kaptain's old ideas and what real card games do; no cards are
 written here.
 1. The card library is made right: every real card's effects are tagged with concepts (what the card does).
 2. The concepts a faction can build on are picked.

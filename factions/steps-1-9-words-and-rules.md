@@ -1,5 +1,5 @@
 # Steps 1-9: the words and the rules
-Read when: every chat of steps 1-9, whole, after `steps-1-9-making-the-roster.md`.
+Read when: every chat of steps 1-9, whole, after `steps-1-6-making-the-factions.md`.
 The first part explains each word the steps use, once, with an example; the docs use these words in this sense only.
 The second part holds the rules every step of 1-9 follows (Kaptain's).
 
@@ -16,10 +16,14 @@ The second part holds the rules every step of 1-9 follows (Kaptain's).
 - **Signature**: something a real faction does clearly more than the rest of its game: on 5 or more of its cards, and
   on at least 1.5 times the share its game has. Never a "when" ("when another unit dies": that is how its cards work)
   and never a drawback, unless the faction is about spending its own side.
-- **Kernel**: the 6 signatures of a faction that real cards and decks put together most: what the faction does.
+- **Kernel** (or core): the 6 concepts a faction is built on, what it does. A real faction's are the 6 signatures real
+  cards and decks put together most; an old idea's are its heart, the concepts its mechanisms are about, filled up to 6
+  by Claude with concepts real cards link with that heart.
 - **Fits**: how well a concept goes with a faction: the share of the faction's concepts that it is strongly linked with
   or shares decks with, the kernel counting 3 times.
-- **Identity**: what the faction does, in one plain sentence, read from its kernel ("can't be broken").
+- **Identity**: what the faction does, in one plain sentence, read from its kernel ("can't be broken"); an old idea's
+  is its own "Idea:" line.
+- **Part**: an old idea that is one strong twist, or too narrow to fill a faction, taken whole by a faction (step 6.5).
 - **Its list**: every other concept, ranked by how well it goes with the faction (step 6.9). Cards draw on it.
 - **Synergy**: two of a faction's concepts that real card pairs show working together: "my units die -> the other card
   brings them back (in 7 of 10 games)". Never written by hand.

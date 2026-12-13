@@ -1,5 +1,5 @@
 """Step 8.3: proposes each faction's keyword synergies, by script, from the synergies real cards really link
-(real_links.py); Claude chooses 3 of them (steps-1-9-making-the-roster.md, 8.3). Run: python3 keyword_pick.py
+(real_links.py); Claude chooses 3 of them (steps-7-9-partners-and-keywords.md, 8.3). Run: python3 keyword_pick.py
 [letter ...]; prints, per faction, the proposed synergies with their score, the game moment their real cards link
 through, and their real card pairs.
 Every synergy is about something this game has (step 2 left out every concept the game lacks), so none is left out here

@@ -124,7 +124,7 @@ Costing: `summary/09-card-design-rules.txt`. Ideas to use: `factions/4-kaptains-
   and in every deck made from it, that makes it. Example: Toll Warrior needs units to die this round; Willing Victim
   (dies when offered) makes it. A card that needs enemies in the back row needs cards that put them there or reach them.
 - Cards that cash something in have 3+ cards that set it up; cards that set something up feed 2+ cards that cash it in.
-- Its concepts (step 6): its kernel, each concept on its number of cards out of 100, and the concepts
+- Its concepts (step 6): its kernel, each concept on its number of cards out of 100 where it comes from a real faction, and the concepts
   placed in it; its synergies are the links between its concepts, each on several cards.
 - Its list (step 6.9) is used A LOT, by most cards: a concept from it makes its own concepts
   possible, starts them or makes them stronger. Example: a faction built on units dying has units that come back, so

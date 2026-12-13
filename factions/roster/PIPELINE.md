@@ -1,6 +1,7 @@
 # The roster's commands
 One line per step: the command, how long it takes, what it makes. The rules of each step are in
-`factions/steps-1-9-making-the-roster.md` only. Commands run from `library/cards_db/` unless they start with `factions/` or
+`factions/steps-1-6-making-the-factions.md` and
+`factions/steps-7-9-partners-and-keywords.md` only. Commands run from `library/cards_db/` unless they start with `factions/` or
 `tools/`. Before anything: `gunzip -kf links.sqlite.gz`. A step is run again when what it reads changes.
 
 | step | command | time | makes |

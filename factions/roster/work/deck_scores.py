@@ -1,4 +1,4 @@
-"""Step 3 (steps-1-9-making-the-roster.md): every real deck's scores, read by step 6 (kernel_factions.py) and make_faction.py.
+"""Step 3 (steps-1-6-making-the-factions.md): every real deck's scores, read by step 6 (kernel_factions.py) and make_faction.py.
 Run from library/cards_db: python3 ../../factions/roster/work/deck_scores.py  (a few seconds) -> factions/roster/work/deck_scores.json
 1. Concepts: the usable concepts of concepts.tsv (a card counts each once; a parent only on cards none of its children
    carry), plus five unit concepts against the card's game: unit, cheap unit, expensive unit (concept_tags.py), strong for its

@@ -1,4 +1,4 @@
-THE ROSTER'S FILES (factions/steps-1-9-making-the-roster.md has the steps; HANDOFF.md says which step is next; factions/how-factions-are-made.md has the whole process)
+THE ROSTER'S FILES (factions/steps-1-6-making-the-factions.md and steps-7-9-partners-and-keywords.md have the steps; HANDOFF.md says which step is next; factions/how-factions-are-made.md has the whole process)
 HANDOFF.md      where the roster stands, the next work, and what is open for Kaptain
 PIPELINE.md     the command of every step, its time and what it makes (the rules are in factions/steps-1-9-words-and-rules.md)
 work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, with reasons);

@@ -1,5 +1,5 @@
 """The old faction ideas Kaptain kept (factions/13-old-ideas-*.txt), for step 6 (kernel_factions.py; the steps in
-factions/steps-1-9-making-the-roster.md, 6.3 and 6.5). Each mechanic is tagged with the library concepts it does
+factions/steps-1-6-making-the-factions.md, 6.3 and 6.5). Each mechanic is tagged with the library concepts it does
 (MECHS, Claude's; a mechanic whose effect is a "when" or a condition also names what it ends in). Scored concepts:
 usable, not a "when". Full old ideas (FULL, Claude's): a heart, the concepts its mechanisms are about, and the concepts
 added by hand to make a core of 6, each serving the heart and linked by real cards with most of it; no two cores share
