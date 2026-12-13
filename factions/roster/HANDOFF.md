@@ -13,16 +13,19 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1-8.2 done: the seven answers and game plans, checked | `answers.tsv`, `plans.tsv`, `tools/roster_table_check.py` |
+| 8. Seven answers, game plan, keywords | 8.1 done: the seven answers, checked; the baseline played (four sets of games) | `answers.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Work for the next chat: step 8, from 8.3
-1. 8.3: read `work/moments/report.md` whole (the baseline: how often each moment happens, four sets of games); then
-   run `work/real_links.py` and `work/keyword_pick.py` for every faction; Claude chooses each faction's 3
-   keywords as 8.3 and `mistakes-to-avoid.md` ("The keywords") say, each with its four answers first and
-   `work/keyword_check.py` passing before the next one is written.
-2. 8.4-8.5: which factions carry each keyword; `work/keyword_check.py`; the separate agent's reading.
-3. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
+## Work for the next chat: step 8, from 8.2
+1. 8.2: read `work/moments/report.md` whole (how often each moment happens and what the board holds each round, in
+   four sets of real games); then write each faction's game plan in `plans.tsv` from its seven answers
+   (`answers.tsv`) and the baseline, with its six number columns (strong_from, front, bases, hand, key_round,
+   key_cost); `python3 tools/roster_table_check.py` must print PASS.
+2. 8.3: read `factions/4-kaptains-ideas.txt` whole; run `work/real_links.py` and `work/keyword_pick.py` for every
+   faction; Claude chooses each faction's 3 keywords as 8.3 and `mistakes-to-avoid.md` ("The keywords") say, each with
+   its four answers first and `work/keyword_check.py` passing before the next one is written.
+3. 8.4-8.5: which factions carry each keyword; `work/keyword_check.py`; the separate agent's reading.
+4. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.

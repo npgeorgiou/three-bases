@@ -11,7 +11,11 @@ Each answer cell ends with the faction's concepts it stands on, in brackets: "ki
 - no words that break the game's rules (the text outside the brackets).
 The plans: every faction has every column filled; its jobs (take, hold, remove) are three different synergies of the
 faction (work/synergies.tsv, written "a+b"), none of them two stats only (a buff is no synergy); each column's words
-differ from every other faction's; no words that break the game's rules.
+differ from every other faction's; no words that break the game's rules. Each plan's numbers stay within what the
+board holds in real games (factions/roster/work/moments/<set>.tsv, the best of the four sets in that round): front
+cells filled, bases held and cards in hand in the round it is strong from (strong_from), and the supply of a lane with
+units in the round its key cards are played (key_round), which must pay for them (key_cost). That supply is the
+supply all lanes gave at round start times 3, divided by the lanes with a unit.
 Prints one line per failure and FAIL, or PASS.
 Usage: python3 tools/roster_table_check.py
 """
@@ -36,6 +40,9 @@ BAD_WORDS = [
 ]
 PLAN_TEXT = ["wins", "setup", "strong", "weak", "enemy", "answer", "walk"]
 JOBS = ["take", "hold", "remove"]
+# plan numbers, each checked against the board at round end in real games (the row of the sets' files)
+PLAN_NUMBERS = {"front": "front cells filled", "bases": "bases held at round end", "hand": "cards in hand at round end"}
+
 STATS = {"attack_gain", "defence_gain", "stat_gain", "buff", "stat_multiply", "stat_fixed", "in_hand_buff",
          "temporary_buff", "stat_loss", "debuff"}
 CELL = re.compile(r"^(.*\S)\s*\[([a-z_,]+)\]$")
@@ -58,6 +65,69 @@ def bad_words(text):
     return [w for w in BAD_WORDS if re.search(r"\b" + re.escape(w) + r"\b", text.lower())]
 
 
+def board():
+    """For each row of the board at round end: the best of the four sets, by round (index 1-8; 8 = round 8 and later)."""
+    best = {}
+    folder = os.path.join(ROSTER, "work", "moments")
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not name.endswith(".tsv"):
+            continue
+        part = False
+        for line in open(os.path.join(folder, name)):
+            if line.startswith("# the board"):
+                part = True
+            if not part or line.startswith("#") or line.startswith("state"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            for i, v in enumerate(c[3:], 1):
+                if v:
+                    b = best.setdefault(c[0], {})
+                    b[i] = max(b.get(i, 0), float(v))
+    return best
+
+
+def row(best, start):
+    return next((v for k, v in best.items() if k.startswith(start)), None)
+
+
+def check_numbers(L, r, best, fails):
+    try:
+        strong, kr, kc = int(r.get("strong_from") or ""), int(r.get("key_round") or ""), float(r.get("key_cost") or "")
+        need = {c: float(r.get(c) or "") for c in PLAN_NUMBERS}
+    except ValueError:
+        fails.append(f"{L} plan: strong_from, key_round, key_cost, front, bases and hand must be numbers")
+        return
+    if not best:
+        fails.append("work/moments/: no counts of real games (node factions/roster/work/moment_counts.js)")
+        return
+    rs, rk = min(max(strong, 1), 8), min(max(kr, 1), 8)
+    for c, start in PLAN_NUMBERS.items():
+        b = row(best, start)
+        if b and need[c] > b.get(rs, 0):
+            fails.append(f"{L} plan {c}: needs {need[c]:g} in round {strong}; real games reach {b.get(rs, 0):g} at most")
+    gave, lanes = row(best, "supply a lane gave"), row(best, "lanes with a unit")
+    if gave and lanes:
+        lane = gave.get(rk, 0) * 3 / max(lanes.get(rk, 1), 1)
+        if kc > lane:
+            fails.append(f"{L} plan key_cost: {kc:g} in round {kr}; a lane with units gives about {lane:.1f} then")
+
+
+# Kaptain's cases: plans that promise more than real games hold; each must fail
+CASES = [
+    ("A", {"strong_from": "3", "front": "9", "bases": "1", "hand": "3", "key_round": "2", "key_cost": "1"}, "front"),
+    ("D", {"strong_from": "2", "front": "2", "bases": "2", "hand": "3", "key_round": "2", "key_cost": "1"}, "bases"),
+    ("C", {"strong_from": "6", "front": "3", "bases": "1", "hand": "10", "key_round": "3", "key_cost": "1"}, "hand"),
+    ("E", {"strong_from": "3", "front": "3", "bases": "1", "hand": "3", "key_round": "2", "key_cost": "4"}, "key_cost"),
+]
+
+
+def self_test(best):
+    for L, r, what in CASES:
+        f = []
+        check_numbers(L, r, best, f)
+        assert any(f" {what}:" in x for x in f), f"plan check misses: {L} {what} {r}"
+
+
 def check_plans(have, fails):
     syn = {}
     with open(os.path.join(ROSTER, "work", "synergies.tsv")) as f:
@@ -72,6 +142,9 @@ def check_plans(have, fails):
     for L in sorted(set(have) - {r["letter"] for r in rows}):
         fails.append(f"{L}: no plan")
     seen = {c: {} for c in PLAN_TEXT}
+    best = board()
+    if best:
+        self_test(best)
     for r in rows:
         L = r["letter"]
         if L not in have:
@@ -96,6 +169,7 @@ def check_plans(have, fails):
                 fails.append(f"{L} plan {c}: '{r.get(c)}' is not a synergy of the faction")
             elif pair <= STATS:
                 fails.append(f"{L} plan {c}: '{r.get(c)}' is two stats only")
+        check_numbers(L, r, best, fails)
         if len(set(jobs)) < 3:
             fails.append(f"{L} plan: take, hold and remove are not three different synergies")
 

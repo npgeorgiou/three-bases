@@ -77,6 +77,8 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   the front".
 - Nothing happens between round end and round start. A round-start keyword acts on round-start things (supply, draws,
   who starts); one about what happened in the round acts at round end, never "at round start, for each ... last round".
+- A game plan's timings come from the baseline: front cells are never all full (5 to 6 of 9 late), two bases are
+  not held in round 2, hands with real cards hold 2 to 5, and a lane with units gives about 2 supply in round 2.
 - A moment that few measured cards make (a unit coming back, a unit sent back to hand) is low in the baseline only
   because those cards were few: it is never called rare from the counts.
 - The moment must happen often in real games (the baseline of step 8.3): units rarely move, and 2 units seldom die in

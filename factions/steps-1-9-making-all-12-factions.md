@@ -83,12 +83,23 @@ the library's names for concepts.
       cares about most. A script written at this step (`tools/roster_table_check.py`) checks each answer against the
       faction's concepts and fails on words that break the game's rules ("move first", "strikes first", "placed at
       round end").
-   2. The game plan (`roster/plans.tsv`), grown from the seven answers, one column each: how it wins (which bases, and
+   2. The baseline comes first, read whole: `work/moments/report.md`, made by `work/moment_counts.js`, which plays four
+      sets of games apart, each on its own version of the game: plain units of every cost and shape; Tagma, Ashfang
+      Horde and Exanimati; the five factions of 3 November; the seven of 4 November. It counts per game and per round
+      how often each moment happens (a unit moves, 2 or more units die in one action, a base changes owner, a unit is
+      hit and survives, a unit returns to hand, a card is drawn by a card...) and what the board holds at each round
+      end (units, front cells filled, lanes with a unit, supply, hand, deck, bases held). The old factions show what
+      cards with text make happen; plain units show what the board does without them.
+      The game plan (`roster/plans.tsv`), grown from the seven answers and the baseline, one column each: how it wins (which bases, and
       why its concepts take them: "its dying units leave units behind, so killing its front row costs it no dots");
       what it sets up first and how long that takes; when in the game it is strong and when weak; what the enemy does
       against it and how it answers ("a banished unit leaves nothing behind"); its jobs: which synergy (its two
       concepts) takes bases, which holds them, which removes enemies. Nothing in a plan could be said of another
-      faction. A walk on the board, cell by cell with the enemy's one action between, comes last and only checks the
+      faction. Its timings and what it needs on the board are what real games show: six number columns, the round it is
+      strong from (strong_from) with the front cells filled, bases held and cards in hand it needs then (front, bases,
+      hand), and the round its key cards are played (key_round) with their cost (key_cost); `tools/roster_table_check.py`
+      fails a plan that needs more than the best of the four sets holds in that round, or key cards a lane with units
+      can't pay for then (in round 2 a lane gives about 2: "its spells in round 2" fails for spells of 4). A walk on the board, cell by cell with the enemy's one action between, comes last and only checks the
       plan, with a supply sheet (`game-rules-for-designers.md`, 1b).
    3. Before any keyword, read `factions/4-kaptains-ideas.txt` whole: Kaptain's ideas are used where they fit a synergy.
       The keywords of all factions are made together, on this game's own things (dots and front cells, rows, columns,
@@ -96,17 +107,11 @@ the library's names for concepts.
       and end, who starts the round, one action per turn, passing, moving, reach, strikes and fixed damage, shields,
       draws, the hand, the deck, the discard pile, Immobile). Each grows from a synergy and names real
       card pairs of that synergy from 2 or more games as its sources.
-      The baseline comes first: `work/moments/report.md`, made by `work/moment_counts.js`, which plays four sets of
-      games apart, each on its own version of the game: plain units of every cost and shape; Tagma, Ashfang Horde and
-      Exanimati; the five factions of 3 November; the seven of 4 November. It counts per game and per round how often
-      each moment happens (a unit moves, 2 or more units die in one action, a base changes owner, a unit is hit and
-      survives, a unit returns to hand, a card is drawn by a card...) and what the board holds at each round end. A
-      keyword is made only at a moment that happens often in these games, or that the faction's own cards make happen
-      often (units rarely move: a keyword that needs a move is a few cards, never a signature). The old factions show
-      what cards with text make happen; plain units show what the board does without them. A moment counts as rare only
-      when units could make it happen and seldom did (plain units can move and seldom do); a moment that few of the
-      measured cards make (a unit coming back, a unit sent back to hand) is low only because those cards were few, and
-      says nothing about a faction built on it.
+      The moments come from the baseline read before the plan (8.2): a keyword is made only at a moment that happens
+      often in those games, or that the faction's own cards make happen often (units rarely move: a keyword that needs
+      a move is a few cards, never a signature). A moment counts as rare only when units could make it happen and
+      seldom did (plain units can move and seldom do); a moment that few of the measured cards make (a unit coming back,
+      a unit sent back to hand) is low only because those cards were few, and says nothing about a faction built on it.
       Research next: `work/real_links.py <letter>` lists the faction's synergies that real cards really link in 2
       or more games, each with one real card pair per game and why they link; a link made only by a tribe tag, a hit on
       the enemy player or hero, or a life total is left out, as Three Bases has none of these. Where a synergy needs more,
