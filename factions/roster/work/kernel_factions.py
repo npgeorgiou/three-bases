@@ -17,7 +17,7 @@
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
    real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
    only to a faction whose kernel has CUT+ concepts linked with it and where its fit is MIN_FIT or more. A faction has
-   no cap; a concept is in at most ROUNDS factions. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
+   no cap; a concept is in at most ROUNDS factions, its cores counted. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
    with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
    its reason.
    What a faction is about: its kernel and the concepts placed in it. Each part of an old idea goes whole to the faction it
@@ -114,9 +114,10 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'one relic they need, wake their warriors into greater forms and hide them under the sand. They build engines '
         'from buried parts and arm their warriors with relics that pass to whoever wins them (Forge)',
         'the kingdom of Kush'),
-    ('faeria', 'Green'): ('Growers',
-        'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
-        'The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops', 'the hill-fort builders of Iron Age Britain'),
+    ('runeterra', 'Freljord'): ('Frostborn',
+        'plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply',
+        'The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, '
+        'mend in the cold and then march out with giants', 'the Sami reindeer herders'),
     ('gwent', 'Monster'): ('Devourers',
         'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
         'The Ember Cult: fire-worshippers who feed their own to the furnace for power', 'the sacrifice priests of Tenochtitlan'),
@@ -197,6 +198,7 @@ def place(fac):
         return not any(c in have[j] and over_half(mine, set(have[j])) for j in range(n) if j != i)
     for rnd in range(ROUNDS):
         for c in pool:
+            if sum(c in h for h in have) >= ROUNDS: continue  # a concept is in at most ROUNDS factions, cores counted
             cands = sorted(((fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and cut(c, i)), reverse=True)
             ok = next(((f, -i) for f, i in cands if f >= MIN_FIT and shares_ok(c, -i)), None)
             if not ok: continue
@@ -296,6 +298,8 @@ def roster():
     cands.sort(key=lambda r: (cover(r), -r['above'], r['source']))
     chosen = old + cands[:KEEP - len(old)]
     dropped += [(r, None) for r in cands[KEEP - len(old):]]
+    many = {c: n for c, n in collections.Counter(c for x in chosen for c in x['kernel']).items() if n > ROUNDS}
+    if many: print('WARNING: in more than', ROUNDS, 'cores:', many)
     return chosen, dropped
 
 def run():

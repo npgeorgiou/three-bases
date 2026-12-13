@@ -129,12 +129,12 @@ FULL = {
     'Wardens': (['disable', 'silence', 'banish', 'bounce_enemy'], ['attack_lock', 'destroy']),  # Hold; Toll stays a mechanism
     'Menders': (['heal', 'lifesteal', 'cheat_death', 'ping'], ['revive', 'regeneration']),  # refuse to die
     'Legion': (['summon', 'temporary_buff', 'attack_gain'], ['buff', 'damage_reduction', 'fight_enemy']),  # Rally, full rows, mass attack
-    'Bastion': (['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'], ['defence_gain', 'destroy']),  # trying hurts
-    'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'defence_gain', 'damage_reduction']),  # safe while growing
-    'Monoliths': (['immobilize', 'ranged', 'defence_gain', 'positional'], ['stat_gain', 'aoe_damage']),  # Foundations, Column Reach
+    'Bastion': (['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'], ['shield', 'destroy']),  # walls take the first hit; trying hurts
+    'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'immunity', 'damage_reduction']),  # safe while growing
+    'Monoliths': (['immobilize', 'ranged', 'defence_gain', 'positional'], ['stat_gain', 'taunt']),  # Foundations, walls
     'Collision': (['forced_movement', 'damage', 'movement'], ['aoe_damage', 'positional', 'swap']),  # Tremor, cells, Shove
     'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'hand_disruption']),  # Infiltrate, Burdens, Pickpocket
-    'Treasury': (['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'], ['permanent_growth', 'defence_gain']),  # Hoard, survive early
+    'Treasury': (['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'], ['permanent_growth', 'block_armor']),  # Hoard, armoured savers survive early
     'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
 }
 # Parts of a fuller faction: one strong twist each, judged only by its heart (Claude's): the concepts of its twist
@@ -162,10 +162,10 @@ def measure(cs):
 
 def parts(fac):
     """each part of an old idea, whole, to a faction of fac -> {part: (faction or None, why)}: by hand (PART_BY_HAND), or
-    by its heart only: the average over PART_HEART of 1 if the faction has the concept, else step 6.5's fit, to the best
+    by its heart only: the average over PART_HEART of 1 if the concept is in the faction's core, else step 6.5's fit, to the best
     faction passing step 6.5's test; why names each heart concept's fit there"""
-    def fit1(c, x):
-        if c in x['about']: return 1.0
+    def fit1(c, x):  # a part's heart must meet a faction's core: a concept only placed in it counts by its links
+        if c in x['kernel']: return 1.0
         w = [kf.KERNEL_COUNTS if k < len(x['kernel']) else 1 for k in range(len(x['about']))]
         return sum(wk * (kf.link(c, q) > 0) for wk, q in zip(w, x['about'])) / sum(w)
     def passes(cs, x): return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT

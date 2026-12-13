@@ -34,29 +34,22 @@ The Wind Riders: horse clans of the long plains who strike in waves; a squadron 
 ### Placed, linked mostly by real cards
 
 - Cards cost less
-- Stat loss
-- Transform my card into another
-- Send an enemy unit back
-- A unit levels up on the board
-- Bring back dead units
 - Sacrifice my own units
-- Summon units / tokens
-- Move enemy units
+- Transform my card into another
+- Excess damage carries on
+- Move my units
 
 ### Placed, linked mostly by real decks
 
-- Stealth / hidden until it acts
 - Strikes with its defence
 
 ### What of it acts on enemy units
 
-- Stat loss
-- Send an enemy unit back
-- Move enemy units
+- Excess damage carries on
 
 ### Deck style: what its decks are like
 
-- Mostly summoned units
+- nothing stands out
 
 ## Arcanists
 
@@ -99,36 +92,23 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 - Clog the opponent's board
 - Put into play for free
 - Silence
-- Deal damage
+- Send an enemy unit back
 - Discard my own cards
-- Small repeatable damage
 
 ### Placed, linked mostly by real decks
 
-- Reuse my cards
-- More or faster base resource
-- Attack the opponent's hand
-- Can't attack
-- Expensive card
-- Junk cards into a deck or hand
+- nothing
 
 ### What of it acts on enemy units
 
 - Damage to many at once
 - Clog the opponent's board
 - Silence
-- Deal damage
-- Small repeatable damage
-- Attack the opponent's hand
-- Can't attack
-- Junk cards into a deck or hand
+- Send an enemy unit back
 
 ### Deck style: what its decks are like
 
 - Many spells
-- High curve
-- Few big units
-- Mostly units played from hand
 
 ## Wardens
 
@@ -162,17 +142,12 @@ The Lockmasters: keepers of the river-locks who decide who passes. They chain a 
 
 ### Placed, linked mostly by real cards
 
-- Move my units
-- Look at cards and pick
 - Return my unit from the board to hand
 
 ### Placed, linked mostly by real decks
 
 - More or faster base resource
 - Disrupt the opponent's plans
-- Expensive card
-- Destroys itself / temporary unit
-- Swap positions
 
 ### What of it acts on enemy units
 
@@ -186,11 +161,7 @@ The Lockmasters: keepers of the river-locks who decide who passes. They chain a 
 
 ### Deck style: what its decks are like
 
-- High curve
-- Expensive units
-- Expensive spells
 - Few big units
-- Mostly units played from hand
 
 ## Menders
 
@@ -225,30 +196,24 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 
 ### Placed, linked mostly by real cards
 
-- Damage to many at once
 - Block points that wear off
 - A unit levels up on the board
-- Stat gain
+- Improve cards in hand or deck
 
 ### Placed, linked mostly by real decks
 
 - Make a unit stronger
 - Discard my own cards
-- Grows again and again
+- Back to hand when it dies or leaves play
 - Row-wide lasting effects
 - Damage over time
-- Stat loss
-- Clog the opponent's board
-- Back to hand when it dies or leaves play
+- Hits my own side too
 
 ### What of it acts on enemy units
 
 - Lifesteal / drain
 - Small repeatable damage
-- Damage to many at once
 - Damage over time
-- Stat loss
-- Clog the opponent's board
 
 ### Deck style: what its decks are like
 
@@ -297,15 +262,16 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 ### Placed, linked mostly by real cards
 
 - Excess damage carries on
+- Extra turns or actions
 - Improve cards in hand or deck
 - Set stats to a number
-- Attack more than once
-- Return my unit from the board to hand
 - Double or multiply stats
-- Board wipe
-- Heal every turn
+- A unit levels up on the board
+- Attach or merge onto a unit
 - Repeat or double triggers
-- Bring back dead units
+- Return my unit from the board to hand
+- Board wipe
+- Back to hand when it dies or leaves play
 
 ### Placed, linked mostly by real decks
 
@@ -360,20 +326,19 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 - Strikes with its defence
 - Can't attack
 - Immune / can't be targeted
-- Defence gain
+- Absorb one hit
 - Destroy outright
 
 ### Placed, linked mostly by real cards
 
 - Move enemy units
-- Absorb one hit
 - Stat gain
-- Board wipe
 - My unit fights a chosen enemy
 
 ### Placed, linked mostly by real decks
 
 - Where units can be placed
+- Hidden and revealed information
 
 ### What of it acts on enemy units
 
@@ -381,12 +346,11 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 - Can't attack
 - Destroy outright
 - Move enemy units
-- Board wipe
 - My unit fights a chosen enemy
 
 ### Deck style: what its decks are like
 
-- Lasts more than it hits
+- nothing stands out
 
 ## Ascendants
 
@@ -416,36 +380,37 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 - A unit levels up on the board
 - Stat gain
 - Attack gain
-- Defence gain
+- Immune / can't be targeted
 - Take less damage
 
 ### Placed, linked mostly by real cards
 
-- Attack right away
-- Extra turns or actions
-- Restore health
+- Defence gain
 - Move my units
-- Sacrifice my own units
-- Double or multiply stats
-- Taunt
 - Temporary bonus
-- Copy cards or units
 - Move enemy units
-- Attach or merge onto a unit
-- Set stats to a number
+- Destroys itself / temporary unit
+- Double or multiply stats
 
 ### Placed, linked mostly by real decks
 
+- Restore health
+- Gain resources
+- Stat loss
 - Ready a used unit again
-- Hidden and revealed information
+- Attack more than once
+- My spells and abilities get stronger
+- Discard my own cards
 
 ### What of it acts on enemy units
 
 - Move enemy units
+- Stat loss
 
 ### Deck style: what its decks are like
 
-- nothing stands out
+- Many spells
+- Low curve
 
 ## Monoliths
 
@@ -476,27 +441,25 @@ The Standing Folk: living stone that never moves once it is set (All Immobile). 
 - Defence gain
 - Position and space
 - Stat gain
-- Damage to many at once
+- Taunt
 
 ### Placed, linked mostly by real cards
 
-- Turn an enemy into something weaker
-- Gain resources
-- Make a unit stronger
-- Take less damage
-- Destroy outright
-- Improve cards in hand or deck
+- nothing
 
 ### Placed, linked mostly by real decks
 
-- nothing
+- Can't attack
+- Reuse my cards
+- Heal every turn
+- Where units can be placed
+- Stat loss
 
 ### What of it acts on enemy units
 
 - Can't move
-- Damage to many at once
-- Turn an enemy into something weaker
-- Destroy outright
+- Can't attack
+- Stat loss
 
 ### Deck style: what its decks are like
 
@@ -546,12 +509,9 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 ### Placed, linked mostly by real cards
 
 - Take less damage
-- Hits my own side too
 - Small repeatable damage
-- Summon units / tokens
 - Attack right away
 - Block points that wear off
-- Repeat or double triggers
 
 ### Placed, linked mostly by real decks
 
@@ -559,7 +519,8 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Send an enemy unit back
 - Damage over time
 - Make a unit weaker
-- Where units can be placed
+- Hits my own side too
+- Ranged attack / long reach
 - Steal from the opponent
 - Terrain / board features
 - Clog the opponent's board
@@ -581,9 +542,7 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 ### Deck style: what its decks are like
 
-- Many spells
 - Few big units
-- Mostly summoned units
 
 ## Thieves
 
@@ -616,23 +575,18 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 
 ### Placed, linked mostly by real cards
 
-- Sacrifice my own units
+- Put into play for free
 
 ### Placed, linked mostly by real decks
 
 - Banish / exile
-- Destroy outright
 - Give my units or cards to the opponent
 - Draw cards
 - Swap or replace hands or decks
 - Junk cards into a deck or hand
-- Mill the opponent's deck
 - Change the game's rules
 - Look at cards and pick
 - Search the deck for a card
-- Create new cards
-- Stat gain
-- Summon units / tokens
 
 ### What of it acts on enemy units
 
@@ -640,13 +594,11 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 - Clog the opponent's board
 - Attack the opponent's hand
 - Banish / exile
-- Destroy outright
 - Junk cards into a deck or hand
-- Mill the opponent's deck
 
 ### Deck style: what its decks are like
 
-- Many spells
+- nothing stands out
 
 ## Treasury
 
@@ -675,22 +627,19 @@ The Counting House: merchant princes who fight with what they saved. Their vault
 - Expensive card
 - Cards cost less
 - Grows again and again
-- Defence gain
+- Block points that wear off
 
 ### Placed, linked mostly by real cards
 
 - Damage to several separate targets
 - Bring back dead units
-- Extra turns or actions
-- Position and space
-- Heal every turn
+- Transform my card into another
 
 ### Placed, linked mostly by real decks
 
 - Set a cost to a fixed number
-- Immune / can't be targeted
 - My spells and abilities get stronger
-- Ready a used unit again
+- Set stats to a number
 
 ### What of it acts on enemy units
 
@@ -701,7 +650,7 @@ The Counting House: merchant princes who fight with what they saved. Their vault
 - High curve
 - Expensive units
 - Expensive spells
-- Tough for its cost
+- Few big units
 
 ## Rotborn
 
@@ -737,40 +686,175 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 ### Placed, linked mostly by real cards
 
 - My unit fights a chosen enemy
-- Damage to many at once
-- Attack gain
-- Small repeatable damage
-- More or faster base resource
 - Deal damage
-- A unit levels up on the board
 
 ### Placed, linked mostly by real decks
 
 - Board wipe
 - Hidden and revealed information
 - Cheat death
-- Cards cost less
+- Set a cost to a fixed number
+- Steal from the opponent
 - Hits my own side too
+- Destroys itself / temporary unit
 
 ### What of it acts on enemy units
 
 - Disrupt the opponent's plans
 - Destroy outright
 - My unit fights a chosen enemy
-- Damage to many at once
-- Small repeatable damage
 - Deal damage
 - Board wipe
+- Steal from the opponent
+
+### Deck style: what its decks are like
+
+- Few big units
+- Mostly summoned units
+
+## Frostborn
+
+Plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply.
+
+### Who they are
+
+The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, mend in the cold and then march out with giants.
+
+### Made from
+
+- the real faction Freljord (runeterra)
+
+### Kernel
+
+- Expensive card: 27 of 100 cards
+- Attack set to 0: 10 of 100 cards
+- Damage to many at once: 10 of 100 cards
+- Heal every turn: 7 of 100 cards
+- Improve cards in hand or deck: 7 of 100 cards
+- More or faster base resource: 5 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- nothing
+
+### Placed, linked mostly by real decks
+
+- Can't move
+- Attack more than once
+- Board wipe
+- Set stats to a number
+- Stat loss
+
+### What of it acts on enemy units
+
+- Attack set to 0
+- Damage to many at once
+- Can't move
+- Board wipe
+- Stat loss
+
+### Deck style: what its decks are like
+
+- Many spells
+- High curve
+- Expensive units
+- Expensive spells
+- Few big units
+
+## Devourers
+
+Sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back.
+
+### Who they are
+
+The Ember Cult: fire-worshippers who feed their own to the furnace for power.
+
+### Made from
+
+- the real faction Monster (gwent)
+
+### Kernel
+
+- Double or multiply stats: 16 of 100 cards
+- Sacrifice my own units: 17 of 100 cards
+- Row-wide lasting effects: 8 of 100 cards
+- Position and space: 7 of 100 cards
+- Banish / exile: 3 of 100 cards
+- Bring back dead units: 3 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- Attack gain
+- Deal damage
+- Return my unit from the board to hand
+- Copy cards or units
+- Draw cards
+- Attach or merge onto a unit
+
+### Placed, linked mostly by real decks
+
+- Cheat death
+- Expensive card
+- Repeat or double triggers
+- Destroys itself / temporary unit
+- Small repeatable damage
+
+### What of it acts on enemy units
+
+- Banish / exile
+- Deal damage
+- Small repeatable damage
 
 ### Deck style: what its decks are like
 
 - Many spells
 - Many buildings (stay in play, never move)
-- Cheap units
 - Few big units
 - Weak for its cost
 - Fragile for its cost
-- Mostly summoned units
+
+## Wellkeepers
+
+Shields and heals its units, makes them tougher, picks its cards and silences enemy units.
+
+### Who they are
+
+The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded.
+
+### Made from
+
+- the real faction Targon (runeterra)
+
+### Kernel
+
+- Defence gain: 29 of 100 cards
+- Look at cards and pick: 12 of 100 cards
+- Excess damage carries on: 13 of 100 cards
+- Absorb one hit: 10 of 100 cards
+- Restore health: 5 of 100 cards
+- Silence: 2 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- Extra turns or actions
+- Put into play for free
+
+### Placed, linked mostly by real decks
+
+- Copy cards or units
+- Create new cards
+- Lifesteal / drain
+- Immune / can't be targeted
+
+### What of it acts on enemy units
+
+- Excess damage carries on
+- Silence
+- Lifesteal / drain
+
+### Deck style: what its decks are like
+
+- Many spells
 
 ## Wakers
 
@@ -804,186 +888,29 @@ The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers 
 
 ### Placed, linked mostly by real cards
 
-- Attach or merge onto a unit
-- Move my units
-- Double or multiply stats
+- Attack right away
+- Extra turns or actions
 
 ### Placed, linked mostly by real decks
 
-- Can't attack
 - Can't act at all
-- Act the turn it arrives
+- Attach or merge onto a unit
 - Fill my own discard pile
+- Swap positions
+- Can't attack
 - Give my units or cards to the opponent
-- Excess damage carries on
 - Back to hand when it dies or leaves play
-- Set stats to a number
-- Steal from the opponent
-- Copy cards or units
-- My unit fights a chosen enemy
 
 ### What of it acts on enemy units
 
 - Damage to several separate targets
-- Can't attack
 - Can't act at all
-- Excess damage carries on
-- Steal from the opponent
-- My unit fights a chosen enemy
+- Can't attack
 
 ### Deck style: what its decks are like
 
 - Many buildings (stay in play, never move)
 - Mostly summoned units
-
-## Growers
-
-Strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards.
-
-### Who they are
-
-The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops.
-
-### Made from
-
-- the real faction Green (faeria)
-
-### Kernel
-
-- Defence gain: 49 of 100 cards
-- Attack gain: 42 of 100 cards
-- Taunt: 17 of 100 cards
-- Can't move: 17 of 100 cards
-- Terrain / board features: 22 of 100 cards
-- Improve cards in hand or deck: 7 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- Can't attack
-- Destroys itself / temporary unit
-- Hits my own side too
-
-### Placed, linked mostly by real decks
-
-- Expensive card
-- Attack more than once
-- Heal every turn
-- Strikes with its defence
-- Block points that wear off
-- Restore health
-
-### What of it acts on enemy units
-
-- Can't move
-- Can't attack
-
-### Deck style: what its decks are like
-
-- Many spells
-- Cheap units
-- Weak for its cost
-- Lasts more than it hits
-- Plain cards (little text)
-
-## Devourers
-
-Sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back.
-
-### Who they are
-
-The Ember Cult: fire-worshippers who feed their own to the furnace for power.
-
-### Made from
-
-- the real faction Monster (gwent)
-
-### Kernel
-
-- Double or multiply stats: 16 of 100 cards
-- Sacrifice my own units: 17 of 100 cards
-- Row-wide lasting effects: 8 of 100 cards
-- Position and space: 7 of 100 cards
-- Banish / exile: 3 of 100 cards
-- Bring back dead units: 3 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- Attack gain
-- Deal damage
-- Return my unit from the board to hand
-- Swap positions
-- Defence gain
-- Draw cards
-- Gain resources
-- Transform my card into another
-- Put into play for free
-
-### Placed, linked mostly by real decks
-
-- Cheat death
-- Repeat or double triggers
-- Back to hand when it dies or leaves play
-- Destroys itself / temporary unit
-- Restore health
-- Steal from the opponent
-
-### What of it acts on enemy units
-
-- Banish / exile
-- Deal damage
-- Steal from the opponent
-
-### Deck style: what its decks are like
-
-- Many spells
-- Weak for its cost
-
-## Wellkeepers
-
-Shields and heals its units, makes them tougher, picks its cards and silences enemy units.
-
-### Who they are
-
-The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded.
-
-### Made from
-
-- the real faction Targon (runeterra)
-
-### Kernel
-
-- Defence gain: 29 of 100 cards
-- Look at cards and pick: 12 of 100 cards
-- Excess damage carries on: 13 of 100 cards
-- Absorb one hit: 10 of 100 cards
-- Restore health: 5 of 100 cards
-- Silence: 2 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- Position and space
-- Put into play for free
-- Make a unit stronger
-- Discard my own cards
-- Extra turns or actions
-
-### Placed, linked mostly by real decks
-
-- Copy cards or units
-- Create new cards
-- Lifesteal / drain
-- Immune / can't be targeted
-
-### What of it acts on enemy units
-
-- Excess damage carries on
-- Silence
-- Lifesteal / drain
-
-### Deck style: what its decks are like
-
-- Many spells
-- Low curve
 
 ## Concepts no faction has
 
@@ -994,12 +921,13 @@ Because it links with at most 1 of any faction's 6 kernel concepts:
 
 Because it links with under half of the concepts of every faction it could join:
 
-- Attack set to 0
 - Better or chosen cards
 - Make the opponent's cards cost more
 - Alternative costs
 - Strike back when attacked
 - Mark a target for later hits
+- Mill the opponent's deck
+- Turn an enemy into something weaker
 - Keep my units alive
 - Switch stances or forms
 
