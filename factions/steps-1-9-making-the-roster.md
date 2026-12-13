@@ -70,7 +70,8 @@ the library's names for concepts.
       a time, to the faction it fits best that doesn't have it yet. It goes only where at least 2 kernel concepts link
       with it and it fits at least half, so a faction stays one idea as it grows. A concept ends in at most 3 factions; a
       faction has no cap. A concept never goes where it would make two factions share more than 3 tenths of the smaller
-      one's concepts. A concept no faction takes is listed with the reason. "When" concepts come later, from each
+      one's concepts, nor into a faction whose never list names it: the concepts its idea gives no reason for, each with
+      the reason (Claude's, `NEVER` in `work/old_ideas.py`, for Kaptain to agree); it goes to the next faction that fits. A concept no faction takes is listed with the reason. "When" concepts come later, from each
       faction's list. Each part of an old idea goes whole to the faction its heart fits best: the concepts of its
       twist only (Claude's), by the same fit (a concept the faction has fits fully; the average, Claude's) and the
       same test. A part whose heart the library can't measure (dots; pairs, on 10 real cards) is placed by Claude by

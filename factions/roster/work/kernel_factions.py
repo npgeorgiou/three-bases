@@ -17,7 +17,8 @@
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
    real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
    only to a faction whose kernel has CUT+ concepts linked with it and where its fit is MIN_FIT or more. A faction has
-   no cap; a concept is in at most ROUNDS factions, its cores counted. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
+   no cap; a concept is in at most ROUNDS factions, its cores counted; never in a faction whose NEVER list
+   (old_ideas.NEVER) names it. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
    with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
    its reason.
    What a faction is about: its kernel and the concepts placed in it. Each part of an old idea goes whole to the faction it
@@ -199,7 +200,7 @@ def place(fac):
     for rnd in range(ROUNDS):
         for c in pool:
             if sum(c in h for h in have) >= ROUNDS: continue  # a concept is in at most ROUNDS factions, cores counted
-            cands = sorted(((fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and cut(c, i)), reverse=True)
+            cands = sorted(((fit(c, i), -i) for i in range(n) if 'frozen' not in fac[i] and c not in have[i] and c not in fac[i].get('never', ()) and cut(c, i)), reverse=True)
             ok = next(((f, -i) for f, i in cands if f >= MIN_FIT and shares_ok(c, -i)), None)
             if not ok: continue
             f, i = ok
@@ -297,6 +298,7 @@ def roster():
         else: cands.append(r)
     cands.sort(key=lambda r: (cover(r), -r['above'], r['source']))
     chosen = old + cands[:KEEP - len(old)]
+    for x in chosen: x['never'] = old_ideas.NEVER.get(x.get('old') or NAMED.get(x['source'], ('',))[0], {})
     dropped += [(r, None) for r in cands[KEEP - len(old):]]
     many = {c: n for c, n in collections.Counter(c for x in chosen for c in x['kernel']).items() if n > ROUNDS}
     if many: print('WARNING: in more than', ROUNDS, 'cores:', many)
@@ -347,7 +349,8 @@ def run():
                       + [(f'Mechanisms of the old idea {p}, taken whole', mech(p)) for p in x['parts']] +
                       [('Kernel', [cards(c) for c in x['kernel']]),
                        ('Placed, linked mostly by real cards', [name(c) for c in x['bycards']]),
-                       ('Placed, linked mostly by real decks', [name(c) for c in x['bydecks']])],
+                       ('Placed, linked mostly by real decks', [name(c) for c in x['bydecks']]),
+                       ('Never, its idea has no reason for it', [f'{name(c)}: {why}' for c, why in x['never'].items()])],
                       x['enemy'], x['markers'])
     page += ['## Concepts no faction has', '']
     for why in sorted(set(HOMELESS.values())):

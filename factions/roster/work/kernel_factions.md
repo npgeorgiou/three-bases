@@ -34,18 +34,26 @@ The Wind Riders: horse clans of the long plains who strike in waves; a squadron 
 ### Placed, linked mostly by real cards
 
 - Cards cost less
-- Sacrifice my own units
-- Transform my card into another
-- Excess damage carries on
-- Move my units
+- Bring back dead units
+- Stat loss
+- Move enemy units
+- Extra turns or actions
 
 ### Placed, linked mostly by real decks
 
-- Strikes with its defence
+- nothing
+
+### Never, its idea has no reason for it
+
+- Attach or merge onto a unit: nothing is attached to its cheap riders
+- Sacrifice my own units: it cycles its cheap units through the front row, it does not give them up
+- Strikes with its defence: its units are cheap attackers, not walls
+- Transform my card into another: nothing in it changes what a unit is
 
 ### What of it acts on enemy units
 
-- Excess damage carries on
+- Stat loss
+- Move enemy units
 
 ### Deck style: what its decks are like
 
@@ -89,22 +97,28 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 
 ### Placed, linked mostly by real cards
 
-- Clog the opponent's board
 - Put into play for free
 - Silence
 - Send an enemy unit back
-- Discard my own cards
 
 ### Placed, linked mostly by real decks
 
-- nothing
+- Discard my own cards
+- Attack the opponent's hand
+- Reuse my cards
+
+### Never, its idea has no reason for it
+
+- Any damage kills: its spells deal damage by amount, not killing touches
+- Sacrifice my own units: its army is spells; it never gives up units
+- Clog the opponent's board: its spells hit enemies; nothing puts units into the enemy camp
 
 ### What of it acts on enemy units
 
 - Damage to many at once
-- Clog the opponent's board
 - Silence
 - Send an enemy unit back
+- Attack the opponent's hand
 
 ### Deck style: what its decks are like
 
@@ -142,12 +156,19 @@ The Lockmasters: keepers of the river-locks who decide who passes. They chain a 
 
 ### Placed, linked mostly by real cards
 
+- My unit fights a chosen enemy
+- Move my units
 - Return my unit from the board to hand
 
 ### Placed, linked mostly by real decks
 
 - More or faster base resource
 - Disrupt the opponent's plans
+- Hidden and revealed information
+
+### Never, its idea has no reason for it
+
+- nothing
 
 ### What of it acts on enemy units
 
@@ -157,11 +178,13 @@ The Lockmasters: keepers of the river-locks who decide who passes. They chain a 
 - Send an enemy unit back
 - Can't attack
 - Destroy outright
+- My unit fights a chosen enemy
 - Disrupt the opponent's plans
 
 ### Deck style: what its decks are like
 
 - Few big units
+- Mostly units played from hand
 
 ## Menders
 
@@ -196,23 +219,28 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 
 ### Placed, linked mostly by real cards
 
-- Block points that wear off
 - A unit levels up on the board
 - Improve cards in hand or deck
 
 ### Placed, linked mostly by real decks
 
+- Block points that wear off
+- Clog the opponent's board
 - Make a unit stronger
-- Discard my own cards
 - Back to hand when it dies or leaves play
 - Row-wide lasting effects
 - Damage over time
-- Hits my own side too
+
+### Never, its idea has no reason for it
+
+- Hits my own side too: it refuses to let its own units fall; it never hurts them
+- Discard my own cards: nothing in it throws cards away
 
 ### What of it acts on enemy units
 
 - Lifesteal / drain
 - Small repeatable damage
+- Clog the opponent's board
 - Damage over time
 
 ### Deck style: what its decks are like
@@ -262,28 +290,31 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 ### Placed, linked mostly by real cards
 
 - Excess damage carries on
-- Extra turns or actions
 - Improve cards in hand or deck
+- Return my unit from the board to hand
 - Set stats to a number
 - Double or multiply stats
-- A unit levels up on the board
-- Attach or merge onto a unit
+- Attack more than once
 - Repeat or double triggers
-- Return my unit from the board to hand
-- Board wipe
-- Back to hand when it dies or leaves play
 
 ### Placed, linked mostly by real decks
 
-- Any damage kills
 - Absorb one hit
+- Strikes with its defence
+
+### Never, its idea has no reason for it
+
+- Transform my card into another: nothing in it changes what a unit is
+- Hits my own side too: it never hurts its own ranks
+- Board wipe: clearing the board kills its own swarm first
+- Any damage kills: its strength is numbers, not single killing blows
+- Attach or merge onto a unit: it fights in ranks; nothing is attached to its units
+- Extra turns or actions: nothing in it acts twice in a row
 
 ### What of it acts on enemy units
 
 - My unit fights a chosen enemy
 - Excess damage carries on
-- Board wipe
-- Any damage kills
 
 ### Deck style: what its decks are like
 
@@ -333,12 +364,17 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 
 - Move enemy units
 - Stat gain
-- My unit fights a chosen enemy
 
 ### Placed, linked mostly by real decks
 
 - Where units can be placed
-- Hidden and revealed information
+- Cheat death
+
+### Never, its idea has no reason for it
+
+- Back to hand when it dies or leaves play: its walls stay; nothing comes back when it leaves
+- Board wipe: it holds the line; clearing the board clears its own walls
+- Hidden and revealed information: nothing in it looks at hidden cards
 
 ### What of it acts on enemy units
 
@@ -346,7 +382,6 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 - Can't attack
 - Destroy outright
 - Move enemy units
-- My unit fights a chosen enemy
 
 ### Deck style: what its decks are like
 
@@ -388,29 +423,30 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 - Defence gain
 - Move my units
 - Temporary bonus
-- Move enemy units
-- Destroys itself / temporary unit
 - Double or multiply stats
+- Attach or merge onto a unit
 
 ### Placed, linked mostly by real decks
 
 - Restore health
 - Gain resources
-- Stat loss
 - Ready a used unit again
-- Attack more than once
-- My spells and abilities get stronger
-- Discard my own cards
+- Stat loss
+
+### Never, its idea has no reason for it
+
+- Extra turns or actions: it grows round by round, never by acting twice
+- Destroys itself / temporary unit: its units grow over many rounds; one that destroys itself loses all it grew
+- Discard my own cards: nothing in it throws cards away
+- My spells and abilities get stronger: its growth comes from its units, not from spells
 
 ### What of it acts on enemy units
 
-- Move enemy units
 - Stat loss
 
 ### Deck style: what its decks are like
 
-- Many spells
-- Low curve
+- nothing stands out
 
 ## Monoliths
 
@@ -450,16 +486,20 @@ The Standing Folk: living stone that never moves once it is set (All Immobile). 
 ### Placed, linked mostly by real decks
 
 - Can't attack
-- Reuse my cards
 - Heal every turn
+- Attach or merge onto a unit
 - Where units can be placed
-- Stat loss
+- Back to hand when it dies or leaves play
+
+### Never, its idea has no reason for it
+
+- Destroys itself / temporary unit: its stones stand for good
+- Reuse my cards: nothing in it takes used cards back
 
 ### What of it acts on enemy units
 
 - Can't move
 - Can't attack
-- Stat loss
 
 ### Deck style: what its decks are like
 
@@ -508,8 +548,11 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 ### Placed, linked mostly by real cards
 
+- Damage over time
 - Take less damage
+- Hits my own side too
 - Small repeatable damage
+- Sacrifice my own units
 - Attack right away
 - Block points that wear off
 
@@ -517,31 +560,30 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 - Can't attack
 - Send an enemy unit back
-- Damage over time
 - Make a unit weaker
-- Hits my own side too
-- Ranged attack / long reach
-- Steal from the opponent
-- Terrain / board features
-- Clog the opponent's board
 - Damage to several separate targets
+- Ranged attack / long reach
+
+### Never, its idea has no reason for it
+
+- Steal from the opponent: it pushes enemies; it never takes them
+- Terrain / board features: it moves units, it does not shape the board
 
 ### What of it acts on enemy units
 
 - Move enemy units
 - Deal damage
 - Damage to many at once
+- Damage over time
 - Small repeatable damage
 - Can't attack
 - Send an enemy unit back
-- Damage over time
 - Make a unit weaker
-- Steal from the opponent
-- Clog the opponent's board
 - Damage to several separate targets
 
 ### Deck style: what its decks are like
 
+- Many spells
 - Few big units
 
 ## Thieves
@@ -588,6 +630,10 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 - Look at cards and pick
 - Search the deck for a card
 
+### Never, its idea has no reason for it
+
+- nothing
+
 ### What of it acts on enemy units
 
 - Steal from the opponent
@@ -631,19 +677,28 @@ The Counting House: merchant princes who fight with what they saved. Their vault
 
 ### Placed, linked mostly by real cards
 
-- Damage to several separate targets
-- Bring back dead units
-- Transform my card into another
+- Put into play for free
+- Look at cards and pick
+- Destroys itself / temporary unit
 
 ### Placed, linked mostly by real decks
 
 - Set a cost to a fixed number
-- My spells and abilities get stronger
-- Set stats to a number
+- Hidden and revealed information
+
+### Never, its idea has no reason for it
+
+- Extra turns or actions: it saves, then buys; nothing in it acts twice
+- Discard my own cards: it keeps everything it has
+- Damage over time: its big buys hit, they do not poison
+- Bring back dead units: it saves supply and buys big; nothing in it brings the dead back
+- Damage to several separate targets: its big buys are plain strong units
+- Transform my card into another: nothing in it changes what a unit is
+- My spells and abilities get stronger: its strength is supply, not spells
 
 ### What of it acts on enemy units
 
-- Damage to several separate targets
+- nothing: design must give it a way
 
 ### Deck style: what its decks are like
 
@@ -686,17 +741,23 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 ### Placed, linked mostly by real cards
 
 - My unit fights a chosen enemy
+- Transform my card into another
 - Deal damage
 
 ### Placed, linked mostly by real decks
 
 - Board wipe
-- Hidden and revealed information
-- Cheat death
-- Set a cost to a fixed number
-- Steal from the opponent
 - Hits my own side too
 - Destroys itself / temporary unit
+- Fill my own discard pile
+- Clog the opponent's board
+
+### Never, its idea has no reason for it
+
+- Mill the opponent's deck: it spreads on the board, not in the enemy deck
+- Cheat death: its units die and leave remains; the remains do the job of surviving
+- Steal from the opponent: it spreads and feeds; it never takes enemy units
+- Hidden and revealed information: nothing in it looks at hidden cards
 
 ### What of it acts on enemy units
 
@@ -705,7 +766,7 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 - My unit fights a chosen enemy
 - Deal damage
 - Board wipe
-- Steal from the opponent
+- Clog the opponent's board
 
 ### Deck style: what its decks are like
 
@@ -735,15 +796,22 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 
 ### Placed, linked mostly by real cards
 
-- nothing
+- A unit levels up on the board
 
 ### Placed, linked mostly by real decks
 
 - Can't move
 - Attack more than once
 - Board wipe
+- Damage to several separate targets
 - Set stats to a number
+- Hits my own side too
 - Stat loss
+
+### Never, its idea has no reason for it
+
+- Attach or merge onto a unit: nothing is attached to its units
+- Steal from the opponent: it freezes enemies, it never takes them
 
 ### What of it acts on enemy units
 
@@ -751,6 +819,7 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 - Damage to many at once
 - Can't move
 - Board wipe
+- Damage to several separate targets
 - Stat loss
 
 ### Deck style: what its decks are like
@@ -786,10 +855,10 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
 - Attack gain
 - Deal damage
-- Return my unit from the board to hand
 - Copy cards or units
-- Draw cards
-- Attach or merge onto a unit
+- Small repeatable damage
+- Return my unit from the board to hand
+- Discard my own cards
 
 ### Placed, linked mostly by real decks
 
@@ -797,21 +866,31 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - Expensive card
 - Repeat or double triggers
 - Destroys itself / temporary unit
-- Small repeatable damage
+- Steal from the opponent
+- Draw cards
+- Board wipe
+
+### Never, its idea has no reason for it
+
+- Hidden and revealed information: nothing in it looks at hidden cards
+- Clog the opponent's board: it feeds its own; nothing goes into the enemy camp
+- Attach or merge onto a unit: it feeds its own to the furnace; nothing is attached to its units
 
 ### What of it acts on enemy units
 
 - Banish / exile
 - Deal damage
 - Small repeatable damage
+- Steal from the opponent
+- Board wipe
 
 ### Deck style: what its decks are like
 
 - Many spells
-- Many buildings (stay in play, never move)
 - Few big units
 - Weak for its cost
 - Fragile for its cost
+- Mostly summoned units
 
 ## Wellkeepers
 
@@ -837,24 +916,26 @@ The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilg
 ### Placed, linked mostly by real cards
 
 - Extra turns or actions
-- Put into play for free
 
 ### Placed, linked mostly by real decks
 
 - Copy cards or units
 - Create new cards
-- Lifesteal / drain
 - Immune / can't be targeted
+- Search the deck for a card
+
+### Never, its idea has no reason for it
+
+- nothing
 
 ### What of it acts on enemy units
 
 - Excess damage carries on
 - Silence
-- Lifesteal / drain
 
 ### Deck style: what its decks are like
 
-- Many spells
+- nothing stands out
 
 ## Wakers
 
@@ -889,7 +970,9 @@ The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers 
 ### Placed, linked mostly by real cards
 
 - Attack right away
+- Excess damage carries on
 - Extra turns or actions
+- Set stats to a number
 
 ### Placed, linked mostly by real decks
 
@@ -898,12 +981,18 @@ The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers 
 - Fill my own discard pile
 - Swap positions
 - Can't attack
-- Give my units or cards to the opponent
 - Back to hand when it dies or leaves play
+
+### Never, its idea has no reason for it
+
+- Steal from the opponent: it digs up its own relics; it never takes enemy cards
+- Clog the opponent's board: it wakes units for itself, never into the enemy camp
+- Give my units or cards to the opponent: it wakes units for itself; it never gives them to the enemy
 
 ### What of it acts on enemy units
 
 - Damage to several separate targets
+- Excess damage carries on
 - Can't act at all
 - Can't attack
 
@@ -913,6 +1002,10 @@ The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers 
 - Mostly summoned units
 
 ## Concepts no faction has
+
+Because every faction it fits shares too many concepts with another:
+
+- Terrain / board features
 
 Because it links with at most 1 of any faction's 6 kernel concepts:
 
@@ -925,6 +1018,7 @@ Because it links with under half of the concepts of every faction it could join:
 - Make the opponent's cards cost more
 - Alternative costs
 - Strike back when attacked
+- Any damage kills
 - Mark a target for later hits
 - Mill the opponent's deck
 - Turn an enemy into something weaker

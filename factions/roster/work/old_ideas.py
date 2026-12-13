@@ -137,6 +137,55 @@ FULL = {
     'Treasury': (['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'], ['permanent_growth', 'block_armor']),  # Hoard, armoured savers survive early
     'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
 }
+# What each faction's idea gives no reason for (Claude's, for Kaptain to agree): never placed in it; the concept goes to
+# the next faction that fits. Keyed by the faction's name.
+NEVER = {
+    'Frostborn': {'merge_attach': 'nothing is attached to its units',
+                'steal': 'it freezes enemies, it never takes them'},
+    'Blitz': {'merge_attach': 'nothing is attached to its cheap riders',
+                'sacrifice': 'it cycles its cheap units through the front row, it does not give them up',
+              'strikes_with_defence': 'its units are cheap attackers, not walls',
+              'transform': 'nothing in it changes what a unit is'},
+    'Arcanists': {'deathtouch': 'its spells deal damage by amount, not killing touches',
+                'sacrifice': 'its army is spells; it never gives up units',
+                'board_clog': 'its spells hit enemies; nothing puts units into the enemy camp'},
+    'Menders': {'friendly_fire': 'it refuses to let its own units fall; it never hurts them',
+                'discard': 'nothing in it throws cards away'},
+    'Legion': {'transform': 'nothing in it changes what a unit is',
+                'friendly_fire': 'it never hurts its own ranks',
+                'board_wipe': 'clearing the board kills its own swarm first',
+               'deathtouch': 'its strength is numbers, not single killing blows',
+               'merge_attach': 'it fights in ranks; nothing is attached to its units',
+               'extra_turn': 'nothing in it acts twice in a row'},
+    'Bastion': {'return_on_leave': 'its walls stay; nothing comes back when it leaves',
+                'board_wipe': 'it holds the line; clearing the board clears its own walls',
+                'information': 'nothing in it looks at hidden cards'},
+    'Ascendants': {'extra_turn': 'it grows round by round, never by acting twice',
+                'self_destruct': 'its units grow over many rounds; one that destroys itself loses all it grew',
+                   'discard': 'nothing in it throws cards away',
+                   'spell_power': 'its growth comes from its units, not from spells'},
+    'Monoliths': {'self_destruct': 'its stones stand for good',
+                'recycle': 'nothing in it takes used cards back'},
+    'Collision': {'steal': 'it pushes enemies; it never takes them', 'terrain': 'it moves units, it does not shape the board'},
+    'Treasury': {'extra_turn': 'it saves, then buys; nothing in it acts twice',
+                'discard': 'it keeps everything it has',
+                'damage_over_time': 'its big buys hit, they do not poison',
+                'revive': 'it saves supply and buys big; nothing in it brings the dead back',
+                 'multi_target_attack': 'its big buys are plain strong units',
+                 'transform': 'nothing in it changes what a unit is',
+                 'spell_power': 'its strength is supply, not spells'},
+    'Rotborn': {'mill': 'it spreads on the board, not in the enemy deck',
+                'cheat_death': 'its units die and leave remains; the remains do the job of surviving',
+                'steal': 'it spreads and feeds; it never takes enemy units', 'information': 'nothing in it looks at hidden cards'},
+    'Devourers': {'information': 'nothing in it looks at hidden cards',
+                'board_clog': 'it feeds its own; nothing goes into the enemy camp',
+                'merge_attach': 'it feeds its own to the furnace; nothing is attached to its units'},
+    'Wakers': {'steal': 'it digs up its own relics; it never takes enemy cards',
+                'board_clog': 'it wakes units for itself, never into the enemy camp',
+                'donate': 'it wakes units for itself; it never gives them to the enemy'},
+}
+
+
 # Parts of a fuller faction: one strong twist each, judged only by its heart (Claude's): the concepts of its twist
 PART_HEART = {'Echoes': ['repeat_trigger', 'copy'],  # everything happens twice
               'Wanderers': ['movement', 'forced_movement', 'swap'],  # its own and enemy units moved between lanes
