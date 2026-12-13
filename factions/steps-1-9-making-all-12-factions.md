@@ -62,7 +62,9 @@ the library's names for concepts.
       the library concepts it does, each checked in the library (`asking-the-card-library.md`); its bracketed concepts
       are guesses until then. Its usable concepts are scored with the fit of 6.4 and it goes to the faction it fits best
       by the test of 6.4; a faction may take mechanics of several old ideas. Concepts that are the game's own things (rows,
-      dots, lanes, carry-over) say where a mechanic acts and are not scored. A mechanic no faction fits is listed with
+      dots, lanes, carry-over), "when"s and conditions say where or when a mechanic acts and are not scored; a mechanic whose
+      effect is a condition also names what it ends in ("+1 strength for each ally" is also strength gained). A concept the
+      faction already has fits it fully; a mechanic of several concepts gets their average fit (Claude's). A mechanic no faction fits is listed with
       the reason. Each mechanic the game's rules can't do is marked NEW RULE. **Kaptain agrees which old mechanics each
       faction takes.**
    6. **Its name and people**: named once its kernel and its old mechanics are known, the theme grown from both; its people live in the made-up world of Veyl, each
