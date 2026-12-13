@@ -13,18 +13,23 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1-8.2 done: the seven answers and the game plans, checked; the baseline played (four sets of games). 8.3 drafted: 36 keywords pass `keyword_check.py 8.3`; real games priced 34 (Studied and Ward can't be played by plain decks): 14 pass, 20 fail | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/moments/report.md`, `tools/roster_table_check.py`, `work/keyword_prices.txt` |
+| 8. Seven answers, game plan, keywords | 8.1-8.2 done: the seven answers and the game plans, checked; the baseline played (four sets of games); the price test of 8.3 built | `answers.tsv`, `plans.tsv`, `work/moments/report.md`, `tools/roster_table_check.py`, `work/kwtest_core.js`, `work/kwtest_page.js`, `work/kwtest_cards.json` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Next work: step 8, from 8.3
-1. 8.3: 25 of 36 keywords pass the price test (`work/keyword_prices.txt`). Still failing: Searing (too strong at 1.5,
-   too weak at 2), Last Word, Recall, Studied (drawing is worth little while hands are full), Swallow, Rampage, Overflow
-   (kill keywords), Stride (units move 1.6 times a game), Butcher, Toughen, Tend (not yet tested in the third run).
-   Each is fixed or remade, then priced again.
+## Next work: step 8, from 8.3, from scratch
+1. 8.3: make the 36 keywords again from nothing, by `../steps-1-9-making-all-12-factions.md` 8.3, in
+   `work/keywords_make.py` (each with its test deck in `TEST`, its value line and its effects), checked by
+   `work/keyword_check.py 8.3`. Run `node factions/roster/work/kwtest.js samples` once first (about a minute): it must
+   print "all PASS". Make `factions/roster/kwtest.html` (`node factions/roster/work/kwtest_page.js`) and give it to
+   Kaptain as a download: he prices the keywords on his computer and sends back the downloaded keyword_prices.tsv; a
+   few tries can also run here (`kwtest.js keyword <name> --price`, about 45 seconds a try). Compare the results with the
+   first two tries, which are in git (commit ee85058: `work/keyword_prices.txt`, 14 of 34 then 25 of 36 passed); their
+   lessons are in `../mistakes-to-avoid.md` and step 8.3, so their rules are not read.
 2. 8.4: who carries them, in `work/keywords_assign.py`; then `work/keyword_check.py`.
 3. 8.5: a separate agent reads them.
 4. 8.6: a fresh agent makes the cards of one faction with exactly 3 signature keywords, each played in real games
    (`kwtest.js card <letter> <name>`); Kaptain judges.
 
 ## Open, for Kaptain to decide
+- Cards drawn each round: 2 now. With 1, plain decks hold about 4 cards at round end from round 3 on, instead of 6 to 8 (`kwtest.js hands --draws 1`), so a drawn card counts more.
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
