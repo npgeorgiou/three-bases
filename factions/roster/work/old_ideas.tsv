@@ -1,105 +1,30 @@
-idea	mechanic	does	concepts	scored	new_rule	faction	idea_fit	second	mechanic_fit	weak
-Blitz	Quick	attacking costs me 1 supply; I can be placed and attack in the same round	haste	haste		K	0.65	B 0.63	1.00	
-Blitz	Fall Back	after I attack, I may swap, for free, with the ally behind me	on_attack,swap,rows	swap		K	0.65	B 0.63	0.54	
-Blitz	Momentum	+1 strength this round for each attack my side made this round	condition_count,temporary_buff	temporary_buff		K	0.65	B 0.63	0.63	
-Blitz	Rampage	once per round, when my strike kills, I attack again for free	on_kill,multi_attack	multi_attack		K	0.65	B 0.63	0.49	weak
-Blitz	Spoils	when my strike kills a front-row unit, my lane gains 1 supply this round	on_kill,resource_gain	resource_gain		K	0.65	B 0.63	0.60	
-Arcanists	Spell Power	your spells deal more damage to targets in my lane	spell_power	spell_power		F	0.79	B 0.70	1.00	
-Arcanists	Attunement	whenever you cast a spell in my lane, I gain defence this round	on_spell,temporary_buff	temporary_buff		F	0.79	B 0.70	0.14	weak
-Arcanists	Focus	your spells cast in my lane cost 1 less	on_spell,cost_reduction	cost_reduction		F	0.79	B 0.70	1.00	
-Arcanists	Chain	a spell does more if your last action this round was a spell too	combo_sequence,spell_power	spell_power		F	0.79	B 0.70	1.00	
-Arcanists	Cantrips	cheap spells that also draw a card	draw	draw		F	0.79	B 0.70	1.00	
-Wardens	Bind	a unit can't move or attack this round	disable	disable		F	0.77	J 0.72	0.20	weak
-Wardens	Silence	a unit loses its text and keywords for good	silence	silence		F	0.77	J 0.72	1.00	
-Wardens	Exile	a unit leaves the game: no Death effect, no return	banish	banish		F	0.77	J 0.72	0.43	weak
-Wardens	Bounce	an enemy unit goes back to its owner's hand	bounce_enemy	bounce_enemy		F	0.77	J 0.72	1.00	
-Wardens	Toll	enemy actions in my lane cost 1 more supply	cost_increase	cost_increase		F	0.77	J 0.72	1.00	
-Wardens	Interrogate	Place: I bind a unit and you draw a card	disable,draw	disable,draw		F	0.77	J 0.72	0.60	
-Menders	Back-line healers	healers in rows 2-3 heal the ally in front of them	heal,rows,turn_end	heal		L	0.74	G 0.68	1.00	
-Menders	Overheal	healing beyond what was lost becomes extra defence, up to 3	heal,defence_gain	heal,defence_gain	NEW RULE	L	0.74	G 0.68	1.00	
-Menders	Lifebond	damage my strike deals heals the most damaged ally in my lane	lifesteal,heal	lifesteal,heal		L	0.74	G 0.68	1.00	
-Menders	Mending triggers	whenever an ally in my lane is healed, I deal 1 damage to the facing enemy	on_lifegain,ping	ping		L	0.74	G 0.68	1.00	
-Menders	Last Stand	the first time each round I would die, I survive with 1 defence	cheat_death	cheat_death		L	0.74	G 0.68	0.41	weak
-Menders	Pilgrims	healers that also give supply	heal,base_resource_gain	heal,base_resource_gain		L	0.74	G 0.68	0.79	
-Menders	Blessing	draw a card when one action heals 3 or more	on_lifegain,draw	draw		L	0.74	G 0.68	0.18	weak
-Legion	Recruit	Place: 1|1 tokens in free cells of my camp	summon	summon		B	0.90	D 0.80	1.00	
-Legion	Full Row	a bonus while all 3 cells of my row are filled	link_formation,rows,stat_gain	stat_gain		B	0.90	D 0.80	1.00	
-Legion	Deep Column	while all 3 cells of my column are filled, its front unit has +2 defence	link_formation,defence_gain	defence_gain		B	0.90	D 0.80	0.82	
-Legion	Muster	+1 strength for each other ally in my camp	condition_count,variable_stats,attack_gain	attack_gain		B	0.90	D 0.80	1.00	
-Legion	Rally	every unit of yours in a lane gains +1|+1 this round	temporary_buff	temporary_buff		B	0.90	D 0.80	1.00	
-Legion	Quartermaster	more supply while my camp is full	condition_count,base_resource_gain	base_resource_gain		B	0.90	D 0.80	1.00	
-Legion	Roll Call	draw a card if one of your camps is full	condition_count,draw	draw		B	0.90	D 0.80	0.45	weak
-Treasury	Vault	your carry-over can hold 2 more while I am in your back row	resource_banking,round_carryover		NEW RULE	B	0.78	G 0.67		
-Treasury	Hoard	round end: I gain +1|+1 for good for every 2 supply left unspent in my lane	resource_banking,turn_end,permanent_growth	permanent_growth		B	0.78	G 0.67	0.42	weak
-Treasury	Surplus	pay more when you play the card for its extra effect	kicker			B	0.78	G 0.67		
-Treasury	Interest	round end: +1 carry-over if you have 3 or more	round_carryover,resource_gain	resource_gain		B	0.78	G 0.67	1.00	
-Treasury	Big buys	units of 7-10 supply with plain strong stats	high_cost	high_cost		B	0.78	G 0.67	0.45	weak
-Bastion	Palisades	walls of 0|3 that never move, made in front-row cells	summon,cant_attack	summon,cant_attack		J	0.63	B 0.62	0.76	
-Bastion	Screen	I can't be struck while an ally stands in front of me	immunity,positional	immunity,positional		J	0.63	B 0.62	0.56	
-Bastion	Hold	enemies placed or moved into the cells facing me can't attack this round	on_enemy_enter,attack_lock	attack_lock		J	0.63	B 0.62	1.00	
-Bastion	Brace	my strikes use my defence instead of my strength	strikes_with_defence	strikes_with_defence		J	0.63	B 0.62	0.19	weak
-Bastion	Unbroken	round end: if I took no damage this round, +1 defence for good	turn_end,permanent_growth	permanent_growth		J	0.63	B 0.62	0.11	weak
-Bastion	Garrison	more supply for each wall in my lane	condition_count,base_resource_gain	base_resource_gain		J	0.63	B 0.62	1.00	
-Bastion	Fortify	draw a card and make a wall	draw,summon	draw,summon		J	0.63	B 0.62	0.76	
-Ascendants	Nurture	round end: +1|+1 for good if I am not in your front row	turn_end,permanent_growth,rows	permanent_growth		B	0.78	D 0.69	0.42	weak
-Ascendants	Mentors	round end: the ally in front of me gains +1|+1 for good	turn_end,permanent_growth,adjacency	permanent_growth		B	0.78	D 0.69	0.42	weak
-Ascendants	Veteran	+1|+1 for good when I kill or survive damage	on_kill,on_damaged,permanent_growth	permanent_growth		B	0.78	D 0.69	0.42	weak
-Ascendants	Ascend	when my strength reaches a number, my second text switches on	stat_condition,level_up	level_up		B	0.78	D 0.69	1.00	
-Ascendants	Inheritance	Death: an ally next to me gains what I gained	death_trigger,stat_gain	stat_gain		B	0.78	D 0.69	1.00	
-Ascendants	Granary	more supply while I am in your back row	rows,base_resource_gain	base_resource_gain		B	0.78	D 0.69	1.00	
-Ascendants	Lesson	draw a card when one of your units ascends	level_up,draw	level_up,draw		B	0.78	D 0.69	0.73	
-Monoliths	All Immobile	every unit is Immobile and sturdier for it	cant_move			J	0.60	L 0.58		
-Monoliths	Column Reach	my strikes reach every cell of my column in the enemy camp	ranged,piercing	ranged,piercing		J	0.60	L 0.58	0.15	weak
-Monoliths	Lock	enemies in my lane can't move	immobilize	immobilize		J	0.60	L 0.58	0.44	weak
-Monoliths	Foundations	+1|+1 for each Immobile ally next to me	adjacency,variable_stats,stat_gain	stat_gain		J	0.60	L 0.58	0.63	
-Monoliths	Placement as movement	the next unit you play this round may be placed in any lane or cell	placement_rules,lanes	placement_rules		J	0.60	L 0.58	1.00	
-Monoliths	Quarry	units that give more supply	base_resource_gain	base_resource_gain		J	0.60	L 0.58	1.00	
-Monoliths	Inscription	Place: draw a card if I am next to two allies	adjacency,draw	draw		J	0.60	L 0.58	0.70	
-Forge	Parts and Assembly	parts standing in a recipe merge into the construct printed on them	merge_attach,link_formation	merge_attach	NEW RULE	D	0.78	B 0.74	1.00	
-Forge	Items	a third card kind, attached to a unit of yours for stats or keywords	merge_attach	merge_attach	NEW RULE	D	0.78	B 0.74	1.00	
-Forge	Item drop	a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer	merge_attach,recycle	merge_attach,recycle	NEW RULE	D	0.78	B 0.74	0.62	
-Forge	Salvage	Death: a part returns to hand, or leaves a 0|1 scrap	death_trigger,recycle,summon	recycle,summon		D	0.78	B 0.74	0.57	
-Forge	Carriers	units that hold more items or grow per item	merge_attach,condition_count	merge_attach	NEW RULE	D	0.78	B 0.74	1.00	
-Forge	Furnace	a part that gives more supply	base_resource_gain	base_resource_gain		D	0.78	B 0.74	1.00	
-Wanderers	Outrider	my units move to another lane's camp	movement,lanes	movement		H	0.77	K 0.70	0.76	
-Wanderers	Displace	move an enemy to the same cell in another lane's camp	forced_movement,lanes	forced_movement		H	0.77	K 0.70	1.00	
-Wanderers	Arrival	when an ally arrives from another lane it gains strength this round, or I deal 1 damage	movement,temporary_buff,ping	movement,temporary_buff,ping		H	0.77	K 0.70	0.73	
-Wanderers	Swap	two units in different lanes trade places	swap,lanes	swap		H	0.77	K 0.70	1.00	
-Wanderers	Waystations	back-row units that make allies' moves into my lane free	movement,cost_reduction,rows	movement,cost_reduction		H	0.77	K 0.70	0.61	
-Wanderers	Caravan	when I arrive in a lane, +1 supply there this round	movement,resource_gain	movement,resource_gain		H	0.77	K 0.70	0.88	
-Wanderers	Scout	when I arrive in a lane, draw a card	movement,draw	movement,draw		H	0.77	K 0.70	0.64	
-Collision	Shove	push one cell in any direction	forced_movement	forced_movement		H	0.75	K 0.73	1.00	
-Collision	Collision	a unit pushed into a taken cell stays; both take 1 damage	forced_movement,damage	forced_movement,damage	NEW RULE	H	0.75	K 0.73	0.89	
-Collision	Knock-on	the unit hit by a collision is pushed one cell further	forced_movement,damage	forced_movement,damage	NEW RULE	H	0.75	K 0.73	0.89	
-Collision	Rams	Place: I move straight forward and push the first enemy in my way	movement,forced_movement	movement,forced_movement		H	0.75	K 0.73	0.88	
-Collision	Anchored	I can't be pushed and take no collision damage	immunity	immunity		H	0.75	K 0.73	0.45	weak
-Collision	Scavenge	when a collision kills, +1 supply in its lane	forced_movement,resource_gain	forced_movement,resource_gain	NEW RULE	H	0.75	K 0.73	1.00	
-Collision	Push draw	spells that draw when a push moves 2 or more units	forced_movement,draw	forced_movement,draw		H	0.75	K 0.73	0.76	
-Dot Brokers	Long Claim	I hold the dot of my column from your second row	zone_control,rows		NEW RULE	E	0.69	I 0.64		
-Dot Brokers	Anchor	the dot in my column can't be cancelled	zone_control		NEW RULE	E	0.69	I 0.64		
-Dot Brokers	Contest	I cancel the enemy dot facing me from any row	zone_control		NEW RULE	E	0.69	I 0.64		
-Dot Brokers	Tribute	round end: +1 carry-over for each dot you hold in my lane	control_reward,round_carryover,resource_gain	resource_gain		E	0.69	I 0.64	0.60	
-Dot Brokers	Claims	spells that pay off a board state at this round's end	quests,delayed,draw	draw		E	0.69	I 0.64	0.37	weak
-Dot Brokers	Disputant	Place: damage equal to the dots you hold in my lane	zone_control,condition_count,damage	damage		E	0.69	I 0.64	1.00	
-Thieves	Foresight	see the enemy's hand or top cards	information	information		F	0.73	B 0.66	0.37	weak
-Thieves	Theft	take or copy a card from the enemy's hand or deck and play it	steal,copy	steal,copy		F	0.73	B 0.66	0.74	
-Thieves	Infiltrate	placed into a free cell of the enemy camp; +2 damage striking from behind	placement_rules,flanking	placement_rules	NEW RULE	F	0.73	B 0.66	1.00	
-Thieves	Burdens	your units placed into the enemy camp under their control, with harmful text	board_clog,donate	board_clog,donate	NEW RULE	F	0.73	B 0.66	1.00	
-Thieves	Fence	+1 carry-over when you play a stolen card	steal,resource_gain	steal,resource_gain		F	0.73	B 0.66	0.37	weak
-Echoes	Resonance	Place effects of your other units placed in my lane happen twice	on_ally_play,repeat_trigger	repeat_trigger		F	0.84	D 0.77	1.00	
-Echoes	Twins	Place: a copy of my card goes to your hand	copy,generate_cards	copy,generate_cards		F	0.84	D 0.77	1.00	
-Echoes	Mirror	Place: I take the strength and defence of the enemy facing me	stat_fixed	stat_fixed		F	0.84	D 0.77	0.34	weak
-Echoes	Reprise	recast your last spell this round, or repeat an ally's Place effect	repeat_trigger,copy	repeat_trigger,copy		F	0.84	D 0.77	1.00	
-Bonds	Bond	Place: I bond with an ally in my lane; a lasting gain on one goes to both	link_formation,stat_gain	stat_gain	NEW RULE	B	0.81	D 0.79	1.00	
-Bonds	Shared Burden	damage to one bonded unit is split between the two	damage_reduction	damage_reduction	NEW RULE	B	0.81	D 0.79	0.64	
-Bonds	Vow	Death: my partner gains my strength and defence	death_trigger,stat_gain	stat_gain	NEW RULE	B	0.81	D 0.79	1.00	
-Bonds	Distance bonus	more strength while my partner is in your back row	positional,attack_gain	positional,attack_gain	NEW RULE	B	0.81	D 0.79	0.88	
-Bonds	Hearth	more supply while bonded	base_resource_gain	base_resource_gain	NEW RULE	B	0.81	D 0.79	1.00	
-Bonds	Letters	when my partner dies, draw a card	other_death_trigger,draw	draw	NEW RULE	B	0.81	D 0.79	0.45	weak
-Rotborn	Remains	dying units leave a 0|0 corpse that holds dots and dies to any damage	death_trigger,summon	summon		J	0.72	B 0.70	0.81	
-Rotborn	Sprout	units placed onto remains, eating them for stats	placement_rules,stat_gain	placement_rules,stat_gain		J	0.72	B 0.70	0.81	
-Rotborn	Spreading	masses that spread into free cells	summon	summon		J	0.72	B 0.70	0.81	
-Rotborn	Blight	lowers the supply of the enemy's lane	disruption	disruption		J	0.72	B 0.70	1.00	
-Rotborn	Feeding	units that eat remains to grow for good	sacrifice,permanent_growth	sacrifice,permanent_growth		J	0.72	B 0.70	0.31	weak
-Rotborn	Mycelium	more supply for each remains in my lane	condition_count,base_resource_gain	base_resource_gain		J	0.72	B 0.70	1.00	
-Rotborn	Decompose	draw a card when remains are eaten	sacrifice,draw	sacrifice,draw		J	0.72	B 0.70	0.61	
+name	kind	core	core_tight	grown_tight	as_tight_as_the_12	nearest_current	shared	goes_to	fit	second	grown
+Holds the ground	current	defence_gain,attack_gain,taunt,immobilize,terrain,in_hand_buff	0.73	0.73							defence_gain,attack_gain,taunt,immobilize,terrain,in_hand_buff,cant_attack,friendly_fire,stat_fixed,free_play,movement,self_destruct,stat_gain,block_armor,high_cost,multi_attack,regeneration,strikes_with_defence,heal
+Spends the dead	current	sacrifice,destroy,summon,self_destruct,copy,board_wipe	0.93	0.80							sacrifice,destroy,summon,self_destruct,copy,board_wipe,attack_gain,excess_damage,fight_enemy,level_up,return_on_leave,revive,stat_gain,temporary_buff,aoe_damage,resource_gain,cant_attack,information,repeat_trigger,base_resource_gain,cost_reduction
+Sweeps the lane	current	draw,discard,damage_over_time,debuff,multi_attack,aoe_damage	0.60	0.68							draw,discard,damage_over_time,debuff,multi_attack,aoe_damage,return_from_board,revive,sacrifice,hand_disruption,spell_power,steal,terrain,board_clog,donate,lifesteal,multi_target_attack
+Meets you head on	current	defence_gain,damage_reduction,extra_turn,fight_enemy,shield,attack_now	1.00	0.87							defence_gain,damage_reduction,extra_turn,fight_enemy,shield,attack_now,buff,in_hand_buff,merge_attach,self_destruct,stat_fixed,stat_multiply,attack_gain,level_up,base_resource_gain,deathtouch,generate_cards,transform
+Burns from afar	current	aoe_damage,ping,damage,ranged,in_hand_buff,attack_now	0.80	0.75							aoe_damage,ping,damage,ranged,in_hand_buff,attack_now,bounce_enemy,extra_turn,cant_attack,multi_attack,cost_reduction,damage_reduction,positional,transform,attack_zero,banish,damage_over_time,steal
+More than you can answer	current	free_play,generate_cards,copy,silence,repeat_trigger,junk_cards	0.93	0.70							free_play,generate_cards,copy,silence,repeat_trigger,junk_cards,high_cost,cost_increase,cost_reduction,cost_type,donate,draw,recycle,rule_change,selection,tutor,board_wipe,bounce_enemy,hand_disruption,placement_rules,protection,spell_power,board_clog
+Devours	current	stat_multiply,sacrifice,row_effects,positional,banish,revive	1.00	0.82							stat_multiply,sacrifice,row_effects,positional,banish,revive,defence_gain,return_from_board,buff,aoe_damage,in_hand_buff,board_wipe,heal,high_cost,tutor
+Bleeds to win	current	friendly_fire,ping,heal,aoe_damage,revive,block_armor	1.00	0.84							friendly_fire,ping,heal,aoe_damage,revive,block_armor,destroy,resource_gain,silence,swap,transform,attack_now,permanent_growth,forced_movement,level_up,cheat_death,row_effects,damage_over_time,discard,return_on_leave,terrain
+Grows and changes shape	current	attack_gain,defence_gain,permanent_growth,positional,cheat_death,attack_now	0.73	0.83							attack_gain,defence_gain,permanent_growth,positional,cheat_death,attack_now,friendly_fire,movement,sacrifice,summon,return_from_board,return_on_leave,copy,cost_set,ranged,shield,untap,stat_fixed
+Sends you back	current	return_from_board,bounce_enemy,silence,copy,disable,swap	0.80	0.74							return_from_board,bounce_enemy,silence,copy,disable,swap,aoe_damage,positional,damage,forced_movement,movement,attack_lock,disruption,placement_rules,base_resource_gain
+Strikes at once	current	haste,summon,sacrifice,aoe_damage,steal,movement	0.93	0.77							haste,summon,sacrifice,aoe_damage,steal,movement,board_clog,damage,damage_reduction,forced_movement,permanent_growth,ping,block_armor,destroy,free_play,repeat_trigger,stat_multiply,buff,multi_target_attack,stat_loss,merge_attach,regeneration,self_destruct
+Shelters and mends	current	defence_gain,selection,excess_damage,shield,heal,silence	0.53	0.74							defence_gain,selection,excess_damage,shield,heal,silence,free_play,positional,stat_gain,summon,extra_turn,fight_enemy,ping,resource_gain,revive,discard,immunity,lifesteal,damage_reduction,stat_loss,placement_rules,regeneration
+Blitz	full	haste,multi_attack,swap,temporary_buff,forced_movement,stat_loss	0.87	0.77	yes	Strikes at once	0.31				haste,multi_attack,swap,temporary_buff,forced_movement,stat_loss,summon,movement,free_play,stat_gain,level_up,stat_multiply,regeneration,attack_now,return_from_board,aoe_damage,revive,ping,heal
+Arcanists	full	spell_power,draw,cost_reduction,free_play,multi_target_attack,return_from_board	0.93	0.72	yes	Spends the dead	0.33				spell_power,draw,cost_reduction,free_play,multi_target_attack,return_from_board,aoe_damage,base_resource_gain,damage,revive,summon,repeat_trigger,cant_attack,self_destruct,copy,stat_multiply,in_hand_buff,sacrifice,bounce_enemy
+Wardens	full	disable,silence,banish,bounce_enemy,cost_increase,positional	0.67	0.71	yes	Sends you back	0.42				disable,silence,banish,bounce_enemy,cost_increase,positional,base_resource_gain,movement,return_from_board,summon,attack_lock,board_wipe,damage,free_play,swap,destroy,friendly_fire,ping,self_destruct
+Menders	full	heal,lifesteal,cheat_death,ping,row_effects,revive	0.73	0.77	yes	Devours	0.31				heal,lifesteal,cheat_death,ping,row_effects,revive,friendly_fire,discard,damage,positional,buff,sacrifice,free_play,summon,destroy,stat_multiply,return_from_board,attack_now,stat_gain
+Legion	full	summon,temporary_buff,attack_gain,stat_multiply,buff,excess_damage	1.00	0.88	yes	Meets you head on	0.37				summon,temporary_buff,attack_gain,stat_multiply,buff,excess_damage,fight_enemy,damage_reduction,attack_now,extra_turn,return_from_board,free_play,stat_gain,level_up,sacrifice,defence_gain,positional,self_destruct,multi_attack
+Bastion	full	cant_attack,strikes_with_defence,attack_lock,immunity,forced_movement,defence_gain	0.67	0.75	yes	Holds the ground	0.27				cant_attack,strikes_with_defence,attack_lock,immunity,forced_movement,defence_gain,stat_gain,board_wipe,attack_gain,friendly_fire,movement,stat_multiply,destroy,free_play,attack_now,damage_reduction,summon,shield,buff
+Ascendants	full	permanent_growth,level_up,stat_gain,stat_multiply,extra_turn,free_play	0.87	0.81	yes	Meets you head on	0.32				permanent_growth,level_up,stat_gain,stat_multiply,extra_turn,free_play,attack_gain,summon,defence_gain,damage_reduction,heal,movement,return_from_board,self_destruct,revive,cant_attack,attack_now,ping,in_hand_buff
+Monoliths	full	immobilize,ranged,defence_gain,positional,attack_gain,stat_multiply	0.87	0.76	yes	Holds the ground	0.36				immobilize,ranged,defence_gain,positional,attack_gain,stat_multiply,attack_now,summon,stat_gain,movement,free_play,cant_attack,fight_enemy,damage_reduction,revive,return_from_board,friendly_fire,in_hand_buff,self_destruct
+Collision	full	forced_movement,damage,movement,aoe_damage,attack_now,positional	1.00	0.80	yes	Strikes at once	0.31				forced_movement,damage,movement,aoe_damage,attack_now,positional,friendly_fire,summon,destroy,ping,return_from_board,attack_lock,bounce_enemy,free_play,stat_multiply,board_wipe,level_up,damage_reduction,stat_gain
+Thieves	full	steal,information,copy,free_play,summon,placement_rules	0.87	0.73	yes	Spends the dead	0.25				steal,information,copy,free_play,summon,placement_rules,bounce_enemy,destroy,board_clog,self_destruct,stat_gain,positional,stat_multiply,movement,board_wipe,donate,banish,attack_gain,return_from_board
+Treasury	full	resource_gain,base_resource_gain,high_cost,cost_reduction,free_play,multi_target_attack	0.93	0.77	yes	Devours	0.31				resource_gain,base_resource_gain,high_cost,cost_reduction,free_play,multi_target_attack,aoe_damage,board_wipe,return_from_board,summon,stat_multiply,positional,in_hand_buff,damage,revive,extra_turn,ping,destroy,transform
+Rotborn	full	summon,sacrifice,permanent_growth,disruption,resource_gain,defence_gain	0.80	0.81	yes	Spends the dead	0.33				summon,sacrifice,permanent_growth,disruption,resource_gain,defence_gain,destroy,friendly_fire,positional,fight_enemy,return_from_board,attack_gain,board_wipe,stat_multiply,free_play,self_destruct,revive,stat_gain,movement
+Forge	part	base_resource_gain,merge_attach,recycle,summon						Meets you head on	0.78	Spends the dead	
+Wanderers	part	cost_reduction,draw,forced_movement,movement,ping,resource_gain,swap,temporary_buff						Bleeds to win	0.77	Blitz	
+Dot Brokers	part	damage,draw,resource_gain,positional,protection,ranged						Burns from afar	0.69	Treasury	
+Echoes	part	copy,generate_cards,repeat_trigger,stat_fixed						More than you can answer	0.84	Arcanists	
+Bonds	part	attack_gain,base_resource_gain,damage_reduction,draw,positional,stat_gain						Spends the dead	0.81	Collision	
