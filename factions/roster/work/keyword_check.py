@@ -62,6 +62,10 @@ MOMENTS_WANTED = {'a spell of mine targets my unit', 'a card is drawn', 'carry-o
 # a keyword that deals damage or strikes: at most HITS of all, at most 2 of a faction's 3
 HIT = re.compile(r'takes? damage|deals? damage|strikes?\b|\battack (in|this)')
 HITS = 10
+# moments that come about once every few rounds in one lane (baseline): their effect must be worth a cost-2 card
+RARE = {'a base changes owner', 'a unit returns to hand', 'a spell of mine targets my unit', 'carry-over is spent'}
+SMALL = re.compile(r'\+1 stat|gains 1 supply|\b1 supply\b')
+assert SMALL.search("when my lane's base becomes yours, my lane gains 1 supply, up to 12.")
 JOBS = {'take', 'hold', 'remove'}
 bad, own = [], collections.Counter()
 home = collections.defaultdict(list)
@@ -86,6 +90,7 @@ for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='
     if re.search(r'gains? \d+ supply|supply \+', rule) and 'up to 12' not in rule: bad.append(f'{k}: adds supply without "up to 12"')
     for rx, why in FORBID:
         if re.search(rx, rule): bad.append(f'{k}: {why}')
+    if r['moment'] in RARE and SMALL.search(rule) and 'for each' not in rule: bad.append(f'{k}: a fixed +1 at a moment that comes about once every few rounds: worth a cost-2 card at least')
     for f in ('pays', 'gets', 'three_copies', 'enemy_loses'):
         if not r.get(f, '').strip(): bad.append(f'{k}: "{f}" is empty')
     for w in BAD:

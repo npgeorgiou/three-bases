@@ -94,6 +94,10 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - Before a keyword that adds up each time its moment happens, look up in the baseline (work/moments/report.md) how
   often the moment happens by round 5, and add it up: supply is left unspent at almost every round end, so "1 less each
   time carry-over gains" makes a card free in a few rounds. A cost never falls by a lasting amount each time.
+- An effect is sized by how often its moment happens (the baseline): a moment that comes about once every few rounds
+  in one lane (a base changing owner, a unit going back to hand, a spell aimed at my unit, carry-over spent) gives at
+  least what a cost-2 card gives (2 supply or more, +2 stat or more, a full heal, a free action); a fixed +1 is only
+  for moments that come every round or more.
 - A condition that is true in most games from round 5 on asks for nothing: before writing "while" or "if", look the
   state up in the baseline for rounds 2 to 8 (unspent supply reaches 3.5 by round 5 and 4.7 by round 6, so carry-over
   is full almost always late). A cost may fall only while a state holds that the player must work for.
