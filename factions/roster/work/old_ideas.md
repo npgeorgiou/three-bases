@@ -1,165 +1,196 @@
-# The old ideas, handed out
+# The old ideas, given to the factions
 
-Each mechanic of the old faction ideas Kaptain kept goes to the faction it fits best. NEW RULE: the game can't do it yet.
+Each old idea goes whole to the faction it fits best. NEW RULE: the game can't do it yet. A weak mechanism fits its faction badly.
 
-## A. Holds the ground
+## Holds the ground
 
-- Rampage (Blitz): once per round, when my strike kills, I attack again for free
-- Back-line healers (Menders): healers in rows 2-3 heal the ally in front of them
-- Overheal (Menders): healing beyond what was lost becomes extra defence, up to 3. NEW RULE
-- Full Row (Legion): a bonus while all 3 cells of my row are filled
-- Deep Column (Legion): while all 3 cells of my column are filled, its front unit has +2 defence
-- Muster (Legion): +1 strength for each other ally in my camp
-- Big buys (Treasury): units of 7-10 supply with plain strong stats
-- Brace (Bastion): my strikes use my defence instead of my strength
-- Inheritance (Ascendants): Death: an ally next to me gains what I gained
-- Lock (Monoliths): enemies in my lane can't move
-- Foundations (Monoliths): +1|+1 for each Immobile ally next to me
-- Outrider (Wanderers): my units move to another lane's camp
-- Mirror (Echoes): Place: I take the strength and defence of the enemy facing me
-- Bond (Bonds): Place: I bond with an ally in my lane; a lasting gain on one goes to both. NEW RULE
-- Vow (Bonds): Death: my partner gains my strength and defence. NEW RULE
+- no old idea
 
-## B. Spends the dead
+## Spends the dead
 
-- Momentum (Blitz): +1 strength this round for each attack my side made this round
-- Spoils (Blitz): when my strike kills a front-row unit, my lane gains 1 supply this round
-- Attunement (Arcanists): whenever you cast a spell in my lane, I gain defence this round
-- Focus (Arcanists): your spells cast in my lane cost 1 less
-- Recruit (Legion): Place: 1|1 tokens in free cells of my camp
-- Rally (Legion): every unit of yours in a lane gains +1|+1 this round
-- Quartermaster (Legion): more supply while my camp is full
-- Interest (Treasury): round end: +1 carry-over if you have 3 or more
-- Palisades (Bastion): walls of 0|3 that never move, made in front-row cells
-- Garrison (Bastion): more supply for each wall in my lane
-- Ascend (Ascendants): when my strength reaches a number, my second text switches on
-- Granary (Ascendants): more supply while I am in your back row
-- Quarry (Monoliths): units that give more supply
-- Furnace (Forge): a part that gives more supply
-- Tribute (Dot Brokers): round end: +1 carry-over for each dot you hold in my lane
-- Foresight (Thieves): see the enemy's hand or top cards
-- Resonance (Echoes): Place effects of your other units placed in my lane happen twice
-- Reprise (Echoes): recast your last spell this round, or repeat an ally's Place effect
-- Hearth (Bonds): more supply while bonded. NEW RULE
-- Remains (Rotborn): dying units leave a 0|0 corpse that holds dots and dies to any damage
-- Spreading (Rotborn): masses that spread into free cells
-- Mycelium (Rotborn): more supply for each remains in my lane
+### Legion
 
-## C. Sweeps the lane
+- Recruit: Place: 1|1 tokens in free cells of my camp
+- Full Row: a bonus while all 3 cells of my row are filled
+- Deep Column: while all 3 cells of my column are filled, its front unit has +2 defence
+- Muster: +1 strength for each other ally in my camp
+- Rally: every unit of yours in a lane gains +1|+1 this round
+- Quartermaster: more supply while my camp is full
+- Roll Call: draw a card if one of your camps is full. Weak
 
-- Spell Power (Arcanists): your spells deal more damage to targets in my lane
-- Chain (Arcanists): a spell does more if your last action this round was a spell too
-- Cantrips (Arcanists): cheap spells that also draw a card
-- Blessing (Menders): draw a card when one action heals 3 or more
-- Roll Call (Legion): draw a card if one of your camps is full
-- Fortify (Bastion): draw a card and make a wall
-- Inscription (Monoliths): Place: draw a card if I am next to two allies
-- Claims (Dot Brokers): spells that pay off a board state at this round's end
-- Burdens (Thieves): your units placed into the enemy camp under their control, with harmful text. NEW RULE
-- Letters (Bonds): when my partner dies, draw a card. NEW RULE
-- Decompose (Rotborn): draw a card when remains are eaten
+### Ascendants
 
-## D. Meets you head on
+- Nurture: round end: +1|+1 for good if I am not in your front row. Weak
+- Mentors: round end: the ally in front of me gains +1|+1 for good. Weak
+- Veteran: +1|+1 for good when I kill or survive damage. Weak
+- Ascend: when my strength reaches a number, my second text switches on
+- Inheritance: Death: an ally next to me gains what I gained
+- Granary: more supply while I am in your back row
+- Lesson: draw a card when one of your units ascends
 
-- Parts and Assembly (Forge): parts standing in a recipe merge into the construct printed on them. NEW RULE
-- Items (Forge): a third card kind, attached to a unit of yours for stats or keywords. NEW RULE
-- Carriers (Forge): units that hold more items or grow per item. NEW RULE
-- Shared Burden (Bonds): damage to one bonded unit is split between the two. NEW RULE
+### Bonds
 
-## E. Burns from afar
+- Bond: Place: I bond with an ally in my lane; a lasting gain on one goes to both. NEW RULE
+- Shared Burden: damage to one bonded unit is split between the two. NEW RULE
+- Vow: Death: my partner gains my strength and defence. NEW RULE
+- Distance bonus: more strength while my partner is in your back row. NEW RULE
+- Hearth: more supply while bonded. NEW RULE
+- Letters: when my partner dies, draw a card. NEW RULE. Weak
 
-- Exile (Wardens): a unit leaves the game: no Death effect, no return
-- Bounce (Wardens): an enemy unit goes back to its owner's hand
-- Mending triggers (Menders): whenever an ally in my lane is healed, I deal 1 damage to the facing enemy
-- Column Reach (Monoliths): my strikes reach every cell of my column in the enemy camp
-- Waystations (Wanderers): back-row units that make allies' moves into my lane free
-- Disputant (Dot Brokers): Place: damage equal to the dots you hold in my lane
-- Fence (Thieves): +1 carry-over when you play a stolen card
+## Sweeps the lane
 
-## F. More than you can answer
+- no old idea
 
-- Silence (Wardens): a unit loses its text and keywords for good
-- Toll (Wardens): enemy actions in my lane cost 1 more supply
-- Placement as movement (Monoliths): the next unit you play this round may be placed in any lane or cell
-- Item drop (Forge): a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer. NEW RULE
-- Salvage (Forge): Death: a part returns to hand, or leaves a 0|1 scrap
-- Theft (Thieves): take or copy a card from the enemy's hand or deck and play it
-- Infiltrate (Thieves): placed into a free cell of the enemy camp; +2 damage striking from behind. NEW RULE
-- Twins (Echoes): Place: a copy of my card goes to your hand
+## Meets you head on
 
-## G. Devours
+### Forge
 
-- Pilgrims (Menders): healers that also give supply
+- Parts and Assembly: parts standing in a recipe merge into the construct printed on them. NEW RULE
+- Items: a third card kind, attached to a unit of yours for stats or keywords. NEW RULE
+- Item drop: a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer. NEW RULE
+- Salvage: Death: a part returns to hand, or leaves a 0|1 scrap
+- Carriers: units that hold more items or grow per item. NEW RULE
+- Furnace: a part that gives more supply
 
-## H. Bleeds to win
+## Burns from afar
 
-- Fall Back (Blitz): after I attack, I may swap, for free, with the ally behind me
-- Last Stand (Menders): the first time each round I would die, I survive with 1 defence
-- Hoard (Treasury): round end: I gain +1|+1 for good for every 2 supply left unspent in my lane
-- Unbroken (Bastion): round end: if I took no damage this round, +1 defence for good
-- Nurture (Ascendants): round end: +1|+1 for good if I am not in your front row
-- Mentors (Ascendants): round end: the ally in front of me gains +1|+1 for good
-- Veteran (Ascendants): +1|+1 for good when I kill or survive damage
-- Lesson (Ascendants): draw a card when one of your units ascends
-- Displace (Wanderers): move an enemy to the same cell in another lane's camp
-- Swap (Wanderers): two units in different lanes trade places
-- Caravan (Wanderers): when I arrive in a lane, +1 supply there this round
-- Shove (Collision): push one cell in any direction
-- Scavenge (Collision): when a collision kills, +1 supply in its lane. NEW RULE
+- no old idea
 
-## I. Grows and changes shape
+## More than you can answer
 
-- Distance bonus (Bonds): more strength while my partner is in your back row. NEW RULE
-- Feeding (Rotborn): units that eat remains to grow for good
+### Arcanists
 
-## J. Sends you back
+- Spell Power: your spells deal more damage to targets in my lane
+- Attunement: whenever you cast a spell in my lane, I gain defence this round. Weak
+- Focus: your spells cast in my lane cost 1 less
+- Chain: a spell does more if your last action this round was a spell too
+- Cantrips: cheap spells that also draw a card
 
-- Bind (Wardens): a unit can't move or attack this round
-- Interrogate (Wardens): Place: I bind a unit and you draw a card
-- Hold (Bastion): enemies placed or moved into the cells facing me can't attack this round
-- Scout (Wanderers): when I arrive in a lane, draw a card
-- Collision (Collision): a unit pushed into a taken cell stays; both take 1 damage. NEW RULE
-- Knock-on (Collision): the unit hit by a collision is pushed one cell further. NEW RULE
-- Rams (Collision): Place: I move straight forward and push the first enemy in my way
-- Push draw (Collision): spells that draw when a push moves 2 or more units
-- Blight (Rotborn): lowers the supply of the enemy's lane
+### Wardens
 
-## K. Strikes at once
+- Bind: a unit can't move or attack this round. Weak
+- Silence: a unit loses its text and keywords for good
+- Exile: a unit leaves the game: no Death effect, no return. Weak
+- Bounce: an enemy unit goes back to its owner's hand
+- Toll: enemy actions in my lane cost 1 more supply
+- Interrogate: Place: I bind a unit and you draw a card
 
-- Quick (Blitz): attacking costs me 1 supply; I can be placed and attack in the same round
-- Arrival (Wanderers): when an ally arrives from another lane it gains strength this round, or I deal 1 damage
+### Thieves
 
-## L. Shelters and mends
+- Foresight: see the enemy's hand or top cards. Weak
+- Theft: take or copy a card from the enemy's hand or deck and play it
+- Infiltrate: placed into a free cell of the enemy camp; +2 damage striking from behind. NEW RULE
+- Burdens: your units placed into the enemy camp under their control, with harmful text. NEW RULE
+- Fence: +1 carry-over when you play a stolen card. Weak
 
-- Lifebond (Menders): damage my strike deals heals the most damaged ally in my lane
-- Screen (Bastion): I can't be struck while an ally stands in front of me
-- Anchored (Collision): I can't be pushed and take no collision damage
-- Sprout (Rotborn): units placed onto remains, eating them for stats
+### Echoes
 
-## Taken by no faction
+- Resonance: Place effects of your other units placed in my lane happen twice
+- Twins: Place: a copy of my card goes to your hand
+- Mirror: Place: I take the strength and defence of the enemy facing me. Weak
+- Reprise: recast your last spell this round, or repeat an ally's Place effect
 
-- Vault (Treasury): it only says where, when or how it acts (resource_banking, round_carryover), so nothing is scored
-- Surplus (Treasury): it only says where, when or how it acts (kicker), so nothing is scored
-- All Immobile (Monoliths): it only says where, when or how it acts (cant_move), so nothing is scored
-- Long Claim (Dot Brokers): it only says where, when or how it acts (zone_control, rows), so nothing is scored
-- Anchor (Dot Brokers): it only says where, when or how it acts (zone_control), so nothing is scored
-- Contest (Dot Brokers): it only says where, when or how it acts (zone_control), so nothing is scored
+## Devours
 
-## Not seen together on any real card
+- no old idea
 
-- Fall Back (Blitz)
-- Mending triggers (Menders)
-- Full Row (Legion)
-- Deep Column (Legion)
-- Vault (Treasury)
-- Hold (Bastion)
-- Granary (Ascendants)
-- Column Reach (Monoliths)
-- Parts and Assembly (Forge)
-- Item drop (Forge)
-- Arrival (Wanderers)
-- Tribute (Dot Brokers)
-- Claims (Dot Brokers)
-- Theft (Thieves)
-- Infiltrate (Thieves)
-- Reprise (Echoes)
+## Bleeds to win
+
+### Treasury
+
+- Vault: your carry-over can hold 2 more while I am in your back row. NEW RULE
+- Hoard: round end: I gain +1|+1 for good for every 2 supply left unspent in my lane
+- Surplus: pay more when you play the card for its extra effect
+- Interest: round end: +1 carry-over if you have 3 or more
+- Big buys: units of 7-10 supply with plain strong stats
+
+### Wanderers
+
+- Outrider: my units move to another lane's camp
+- Displace: move an enemy to the same cell in another lane's camp
+- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage
+- Swap: two units in different lanes trade places
+- Waystations: back-row units that make allies' moves into my lane free
+- Caravan: when I arrive in a lane, +1 supply there this round
+- Scout: when I arrive in a lane, draw a card
+
+### Collision
+
+- Shove: push one cell in any direction
+- Collision: a unit pushed into a taken cell stays; both take 1 damage. NEW RULE
+- Knock-on: the unit hit by a collision is pushed one cell further. NEW RULE
+- Rams: Place: I move straight forward and push the first enemy in my way
+- Anchored: I can't be pushed and take no collision damage. Weak
+- Scavenge: when a collision kills, +1 supply in its lane. NEW RULE
+- Push draw: spells that draw when a push moves 2 or more units
+
+### Dot Brokers
+
+- Long Claim: I hold the dot of my column from your second row. NEW RULE
+- Anchor: the dot in my column can't be cancelled. NEW RULE
+- Contest: I cancel the enemy dot facing me from any row. NEW RULE
+- Tribute: round end: +1 carry-over for each dot you hold in my lane
+- Claims: spells that pay off a board state at this round's end
+- Disputant: Place: damage equal to the dots you hold in my lane
+
+## Grows and changes shape
+
+- no old idea
+
+## Sends you back
+
+### Bastion
+
+- Palisades: walls of 0|3 that never move, made in front-row cells
+- Screen: I can't be struck while an ally stands in front of me
+- Hold: enemies placed or moved into the cells facing me can't attack this round
+- Brace: my strikes use my defence instead of my strength. Weak
+- Unbroken: round end: if I took no damage this round, +1 defence for good. Weak
+- Garrison: more supply for each wall in my lane
+- Fortify: draw a card and make a wall
+
+### Monoliths
+
+- All Immobile: every unit is Immobile and sturdier for it
+- Column Reach: my strikes reach every cell of my column in the enemy camp. Weak
+- Lock: enemies in my lane can't move. Weak
+- Foundations: +1|+1 for each Immobile ally next to me
+- Placement as movement: the next unit you play this round may be placed in any lane or cell
+- Quarry: units that give more supply
+- Inscription: Place: draw a card if I am next to two allies
+
+### Rotborn
+
+- Remains: dying units leave a 0|0 corpse that holds dots and dies to any damage
+- Sprout: units placed onto remains, eating them for stats
+- Spreading: masses that spread into free cells
+- Blight: lowers the supply of the enemy's lane
+- Feeding: units that eat remains to grow for good. Weak
+- Mycelium: more supply for each remains in my lane
+- Decompose: draw a card when remains are eaten
+
+## Strikes at once
+
+### Blitz
+
+- Quick: attacking costs me 1 supply; I can be placed and attack in the same round
+- Fall Back: after I attack, I may swap, for free, with the ally behind me
+- Momentum: +1 strength this round for each attack my side made this round
+- Rampage: once per round, when my strike kills, I attack again for free. Weak
+- Spoils: when my strike kills a front-row unit, my lane gains 1 supply this round
+
+## Shelters and mends
+
+### Menders
+
+- Back-line healers: healers in rows 2-3 heal the ally in front of them
+- Overheal: healing beyond what was lost becomes extra defence, up to 3. NEW RULE
+- Lifebond: damage my strike deals heals the most damaged ally in my lane
+- Mending triggers: whenever an ally in my lane is healed, I deal 1 damage to the facing enemy
+- Last Stand: the first time each round I would die, I survive with 1 defence. Weak
+- Pilgrims: healers that also give supply
+- Blessing: draw a card when one action heals 3 or more. Weak
+
+## Old ideas no faction fits well
+
+- none

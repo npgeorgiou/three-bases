@@ -1,19 +1,19 @@
 """Step 6.5 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words): the old faction ideas
-Kaptain kept (factions/13-old-ideas-*.txt), handed out to the 12 factions.
+Kaptain kept (factions/13-old-ideas-*.txt), each given whole to the faction it fits best.
 1. Each mechanic (the "Mechanics" lines of each idea, and the named ones of its "Self-sufficiency" line) is tagged here
    with the library concepts it does (MECHS, Claude's tagging; a mechanic whose effect is a "when" or a condition also
-   names what it ends in: "+1 strength for each ally" is variable_stats and attack_gain), each checked in the library: the concept exists, and
-   real cards hold all of the mechanic's concepts together (per game, the cards and three names; no card text is read).
-2. Its scored concepts are its usable concepts that are not a "when" (step 6.4's pool). Concepts that are the game's
-   own things, "when"s and helpers say where or when it acts and are not scored.
-3. Fit to a faction: for each scored concept, 1 if the faction already has it, else step 6.4's fit (the share of the
-   faction's concepts linked with it, the kernel counting 3 times); the mechanic's fit is the average (Claude's
-   reading for several concepts). Cut as 6.4: at least CUT of the kernel linked with (or equal to) one of its scored
-   concepts, and a fit of MIN_FIT or more. It goes to the faction it fits best; ties by letter.
-4. A mechanic with no scored concept, or that no faction passes, is listed with the reason.
-python3 factions/roster/work/old_ideas.py (from the repo, about a minute; needs links.sqlite)
--> old_ideas.md (one sheet for Kaptain), old_ideas.tsv (the numbers and the real cards found, proposed beside the keywords at 8.3)."""
-import os, sqlite3, sys
+   names what it ends in: "+1 strength for each ally" is variable_stats and attack_gain).
+2. Scored concepts: usable concepts that are not a "when" (step 6.4's pool). The game's own things (dots, rows, lanes,
+   carry-over, Immobile), "when"s and helpers are not scored; a mechanic made only of them goes with its idea.
+3. An idea's fit to a faction: the average, over all its mechanics' scored concepts, of 1 if the faction has the
+   concept, else step 6.4's fit (the share of the faction's concepts linked with it, the kernel counting 3 times).
+   It passes as 6.4: CUT+ kernel concepts linked with (or equal to) one of its concepts, and a fit of MIN_FIT or more.
+4. Each idea goes whole to the faction it fits best, if one passes; a faction may take several ideas; an idea no
+   faction passes is left out, with its best fit. Every mechanic gets its own fit to that faction: one under MIN_FIT
+   is marked, and Claude suggests a change or a cut for Kaptain to agree.
+python3 factions/roster/work/old_ideas.py (from the repo, a few seconds) -> old_ideas.md (one sheet for Kaptain),
+old_ideas.tsv (the numbers; each faction's mechanics are proposed beside the keywords at 8.3)."""
+import os, string, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
@@ -128,81 +128,58 @@ MECHS = [
     ('Rotborn', 'Decompose', 'draw a card when remains are eaten', ['sacrifice', 'draw'], False),
 ]
 SCORED = kf.usable - kf.WHEN
-DB = []
-UNDER = {}
-
-
-def real_cards(concepts):
-    """per game, the real cards that hold all these concepts (a concept or one under it), from their rows"""
-    if not DB:
-        db = sqlite3.connect(os.path.join(ROOT, 'library/cards_db/cards.sqlite'))
-        db.create_function('under', 2, lambda v, x: v in (UNDER[x] if x in UNDER else UNDER.setdefault(x, kf.under(x))), deterministic=True)
-        DB.append(db)
-    db = DB[0]
-    sets = [{i for (i,) in db.execute('select card from flat_concept where under(concept, ?)', (x,))} for x in concepts]
-    both = set.intersection(*sets) if sets else set()
-    out = {}
-    for i, g, n in db.execute("select id, game, name from card where is_keyword=0 and is_stub=0 and coalesce(category,'') not in ('boss','monster','event','modifier')"):
-        if i in both: out.setdefault(g, []).append(n)
-    return {g: sorted(v) for g, v in sorted(out.items())}
 
 
 def run():
     fac = list(kf.real_factions()[0])
-    for x, (bycards, bydecks, _) in zip(fac, kf.place(fac)):
+    for i, (x, (bycards, bydecks, _)) in enumerate(zip(fac, kf.place(fac))):
         x['about'] = list(x['kernel']) + bycards + bydecks
-    import string
-    for i, x in enumerate(fac):
-        x['letter'] = string.ascii_uppercase[i]
-        x['name'] = kf.NAMED.get(x['source'], ('?',))[0]
+        x['letter'], x['name'] = string.ascii_uppercase[i], kf.NAMED.get(x['source'], ('?',))[0]
 
     def fit1(c, x):
         if c in x['about']: return 1.0
         w = [kf.KERNEL_COUNTS if k < kf.KERNEL else 1 for k in range(len(x['about']))]
         return sum(wk * (kf.link(c, q) > 0) for wk, q in zip(w, x['about'])) / sum(w)
 
-    def cut(cs, x):
-        return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT
+    def fit(cs, x): return sum(fit1(c, x) for c in cs) / len(cs) if cs else None
+    def passes(cs, x): return sum(any(q == c or kf.link(c, q) > 0 for c in cs) for q in x['kernel']) >= kf.CUT
 
-    rows = []
-    for idea, mech, does, cs, new in MECHS:
-        unknown = [c for c in cs if c not in kf.facet]
-        scored = [c for c in cs if c in SCORED]
-        real = real_cards(cs) if not unknown else {}
-        if not real and len(scored) > 1: real = real_cards(scored)
-        r = dict(idea=idea, mech=mech, does=does, concepts=cs, scored=scored, new=new, real=real, to='', fit=0.0, second='', why='')
-        if unknown: r['why'] = 'unknown concepts: ' + ', '.join(unknown)
-        elif not scored: r['why'] = 'it only says where, when or how it acts (' + ', '.join(cs) + '), so nothing is scored'
-        else:
-            fits = sorted(((sum(fit1(c, x) for c in scored) / len(scored), x['letter'], x) for x in fac if cut(scored, x)), key=lambda t: (-t[0], t[1]))
-            ok = [t for t in fits if t[0] >= kf.MIN_FIT]
-            if ok:
-                r['to'], r['fit'] = ok[0][1], round(ok[0][0], 2)
-                if len(ok) > 1: r['second'] = f'{ok[1][1]} {ok[1][0]:.2f}'
-            else:
-                best = fits[0] if fits else None
-                r['why'] = (f'its best faction, {best[2]["name"]}, fits it {best[0]:.2f}, under {kf.MIN_FIT}' if best
-                            else f'no faction has {kf.CUT} kernel concepts linked with it')
-        rows.append(r)
+    ideas = list(dict.fromkeys(m[0] for m in MECHS))
+    rows, out = [], []
+    for idea in ideas:
+        ms = [m for m in MECHS if m[0] == idea]
+        cs = sorted({c for m in ms for c in m[3] if c in SCORED})
+        ranked = sorted(((fit(cs, x), x['letter'], x) for x in fac), key=lambda t: (-t[0], t[1]))
+        ok = [t for t in ranked if t[0] >= kf.MIN_FIT and passes(cs, t[2])]
+        to = ok[0][2] if ok else None
+        out.append(dict(idea=idea, to=to, fit=(ok or ranked)[0][0], second=(ok[1] if len(ok) > 1 else None), best=ranked[0]))
+        for _, mech, does, mcs, new in ms:
+            sc = [c for c in mcs if c in SCORED]
+            f = fit(sc, to) if to and sc else None
+            rows.append(dict(idea=idea, mech=mech, does=does, concepts=mcs, scored=sc, new=new, to=to['letter'] if to else '',
+                             fit=f, weak=f is not None and f < kf.MIN_FIT))
     with open(os.path.join(HERE, 'old_ideas.tsv'), 'w', encoding='utf-8') as w:
-        w.write('idea\tmechanic\tdoes\tconcepts\tscored\tnew_rule\tfaction\tfit\tsecond\twhy_none\treal_cards\n')
+        w.write('idea\tmechanic\tdoes\tconcepts\tscored\tnew_rule\tfaction\tidea_fit\tsecond\tmechanic_fit\tweak\n')
         for r in rows:
-            real = '; '.join(f'{g} {len(v)}: ' + ', '.join(v[:3]) for g, v in r['real'].items())
+            o = next(o for o in out if o['idea'] == r['idea'])
             w.write('\t'.join([r['idea'], r['mech'], r['does'], ','.join(r['concepts']), ','.join(r['scored']), 'NEW RULE' if r['new'] else '',
-                               r['to'], str(r['fit'] or ''), r['second'], r['why'], real]) + '\n')
-    page = ['# The old ideas, handed out', '',
-            'Each mechanic of the old faction ideas Kaptain kept goes to the faction it fits best. NEW RULE: the game can\'t do it yet.', '']
+                               r['to'], f"{o['fit']:.2f}", f"{o['second'][1]} {o['second'][0]:.2f}" if o['second'] else '',
+                               '' if r['fit'] is None else f"{r['fit']:.2f}", 'weak' if r['weak'] else '']) + '\n')
+    page = ['# The old ideas, given to the factions', '',
+            'Each old idea goes whole to the faction it fits best. NEW RULE: the game can\'t do it yet. A weak mechanism fits its faction badly.', '']
     for x in fac:
-        mine = [r for r in rows if r['to'] == x['letter']]
-        page += [f'## {x["letter"]}. {x["name"]}', '']
-        page += [f'- {r["mech"]} ({r["idea"]}): {r["does"]}' + ('. NEW RULE' if r['new'] else '') for r in mine] or ['- none']
-        page += ['']
-    page += ['## Taken by no faction', '']
-    page += [f'- {r["mech"]} ({r["idea"]}): {r["why"]}' for r in rows if not r['to']] + ['']
-    page += ['## Not seen together on any real card', '']
-    page += [f'- {r["mech"]} ({r["idea"]})' for r in rows if not r['real']] + ['']
+        page += [f'## {x["name"]}', '']
+        mine = [o['idea'] for o in out if o['to'] is x]
+        if not mine: page += ['- no old idea', '']
+        for idea in mine:
+            page += [f'### {idea}', '']
+            page += [f'- {r["mech"]}: {r["does"]}' + ('. NEW RULE' if r['new'] else '') + ('. Weak' if r['weak'] else '')
+                     for r in rows if r['idea'] == idea] + ['']
+    left = [o for o in out if not o['to']]
+    page += ['## Old ideas no faction fits well', ''] + ([f'- {o["idea"]}: closest is {o["best"][2]["name"]}' for o in left] or ['- none']) + ['']
     open(os.path.join(HERE, 'old_ideas.md'), 'w', encoding='utf-8').write('\n'.join(page))
-    print('mechanics', len(rows), 'placed', sum(1 for r in rows if r['to']), 'no real card', sum(1 for r in rows if not r['real']))
+    for o in out:
+        print(o['idea'], '->', o['to']['letter'] if o['to'] else '-', f"{o['fit']:.2f}", 'second', f"{o['second'][1]} {o['second'][0]:.2f}" if o['second'] else '-')
 
 
 if __name__ == '__main__':

@@ -17,8 +17,9 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work: step 6.5, then everything after it
-1. 6.5: Kaptain agrees which old mechanics each faction takes (`work/old_ideas.md`, made by `work/old_ideas.py`).
-2. 6.6-6.9 again in `work/kernel_factions.py` (names, people and themes grown from kernel and old mechanics), then step 7
+1. 6.5: Kaptain agrees which old idea each faction takes and the changes to badly fitting mechanisms (`work/old_ideas.md`,
+   made by `work/old_ideas.py`).
+2. 6.6-6.9 again in `work/kernel_factions.py` (names, people and themes grown from kernel and old ideas), then step 7
    again (`combos.tsv`), then 8.1 and 8.2 again (`answers.tsv`, `plans.tsv` remade, checked by `tools/roster_table_check.py`).
 3. 8.3 to 8.6 as the step file says: the 36 keywords from nothing, with each faction's old mechanics proposed beside the
    script's; run `node factions/roster/work/kwtest.js samples` once first (must print "all PASS"); a new rule a keyword
