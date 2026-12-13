@@ -46,8 +46,8 @@ In the roster: a faction of its own.
 Idea: every death leaves remains; remains hold dots, feed growth and sprout new units; the enemy starves.
 How it wins: trades units into remains that keep holding the dots, grows through its camps, and lowers enemy supply with Blight.
 Mechanics:
-- Remains: dying units leave a Fungal Corpse (0|0, Immobile, destroyed by any damage, holds dots).
-- Sprout (text): units placed onto remains, gaining stats.
+- Remains: a dying unit leaves a Fungal Corpse in each cell it covered (1 cell, 0|1, Immobile, destroyed by any damage, holds dots).
+- Sprout (text): units placed onto remains, one remains per cell they cover, gaining stats.
 - Spreading (text): masses that spread into free cells.
 - Blight: lowers the supply of the enemy's lane.
 - Feeding (text): units that eat remains for lasting growth.

@@ -38,7 +38,7 @@ rules), 10 (keywords). If summary/ and the code disagree, the code wins: tell Ka
   enemy rows are reached only by Ranged, spells, abilities and fixed damage. An attack picks any enemy in reach (front
   units do not protect back units from a Ranged attack); damage that abilities deal hits the facing enemy, the nearest
   in the unit's column (summary/07).
-- No hits between lanes. Units change lane only by special moves. What acts between lanes fits the faction's core:
+- No hits between lanes. Units change lane only through a keyword or card that says so. What acts between lanes fits the faction's core:
   moving to another lane, moving or using supply from another lane, "if you hold another lane"; never an enemy unit
   put in another lane.
 - Removing an enemy unit: it stops being a threat where it stands, in any way cards allow (Kaptain): it dies, goes back
@@ -54,7 +54,7 @@ rules), 10 (keywords). If summary/ and the code disagree, the code wins: tell Ka
   units die easily. A setup of two cards is dead if the first dies before the second arrives.
 - Passing does not end the round: it ends when both players pass in a row; a player who passed acts again after the
   enemy acts. Round-end effects happen when the enemy can answer nothing more; carry-over is filled then.
-- Hand: start 5, redraw up to 3, 2 draws per round (none in round 1), hand limit 10. Decks 30-40 cards, at most 3
+- Hand: start 5, redraw up to 3, 2 draws per round (none in round 1), hand limit 10 (a card an effect sends to a full hand is destroyed). Decks 30-40 cards, at most 3
   copies. A card is rarely in hand exactly when wanted; a combo of two named cards is rare.
 - Units have no active abilities you press (summary/06). Counters and timers ("at 3 counters...") very sparingly. Round-end abilities, Place effects,
   Death effects, reactions and position bonuses are wanted.

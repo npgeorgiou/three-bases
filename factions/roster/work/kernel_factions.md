@@ -377,13 +377,13 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 ### Mechanisms of the old idea Wanderers, taken whole
 
-- Outrider: my units move to another lane's camp. NEW RULE
-- Displace: move an enemy to the same cell in another lane's camp. NEW RULE
-- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage. NEW RULE
-- Swap: two units in different lanes trade places. NEW RULE
-- Waystations: back-row units that make allies' moves into my lane free. NEW RULE
-- Caravan: when I arrive in a lane, +1 supply there this round. NEW RULE
-- Scout: when I arrive in a lane, draw a card. NEW RULE
+- Outrider: my units move to another lane's camp
+- Displace: move an enemy to the same cell in another lane's camp
+- Arrival: when an ally arrives from another lane it gains strength this round, or I deal 1 damage
+- Swap: two units in different lanes trade places
+- Waystations: back-row units that make allies' moves into my lane free
+- Caravan: when I arrive in a lane, +1 supply there this round
+- Scout: when I arrive in a lane, draw a card
 
 ### Kernel
 
@@ -523,13 +523,13 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 
 ### Mechanisms of the old idea
 
-- Remains: dying units leave a 0|0 corpse that holds dots and dies to any damage. NEW RULE
-- Sprout: units placed onto remains, eating them for stats. NEW RULE
+- Remains: a dying unit leaves a 0|1 corpse in each cell it covered; corpses hold dots and die to any damage
+- Sprout: units placed onto remains, one remains per cell they cover, eating them for stats. NEW RULE
 - Spreading: masses that spread into free cells
 - Blight: lowers the supply of the enemy's lane
-- Feeding: units that eat remains to grow for good. NEW RULE
-- Mycelium: more supply for each remains in my lane. NEW RULE
-- Decompose: draw a card when remains are eaten. NEW RULE
+- Feeding: units that eat remains to grow for good
+- Mycelium: more supply for each remains in my lane
+- Decompose: draw a card when remains are eaten
 
 ### Kernel
 
