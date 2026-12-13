@@ -35,6 +35,9 @@ FORBID = [
     (r'gains? \+\d+ (strength|defence)', 'a growing keyword says "+1 stat"; step 8.4 sets strength or defence for each faction'),
     (r'less each time|cost \d+ less (for each|each)', 'a cost that falls by a lasting amount each time makes the card free in a few rounds (baseline: supply is left unspent almost every round)'),
     (r'(while|if) your carry-over is full', 'carry-over is full almost always from round 5 on (baseline): a condition that asks for nothing'),
+    (r'touching', '"touching" is no game word: adjacent, I can reach, facing, beside me in my row'),
+    (r'my first attack', 'a unit attacks once a round: no first-time words'),
+    (r'\bwhen i move\b(?! to another cell)', 'turning in place is a move: say "when I move to another cell"'),
     (r'(lose|loses) (my|its) last shield', 'losing the last shield is dying: say "when I die"'),
     (r'(a|put) 1\|1 [a-z]+[^.]*(base|round)', 'a 1|1 put on the board by a base change or the round changes nothing'),
 ]
@@ -70,9 +73,11 @@ JOBS = {'take', 'hold', 'remove'}
 bad, own = [], collections.Counter()
 home = collections.defaultdict(list)
 rules = {}
+sigof = {}
 for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='\t'):
     k, sig, little, rule = r['keyword'], r['signature'], r['a_little'], r['rule'].lower()
     rules[k] = rule
+    sigof[k] = sig
     jobs = set(r['jobs'].split(','))
     if len(jobs & JOBS) < 2 or jobs - JOBS: bad.append(f'{k}: jobs "{r["jobs"]}", 2 or more of take, hold, remove wanted')
     for L in r['home']:
@@ -110,6 +115,9 @@ for L in sorted(letters):
 hits = [(k, L) for L, h in home.items() for k, m, j in h if HIT.search(rules[k])]
 if len(hits) > HITS: bad.append(f'{len(hits)} keywords deal damage or strike, at most {HITS}: ' + ', '.join(k for k, _ in hits))
 for L, n in collections.Counter(L for _, L in hits).items(): (n > 2) and bad.append(f'{L}: {n} of its keywords deal damage or strike, at most 2')
+for L in sorted(letters):
+    n = [k for k, sg in sigof.items() if L in sg and HIT.search(rules[k])]
+    if len(n) > 2: bad.append(f'{L}: carries {len(n)} hitting keywords as signature ({", ".join(n)}), at most 2')
 for m in sorted(MOMENTS_WANTED - {m for h in home.values() for _, m, _ in h}): bad.append(f'no keyword at the moment "{m}"')
 for L in sorted(letters): (own[L] < 2) and bad.append(f'{L}: {own[L]} signature keyword(s) no other faction has as signature, 2 or more wanted')
 print('\n'.join(bad) if bad else 'OK')

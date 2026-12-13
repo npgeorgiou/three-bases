@@ -11,27 +11,27 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 K = [
     # A. Rooted. Moment: round end. Game thing: dots and front cells, Immobile. Jobs: hold (a guard in a front cell gets harder to remove each round), remove (its defence feeds Bulwark's strikes). Why: A's hold synergy; rooting is its price.
     # Play: R2 a cost-2 guard roots in front-middle, +1 defence at round end, so his cost-2 attacker no longer kills it. R5 three lanes of supply: Immobile costs nothing then, +1 a round is small but adds up. Best answer: banish or a big single hit; or he takes the lane it is not in. 2x2: gains it once, covers 2 front cells.
-    ("Rooted", "defence_gain immobilize", "Immobile. At round end, if I'm in the front row, I gain +1 stat.", "A's spells and units that add defence; partners B and L keep units on the front cells it guards", "", "A", "round end", "hold,remove",
-     "it can never move, and the stats it pays for", "+1 defence a round, only while it stands in the front row", "three guards gain 9 defence in three rounds, one round at a time, and never leave their cells", "his small attackers stop being enough to clear the front cells of that lane"),
+    ("Rooted", "defence_gain immobilize", "Immobile. At round end, I gain +1 stat.", "A's spells and units that add defence; partners B and L keep units on the front cells it guards", "", "A", "round end", "hold,remove",
+     "it can never move, and the stats it pays for", "+1 stat a round", "three guards gain 9 defence in three rounds, one round at a time, and never leave their cells", "his small attackers stop being enough to clear the front cells of that lane"),
     # A. Bulwark. Moment: a unit attacks or strikes. Game thing: strikes and fixed damage. Jobs: take (kills the unit cancelling its dot), remove. Why: A's remove synergy; the defence A stacks becomes damage, so A has a way to kill.
     # Play: R2 a 1|4 Bulwark in front-middle strikes for 4 and kills his cost-2 unit. R5 a 0|9 Bulwark with Rooted strikes for 9 but pays its supply to attack each time. Best answer: he keeps units out of its reach (back rows, Ranged). 2x2: reaches more cells, same strike.
-    ("Bulwark", "defence_gain strikes_with_defence", "I strike with my defence instead of my strength.", "every card that adds defence, its own and its partners' (L's shields and heals, D's defence)", "", "A", "a unit attacks or strikes", "take,remove",
+    ("Bulwark", "defence_gain strikes_with_defence", "I strike with my defence instead of my strength, even with 0 strength.", "every card that adds defence, its own and its partners' (L's heals, D's Shield wall)", "NEW RULE: a unit with 0 strength that can attack", "A", "a unit attacks or strikes", "take,remove",
      "its value in the budget; it pays its supply for each attack as usual", "strikes as hard as it is tough, once per attack", "three tough units each kill what faces them once a round, and each attack costs supply", "a tough wall that also kills: his units in reach of it die"),
     # A. Heirloom. Moment: a unit dies. Game thing: the hand. Jobs: take (the next guard is tougher), hold (the dot is filled again by a tougher unit). Why: real cards pass on what a dying unit had to cards waiting in hand.
     # Play: R2 his attack kills a cost-2 guard; the two unit cards in hand gain +1 defence each, the next guard survives his same attack. R5: hand of 3 units, each +1. Best answer: he banishes it (nothing dies) or waits until the hand is empty. 2x2: dies once, gives once.
-    ("Heirloom", "friendly_fire in_hand_buff", "When I die, each unit card in your hand gains +1 stat.", "anything that kills its units: the enemy, A's own cards that hit both sides, partner B giving up its units", "", "A", "a unit dies", "take,hold",
+    ("Heirloom", "friendly_fire in_hand_buff", "When I die, each unit card in your hand gains +1 stat.", "anything that kills its units: the enemy, A's own cards that hit both sides, partner B giving up its units", "NEW RULE: a card in hand keeps what happened to it", "A", "a unit dies", "take,hold",
      "the unit must die first", "+1 defence on each unit card in hand, once", "three deaths give each waiting unit +3 defence", "killing its front units makes the next ones harder to kill"),
     # B. Drowned. Moment: a unit dies. Game thing: dots and front cells. Jobs: take (the cells stay filled), hold (killing its front costs it no dots). Why: B's real kernel: its wipes kill its own units and something is left.
-    # Play: R2 a cost-2 unit dies to his attack; a 1|1 Drowned fills its cell and keeps the dot for now. R5 B wipes its own lane; each of its units leaves Drowned, his leave nothing. Best answer: he banishes it, or hits the 1|1 next. 2x2: 4 Drowned, one per cell, each 1|1 with no supply.
-    ("Drowned", "board_wipe summon", "When I die, a 1|1 Drowned that gives no supply is put in each of my cells.", "B's board wipes and its giving up its own units; partners C and K kill its units with their hits on a whole lane", "NEW RULE: a unit that gives no supply at round start", "B", "a unit dies", "take,hold",
-     "the unit itself, which had to die", "a 1|1 in each cell it filled, with no supply", "three dying units leave three to twelve 1|1s that keep the cells for a round each", "his kill no longer empties the front cell, so the dot stays B's"),
-    # B. Tithe. Moment: round end. Game thing: carry-over. Jobs: hold (it fills the lane again after a wipe), remove (pays for the next wipe or kill). Why: real cards turn their own dead into resources; here the resource that lasts past round end is carry-over.
-    # Play: R2 one ally died in its lane: carry-over +1, a cost-1 unit more next round. R5 B wiped its own lane, 3 died: carry-over +3, stops at 5. Best answer: kill the Tithe unit before round end, or kill nothing in that lane. 2x2: the same.
-    ("Tithe", "resource_gain sacrifice", "At round end, your carry-over gains 1 for each ally that died in my lane this round, up to 5.", "every death of its units in the lane: its own sacrifices, the enemy's kills, partner H's hits on its own side", "", "B", "round end", "hold,remove",
-     "allies of its own died, and Tithe must still stand at round end", "1 carry-over for each, never above 5", "three Tithes can fill carry-over to 5 every round B's units die", "the units he kills still pay B for the next round"),
+    # Play: R2 a cost-2 unit dies to his attack; a 1|1 Drowned fills its cell and keeps the dot for now. R5 B wipes its own lane; each of its units leaves Drowned, his leave nothing. Best answer: he banishes it, or hits the 1|1 next. 2x2: one 1|1 that fills the same 4 cells, so one more kill clears them all.
+    ("Drowned", "board_wipe summon", "When I die, a 1|1 of my shape, with no keywords and no supply, is put where I was.", "B's board wipes and its giving up its own units; partners C and K kill its units with their hits on a whole lane", "NEW RULE: a unit that gives no supply at round start; if a cell it needs is filled, it is not put", "B", "a unit dies", "take,hold",
+     "the unit itself, which had to die", "one 1|1 of its shape, with no supply and no keywords", "three dying units leave three 1|1s that keep their cells until killed", "his kill no longer empties the front cell, so the dot stays B's"),
+    # B. Tithe. Moment: round end. Game thing: round end. Jobs: hold (the unit that stays grows), remove (it hits harder). Why: real cards grow when their own units die (sacrifice + stat_gain, 7 games).
+    # Play: R2 one ally died in its lane: Tithe gains +1. R5 B wiped its own lane, 3 died: +3. Baseline: B's own cards make its units die; plain units almost never do. Best answer: kill the Tithe unit first. 2x2: the same.
+    ("Tithe", "sacrifice stat_gain", "At round end, I gain +1 stat for each ally that died in my lane this round.", "every death of its units in the lane: its own sacrifices, the enemy's kills, partner H's hits on its own side", "", "B", "round end", "hold,remove",
+     "allies of its own died, and Tithe must still stand at round end", "+1 stat for each ally that died", "three Tithes in a lane each grow by the deaths of that lane, every round", "the units he kills make the one that stays stronger"),
     # B. Bargain. Moment: a card is made cheaper. Game thing: supply per lane. Jobs: take (a big unit lands right after a wipe), remove (the wipe is paid back in the same round). Why: real cards get cheaper as their own die; the discount holds while the state holds, so it never makes a card free.
     # Play: R2 one ally died: a cost-4 Bargain costs 2, placed at once in a 2-supply lane. R5 B wipes its lane: the cost-6 Bargain costs 4 and refills the front; never free. Best answer: he holds back so fewer of B's units are there to die. 2x2: same.
-    ("Bargain", "cost_reduction sacrifice", "In a lane where an ally of yours died this round, I cost 2 less.", "its sacrifices and wipes; partners D and F kill or give up units in the same lane", "NEW RULE: a card's cost depends on the lane it is placed in", "B", "a card is made cheaper", "take,remove",
+    ("Bargain", "cost_reduction sacrifice", "In a lane where an ally of yours died this round, I cost 2 less.", "its sacrifices and wipes; partners D and F kill or give up units in the same lane; only on cards of cost 4 or more, so it never makes a card free", "NEW RULE: a card's cost depends on the lane it is placed in", "B", "a card is made cheaper", "take,remove",
      "allies of its own had to die in that lane this round", "2 supply off, only in that lane, only this round", "three Bargains after one death each cost 2 less, only into that one lane", "his removal of B's units pays for B's next big unit"),
     # C. Harvest. Moment: a unit is placed. Game thing: draws. Jobs: take (draws the next hit), remove (the next hit clears more). Why: C's best synergy: hits on a whole lane kill, and the kills pay out in cards; a draw once per card, set off by what C makes happen.
     # Play: R2 C's spell killed his cost-1 unit, then a Harvest unit is placed: draw 1. R5 a hit on every enemy kills two, then Harvest: still draw 1. Best answer: he keeps his units alive (tough units). 2x2: same, once.
@@ -39,7 +39,7 @@ K = [
      "it must be placed after an enemy died in that lane", "one card, once per card", "three Harvests draw 3 cards over three rounds, each needing a kill first", "each of his units that dies to the sweeps gives C a card"),
     # C. Ebb. Moment: a player passes. Game thing: passing, the hand. Jobs: take (placed again in the lane that needs it), hold (taken back before it dies). Why: real cards take their own unit back to play its Place effect again; passing is a moment only this game has.
     # Play: R2 a cost-2 drawing unit: C passes, takes it back, he acts, C places it again and its Place draws. R5 plenty of supply: its Place again each round. Best answer: he answers in that lane after C passes, while it is in hand. 2x2: same.
-    ("Ebb", "draw return_from_board", "When you pass, you may take me back to your hand.", "C's units with Place effects that draw or hit; partner I's units that grow in hand", "", "C", "a player passes", "take,hold",
+    ("Ebb", "draw return_from_board", "When you pass, you may take me back to your hand if I was placed in an earlier round.", "C's units with Place effects that draw or hit; partner I's units that grow in hand", "", "C", "a player passes", "take,hold",
      "its cell, its dot and the supply to place it again", "the unit back in hand, safe, its Place effect ready again", "three Ebbs give three Place effects again each round, each paid again", "his kill misses, and C's Place effects come back"),
     # C. Sweep. Moment: a unit attacks or strikes. Game thing: rows and front cells. Jobs: hold (the front cells he would retake are cleared), remove. Why: C's remove synergy; many hits from one attack.
     # Play: R2 a cost-2 Sweep in front-middle attacks his front-left unit and also strikes his front-middle. R5 a strong Sweep clears all three front cells. Best answer: he keeps one tough unit or leaves the cells beside it empty. 2x2: same attack, more cells in reach.
@@ -54,21 +54,21 @@ K = [
     ("Rally", "attack_now base_resource_gain", "When my lane's base becomes yours, my lane gains 3 supply, up to 12.", "D's attacks that take the base; partners H, J and K empty the cells that cancel D's dots", "", "D", "a base changes owner", "take,hold,remove",
      "D must take the base each time", "3 lane supply each time, never above 12", "three Rallies give 9 supply each time the base is taken, never above 12", "taking D's lane back only lets D pay for more"),
     # D. Shield wall (Tagma's keyword). Moment: a unit is hit and survives. Game thing: rows. Jobs: take (shielded front units take a base early), hold. Why: D's units stand together and live through the enemy's answer.
-    # Play: R2 two cost-2 Shield wall units side by side in the front row: +1 defence each, his 2-strength attacker no longer kills either. R5 a row of three: the middle one has +2. Best answer: kill one end first, the bonus goes. 2x2: beside two cells of a row, gets the bonus from each neighbour.
-    ("Shield wall", "defence_gain shield", "Allies with Shield wall beside me in my row give me +1 defence each.", "D's units placed in rows; partners L and I add defence to the same units", "", "D", "a unit is hit and survives", "take,hold",
-     "its allies must stand beside it, in one row", "+1 defence for each Shield wall neighbour, while it stands there", "three in a row give 4 extra defence in all, every round", "his attacks on one unit in the row need one more strength"),
+    # Play: R2 a cost-2 Shield wall and any ally beside it in the front row: the ally has +1 defence, his 2-strength attacker no longer kills it. R5 a row of three: the middle one has +2. Best answer: kill one end first, the bonus goes. 2x2: beside two cells of a row, gets the bonus from each neighbour.
+    ("Shield wall", "defence_gain shield", "Allies beside me in my row have +1 defence.", "D's units placed in rows; partners L and I add defence to the same units", "", "D", "a unit is hit and survives", "take,hold",
+     "its allies must stand beside it, in one row", "+1 defence on each ally beside it, while they stand there", "three in a row give the middle one +2 and the ends +1, while they stand", "his attacks on one unit in the row need one more strength"),
     # E. Salvo. Moment: a unit is placed. Game thing: reach, strikes and fixed damage. Jobs: take, remove. Why: E's take synergy; damage when placed (Kaptain's idea: units that deal damage on placement).
     # Play: R2 a 2|1 Salvo in the back row hits his front unit in its column for 2. R5 a 5-strength Salvo kills a big front unit and stays as a gun. Best answer: he leaves the column empty, or kills the gun later. 2x2: faces two columns; it hits the one enemy facing it, as every unit does.
     ("Salvo", "attack_now damage", "When I'm placed, the enemy facing me takes damage equal to my strength.", "E's cards that grow units in hand; partners A and I give strength", "", "E", "a unit is placed", "take,remove",
      "its strength comes from its budget", "one hit when placed, with no attack paid", "three Salvos remove three front units, one per card", "the unit cancelling E's dot is hit before he can move it"),
     # E. Counterfire. Moment: a base changes owner. Game thing: bases changing owner. Jobs: hold (answers when he takes the base), remove. Why: E's hold synergy: stop the attacker.
     # Play: R2 he takes lane 1's base; a 2-strength Counterfire in the back row hits the unit facing it for 2 and it can't attack this round. R5 each time he takes the base. Best answer: he takes it with a unit not facing it, or a tough one. 2x2: the same.
-    ("Counterfire", "cant_attack damage", "When my lane's base becomes the enemy's, the enemy facing me takes damage equal to my strength and can't attack this round.", "partners A and L hold the front so the guns live", "", "E", "a base changes owner", "hold,remove",
-     "it acts only when E loses the base", "one hit and one lost attack each time", "three Counterfires make taking E's lane cost him units each time", "taking E's base costs him the unit that did it"),
+    ("Counterfire", "cant_attack damage", "When my lane's base becomes the enemy's, the enemy facing me takes damage equal to my strength.", "partners A and L hold the front so the guns live", "", "E", "a base changes owner", "hold,remove",
+     "it acts only when E loses the base", "one hit each time", "three Counterfires make taking E's lane cost him units each time", "taking E's base costs him the unit that did it"),
     # E. Stoked. Moment: a card is drawn. Game thing: draws, the hand. Jobs: take (the gun arrives bigger), hold (Counterfire hits with its strength), remove (Salvo hits with it). Why: E's guns grow in hand and act when placed (attack_now + in_hand_buff).
     # Play: R2 a cost-3 gun in hand: two draws at round start, +2 strength before it is placed. R5 kept 3 rounds in hand: +6. Best answer: he kills it when placed, before it shoots twice. 2x2: the same.
-    ("Stoked", "attack_now in_hand_buff", "While I'm in your hand, I gain +1 stat each time you draw a card.", "every draw: the 2 of each round, partner C's and F's draws", "NEW RULE: a card in hand keeps what happened to it", "E", "a card is drawn", "take,hold,remove",
-     "it waits in hand and isn't on the board", "+1 strength for each card drawn while it waits", "three Stoked cards in hand each gain 2 a round", "the longer E waits, the harder its gun hits on arrival"),
+    ("Stoked", "attack_now in_hand_buff", "When you draw me, I gain +2 stat.", "every draw: the 2 of each round, partner C's and F's draws", "NEW RULE: a card in hand keeps what happened to it", "E", "a card is drawn", "take,hold,remove",
+     "it must be drawn, not in the starting hand", "+2 stat once per card", "three Stoked cards drawn over three rounds each arrive with +2", "E's guns arrive bigger than their cost"),
     # F. Saved Up. Moment: carry-over is spent. Game thing: carry-over. Jobs: take (one big unit lands early), hold. Why: F turns saved supply into one big card (cost_reduction + high_cost: real cards let a big card be paid with what was saved).
     # Play: R2 carry-over is 2 (baseline: unspent supply 1.2 at round 1 end): Saved Up placed, carry-over empties, +2 stat. R6 carry-over 5: +5 stat, but F has no carry-over left for its other lanes that round. Best answer: he presses another lane, where F now has nothing to spare. 2x2: the same.
     ("Saved Up", "cost_reduction high_cost", "When I'm placed, your carry-over empties and I gain +1 stat for each supply it held.", "F's cheap and free plays leave supply unspent; partners B and G save supply too", "", "F", "carry-over is spent", "take,hold",
@@ -83,12 +83,12 @@ K = [
      "its budget value", "one unit's text gone for good, once per card", "three Hushes strip three units", "the keyword his unit was built for"),
     # G. Devour. Moment: a unit is placed. Game thing: cells. Jobs: take, remove. Why: G eats its own small units to grow one.
     # Play: R2 a cost-2 Devour is placed on a cost-1 ally in front-middle: it dies, Devour gains its strength and keeps the cell. R5 a cost-6 Devour on a grown ally. Best answer: kill the small units first. 2x2: placed over a small ally, covers its cell and more.
-    ("Devour", "positional sacrifice", "You may place me over an ally; it dies and I gain its strength.", "G's small units; partners B and F leave units worth eating", "NEW RULE: a unit placed over an ally of its own", "G", "a unit is placed", "take,remove",
+    ("Devour", "positional sacrifice", "You may place me over allies; they die and I gain their strength.", "G's small units; partners B and F leave units worth eating", "NEW RULE: a unit placed over an ally of its own", "G", "a unit is placed", "take,remove",
      "an ally of its own", "that ally's strength and its cell", "three Devours make three big units out of three small ones", "his front faces one big unit where two small ones stood"),
     # G. Kin. Moment: round end. Game thing: rows. Jobs: take, hold. Why: G's units side by side grow together (buff + positional).
     # Play: R2 two cost-2 Kin side by side in the front row: at round end each gains +1 defence. R5 three in a row: the middle one gives two. Best answer: kill one before round end. 2x2: beside more cells.
     ("Kin", "buff positional", "At round end, each ally beside me in my row gains +1 stat.", "G's units placed in rows; partners H and I grow units in the same row", "", "G", "round end", "take,hold",
-     "allies must stand beside it in one row", "+1 defence to each, every round", "three Kins in a row add 4 defence every round", "his attacks fall further behind each round"),
+     "allies must stand beside it in one row", "+1 stat to each, every round", "three Kins in a row add 4 stat every round", "his attacks fall further behind each round"),
     # G. Regrow. Moment: a unit returns to hand. Game thing: the hand. Jobs: hold (saved from death), remove. Why: G takes units back and grows them in hand.
     # Play: R2 a cost-2 Regrow threatened: a card sends it back, +2 strength, placed again. R5 back twice: +4. Best answer: kill it in one action. 2x2: the same.
     ("Regrow", "in_hand_buff return_from_board", "Each time I go back to your hand, I gain +2 stat.", "G's and partner J's cards that take units back to hand", "NEW RULE: a card in hand keeps what happened to it", "G", "a unit returns to hand", "hold,remove",
@@ -99,20 +99,20 @@ K = [
      "it must be hit and live", "+1 strength each time", "three Scarred grow with every small hit", "his small hits make H's units stronger"),
     # H. Salve. Moment: round end. Game thing: round end. Jobs: hold, remove (healed units attack again next round). Why: H's hold synergy.
     # Play: R2 a 2|4 Salve took 3 from his attack and H's own hit: whole again at round end. R5 the same. Best answer: kill it within one round. 2x2: the same.
-    ("Salve", "aoe_damage heal", "At round end, I heal all damage.", "H's hits on both sides; partner L's heals", "", "H", "round end", "hold,remove",
-     "it must stand at round end", "all its lost defence back, every round", "three Salves come back whole every round", "damage that did not kill is lost"),
+    ("Salve", "aoe_damage heal", "At round end, I heal 2 damage.", "H's hits on both sides; partner L's heals", "", "H", "round end", "hold,remove",
+     "it must stand at round end", "2 lost defence back, every round", "three Salves undo 6 damage a round", "damage that did not kill is lost"),
     # H. Bloodletting. Moment: a unit is placed. Game thing: strikes and fixed damage. Jobs: take, remove. Why: H hurts both sides (Kaptain's idea: placed, deal damage to friend and enemy).
     # Play: R2 a 2|3 in front-middle deals 2 to his three front units and to its allies beside it. R5 a 5-strength clears his front. Best answer: he keeps units away from its cell. 2x2: touches more units on both sides.
-    ("Bloodletting", "destroy friendly_fire", "When I'm placed, each unit touching me, mine too, takes damage equal to my strength.", "H's Scarred and Salve units gain from the hit; partners B and L", "", "H", "a unit is placed", "take,remove",
+    ("Bloodletting", "destroy friendly_fire", "When I'm placed, each enemy I can reach and each ally adjacent to me takes damage equal to my strength.", "H's Scarred and Salve units gain from the hit; partners B and L", "", "H", "a unit is placed", "take,remove",
      "its own allies are hurt too", "damage on every touching unit, once per card", "three Bloodlettings clear three front rows over three rounds", "his units beside H's front die with H's small ones"),
     # I. Shed. Moment: a unit dies. Game thing: dots and front cells. Jobs: take, hold. Why: I's units live through death by shedding their skin.
     # Play: R2 a 2|2 Shed is killed: it stays as 0|1. R5 a 4|4 grown by Molt is killed: stays 0|1, then Molt grows it again. Best answer: hit it twice. 2x2: the same.
     ("Shed", "cheat_death sacrifice", "When I would die, I lose all my strength and stay with 1 defence instead; with no strength, I die.", "I's and partner K's cards that give strength back", "", "I", "a unit dies", "take,hold",
      "all its strength each time", "one more life each time it has strength", "three Shed units each need two kills, more if they grow again", "each removal of his needs two actions"),
-    # I. Molt. Moment: round end. Game thing: front cells, reach. Jobs: hold, remove. Why: I grows for good; by what it touches.
-    # Play: R2 a cost-2 in front-middle touches two enemy front units: +2 strength at round end. R5 three: +3. Best answer: he leaves the facing cells empty. 2x2: touches more.
-    ("Molt", "attack_gain positional", "At round end, I gain +1 stat for each enemy touching me.", "partners B, C and K fill the enemy front by making him place", "", "I", "round end", "hold,remove",
-     "it must stand next to enemies at round end", "+1 strength for each enemy touching it, once a round", "three Molts each grow by 2 to 3 a round when facing a full front", "facing I's front becomes more dangerous each round"),
+    # I. Molt. Moment: round end. Game thing: round end, strikes. Jobs: hold, remove. Why: I's units grow from acting (attack_gain + attack_now).
+    # Play: R2 a cost-2 Molt attacks (pays 2): +1 at round end. R5 attacks each round: +1 each. Baseline: units attack 12 to 28 times a game, so it grows about once every other round unless I pays for it. Best answer: kill it before it attacks. 2x2: the same.
+    ("Molt", "attack_gain attack_now", "At round end, I gain +1 stat if I attacked this round.", "I's cards that let units attack at once; partners B, C and K", "", "I", "round end", "hold,remove",
+     "it must pay its supply to attack that round", "+1 stat each round it attacked", "three Molts grow by 1 each round they each pay to attack", "his units in its reach are attacked to make it grow"),
     # I. Lunge. Moment: a unit moves. Game thing: moving. Jobs: take, remove. Why: I's units move and then attack at once.
     # Play: R2 a cost-2 moves into front-middle, attacks for free. R5 a big unit moves and attacks paying only the move. Best answer: he keeps the cell it moves into covered. 2x2: the same.
     ("Lunge", "attack_now movement", "After I move, my next attack this round costs nothing.", "I's and partner K's cards that move units", "", "I", "a unit moves", "take,remove",
@@ -127,19 +127,19 @@ K = [
      "it leaves the board and must be paid again", "the card back and 2 lane supply each time", "three Drifts come back each time bases are lost", "his kill on that unit"),
     # J. Lock. Moment: a unit attacks or strikes. Game thing: columns, reach. Jobs: hold, remove. Why: J locks enemy units so they can't attack.
     # Play: R2 a cost-2 Lock faces his front unit; it can't attack. R5 the same, one unit. Best answer: kill the Lock with another unit. 2x2: faces two columns.
-    ("Lock", "disable positional", "The enemy facing me can't attack.", "partners D and K take the base while the unit facing J is locked", "", "J", "a unit attacks or strikes", "hold,remove",
+    ("Lock", "disable positional", "While I'm in the front row, the enemy facing me can't attack.", "partners D and K take the base while the unit facing J is locked", "", "J", "a unit attacks or strikes", "hold,remove",
      "its budget value", "one enemy that can't attack while J's unit faces it", "three Locks stop three enemy units", "the attacks of the unit facing it"),
     # K. Quick. Moment: a unit attacks or strikes. Game thing: one action per turn. Jobs: take, remove. Why: K's units attack the round they arrive.
     # Play: R2 a cost-2 Quick attacks free the round it is placed. R5 the same. Best answer: he keeps his front tough. 2x2: the same.
-    ("Quick", "haste summon", "My first attack in the round I'm placed costs nothing.", "partners B and C weaken his front first", "", "K", "a unit attacks or strikes", "take,remove",
+    ("Quick", "haste summon", "My attack in the round I'm placed costs nothing.", "partners B and C weaken his front first", "", "K", "a unit attacks or strikes", "take,remove",
      "it must attack the round it is placed", "one attack free", "three Quicks attack free three times", "his front is hit the round K places"),
     # K. Surge. Moment: a base changes owner. Game thing: bases changing owner, moving. Jobs: take, hold. Why: K takes a base and moves on at once (haste + movement).
     # Play: R2 K takes lane 1's base: Surge moves free to the cell facing his weakest unit, ready to attack next turn. R5 each base taken moves it again, setting off Pounce. Best answer: he takes the base back. 2x2: the same.
-    ("Surge", "haste movement", "When my lane's base becomes yours, I may move for free.", "K's attacks take the base; partner I's moving units", "", "K", "a base changes owner", "take,hold",
+    ("Surge", "haste movement", "When my lane's base becomes yours on your turn, I may move for free.", "K's attacks take the base; partner I's moving units", "", "K", "a base changes owner", "take,hold",
      "K must take the base each time", "one free move each time", "three Surges reshape the lane each time the base is taken", "his units can't stay out of K's reach"),
     # K. Pounce. Moment: a unit moves. Game thing: moving. Jobs: hold, remove. Why: K's units move and hit.
     # Play: R2 a 2|2 moves into front-middle: each enemy touching it takes 2. R5 a Surge move sets it off for free. Best answer: he spreads units. 2x2: touches more.
-    ("Pounce", "movement ping", "When I move, each enemy touching me takes damage equal to my strength.", "K's and partner I's cards that move units", "", "K", "a unit moves", "hold,remove",
+    ("Pounce", "movement ping", "When I move to another cell, each enemy I can reach takes damage equal to my strength.", "K's and partner I's cards that move units", "", "K", "a unit moves", "hold,remove",
      "it pays the move", "damage on each touching enemy, each move", "three Pounces deal damage with every move", "his units near K's moving units"),
     # L. Overflow. Moment: my unit kills. Game thing: rows. Jobs: take, remove. Why: L's excess damage hits behind (Kaptain's idea: ricochet).
     # Play: R2 a 4|2 kills his 2|2; 2 more hits the unit behind it. R5 the same. Best answer: he keeps his rows apart. 2x2: the same.
@@ -157,6 +157,8 @@ K = [
 
 # a faction a keyword is not for: it neither has it as signature nor carries it (the faction already has a keyword with nearly the same result)
 NOT = {
+    'Sweep': 'E',     # E has Salvo and Counterfire: it would carry 3 hits
+    'Drowned': 'I',   # I has Shed: both keep a dying unit's cells with a weak body
     'Kin': 'IL',      # I has Molt and L has Vigil: both grow units at round end, so Kin is G's only
     'Rooted': 'L',    # L has Vigil: a unit that grows each round end
     'Lunge': 'K',     # K has Pounce: a move that sets off a hit
@@ -175,7 +177,8 @@ STAT = {
     'Kin': 'G strength, K strength',
     'Regrow': 'A defence, D strength, E strength, G strength',
     'Scarred': 'H strength',
-    'Molt': 'I strength',
+    'Tithe': 'B strength, L defence',
+    'Molt': 'D strength, I strength',
     'Vigil': 'L defence',
 }
 S = list(csv.DictReader(open('work/synergies.tsv'), delimiter='\t'))

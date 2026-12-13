@@ -13,11 +13,11 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The factions, from the real factions | done: 12 factions | `work/kernel_factions.md`, `.tsv`, `work/lists/` |
 | 7. Combos and partners | done: all 66 pairs rated; each faction picked 5 partners, all STRONG or OK | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1-8.3 done: the seven answers, the game plans and the 36 keywords, checked; the baseline played (four sets of games) | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
+| 8. Seven answers, game plan, keywords | 8.1-8.5 done: the seven answers, the game plans, the 36 keywords and who carries them, checked and read by a separate agent; the baseline played (four sets of games) | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Next work: step 8, from 8.4
-1. 8.4-8.5: which factions carry each keyword; `work/keyword_check.py`; the separate agent's reading.
+## Next work: step 8.6
+1. Saved Up and Vigil (carry-over keywords): carry-over is full and unused from round 5 on, so Saved Up's price is free late and Vigil stops firing; Kaptain decides.
 2. 8.6, once, on one faction: its cards; Kaptain judges. Then step 9.
 
 ## Open, for Kaptain to decide
