@@ -3,7 +3,7 @@ Checks: every faction has 2 or more signature keywords that are no other faction
 factions are exactly the factions with its synergy; every faction that carries it a little has one of its two concepts
 while the other is among the TOP concepts of its list (keywords_make.py); its sources come from 2+ games; a rule that adds supply stops at 12; a rule the game lacks is marked NEW RULE; no words that break the
 game's rules; no keyword of a forbidden kind (FORBID); every keyword says what it pays, what it gets, what three copies do over
-three rounds and what the enemy loses. The game plans (plans.tsv, ../steps-1-9-making-all-12-factions.md 8.3): every faction is home of exactly 3
+three rounds and what the enemy loses. The game plans (plans.tsv, ../steps-1-9-making-the-roster.md 8.3): every faction is home of exactly 3
 keywords; each does 2 or more of the jobs take, hold, remove; its 3 differ in moment and in jobs; one of its 3 is at a moment
 only this game has (MOMENTS_OWN); its value line passes value.py (what it gives over a unit's life is 1 to 2 times its
 budget). Run with "8.3" after step 8.3 (skips step 8.4's strength or defence for "+1 stat"); with no argument after 8.4."""

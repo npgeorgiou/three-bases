@@ -1,4 +1,4 @@
-"""The roster's link counts (factions/steps-1-9-making-all-12-factions.md step 4): for every two concepts of
+"""The roster's link counts (factions/steps-1-9-making-the-roster.md step 4): for every two concepts of
 factions/roster/work/concepts.tsv (usable, helpers and out), how much more often than chance their cards are linked (cards), in how many games
 real cards link them (games), and the linked card pairs as a level that grows slowly (level, Kaptain: a pairing rare in the
 ten games can be splendid on this board); a link counts only through what of each card made it

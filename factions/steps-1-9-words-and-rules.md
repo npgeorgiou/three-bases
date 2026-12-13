@@ -1,5 +1,5 @@
 # Steps 1-9: the words and the rules
-Read when: every chat of steps 1-9, whole, after `steps-1-9-making-all-12-factions.md`.
+Read when: every chat of steps 1-9, whole, after `steps-1-9-making-the-roster.md`.
 The first part explains each word the steps use, once, with an example; the docs use these words in this sense only.
 The second part holds the rules every step of 1-9 follows (Kaptain's).
 

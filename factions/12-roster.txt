@@ -4,13 +4,14 @@
 Why: designing factions one by one from a theme loses what makes each faction unique and how its cards connect.
 Each faction's identity, concepts, seven answers, partners, game plan and keywords come first, for all
 factions at once; the name and theme come right after its concepts. The steps, in order, with their stops:
-factions/steps-1-9-making-all-12-factions.md. Commands: factions/roster/PIPELINE.md.
+factions/steps-1-9-making-the-roster.md. Commands: factions/roster/PIPELINE.md.
 
 Principles
-1. A faction comes from one real faction: what that faction does clearly more than its game is the faction's
-   signature, each concept on its share of 100 cards; the 6 real cards and decks link most are its kernel. Every other
-   concept of the ten games is placed in the factions it fits best, by what real cards and real top decks put with it.
-   There are 12 factions, chosen strong and different.
+1. A faction comes from one of Kaptain's old faction ideas, its core of 6 concepts filled from what real cards put
+   with its heart, or from one real faction: what that faction does clearly more than its game is its signature, each
+   concept on its share of 100 cards; the 6 real cards and decks link most are its kernel. Every other concept of the
+   ten games is placed in the factions it fits best, by what real cards and real top decks put with it. There are 16
+   factions: every full old idea, and the real factions that play in the ways the old ideas miss most.
 2. A faction is strong at what its own concepts do. Its blind spot is what none of its concepts give ("never draws
    cards"). Its seven answers are written in design from its own concepts and the game's things, in any way cards
    allow.

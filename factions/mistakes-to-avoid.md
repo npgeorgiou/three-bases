@@ -135,7 +135,7 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   on the card.
 - A unit's shields are its defence: each point of damage breaks one, and losing the last one is dying. "When I lose my
   last shield" means "when I die".
-- Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3, and at most 2 of the keywords a
+- Most keywords are not hits: at most 10 of every 36 (13 of the 48) deal damage or strike, at most 2 of a faction's 3, and at most 2 of the keywords a
   faction carries as its signature. The others act at
   the game's other moments: a spell of mine targets my unit, a card is drawn, carry-over is gained, a unit returns to
   hand, a unit is placed, moves or dies, round end, passing.

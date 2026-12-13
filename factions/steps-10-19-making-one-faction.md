@@ -5,7 +5,7 @@ done in this order and none is skipped. Kaptain does not check cards in batches:
 gets the finished faction (step 19).
 
 What the faction does, its concepts, synergies, theme, seven answers, partners, game plan and keywords were decided in
-steps 1-9 for all 12 factions together (the roster), never here: `factions/roster/work/kernel_factions.md`,
+steps 1-9 for all 16 factions together (the roster), never here: `factions/roster/work/kernel_factions.md`,
 `factions/roster/answers.tsv`, `factions/roster/agree-<letter>.md`.
 Steps 10-15 come from the card library, never from memory. Each step's searches run on all games (`ask.py all ...` from
 `library/cards_db/`; a faction name used by two games, such as Ironclad, needs the game: `ask.py sts1 lacks Ironclad`).
@@ -41,7 +41,7 @@ library"); how to use real decks: the same file, "Deep".
 12. **Its identity, concepts and blind spots** (from the roster). Search: `only <game>` for all games (monopolies real
    factions have) and `lacks "<faction>"` for the closest factions (their blind spots). Its identity: what it does
    ("can't be broken"). Its concepts: its kernel, each concept with its number of cards out of 100, then the concepts
-   placed in it (`steps-1-9-making-all-12-factions.md` step 6). Its deck style, the design markers ("many spells", "cheap units",
+   placed in it (`steps-1-9-making-the-roster.md` step 6). Its deck style, the design markers ("many spells", "cheap units",
    "low curve"), sets its cost curve, its spell share and its unit numbers. Its blind spot (11.7) plus anything else the
    roster says it never has: its cards never make up for them, it plays around them. A blind spot is one way of doing
    the two things every faction needs (hold dots, remove enemies), never one of them: "no kill spells" is a blind spot,
@@ -67,7 +67,7 @@ library"); how to use real decks: the same file, "Deep".
 15. **Three ways to play** (never filler). Search: `ways "<faction>"` of the closest factions, and `network` / `analyze`
    on their real decks in `decks.tsv`, to see which cards combo in played decks; each way to play names the real ways
    and combos it comes from (the card-by-card searches of steps 11-14 come first). The ways are built around the
-   faction's game plan and keywords from the roster (`steps-1-9-making-all-12-factions.md` step 8): the keywords are its
+   faction's game plan and keywords from the roster (`steps-1-9-making-the-roster.md` step 8): the keywords are its
    backbone;
    the rest of each way comes from the rest of its concepts and its list. Each way builds a different board and asks for
    different decisions. For each, write which rows and cells it fills, its cost 1-4 opening, its 4-6 middle, its 6+

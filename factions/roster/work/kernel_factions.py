@@ -1,15 +1,18 @@
-"""Step 6 of the roster (factions/steps-1-9-making-all-12-factions.md says it in plain words; the numbers are here): the factions, from the real factions.
+"""Step 6 of the roster (factions/steps-1-9-making-the-roster.md says it in plain words; the numbers are here): the factions, from the old ideas and the real factions.
 1. Signatures: per real faction, the usable concepts on SIG_CARDS+ of its cards at SIG_LIFT+ times its game's share,
    each with its number of cards out of 100. Never a trigger or a condition; a drawback only for a faction that spends
    its own side (SPENDS, Claude's reading: sacrifice or discard is one of its signatures).
 2. Kernel: the KERNEL of its signatures that real cards or decks link with each other most (pairs linked 1.2 times
    chance or more), each concept of STYLE counting as one more link, the most cards above what the game's share would
    give breaking a tie. The kernel is the faction's start; its other signatures are placed like every other concept.
-3. Which stay: KERNEL signatures or more; of two that share half or more of the shorter signature list (Claude's
-   reading), the one whose kernel has more cards above normal, out of 100 of its cards, stays. Then KEEP factions are
-   chosen one at a time: the strongest first, then each time the one with the most cards above normal (against the
-   strongest's) minus its biggest share of signatures and of kernel concepts with the ones already chosen.
-4. Placing the other concepts (place): ROUNDS rounds; in each, every usable concept that is not a trigger or a condition,
+3. The old ideas (old_ideas.py): each full old idea Kaptain kept is a faction from its core of KERNEL (old_ideas.FULL).
+4. Which stay (roster): every old-idea faction; then the real factions with KERNEL signatures or more; of two real
+   factions that share half or more of the shorter signature list (Claude's reading), the one whose kernel has more cards
+   above normal, out of 100 of its cards, stays; a real faction whose kernel shares half or more with an old-idea core
+   goes. The rest are added up to KEEP, the least covered first: covered = the most of its kernel concepts one old-idea
+   faction holds once the old-idea factions are grown (ties: more cards above normal). Every faction must keep MIN_SIZE
+   or more concepts once grown.
+5. Placing the other concepts (place): ROUNDS rounds; in each, every usable concept that is not a trigger or a condition,
    in alphabetical order, goes to the faction it fits best that does not have it yet. Fit: the share of the faction's
    current concepts (its kernel and what it took so far) linked with it, the kernel counting KERNEL_COUNTS times; a link:
    real cards link them 1.2 times chance or more, or real decks of one game hold both 1.2 times chance or more. It goes
@@ -17,7 +20,8 @@
    no cap; a concept is in at most ROUNDS factions. A faction never takes a concept that would make it share more than SHARE_MAX of the smaller one's concepts
    with a faction that has it; the concept then goes to its next best faction. A concept no faction has is listed with
    its reason.
-   What a faction is about: its kernel and the concepts placed in it.
+   What a faction is about: its kernel and the concepts placed in it. Each part of an old idea goes whole to the faction it
+   fits best (old_ideas.parts).
 Then: what of it acts on enemy units (concepts under hurts_enemy in the concept tree; none is flagged), its decks and
 design markers (the decks whose cards with what it is about make up DECK_SHARE times their game's average share or
 more) and its list (concept_list.Library -> lists/<letter>.tsv: every other concept with its score). Partners are chosen in
@@ -31,7 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, FULL = 5, 1.5, 6, 8  # KERNEL: Kaptain; the rest Claude's
-MIN_DECKS, DECK_SHARE, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
+MIN_DECKS, DECK_SHARE, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.2, 16, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
+MIN_SIZE = 12  # Claude's
 ROUNDS, CUT, MIN_FIT = 3, 2, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
@@ -71,6 +76,9 @@ NAMED = {  # per real faction: (name, what it does, its people in Veyl, the real
     ('faeria', 'Green'): ('Holds the ground',
         'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
         'The Terrace Wardens: island farmers who raise living walls and plant their guards on them like crops', 'the hill-fort builders of Iron Age Britain'),
+    ('runeterra', 'Shurima'): ('Wakes what sleeps',
+        'summons units, searches its deck for the card it needs, transforms and upgrades its cards, hides its units and hits several enemies at once',
+        '', ''),
     ('runeterra', 'Ionia'): ('Sends you back',
         'returns units to hand, yours and its own, silences, copies and swaps places',
         'The Drift Clans: sky-raft nomads who ride the winds between floating islands and shove their foes off the edges', 'the Comanche horse raiders'),
@@ -181,7 +189,7 @@ def signatures(f):
     return {c: v for c, v in out.items() if c not in drawbacks or c in SPENT}
 
 def real_factions():
-    """the real factions that stay, in the order they stayed (steps 1-3)"""
+    """the real factions with KERNEL signatures or more, each with its kernel; of two twins the stronger (steps 1, 2, 4)"""
     all_ = []
     for f in D['factions']:
         if (f['game'], f['faction']) in EXCLUDED: continue
@@ -199,14 +207,6 @@ def real_factions():
         twin = next((y for y in stay if 2 * len(set(x['sigs']) & set(y['sigs'])) >= min(len(x['sigs']), len(y['sigs']))), None)
         if twin: dropped.append((x, twin))
         else: stay.append(x)
-    share = lambda a, b: len(set(a['sigs']) & set(b['sigs'])) / min(len(a['sigs']), len(b['sigs']))
-    top, chosen = max(x['above'] for x in stay), [max(stay, key=lambda x: (x['above'], x['source']))]
-    while len(chosen) < min(KEEP, len(stay)):  # the next is the one most different from the chosen, among the strong
-        chosen.append(max((x for x in stay if x not in chosen), key=lambda x: (x['above'] / top
-                          - max(share(x, c) + len(set(x['kernel']) & set(c['kernel'])) / KERNEL for c in chosen), x['source'])))
-    for x in stay:
-        if x not in chosen: dropped.append((x, None))
-    stay = chosen
     return stay, dropped
 
 def kernel_decks(k):
@@ -240,35 +240,63 @@ def sheet(title, does, theme, groups, enemy, markers):
     page += ['', '### Deck style: what its decks are like', ''] + ([f"- {D['markers'][k]}" for k in markers] or ['- nothing stands out'])
     return page + ['']
 
+def roster():
+    """step 4: the old-idea factions, then the real factions least covered by them, up to KEEP -> factions, dropped"""
+    import old_ideas
+    old = [{'source': ('old idea', i), 'kernel': h + a, 'sigs': {}, 'above': 0, 'old': i} for i, (h, a) in old_ideas.FULL.items()]
+    for x, (bycards, bydecks, _) in zip(old, place(old)): x['grown'] = list(x['kernel']) + bycards + bydecks
+    reals, dropped = real_factions()
+    twin = lambda r: next((o for o in old if 2 * len(set(r['kernel']) & set(o['kernel'])) >= KERNEL), None)
+    cover = lambda r: max(len(set(r['kernel']) & set(o['grown'])) for o in old)
+    cands = []
+    for r in reals:
+        if twin(r): dropped.append((r, twin(r)))
+        else: cands.append(r)
+    cands.sort(key=lambda r: (cover(r), -r['above'], r['source']))
+    chosen = old + cands[:KEEP - len(old)]
+    dropped += [(r, None) for r in cands[KEEP - len(old):]]
+    return chosen, dropped
+
 def run():
     """step 6 for the roster: what each faction is about, its list, the pages"""
     import concept_list
     lib = concept_list.Library()
-    stay, dropped = real_factions()
-    fac = list(stay)
+    import old_ideas
+    fac, dropped = roster()
     for x, (bycards, bydecks, _) in zip(fac, place(fac)):
         x['bycards'], x['bydecks'], x['about'] = bycards, bydecks, list(x['kernel']) + bycards + bydecks
+    small = [x['source'] for x in fac if len(x['about']) < MIN_SIZE]
+    if small: print('WARNING: under', MIN_SIZE, 'concepts:', small)
     os.makedirs(os.path.join(HERE, 'lists'), exist_ok=True)
     for old in glob.glob(os.path.join(HERE, 'lists', '*.tsv')): os.remove(old)
     for i, x in enumerate(fac):
         x['letter'] = string.ascii_uppercase[i]
-        x['name'], x['does'], x['theme'], _ = NAMED.get(x['source'], (' / '.join(name(c) for c in x['kernel'][:2]), '', '', ''))
+        x['name'], x['does'], x['theme'], _ = (NAMED[x['source']] if x['source'] in NAMED
+                                               else (x['old'], old_ideas.idea_line(x['old']), '', '') if x.get('old') else (' / '.join(name(c) for c in x['kernel'][:2]), '', '', ''))
+        x['measure'] = old_ideas.measure(x['about'])
         ds = kernel_decks(x['about'])
         x['ndecks'], x['markers'] = len(ds), markers_of(ds)
         x['enemy'] = [c for c in x['about'] if c in hurts]
         with open(os.path.join(HERE, 'lists', x['letter'] + '.tsv'), 'w', encoding='utf-8') as w:
             w.write('concept\tscore\tlevel\tgames\n')
             for k, (sc, lv, gm) in sorted(lib.scores(x['about']).items(), key=lambda t: (-t[1][0], t[0])): w.write(f'{k}\t{sc}\t{lv}\t{gm}\n')
+    taken = old_ideas.parts(fac)
+    for x in fac: x['parts'] = [p for p, y in taken.items() if y is x]
     with open(os.path.join(HERE, 'kernel_factions.tsv'), 'w', encoding='utf-8') as w:
-        w.write('letter\tname\tsource\tdoes\ttheme\tkernel\tsignatures\tadded\tenemy\tdecks\tmarkers\n')
+        w.write('letter\tname\tsource\tdoes\ttheme\tkernel\tsignatures\tadded\tenemy\tdecks\tmarkers\tparts\tpairs_cards\tpairs_decks\treal_decks\n')
         for i, x in enumerate(fac):
             w.write('\t'.join([x['letter'], x['name'], ': '.join(x['source']), x['does'], x['theme'], ','.join(x['kernel']),
-                               ','.join(f'{c}:{x["sigs"][c]}' for c in x['kernel']), ','.join(x['bycards'] + x['bydecks']), ','.join(x['enemy']),
-                               str(x['ndecks']), ','.join(f'{k}:{v}' for k, v in x['markers'].items())]) + '\n')
+                               ','.join(f'{c}:{x["sigs"][c]}' if c in x['sigs'] else c for c in x['kernel']), ','.join(x['bycards'] + x['bydecks']), ','.join(x['enemy']),
+                               str(x['ndecks']), ','.join(f'{k}:{v}' for k, v in x['markers'].items()), ','.join(x['parts']),
+                               f"{x['measure']['cards']:.2f}", f"{x['measure']['decks']:.2f}", str(x['measure']['real_decks'])]) + '\n')
     page = ['# The factions', '', f'The world: {WORLD}.', '']
     for i, x in enumerate(fac):
-        cards = lambda c: f"{name(c)}: {x['sigs'][c]} of 100 cards"
+        cards = lambda c: f"{name(c)}: {x['sigs'][c]} of 100 cards" if c in x['sigs'] else name(c)
+        mech = lambda i: [f'{m[1]}: {m[2]}' + ('. NEW RULE' if m[4] else '') for m in old_ideas.MECHS if m[0] == i]
         page += sheet(x['name'], x['does'], x['theme'],
+                      [('Made from', [f"the old idea {x['old']}" if x.get('old') else f"the real faction {x['source'][1]} ({x['source'][0]})"])]
+                      + ([('Mechanisms of the old idea', mech(x['old']))] if x.get('old') else [])
+                      + [(f'Mechanisms of the old idea {p}, taken whole', mech(p)) for p in x['parts']] +
                       [('Kernel', [cards(c) for c in x['kernel']]),
                        ('Placed, linked mostly by real cards', [name(c) for c in x['bycards']]),
                        ('Placed, linked mostly by real decks', [name(c) for c in x['bydecks']])],
@@ -278,6 +306,7 @@ def run():
         page += [f'Because {why}:', ''] + [f'- {name(c)}' for c in sorted(HOMELESS) if HOMELESS[c] == why] + ['']
     open(os.path.join(HERE, 'kernel_factions.md'), 'w', encoding='utf-8').write('\n'.join(page) + '\n')
     for x, y in dropped: print('dropped:', x['source'], '(shares with %s)' % (y['source'],) if y else '(not chosen)')
+    print('parts:', {p: (y['letter'] if y else None) for p, y in taken.items()})
     for i, x in enumerate(fac):
         print(x['letter'], x['source'], 'decks', x['ndecks'], 'K', x['kernel'], 'sigs+', [c for c in x['sigs'] if c not in x['kernel']],
               'cards', x['bycards'], 'decks', x['bydecks'], 'enemy', len(x['enemy']))
