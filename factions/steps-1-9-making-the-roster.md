@@ -60,8 +60,8 @@ the library's names for concepts.
       - A part is one strong twist, or an idea too narrow or too crowded to fill a faction (Blitz, Wardens, Monoliths,
         Treasury); it is handed out whole in 6.5.
       Each mechanism the game's rules can't do is marked NEW RULE.
-   4. **Which 12 stay** (Kaptain: 12). Every full old-idea faction stays. Slay the Spire's Watcher is no faction
-      (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's). Of two real factions that share
+   4. **Which 12 stay** (Kaptain: 12). Every full old-idea faction stays. Slay the Spire's Watcher and Runeterra's Shurima are no
+      faction (Kaptain). A real faction with fewer than 6 signatures is no faction (Claude's). Of two real factions that share
       half their signatures or more, the stronger stays; a real faction whose kernel shares half with an old-idea core
       goes. The rest fill the roster up to 12, the way of playing the old ideas miss most first: the real faction whose
       kernel the old-idea factions hold least of, once grown. Every faction keeps 4 or more concepts beyond its kernel

@@ -40,20 +40,19 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 
 ### Placed, linked mostly by real cards
 
-- Clog the opponent's board
 - Put into play for free
-- More or faster base resource
+- Expensive card
 - Copy cards or units
-- Deal damage
-- Discard my own cards
 - Return my unit from the board to hand
 
 ### Placed, linked mostly by real decks
 
+- Junk cards into a deck or hand
 - Damage to several separate targets
-- Attack the opponent's hand
-- Expensive card
+- Send an enemy unit back
 - Silence
+- Clog the opponent's board
+- Board wipe
 
 ### Never, its idea has no reason for it
 
@@ -62,11 +61,12 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 ### What of it acts on enemy units
 
 - Damage to many at once
-- Clog the opponent's board
-- Deal damage
+- Junk cards into a deck or hand
 - Damage to several separate targets
-- Attack the opponent's hand
+- Send an enemy unit back
 - Silence
+- Clog the opponent's board
+- Board wipe
 
 ### Deck style: what its decks are like
 
@@ -74,7 +74,6 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 - High curve
 - Expensive units
 - Few big units
-- Weak for its cost
 - Mostly units played from hand
 
 ## Menders
@@ -112,9 +111,8 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 
 - Block points that wear off
 - A unit levels up on the board
-- Gain resources
+- Hits my own side too
 - Absorb one hit
-- Stat gain
 
 ### Placed, linked mostly by real decks
 
@@ -123,7 +121,7 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 - Back to hand when it dies or leaves play
 - Row-wide lasting effects
 - Damage over time
-- Hits my own side too
+- Stat loss
 
 ### Never, its idea has no reason for it
 
@@ -134,6 +132,7 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 - Lifesteal / drain
 - Small repeatable damage
 - Damage over time
+- Stat loss
 
 ### Deck style: what its decks are like
 
@@ -145,7 +144,7 @@ Many cheap bodies that are strong together, measured by full rows and full colum
 
 ### Who they are
 
-The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one's strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz).
+The Shield Commons: a citizen levy where every household sends a spear. Recruits fill the ranks (Recruit), a full rank locks shields (Full Row), a deep file braces its front man (Deep Column), every comrade makes the next braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster (Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one's strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz), and their smiths arm every recruit and bolt the camp's war engines together from spare parts (Forge).
 
 ### Made from
 
@@ -178,6 +177,15 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 - Rampage: once per round, when my strike kills, I attack again for free
 - Spoils: when my strike kills a front-row unit, my lane gains 1 supply this round
 
+### Mechanisms of the old idea Forge, taken whole
+
+- Parts and Assembly: parts standing in a recipe merge into the construct printed on them. NEW RULE
+- Items: a third card kind, attached to a unit of yours for stats or keywords. NEW RULE
+- Item drop: a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer. NEW RULE
+- Salvage: Death: a part returns to hand, or leaves a 0|1 scrap
+- Carriers: units that hold more items or grow per item. NEW RULE
+- Furnace: a part that gives more supply
+
 ### Kernel
 
 - Summon units / tokens
@@ -191,20 +199,19 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 
 - Excess damage carries on
 - Extra turns or actions
-- Improve cards in hand or deck
+- Attach or merge onto a unit
 - Attack more than once
-- Heal every turn
-- Return my unit from the board to hand
 - Sacrifice my own units
 - Set stats to a number
-- Stat gain
 - Double or multiply stats
 - Attack right away
+- Improve cards in hand or deck
 - Small repeatable damage
+- Return my unit from the board to hand
 
 ### Placed, linked mostly by real decks
 
-- Absorb one hit
+- nothing
 
 ### Never, its idea has no reason for it
 
@@ -226,7 +233,7 @@ You can't break through it, and trying hurts.
 
 ### Who they are
 
-The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself (Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and fortify by drill (Fortify). Their banners stand on the second wall, so the pass stays theirs while the front wall takes the blows, and they collect a toll for every pass they hold (Dot Brokers).
+The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself (Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and fortify by drill (Fortify). Behind the walls their gaolers chain, silence, cast out or send back whoever breaks through, and every traveller pays a toll at the gate (Wardens).
 
 ### Made from
 
@@ -242,23 +249,23 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 - Garrison: more supply for each wall in my lane
 - Fortify: draw a card and make a wall
 
-### Mechanisms of the old idea Dot Brokers, taken whole
+### Mechanisms of the old idea Wardens, taken whole
 
-- Long Claim: I hold the dot of my column from your second row. NEW RULE
-- Anchor: the dot in my column can't be cancelled. NEW RULE
-- Contest: I cancel the enemy dot facing me from any row. NEW RULE
-- Tribute: round end: +1 carry-over for each dot you hold in my lane
-- Claims: spells that pay off a board state at this round's end
-- Disputant: Place: damage equal to the dots you hold in my lane
+- Bind: a unit can't move or attack this round
+- Silence: a unit loses its text and keywords for good
+- Exile: a unit leaves the game: no Death effect, no return
+- Bounce: an enemy unit goes back to its owner's hand
+- Toll: enemy actions in my lane cost 1 more supply
+- Interrogate: Place: I bind a unit and you draw a card
 
 ### Kernel
 
+- Defence gain
+- Taunt
 - Can't attack
 - Strikes with its defence
-- Can't attack
-- Immune / can't be targeted
 - Absorb one hit
-- Destroy outright
+- Heal every turn
 
 ### Placed, linked mostly by real cards
 
@@ -266,7 +273,11 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 
 ### Placed, linked mostly by real decks
 
+- Take less damage
 - Where units can be placed
+- Stat loss
+- Extra turns or actions
+- Attack more than once
 
 ### Never, its idea has no reason for it
 
@@ -275,9 +286,8 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 ### What of it acts on enemy units
 
 - Can't attack
-- Can't attack
-- Destroy outright
 - Move enemy units
+- Stat loss
 
 ### Deck style: what its decks are like
 
@@ -311,27 +321,25 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 - A unit levels up on the board
 - Stat gain
 - Attack gain
-- Immune / can't be targeted
+- Absorb one hit
 - Take less damage
 
 ### Placed, linked mostly by real cards
 
-- Defence gain
+- Immune / can't be targeted
 - Move my units
-- Excess damage carries on
-- Move enemy units
+- Strikes with its defence
+- Summon units / tokens
+- Gain resources
 - Put into play for free
-- Double or multiply stats
-- Destroys itself / temporary unit
+- Back to hand when it dies or leaves play
+- Temporary bonus
 
 ### Placed, linked mostly by real decks
 
 - Copy cards or units
-- Restore health
-- My spells and abilities get stronger
-- Stat loss
 - Ready a used unit again
-- Gain resources
+- Set stats to a number
 
 ### Never, its idea has no reason for it
 
@@ -339,15 +347,11 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 
 ### What of it acts on enemy units
 
-- Excess damage carries on
-- Move enemy units
-- Stat loss
+- nothing: design must give it a way
 
 ### Deck style: what its decks are like
 
-- Many spells
-- Low curve
-- Cheap units
+- nothing stands out
 
 ## Collision
 
@@ -371,15 +375,6 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Scavenge: when a collision kills, +1 supply in its lane. NEW RULE
 - Push draw: spells that draw when a push moves 2 or more units
 
-### Mechanisms of the old idea Wardens, taken whole
-
-- Bind: a unit can't move or attack this round
-- Silence: a unit loses its text and keywords for good
-- Exile: a unit leaves the game: no Death effect, no return
-- Bounce: an enemy unit goes back to its owner's hand
-- Toll: enemy actions in my lane cost 1 more supply
-- Interrogate: Place: I bind a unit and you draw a card
-
 ### Mechanisms of the old idea Wanderers, taken whole
 
 - Outrider: my units move to another lane's camp
@@ -395,32 +390,28 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 - Move enemy units
 - Deal damage
 - Move my units
-- Damage to many at once
+- Hits my own side too
 - Position and space
 - Swap positions
 
 ### Placed, linked mostly by real cards
 
 - Attack right away
-- Take less damage
+- Can't attack
+- Damage over time
+- Destroy outright
+- Restore health
 - Small repeatable damage
-- Draw cards
 
 ### Placed, linked mostly by real decks
 
 - Can't attack
-- Send an enemy unit back
-- Damage over time
-- Make a unit weaker
-- Can't act at all
-- Hits my own side too
+- Disrupt the opponent's plans
 - Ranged attack / long reach
 - Silence
-- Steal from the opponent
-- Terrain / board features
-- Restore health
-- Damage to several separate targets
-- Block points that wear off
+- Banish / exile
+- Where units can be placed
+- Send an enemy unit back
 
 ### Never, its idea has no reason for it
 
@@ -430,16 +421,15 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 
 - Move enemy units
 - Deal damage
-- Damage to many at once
+- Can't attack
+- Damage over time
+- Destroy outright
 - Small repeatable damage
 - Can't attack
-- Send an enemy unit back
-- Damage over time
-- Make a unit weaker
-- Can't act at all
+- Disrupt the opponent's plans
 - Silence
-- Steal from the opponent
-- Damage to several separate targets
+- Banish / exile
+- Send an enemy unit back
 
 ### Deck style: what its decks are like
 
@@ -452,7 +442,7 @@ Plays with the enemy's resources: their hand, their deck, their units and their 
 
 ### Who they are
 
-The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot (Fence).
+The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot (Fence). They forge the claims on every base: their marks hold a base from behind, cannot be struck out, strike out yours and pay them for every base they hold (Dot Brokers).
 
 ### Made from
 
@@ -466,6 +456,15 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 - Burdens: your units placed into the enemy camp under their control, with harmful text. NEW RULE
 - Fence: +1 carry-over when you play a stolen card
 
+### Mechanisms of the old idea Dot Brokers, taken whole
+
+- Long Claim: I hold the dot of my column from your second row. NEW RULE
+- Anchor: the dot in my column can't be cancelled. NEW RULE
+- Contest: I cancel the enemy dot facing me from any row. NEW RULE
+- Tribute: round end: +1 carry-over for each dot you hold in my lane
+- Claims: spells that pay off a board state at this round's end
+- Disputant: Place: damage equal to the dots you hold in my lane
+
 ### Kernel
 
 - Steal from the opponent
@@ -473,7 +472,7 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 - Copy cards or units
 - Where units can be placed
 - Clog the opponent's board
-- Attack the opponent's hand
+- Junk cards into a deck or hand
 
 ### Placed, linked mostly by real cards
 
@@ -482,14 +481,15 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 ### Placed, linked mostly by real decks
 
 - Banish / exile
-- Destroy outright
+- Send an enemy unit back
+- Make a unit weaker
 - Give my units or cards to the opponent
-- Draw cards
-- Junk cards into a deck or hand
 - Change the game's rules
 - Look at cards and pick
 - Search the deck for a card
-- Send an enemy unit back
+- Destroy outright
+- Attach or merge onto a unit
+- Destroys itself / temporary unit
 
 ### Never, its idea has no reason for it
 
@@ -499,15 +499,15 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 
 - Steal from the opponent
 - Clog the opponent's board
-- Attack the opponent's hand
-- Banish / exile
-- Destroy outright
 - Junk cards into a deck or hand
+- Banish / exile
 - Send an enemy unit back
+- Make a unit weaker
+- Destroy outright
 
 ### Deck style: what its decks are like
 
-- Many spells
+- nothing stands out
 
 ## Rotborn
 
@@ -542,12 +542,10 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 
 ### Placed, linked mostly by real cards
 
-- Deal damage
-- My unit fights a chosen enemy
-- Position and space
 - Defence gain
-- Return my unit from the board to hand
-- Hits my own side too
+- My unit fights a chosen enemy
+- Deal damage
+- Steal from the opponent
 
 ### Placed, linked mostly by real decks
 
@@ -555,6 +553,7 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 - Board wipe
 - Set a cost to a fixed number
 - Hidden and revealed information
+- Position and space
 - Cheat death
 
 ### Never, its idea has no reason for it
@@ -565,75 +564,15 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 
 - Disrupt the opponent's plans
 - Destroy outright
-- Deal damage
 - My unit fights a chosen enemy
+- Deal damage
+- Steal from the opponent
 - Board wipe
 
 ### Deck style: what its decks are like
 
 - Many spells
 - Few big units
-- Mostly summoned units
-
-## Wakers
-
-Summons units, searches its deck for the card it needs, transforms and upgrades its cards, hides its units and hits several enemies at once.
-
-### Who they are
-
-The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers out of the sand, dig up the one relic they need, wake their warriors into greater forms and hide them under the sand. They build engines from buried parts and arm their warriors with relics that pass to whoever wins them (Forge).
-
-### Made from
-
-- the real faction Shurima (runeterra)
-
-### Mechanisms of the old idea Forge, taken whole
-
-- Parts and Assembly: parts standing in a recipe merge into the construct printed on them. NEW RULE
-- Items: a third card kind, attached to a unit of yours for stats or keywords. NEW RULE
-- Item drop: a unit killed by a spell or ranged unit returns its items to hand; one killed in melee gives them to the killer. NEW RULE
-- Salvage: Death: a part returns to hand, or leaves a 0|1 scrap
-- Carriers: units that hold more items or grow per item. NEW RULE
-- Furnace: a part that gives more supply
-
-### Kernel
-
-- Summon units / tokens: 17 of 100 cards
-- Search the deck for a card: 7 of 100 cards
-- Transform my card into another: 9 of 100 cards
-- Stealth / hidden until it acts: 3 of 100 cards
-- Upgrade a card: 3 of 100 cards
-- Damage to several separate targets: 2 of 100 cards
-
-### Placed, linked mostly by real cards
-
-- Extra turns or actions
-
-### Placed, linked mostly by real decks
-
-- Attach or merge onto a unit
-- Fill my own discard pile
-- Swap positions
-- Can't attack
-- My unit fights a chosen enemy
-- Back to hand when it dies or leaves play
-- Set stats to a number
-- Steal from the opponent
-
-### Never, its idea has no reason for it
-
-- Give my units or cards to the opponent: it wakes units for itself; it never gives them to the enemy
-
-### What of it acts on enemy units
-
-- Damage to several separate targets
-- Can't attack
-- My unit fights a chosen enemy
-- Steal from the opponent
-
-### Deck style: what its decks are like
-
-- Many buildings (stay in play, never move)
 - Mostly summoned units
 
 ## Growers
@@ -669,14 +608,14 @@ The Terrace Growers: island farmers who raise living walls and plant their guard
 
 ### Placed, linked mostly by real cards
 
-- Can't attack
 - Bring back dead units
-- Attack more than once
 - Destroys itself / temporary unit
+- Stat gain
+- Strikes with its defence
 
 ### Placed, linked mostly by real decks
 
-- Strikes with its defence
+- Expensive card
 
 ### Never, its idea has no reason for it
 
@@ -685,12 +624,65 @@ The Terrace Growers: island farmers who raise living walls and plant their guard
 ### What of it acts on enemy units
 
 - Can't move
-- Can't attack
 
 ### Deck style: what its decks are like
 
-- Weak for its cost
-- Lasts more than it hits
+- Mostly units played from hand
+
+## Reedstalkers
+
+Draws and discards cards, takes its units back to place them again, and hits every enemy unit in a lane many times.
+
+### Who they are
+
+The Reed Stalkers: marsh hunters who sweep whole reed banks with their nets and slip back into the water to strike again.
+
+### Made from
+
+- the real faction Silent (sts1)
+
+### Kernel
+
+- Draw cards: 22 of 100 cards
+- Discard my own cards: 13 of 100 cards
+- Damage over time: 11 of 100 cards
+- Make a unit weaker: 14 of 100 cards
+- Attack more than once: 8 of 100 cards
+- Damage to many at once: 10 of 100 cards
+
+### Placed, linked mostly by real cards
+
+- Deal damage
+- Move enemy units
+- Move my units
+
+### Placed, linked mostly by real decks
+
+- Clog the opponent's board
+- Attack the opponent's hand
+- My spells and abilities get stronger
+- Steal from the opponent
+- Terrain / board features
+
+### Never, its idea has no reason for it
+
+- nothing
+
+### What of it acts on enemy units
+
+- Damage over time
+- Make a unit weaker
+- Damage to many at once
+- Deal damage
+- Move enemy units
+- Clog the opponent's board
+- Attack the opponent's hand
+- Steal from the opponent
+
+### Deck style: what its decks are like
+
+- Many spells
+- Few big units
 
 ## Frostborn
 
@@ -723,15 +715,21 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 
 ### Placed, linked mostly by real cards
 
+- Gain resources
+- Block points that wear off
 - Make a unit stronger
+- Can't attack
+- Put into play for free
 - A unit levels up on the board
-- Send an enemy unit back
+- Double or multiply stats
+- Attack right away
 
 ### Placed, linked mostly by real decks
 
-- Can't move
-- Block points that wear off
+- Hits my own side too
 - Board wipe
+- Can't move
+- Set stats to a number
 
 ### Never, its idea has no reason for it
 
@@ -741,9 +739,9 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 
 - Attack set to 0
 - Damage to many at once
-- Send an enemy unit back
-- Can't move
+- Can't attack
 - Board wipe
+- Can't move
 
 ### Deck style: what its decks are like
 
@@ -752,6 +750,7 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 - Expensive units
 - Expensive spells
 - Few big units
+- Mostly units played from hand
 
 ## Devourers
 
@@ -777,20 +776,17 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 ### Placed, linked mostly by real cards
 
 - Make a unit stronger
-- Repeat or double triggers
-- Move my units
-- Swap positions
-- Attack right away
-- Put into play for free
+- Return my unit from the board to hand
+- Stat gain
 
 ### Placed, linked mostly by real decks
 
 - Cheat death
-- Expensive card
+- Repeat or double triggers
 - Destroys itself / temporary unit
-- Board wipe
-- Hidden and revealed information
-- Back to hand when it dies or leaves play
+- Swap positions
+- More or faster base resource
+- Restore health
 
 ### Never, its idea has no reason for it
 
@@ -799,16 +795,10 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 ### What of it acts on enemy units
 
 - Banish / exile
-- Board wipe
 
 ### Deck style: what its decks are like
 
-- Many spells
-- High curve
-- Expensive units
-- Expensive spells
-- Few big units
-- Mostly summoned units
+- nothing stands out
 
 ## Concepts no faction has
 
@@ -823,6 +813,7 @@ Because it links with at most 2 of any faction's 6 kernel concepts:
 - Make the opponent's cards cost more
 - Strike back when attacked
 - Switch stances or forms
+- Upgrade a card
 
 Because it links with at most 3 of any faction's 6 kernel concepts:
 
@@ -835,4 +826,11 @@ Because it links with at most 3 of any faction's 6 kernel concepts:
 - Turn an enemy into something weaker
 - Keep my units alive
 - Reuse my cards
+- Fill my own discard pile
+- Stealth / hidden until it acts
+- Transform my card into another
+
+Because it links with under half of the concepts of every faction it could join:
+
+- Can't act at all
 

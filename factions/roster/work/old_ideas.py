@@ -127,10 +127,10 @@ FULL = {
     'Arcanists': (['spell_power', 'draw', 'cost_reduction'], ['generate_cards', 'repeat_trigger', 'aoe_damage']),  # cantrips, Chain, Arc
     'Menders': (['heal', 'lifesteal', 'cheat_death', 'ping'], ['revive', 'regeneration']),  # refuse to die
     'Legion': (['summon', 'temporary_buff', 'attack_gain'], ['buff', 'damage_reduction', 'fight_enemy']),  # Rally, full rows, mass attack
-    'Bastion': (['cant_attack', 'strikes_with_defence', 'attack_lock', 'immunity'], ['shield', 'destroy']),  # walls take the first hit; trying hurts
-    'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'immunity', 'damage_reduction']),  # safe while growing
-    'Collision': (['forced_movement', 'damage', 'movement'], ['aoe_damage', 'positional', 'swap']),  # Tremor, cells, Shove
-    'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'hand_disruption']),  # Infiltrate, Burdens, Pickpocket
+    'Bastion': (['defence_gain', 'taunt', 'cant_attack', 'strikes_with_defence'], ['shield', 'regeneration']),  # walls in the way of every attack; trying hurts; walls mend
+    'Ascendants': (['permanent_growth', 'level_up', 'stat_gain'], ['attack_gain', 'shield', 'damage_reduction']),  # protected while it grows
+    'Collision': (['forced_movement', 'damage', 'movement'], ['friendly_fire', 'positional', 'swap']),  # collisions hurt both units, cells, Shove
+    'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'junk_cards']),  # Infiltrate, Burdens, cursed cards
     'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
 }
 # Concepts Kaptain keeps out of a faction, with the reason: never placed in it; the concept goes to the next faction
@@ -143,7 +143,6 @@ NEVER = {
 # Parts of a fuller faction: one strong twist each, judged only by its heart (Claude's): the concepts of its twist
 PART_HEART = {
               'Blitz': ['haste', 'multi_attack', 'swap', 'temporary_buff'],
-              'Wardens': ['disable', 'silence', 'banish', 'bounce_enemy'],
               'Monoliths': ['immobilize', 'ranged', 'defence_gain', 'positional'],
               'Treasury': ['resource_gain', 'base_resource_gain', 'high_cost', 'cost_reduction'],
               'Echoes': ['repeat_trigger', 'copy'],  # everything happens twice
@@ -151,10 +150,12 @@ PART_HEART = {
               'Forge': ['merge_attach', 'transform']}  # items attached; parts merge into a construct
 # parts whose heart the library can't measure, placed by hand with the reason (Claude's)
 PART_BY_HAND = {
-    'Dot Brokers': ('Bastion', 'its dots are held from behind the front row, which frees the front for walls: Bastion '
-                               'builds the walls and keeps the units behind them safe'),
+    'Dot Brokers': ('Thieves', 'it breaks the dot rules to wreck the enemy plan; Thieves already plays against the enemy plan, '
+                               'bends the rules, and its infiltrators hold dots from inside the enemy camp'),
     'Bonds': ('Legion', 'its heart is units bound in pairs (on 10 real cards only): Legion is the faction of units that '
                         'are strong standing together in set patterns, full rows and full columns'),
+    'Wardens': ('Bastion', 'it locks, silences and sends back threats: the answering half of a faction that cannot be broken '
+                           '(Kaptain)'),
 }
 
 

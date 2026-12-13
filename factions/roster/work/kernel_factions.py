@@ -41,7 +41,7 @@ MIN_KEPT = 4  # a full faction keeps this many concepts beyond its kernel once g
 APART = -0.15  # a concept real factions keep apart from a faction's kernel this much on average never joins it (Claude's)
 ROUNDS, CUT, MIN_FIT = 3, 4, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
-EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
+EXCLUDED = {('sts1', 'Watcher'), ('runeterra', 'Shurima')}  # real factions that make no faction (Kaptain)
 WORLD = ('Veyl, a world of drowned continents, floating islands and storm-rivers, where the peoples fight over the three '
          'Wells that still give water')  # Claude's
 NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-world model, never shown); Claude's. An old
@@ -65,13 +65,14 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'braver (Muster), the drums lift a whole line at once (Rally), a full camp is fed by the quartermaster '
         '(Quartermaster) and the roll call is read over a full camp (Roll Call). Every recruit swears an oath to a shield '
         'brother: what one gains the other gains, they share each wound, and the survivor carries the fallen one\'s '
-        'strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz)', 'the Roman citizen legions'),
+        'strength (Bonds). Their skirmishers charge in waves, strike and fall back behind the next rank (Blitz), and '
+        'their smiths arm every recruit and bolt the camp\'s war engines together from spare parts (Forge)', 'the Roman citizen legions'),
     ('old idea', 'Bastion'): ('Bastion', '',
         'The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes in the front line (Palisades), '
         'shelter behind them (Screen), pin whoever comes through the gate (Hold), push back with the shield wall itself '
         '(Brace), thicken any wall that holds untouched (Unbroken), are fed by the garrison of each wall (Garrison) and '
-        'fortify by drill (Fortify). Their banners stand on the second wall, so the pass stays theirs while the front '
-        'wall takes the blows, and they collect a toll for every pass they hold (Dot Brokers)', 'the garrisons of the Great Wall of China'),
+        'fortify by drill (Fortify). Behind the walls their gaolers chain, silence, cast out or send back whoever '
+        'breaks through, and every traveller pays a toll at the gate (Wardens)', 'the garrisons of the Great Wall of China'),
     ('old idea', 'Ascendants'): ('Ascendants', '',
         'The Nursery Houses: a people who raise their champions in the sheltered back courts (Nurture), where each '
         'teacher lifts the pupil before them (Mentors). Every fight leaves a scar that makes them stronger (Veteran), at '
@@ -87,18 +88,13 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
     ('old idea', 'Thieves'): ('Thieves', '',
         'The Night Market: a guild of spies and pickpockets. They read your hand (Foresight), lift your cards and play '
         'them (Theft), slip into your camp (Infiltrate), leave cursed gifts behind your lines (Burdens) and sell the loot '
-        '(Fence)', 'the shinobi of Iga'),
+        '(Fence). They forge the claims on every base: their marks hold a base from behind, cannot be struck out, '
+        'strike out yours and pay them for every base they hold (Dot Brokers)', 'the shinobi of Iga'),
     ('old idea', 'Rotborn'): ('Rotborn', '',
         'The Mire Brood: fungus folk of the drowned forests. Their dead become mounds that still hold the ground '
         '(Remains), new sprouts grow from them (Sprout), their spores spread through the camp (Spreading) and sour the '
         "enemy's soil (Blight); they feed on the mounds to grow (Feeding), their roots draw water from every mound "
         '(Mycelium) and rot gives them knowledge (Decompose)', 'the bog peoples of Iron Age Denmark'),
-    ('runeterra', 'Shurima'): ('Wakers',
-        'summons units, searches its deck for the card it needs, transforms and upgrades its cards, hides its units and hits several enemies at once',
-        'The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers out of the sand, dig up the '
-        'one relic they need, wake their warriors into greater forms and hide them under the sand. They build engines '
-        'from buried parts and arm their warriors with relics that pass to whoever wins them (Forge)',
-        'the kingdom of Kush'),
     ('runeterra', 'Freljord'): ('Frostborn',
         'plays big expensive cards, freezes enemy units so they deal no damage, heals its units every round and grows its supply',
         'The Frostborn: clans of the ice shelves who wait out the storm in their halls, freeze whatever comes at them, '
@@ -109,12 +105,13 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops. Their '
         'oldest guards turn to standing stone where they are planted and never move again, strike down their whole line '
         'of sight and root every foe in the valley (Monoliths)', 'the hill-fort builders of Iron Age Britain'),
+    ('sts1', 'Silent'): ('Reedstalkers',
+        'draws and discards cards, takes its units back to place them again, and hits every enemy unit in a lane many times',
+        'The Reed Stalkers: marsh hunters who sweep whole reed banks with their nets and slip back into the water to strike again',
+        'the blowpipe hunters of Borneo'),
     ('gwent', 'Monster'): ('Devourers',
         'sacrifices its own units, multiplies the strength of the rest, banishes enemies and brings the dead back',
         'The Ember Cult: fire-worshippers who feed their own to the furnace for power', 'the sacrifice priests of Tenochtitlan'),
-    ('runeterra', 'Targon'): ('Wellkeepers',
-        'shields and heals its units, makes them tougher, picks its cards and silences enemy units',
-        'The Wellkeepers of Ysh: hill priests who guard the high springs, shield the pilgrims and mend the wounded', 'the Delphic priesthood'),
 }
 D = json.load(open(os.path.join(HERE, 'deck_scores.json'), encoding='utf-8'))
 plain, decks, UNIT = dict(D['plain']), D['decks'], set(D['unit'])
