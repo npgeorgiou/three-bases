@@ -108,7 +108,7 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
 - Passing does not end the round, and players pass about twice a round each: a keyword set off by passing can fire
   more than once a round, so check it for loops with the faction's other keywords.
 - A unit a keyword puts on the board says "with no keywords", or it may set off the same keyword again.
-- A cost cut works only on cards it can't make free (a "2 less" keyword sits on cards of cost 4 or more).
+- A cost cut never makes a card free: it says "never below 1".
 - A unit's shields are its defence: each point of damage breaks one, and losing the last one is dying. "When I lose my
   last shield" means "when I die".
 - Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3, and at most 2 of the keywords a
