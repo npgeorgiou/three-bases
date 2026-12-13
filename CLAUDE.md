@@ -4,7 +4,6 @@ Kaptain's browser card game. Work on the clone; commit to `main` and push after 
 
 ## How to talk to Kaptain
 - Short sentences. Plain everyday words. Say what happened and what you need, nothing else.
-- Before replying, write down for yourself every question and request in Kaptain's message, in his words, and answer each one in order, questions about how Claude works included; a reply that skips one is not sent.
 - Talk no more than necessary: the fewest lines the answer needs. A reply is at most 12 short lines; one that is longer is cut before sending by dropping explanations, never facts Kaptain needs to decide. No explanations, options or background Kaptain didn't ask for.
 - Never name a keyword, card or concept without what it does in plain words next to it ("Mend: at round end, I heal all damage").
 - Never use words Kaptain hasn't used or agreed to (no "happening", "payoff", "generic layer", "flat_ref", etc.); explain with a card example instead.
@@ -79,7 +78,6 @@ When Kaptain agrees a plan or a decision, rewrite every doc it touches in that s
 - summary/ is the source of truth for rules and UI: never contradict it without telling Kaptain. Never invent rules, stats or mechanics; mark suggestions as Claude's. Design answers never come from general knowledge: every suggested mechanic starts from what the library found, and anything with no library source is marked as Claude's.
 - Before agreeing a new method, measure what it will stand on with the data (how many decks pass a rule, how many concepts can fill a slot) and show Kaptain those numbers with the plan.
 - Before proposing a rebuild, look for the smallest change that gives the same result (e.g. new inputs into the existing network instead of a new kind of network) and propose that first.
-- Before saying where a redo starts, go through the steps in `factions/how-factions-are-made.md` one by one, read each step's lines in its doc and look at its data, and write for each whether it uses what changes; the first step that does is where the redo starts. Never take the start point from another chat's suggestion or from memory.
 - Never patch. When Kaptain drops or changes something, remove or change it everywhere it appears (code, data, tables, docs, pages; `grep -rn` the repo), remake what is made from it, and check that nothing else moved. Never leave it in with a note that it is dropped, never work around it in one place. When work is redone or deleted, read the whole handoff and every doc that mentions it, and remove every line and file made from it (git keeps the old version).
 - Renaming a term across the repo never touches card names or library data: list every hit first and skip those that are names ("Captain's Wheel" is a card).
 - Change only what was asked. Fix bugs generically: when one card shows a problem, check every card with the same problem (`find.py kw`).
