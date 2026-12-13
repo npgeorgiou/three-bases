@@ -133,20 +133,10 @@ FULL = {
     'Thieves': (['steal', 'information', 'copy'], ['placement_rules', 'board_clog', 'hand_disruption']),  # Infiltrate, Burdens, Pickpocket
     'Rotborn': (['summon', 'sacrifice', 'permanent_growth', 'disruption'], ['resource_gain', 'destroy']),  # Mycelium, masses kill
 }
-# What each faction's idea gives no reason for (Claude's, for Kaptain to agree): never placed in it; the concept goes to
-# the next faction that fits. Keyed by the faction's name.
+# Concepts Kaptain keeps out of a faction, with the reason: never placed in it; the concept goes to the next faction
+# that fits. Keyed by the faction's name.
 NEVER = {
-    'Wakers': {'donate': 'it wakes units for itself; it never gives them to the enemy', 'steal': 'it digs up its own relics, it never takes enemy cards'},
-    'Arcanists': {'board_clog': 'its spells hit enemies; nothing puts units into the enemy camp', 'revive': 'its army is spells; nothing in it brings units back'},
-    'Menders': {'friendly_fire': 'it never hurts its own units', 'discard': 'nothing in it throws cards away'},
-    'Legion': {'sacrifice': 'it never gives up its own ranks', 'merge_attach': 'nothing is attached to its units', 'extra_turn': 'nothing in it acts twice in a row', 'self_destruct': 'its ranks stand, they do not destroy themselves', 'friendly_fire': 'it never hurts its own ranks'},
-    'Bastion': {'board_wipe': 'clearing the board clears its own walls'},
-    'Ascendants': {'self_destruct': 'a unit that destroys itself loses all it grew', 'spell_power': 'its growth comes from its units, not spells', 'sacrifice': 'it never gives up the units it grows'},
-    'Collision': {'steal': 'it pushes enemies, it never takes them', 'terrain': 'it moves units, it does not shape the board'},
-    'Rotborn': {'information': 'nothing in it looks at hidden cards', 'cheat_death': 'its remains do the job of surviving', 'steal': 'it spreads and feeds, it never takes enemy units'},
-    'Growers': {'revive': 'it roots and grows its living walls; nothing comes back from the dead', 'self_destruct': 'its walls and stones stand for good'},
-    'Thieves': {'self_destruct': 'nothing in it destroys its own units'},
-    'Devourers': {'information': 'nothing in it looks at hidden cards'},
+    'Wakers': {'donate': 'it wakes units for itself; it never gives them to the enemy'},
 }
 
 

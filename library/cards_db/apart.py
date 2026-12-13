@@ -6,14 +6,15 @@ often does not count). Concepts with at least MIN_SHARE of the cards in at least
 pairs: the correlation over all factions. Most negative = factions strong in one are weak in the other (opposite sides of
 the roster); most positive = they come together (neighbours).
 """
-import collections, math, sqlite3, sys
+import collections, math, os, sqlite3, sys
 import faction_asks
 
 MIN_SHARE, MIN_FACTIONS = 0.03, 10
 
 
-def main(top=25):
-    c = sqlite3.connect('cards.sqlite')
+def correlations():
+    """(number of real factions, {frozenset((a, b)): correlation over the real factions}) for the concepts compared"""
+    c = sqlite3.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards.sqlite'))
     games = sorted({g for (g,) in c.execute('select distinct game from card')})
     x = faction_asks.Ctx(c, games, None, {})
     con = collections.defaultdict(set)
@@ -34,14 +35,19 @@ def main(top=25):
             m = sum(r[2].get(k, 0) for r in gr) / len(gr) if gr else 0
             for r in gr: cen[(r[1], g, k)] = r[2].get(k, 0) - m
     vec = {k: [cen[(r[1], r[0], k)] for r in rows] for k in concepts}
-    pairs = []
+    out = {}
     for a_i, a in enumerate(sorted(concepts)):
         for b in sorted(concepts)[a_i + 1:]:
             va, vb = vec[a], vec[b]
             sa, sb = math.sqrt(sum(v * v for v in va)), math.sqrt(sum(v * v for v in vb))
-            if sa and sb: pairs.append((sum(p * q for p, q in zip(va, vb)) / sa / sb, a, b))
-    pairs.sort()
-    print(f'{len(rows)} factions, {len(concepts)} concepts compared')
+            if sa and sb: out[frozenset((a, b))] = sum(p * q for p, q in zip(va, vb)) / sa / sb
+    return len(rows), out
+
+
+def main(top=25):
+    n, cor = correlations()
+    pairs = sorted((r, *sorted(k)) for k, r in cor.items())
+    print(f'{n} factions, {len({c for k in cor for c in k})} concepts compared')
     print('KEPT APART (factions strong in one are weak in the other):')
     for r, a, b in pairs[:top]: print(f'  {r:+.2f}  {a} / {b}')
     print('KEPT TOGETHER:')

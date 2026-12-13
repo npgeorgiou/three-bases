@@ -40,38 +40,42 @@ The Lantern College: scholars of the drowned towers who write their army in ink.
 
 ### Placed, linked mostly by real cards
 
-- Copy cards or units
-- Discard my own cards
+- Clog the opponent's board
 - Put into play for free
-- Sacrifice my own units
+- More or faster base resource
+- Copy cards or units
 - Deal damage
+- Discard my own cards
+- Return my unit from the board to hand
 
 ### Placed, linked mostly by real decks
 
+- Damage to several separate targets
 - Attack the opponent's hand
-- More or faster base resource
-- Junk cards into a deck or hand
+- Expensive card
 - Silence
-- Board wipe
 
 ### Never, its idea has no reason for it
 
-- Clog the opponent's board: its spells hit enemies; nothing puts units into the enemy camp
-- Bring back dead units: its army is spells; nothing in it brings units back
+- nothing
 
 ### What of it acts on enemy units
 
 - Damage to many at once
+- Clog the opponent's board
 - Deal damage
+- Damage to several separate targets
 - Attack the opponent's hand
-- Junk cards into a deck or hand
 - Silence
-- Board wipe
 
 ### Deck style: what its decks are like
 
 - Many spells
+- High curve
+- Expensive units
 - Few big units
+- Weak for its cost
+- Mostly units played from hand
 
 ## Menders
 
@@ -108,18 +112,22 @@ The Salt Sisters: healers of the tidal flats who will not let their own fall. Th
 
 - Block points that wear off
 - A unit levels up on the board
+- Gain resources
+- Absorb one hit
 - Stat gain
 
 ### Placed, linked mostly by real decks
 
+- Discard my own cards
+- Grows again and again
 - Back to hand when it dies or leaves play
 - Row-wide lasting effects
 - Damage over time
+- Hits my own side too
 
 ### Never, its idea has no reason for it
 
-- Hits my own side too: it never hurts its own units
-- Discard my own cards: nothing in it throws cards away
+- nothing
 
 ### What of it acts on enemy units
 
@@ -182,39 +190,35 @@ The Shield Commons: a citizen levy where every household sends a spear. Recruits
 ### Placed, linked mostly by real cards
 
 - Excess damage carries on
+- Extra turns or actions
 - Improve cards in hand or deck
 - Attack more than once
-- Grows again and again
 - Heal every turn
-- Set stats to a number
-- Move enemy units
-- A unit levels up on the board
-- Small repeatable damage
 - Return my unit from the board to hand
-- Absorb one hit
+- Sacrifice my own units
+- Set stats to a number
+- Stat gain
+- Double or multiply stats
+- Attack right away
+- Small repeatable damage
 
 ### Placed, linked mostly by real decks
 
-- Swap positions
+- Absorb one hit
 
 ### Never, its idea has no reason for it
 
-- Sacrifice my own units: it never gives up its own ranks
-- Attach or merge onto a unit: nothing is attached to its units
-- Extra turns or actions: nothing in it acts twice in a row
-- Destroys itself / temporary unit: its ranks stand, they do not destroy themselves
-- Hits my own side too: it never hurts its own ranks
+- nothing
 
 ### What of it acts on enemy units
 
 - My unit fights a chosen enemy
 - Excess damage carries on
-- Move enemy units
 - Small repeatable damage
 
 ### Deck style: what its decks are like
 
-- Cheap units
+- Mostly summoned units
 
 ## Bastion
 
@@ -259,17 +263,14 @@ The Pass Guard: fortress folk who wall the passes to a Well. They drive stakes i
 ### Placed, linked mostly by real cards
 
 - Move enemy units
-- Stat gain
-- Attack right away
 
 ### Placed, linked mostly by real decks
 
 - Where units can be placed
-- Cheat death
 
 ### Never, its idea has no reason for it
 
-- Board wipe: clearing the board clears its own walls
+- nothing
 
 ### What of it acts on enemy units
 
@@ -316,35 +317,37 @@ The Nursery Houses: a people who raise their champions in the sheltered back cou
 ### Placed, linked mostly by real cards
 
 - Defence gain
-- Extra turns or actions
 - Move my units
-- Gain resources
-- Absorb one hit
-- Double or multiply stats
-- Copy cards or units
+- Excess damage carries on
+- Move enemy units
 - Put into play for free
-- Expensive card
+- Double or multiply stats
+- Destroys itself / temporary unit
 
 ### Placed, linked mostly by real decks
 
+- Copy cards or units
 - Restore health
+- My spells and abilities get stronger
 - Stat loss
 - Ready a used unit again
-- Discard my own cards
+- Gain resources
 
 ### Never, its idea has no reason for it
 
-- Destroys itself / temporary unit: a unit that destroys itself loses all it grew
-- My spells and abilities get stronger: its growth comes from its units, not spells
-- Sacrifice my own units: it never gives up the units it grows
+- nothing
 
 ### What of it acts on enemy units
 
+- Excess damage carries on
+- Move enemy units
 - Stat loss
 
 ### Deck style: what its decks are like
 
 - Many spells
+- Low curve
+- Cheap units
 
 ## Collision
 
@@ -399,41 +402,43 @@ The Ram Crews: siege engineers who fight by shoving. They push in any direction 
 ### Placed, linked mostly by real cards
 
 - Attack right away
-- Damage over time
 - Take less damage
-- Hits my own side too
 - Small repeatable damage
 - Draw cards
-- Block points that wear off
 
 ### Placed, linked mostly by real decks
 
 - Can't attack
 - Send an enemy unit back
+- Damage over time
 - Make a unit weaker
 - Can't act at all
+- Hits my own side too
 - Ranged attack / long reach
 - Silence
-- Make a unit stronger
+- Steal from the opponent
+- Terrain / board features
+- Restore health
 - Damage to several separate targets
+- Block points that wear off
 
 ### Never, its idea has no reason for it
 
-- Steal from the opponent: it pushes enemies, it never takes them
-- Terrain / board features: it moves units, it does not shape the board
+- nothing
 
 ### What of it acts on enemy units
 
 - Move enemy units
 - Deal damage
 - Damage to many at once
-- Damage over time
 - Small repeatable damage
 - Can't attack
 - Send an enemy unit back
+- Damage over time
 - Make a unit weaker
 - Can't act at all
 - Silence
+- Steal from the opponent
 - Damage to several separate targets
 
 ### Deck style: what its decks are like
@@ -488,7 +493,7 @@ The Night Market: a guild of spies and pickpockets. They read your hand (Foresig
 
 ### Never, its idea has no reason for it
 
-- Destroys itself / temporary unit: nothing in it destroys its own units
+- nothing
 
 ### What of it acts on enemy units
 
@@ -537,30 +542,30 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 
 ### Placed, linked mostly by real cards
 
+- Deal damage
 - My unit fights a chosen enemy
 - Position and space
-- Bring back dead units
 - Defence gain
-- Hits my own side too
-- Restore health
 - Return my unit from the board to hand
+- Hits my own side too
 
 ### Placed, linked mostly by real decks
 
 - More or faster base resource
 - Board wipe
 - Set a cost to a fixed number
+- Hidden and revealed information
+- Cheat death
 
 ### Never, its idea has no reason for it
 
-- Hidden and revealed information: nothing in it looks at hidden cards
-- Cheat death: its remains do the job of surviving
-- Steal from the opponent: it spreads and feeds, it never takes enemy units
+- nothing
 
 ### What of it acts on enemy units
 
 - Disrupt the opponent's plans
 - Destroy outright
+- Deal damage
 - My unit fights a chosen enemy
 - Board wipe
 
@@ -568,7 +573,6 @@ The Mire Brood: fungus folk of the drowned forests. Their dead become mounds tha
 
 - Many spells
 - Few big units
-- Fragile for its cost
 - Mostly summoned units
 
 ## Wakers
@@ -603,37 +607,33 @@ The Sand Wakers: desert folk who wake what the dunes buried. They call sleepers 
 
 ### Placed, linked mostly by real cards
 
-- Attach or merge onto a unit
-- Attack right away
-- Excess damage carries on
 - Extra turns or actions
-- Set stats to a number
-- Double or multiply stats
 
 ### Placed, linked mostly by real decks
 
+- Attach or merge onto a unit
 - Fill my own discard pile
 - Swap positions
 - Can't attack
-- Can't act at all
 - My unit fights a chosen enemy
 - Back to hand when it dies or leaves play
+- Set stats to a number
+- Steal from the opponent
 
 ### Never, its idea has no reason for it
 
 - Give my units or cards to the opponent: it wakes units for itself; it never gives them to the enemy
-- Steal from the opponent: it digs up its own relics, it never takes enemy cards
 
 ### What of it acts on enemy units
 
 - Damage to several separate targets
-- Excess damage carries on
 - Can't attack
-- Can't act at all
 - My unit fights a chosen enemy
+- Steal from the opponent
 
 ### Deck style: what its decks are like
 
+- Many buildings (stay in play, never move)
 - Mostly summoned units
 
 ## Growers
@@ -670,8 +670,9 @@ The Terrace Growers: island farmers who raise living walls and plant their guard
 ### Placed, linked mostly by real cards
 
 - Can't attack
-- Hits my own side too
+- Bring back dead units
 - Attack more than once
+- Destroys itself / temporary unit
 
 ### Placed, linked mostly by real decks
 
@@ -679,8 +680,7 @@ The Terrace Growers: island farmers who raise living walls and plant their guard
 
 ### Never, its idea has no reason for it
 
-- Bring back dead units: it roots and grows its living walls; nothing comes back from the dead
-- Destroys itself / temporary unit: its walls and stones stand for good
+- nothing
 
 ### What of it acts on enemy units
 
@@ -723,15 +723,15 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 
 ### Placed, linked mostly by real cards
 
-- Block points that wear off
-- Gain resources
+- Make a unit stronger
+- A unit levels up on the board
+- Send an enemy unit back
 
 ### Placed, linked mostly by real decks
 
 - Can't move
-- Damage to several separate targets
+- Block points that wear off
 - Board wipe
-- Attack more than once
 
 ### Never, its idea has no reason for it
 
@@ -741,12 +741,13 @@ The Frostborn: clans of the ice shelves who wait out the storm in their halls, f
 
 - Attack set to 0
 - Damage to many at once
+- Send an enemy unit back
 - Can't move
-- Damage to several separate targets
 - Board wipe
 
 ### Deck style: what its decks are like
 
+- Many spells
 - High curve
 - Expensive units
 - Expensive spells
@@ -776,10 +777,10 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 ### Placed, linked mostly by real cards
 
 - Make a unit stronger
-- Deal damage
 - Repeat or double triggers
-- Return my unit from the board to hand
 - Move my units
+- Swap positions
+- Attack right away
 - Put into play for free
 
 ### Placed, linked mostly by real decks
@@ -787,21 +788,25 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 - Cheat death
 - Expensive card
 - Destroys itself / temporary unit
+- Board wipe
+- Hidden and revealed information
+- Back to hand when it dies or leaves play
 
 ### Never, its idea has no reason for it
 
-- Hidden and revealed information: nothing in it looks at hidden cards
+- nothing
 
 ### What of it acts on enemy units
 
 - Banish / exile
-- Deal damage
+- Board wipe
 
 ### Deck style: what its decks are like
 
 - Many spells
 - High curve
 - Expensive units
+- Expensive spells
 - Few big units
 - Mostly summoned units
 

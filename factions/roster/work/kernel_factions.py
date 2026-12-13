@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 SIG_CARDS, SIG_LIFT, KERNEL, FULL = 5, 1.5, 6, 8  # KERNEL: Kaptain; the rest Claude's
 MIN_DECKS, DECK_SHARE, DECK_LINK, KEEP, KERNEL_COUNTS, SHARE_MAX = 3, 2, 1.2, 12, 3, 0.3  # KEEP, KERNEL_COUNTS, SHARE_MAX: Kaptain; the rest Claude's
 MIN_KEPT = 4  # a full faction keeps this many concepts beyond its kernel once grown (Claude's)
+APART = -0.15  # a concept real factions keep apart from a faction's kernel this much on average never joins it (Claude's)
 ROUNDS, CUT, MIN_FIT = 3, 4, 0.5  # Kaptain
 SPENDS, SPENT = {'sacrifice', 'discard'}, {'sacrifice', 'discard', 'friendly_fire', 'self_destruct'}  # Claude's
 EXCLUDED = {('sts1', 'Watcher')}  # real factions that make no faction (Kaptain)
@@ -168,6 +169,17 @@ def link(a, b):
     """real cards link them 1.2 times chance or more (1), or real decks of one game hold both 1.2 times chance or more (2), or both (3)"""
     k = frozenset((a, b))
     return (together.get(k, 0) >= 1.2) + 2 * (in_decks.get(k, 0) >= DECK_LINK)
+CORR = []
+def kept_apart(c, kernel):
+    """real factions keep c apart from this kernel: its average correlation over the real factions (apart.py) with the
+    kernel concepts both are compared on is APART or lower"""
+    if not CORR:
+        sys.path.insert(0, os.path.join(ROOT, 'library/cards_db'))
+        import apart
+        CORR.append(apart.correlations()[1])
+    rs = [CORR[0][frozenset((c, q))] for q in kernel if frozenset((c, q)) in CORR[0]]
+    return bool(rs) and sum(rs) / len(rs) <= APART
+
 def place(fac):
     """step 6.4: ROUNDS rounds; in each, every concept (alphabetical) goes to the faction it fits best that does not have it
     yet. Fit: the share of the faction's current concepts linked with it, its kernel counting KERNEL_COUNTS times (ties by
@@ -182,7 +194,7 @@ def place(fac):
         w = [KERNEL_COUNTS if k < KERNEL else 1 for k in range(len(have[i]))]
         return (sum(wk * (link(c, q) > 0) for wk, q in zip(w, have[i])) / sum(w)
                 + sum(wk * max(score(together.get(frozenset((c, q)), 0)), score(in_decks.get(frozenset((c, q)), 0))) for wk, q in zip(w, have[i])) / sum(w) / 1000)
-    def cut(c, i): return sum(link(c, q) > 0 for q in fac[i]['kernel']) >= CUT
+    def cut(c, i): return sum(link(c, q) > 0 for q in fac[i]['kernel']) >= CUT and not kept_apart(c, fac[i]['kernel'])
     def shares_ok(c, i):
         mine = set(have[i]) | {c}
         return not any(c in have[j] and over_half(mine, set(have[j])) for j in range(n) if j != i)
