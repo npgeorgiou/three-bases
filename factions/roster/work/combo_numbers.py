@@ -1,7 +1,7 @@
 """Step 7's numbers, read by combo_rate.py (writes no file). rows(): for every two factions, each strong card link between a
 concept of one and a concept of the other that the other does not have (a strong link: real cards link them 1.2 times
 chance or more, or rare 3+ with a level of 1+), with each side's cards out of 100 (kernel concepts) or 'added' (placed
-concepts, no card count yet), how many times chance, in how many games, and the most common link text."""
+concepts, no card count yet) or 'core' (an old idea's core, no card count yet), how many times chance, in how many games, and the most common link text."""
 import csv, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..')
@@ -13,7 +13,8 @@ for r in csv.DictReader(open(os.path.join(ROOT, 'library', 'cards_db', 'roster',
     cards, rare = float(r['cards'] or 0), float(r['rare'] or 0)
     if cards >= 1.2 or (rare >= 3 and float(r['level'] or 0) >= 1): links[(r['a'], r['b'])] = r
 def about(x):
-    sig = {c.split(':')[0]: int(c.split(':')[1]) for c in x['signatures'].split(',')}
+    # a real faction's kernel has its cards out of 100; an old idea's core has none yet: 'core'
+    sig = {c.split(':')[0]: int(c.split(':')[1]) if ':' in c else 'core' for c in x['signatures'].split(',')}
     return sig, set(x['kernel'].split(',')), [c for c in x['added'].split(',') if c]
 pairs = sorted((a, b) for a in fac for b in fac if a < b)
 COLS = 'pair p_concept p_cards q_concept q_cards cards_x_chance games text'.split()

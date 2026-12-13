@@ -1,7 +1,8 @@
 """Step 7: every two factions' combo rated, and each faction's partners -> ../combos.tsv. Links from combo_numbers.py,
 only those seen in 2+ games (Claude's rule):
   S = links that set off or feed a card (1 each) + links that only make a card stronger (0.5 if 3+ times chance, else 0.25);
-  B = links whose two sides are each on 10+ cards out of 100 (a placed concept has no card count yet, so it counts in S only).
+  B = links whose two sides are each on 10+ cards out of 100 (a placed concept has no card count yet, so it counts in S only;
+      an old idea's core concept counts as 10+, since the faction is built on it).
   STRONG: S 10+ and B 3+.  OK: S 4+ and B 1+.  WEAK: less.  NONE: no link.
 Partners (Kaptain: 5 per faction): each faction's 5 best pairs, STRONG before OK before WEAK, then the higher S, then B;
 only STRONG or OK pairs count as good. A pair is a partner when either faction picks it.
@@ -13,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import combo_numbers
 rows = combo_numbers.rows()
 fac = {r['letter']: r for r in csv.DictReader(open(os.path.join(HERE, 'kernel_factions.tsv')), delimiter='\t')}
-def n(s): return int(s.rstrip('K')) if s != 'added' else 0
+def n(s): return 10 if s == 'core' else 0 if s == 'added' else int(s.rstrip('K'))  # an old idea's core counts as 10+ cards (Claude's)
 def sc(r): x = r['cards_x_chance']; return float(x) if x[0] != 'r' else float(x[4:])
 def how(rs):
     top = sorted(rs, key=lambda r: -(sc(r) * max(1, min(n(r['p_cards']) or 10, n(r['q_cards']) or 10)) ** 0.5))[:3]
