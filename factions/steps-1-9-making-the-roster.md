@@ -74,7 +74,9 @@ the library's names for concepts.
       faction's list. Each part of an old idea goes whole to the faction it fits best, by the same fit over its
       mechanisms' concepts (a concept the faction has fits fully; the average, Claude's) and the same test. Each
       faction's whole set of concepts is measured: the share of its concept pairs real cards link, the share real decks
-      play together, and how many real decks are built on it.
+      play together, and how many real decks are built on it. Before any result goes to Kaptain, Claude reads why each
+      part and each faction matched (which concepts gave the fit): a match made by common concepts (damage, draw,
+      supply), not by the idea's heart, is wrong and is fixed first.
    6. **Its name and people** (Claude's, `NAMED` in `work/kernel_factions.py`). An old-idea faction keeps its old
       idea's name and its own "Idea:" line as what it does; a real faction gets a name of the same kind. Its people live
       in the made-up world of Veyl, each modelled on a real people that is never shown. The people give every mechanism
