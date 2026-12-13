@@ -150,7 +150,9 @@ the library's names for concepts.
       times its budget); a keyword it fails is thrown out, never kept with a fix. Then real games decide its price:
       `node factions/roster/work/kwtest.js keyword <name> --price` (about a minute) plays a deck of plain units against
       the same deck with the keyword at its budget; it passes at a win rate of 40% to 60%, and `--price` finds the
-      budget that passes, which is written in the value line. A keyword no budget passes is thrown out. A keyword whose
+      budget that passes, which is written in the value line. A budget of 0 never passes: a keyword that wins only when it
+      costs nothing is weak, or played badly by the test player, or needs other cards in the deck; Claude says which, with
+      the numbers, and changes the rule or the test before pricing it again. A keyword no budget passes is thrown out. A keyword whose
       effect the menu lacks gets a new menu entry and hook in `kwtest.js` (tested with `kwtest.js samples`), never a
       stand-in effect that plays differently. No earlier rule text is read first.
    4. **Who carries the keywords** (the chat; file `work/keywords_assign.py`, check `work/keyword_check.py`). The

@@ -5,6 +5,7 @@ Kaptain's browser card game. Work on the clone; commit to `main` and push after 
 ## How to talk to Kaptain
 - Short sentences. Plain everyday words. Say what happened and what you need, nothing else.
 - Talk no more than necessary: the fewest lines the answer needs. No explanations, options or background Kaptain didn't ask for.
+- Never name a keyword, card or concept without what it does in plain words next to it ("Mend: at round end, I heal all damage").
 - Never use words Kaptain hasn't used or agreed to (no "happening", "payoff", "generic layer", "flat_ref", etc.); explain with a card example instead.
 - A problem is explained from the big picture down: which step, what that step is for, what went wrong, then the numbers.
 - Every question and answer must make sense to someone who has not read the files. Never use a word from the files or scripts (list, radius, one-off, raw count, pairs, "sits on") without saying in the same message, in one plain sentence, what it is, with one example. Say what each answer would change. Before sending, read each sentence as Kaptain would: if any word needs the files to be understood, rewrite it.
