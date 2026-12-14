@@ -58,7 +58,7 @@ K = [
     # Bastion. Real pairs: Excelsious -> Dawn's Eye, Ornate Censer -> Prism Pendant (defence that comes back). Moment: round end. Stands on: round end and defence. Jobs: take (walls stand in the front cells), hold (lost defence comes back). From the old Unbroken.
     ('Regrow', 'defence_gain regeneration', "At round end, I heal 2 damage.", 'D: walls and tough units; partners Menders and Ascendants', '', 'D', 'round end', 'take,hold',
      'the stats the card gives up', 'up to 2 lost defence back at each round end', 'three walls lose only what is over 2 each round', 'every hit that did not kill',
-     'each: stat 2 ; budget: 0.75', '[{"when": "round_end", "do": "heal", "n": 2, "to": "me"}]'),
+     'each: stat 2 ; times: 1 (it has damage to heal at about every second round end) ; budget: 0.625', '[{"when": "round_end", "do": "heal", "n": 2, "to": "me"}]'),
     # Bastion and Growers. Real pairs: Lightchaser -> Divine Bond, Gabrian Commander -> Gabrian Enchantment (defence turned into damage). Moment: a unit attacks or strikes. Stands on: strikes and defence. Jobs: take (a wall can clear the facing cell), remove (tough units kill). From the old Brace.
     ('Brace', 'defence_gain strikes_with_defence', "My strikes use my defence instead of my strength.", 'D and L: tough units; partners Menders (heals) and Ascendants (growth) raise defence', 'NEW RULE: a strike of this unit deals its defence left (summary/06) in place of its strength', 'DL', 'a unit attacks or strikes', 'take,remove',
      'the stats the card gives up', 'a tough unit hits as hard as it is tough', 'three in two lanes: walls of defence 5 kill most cheap units', 'his units facing a wall: it hits back as hard as it stands',
@@ -66,19 +66,19 @@ K = [
     # Ascendants. Real pairs: Safeguard -> Unlikely Hero, Watchman -> Immortals (protected units grow). Moment: round end. Stands on: rows and round end. Jobs: hold (grown units step forward and hold), take (late, the biggest units take the front). From the old Nurture.
     ('Nurture', 'damage_reduction permanent_growth', "At round end, if I'm not in your front row, I gain +2 stat.", 'E: back-row units; partners Bastion and Legion hold the front while they grow', '', 'E', 'round end', 'hold,take',
      'a back-row cell, and the stats the card gives up', '+2 stat each round end in rows 2-3', 'three in the back row are +6 each by round 5, then move forward', 'time: each round he leaves them alone they grow',
-     'each: stat 2 ; budget: 1', '[{"when": "round_end", "if": "back", "do": "stat", "stat": "def", "n": 2, "to": "me"}]'),
-    # Ascendants. Real pairs: Sunriser -> Lionize, and the moved ranged units of real games (units that strike from where they stand). Moment: a unit attacks or strikes. Stands on: rows and reach. Jobs: take (back-row units clear his back row), remove (his back-row units die before they hit the growing ones). The old Far Reach, the plan's answer; a move keyword was cut: units seldom move in real games, so it rarely went off.
-    ('Far Reach', 'movement ranged', "I also reach the enemy in my column and in my row, counted from the front.", 'E: back-row units; partners Bastion and Legion hold the front for them', 'NEW RULE: reach (summary/06) also takes the enemy cell in the same column at the same depth from the front', 'E', 'a unit attacks or strikes', 'take,remove',
-     'the stats the card gives up', 'an attack from rows 2-3 on the enemy unit at the same depth', 'three back-row units each kill his unit at their depth', 'his back row: it is no longer safe behind the front',
-     'each: damage 2 ; budget: 1', '[{"mirror": 1}]'),
+     'each: stat 2 ; times: 1 (it stands in rows 2-3 at about half the round ends) ; budget: 0.5', '[{"when": "round_end", "if": "back", "do": "stat", "stat": "def", "n": 2, "to": "me"}]'),
+    # Ascendants. Real pairs: Watchman -> Immortals, Safeguard -> Unlikely Hero (protected units grow). Moment: a base changes owner. Stands on: bases. Jobs: take (its units grow to take the lane back), remove (bigger units kill). It answers the plan's weak point: the enemy takes two bases early, before the growth pays. A reach keyword (the old Far Reach) was cut: the enemy's back rows were seldom filled at the same depth, so it went off about once a game.
+    ('Rise', 'damage_reduction stat_gain', "When my lane's base becomes the enemy's, I gain +3 stat.", 'E: units in lanes taken early; partners Legion and Bastion fight for the same lanes', '', 'E', 'a base changes owner', 'take,remove',
+     'the stats the card gives up', '+3 stat each time the lane is lost', 'three in a lane lost twice: +6 each, enough to take it back', 'the lane: each time he takes it, it is harder to keep',
+     'each: stat 3 ; budget: 0.5', '[{"when": "base_lost", "do": "stat", "stat": "def", "n": 3, "to": "me"}]'),
     # Ascendants. Real pairs: Penumbra -> Waxen Spike, Xerxa'Reth -> Lux (a kill makes the unit grow). Moment: my unit kills. Stands on: strikes and kills. Jobs: hold (a killer that grows keeps its cell), remove (it kills again). From the old Veteran (its kill half).
-    ('Veteran', 'excess_damage stat_gain', "When I kill an enemy, I gain +4 stat.", 'E: grown units; partners Legion and Rotborn strike', '', 'E', 'my unit kills', 'hold,remove',
-     'the stats the card gives up', '+4 stat for each kill', 'three that kill once a round each: +12 each by round 5', 'units: each one lost makes the next fight harder',
-     'each: stat 4 ; budget: 0.5', '[{"when": "kills", "do": "stat", "stat": "str", "n": 4, "to": "me"}]'),
+    ('Veteran', 'excess_damage stat_gain', "When I kill an enemy, I gain +3 stat.", 'E: grown units; partners Legion and Rotborn strike', '', 'E', 'my unit kills', 'hold,remove',
+     'the stats the card gives up', '+3 stat for each kill', 'three that kill once a round each: +9 each by round 5', 'units: each one lost makes the next fight harder',
+     'each: stat 3 ; budget: 0.5', '[{"when": "kills", "do": "stat", "stat": "def", "n": 3, "to": "me"}]'),
     # Collision. Real pairs: Draining Wave -> Chaos Elemental, Boulder Thrower -> Flash Wind (damage and pushes). Moment: a unit attacks or strikes. Stands on: rows and cells. Jobs: take (the pushed unit leaves the front cell and its dot), remove (a blocked push hurts). From the old Shove.
     ('Shove', 'damage forced_movement', "When I hit an enemy and it survives, it is pushed one row back; if it can't move, it takes damage equal to my strength.", 'F: every attacker; partners Arcanists and Thieves fill the cells behind', 'NEW RULE: a push moves an enemy one row back in its own camp; the cell must be free and inside the camp', 'F', 'a unit attacks or strikes', 'take,remove',
      'the stats the card gives up', 'the hit enemy leaves its cell, or takes my strength again', 'three pushers in a lane empty his front row in one round', 'his dots: a pushed unit no longer stands in the front cell',
-     'each: damage 2 ; budget: 1', '[{"when": "struck", "do": "push", "n": "str", "to": "target"}]'),
+     'each: damage 2 ; budget: 0.5', '[{"when": "struck", "do": "push", "n": "str", "to": "target"}]'),
     # Collision. Real pairs: Mortar-maw -> Teleport, Boulder Thrower -> Desert Twister (moved units strike at once). Moment: a base changes owner. Stands on: bases and supply for attacks. Jobs: hold (a lost lane does not stay lost), remove (the free attack hits the unit that took it).
     ('Counter', 'attack_now movement', "When my lane's base becomes the enemy's, my next attack costs nothing this round.", 'F: units that push; partners Frostborn and Growers hold the lane', '', 'F', 'a base changes owner', 'hold,remove',
      'the stats the card gives up', 'a free attack when the lane is lost', 'three in one lane: losing it gives three free attacks to take it back', 'the base he just took',
@@ -172,12 +172,11 @@ TEST = {
     'Regrow': {"also": [{"tough": 1}]},
     'Brace': {"also": [{"tough": 1}]},
     'Nurture': {"costs": [2, 3]},
-    'Far Reach': {"place": "behind_ally", "costs": [3, 4, 5]},
     'Shove': {"also": [{"tough": 1}]},
     'Sift': {"costs": [2, 3], "add": [["firebolt", 3], ["focus", 3], ["old_ward", 3]]},
     'Fester': {"add": [["carrion", 3], ["marigold", 3]]},
     'Ponder': {"add": [["study", 3], ["marigold", 3]]},
-    'Devour': {"place": "front", "costs": [4, 5, 6]},
+    'Devour': {"place": "front", "costs": [5, 6]},
     'Feast': {"add": [["carrion", 3]]},
     'Swell': {"also": [{"tough": 1}]},
 }

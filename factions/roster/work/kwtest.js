@@ -25,8 +25,7 @@
    on both sides; it plays an effect out where its search reaches it, so a keyword that pays later is played less well.
    A keyword's fx (keywords_make.py): [{"when": "round_end", "do": "stat", "stat": "def", "n": 1, "to": "me"}], plus
    {"fixed": 1}, {"ranged": 1}, {"guard": 1} (enemies that can reach me must attack me), {"armor": 1} (each hit on
-   me deals 1 less damage) {"brace": 1} (my strikes use my defence instead of my strength) or {"mirror": 1} (I also reach the enemy cell
-   of my column at my own depth: from my second row, his second row) as a flag. A card's stats are "strength|defence" from the
+   me deals 1 less damage) or {"brace": 1} (my strikes use my defence instead of my strength) as a flag. A card's stats are "strength|defence" from the
    budget (summary/09); its fx are its own text's effects, its keyword's are added.
    MENU (each effect: when, do, to, n; optional "if"):
      when: placed, ally_placed (an ally is placed in my lane), dies (me), ally_dies (an ally in my lane), hit (I'm hit
@@ -46,7 +45,7 @@
            token with "each": 1 puts a 1|1 in each of my cells
      to:   me, facing (the enemy facing me), reach (each enemy I can reach), adjacent (each ally adjacent to me),
            beside (each ally beside me in my row), lane (each ally in my lane), owner (me as a player: supply, carry, draw),
-           target (the enemy I hit or killed), behind (the ally behind me), front_ally (the ally in front of me), behind_target (the enemy behind the one I killed)
+           target (the enemy I hit or killed), behind (the ally behind me), behind_target (the enemy behind the one I killed)
      n:    a number, "str" (my strength), "def" (my defence), "beside" (allies beside me in my row), "excess" (the rest
            of the hit that killed), or "deaths" (allies of mine that died in my lane this round)
      x:    a whole number that multiplies n ("n": "beside", "x": 2 is 2 for each ally beside me)

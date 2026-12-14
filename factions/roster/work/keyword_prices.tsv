@@ -112,3 +112,20 @@ night3	Sift	0.5	40	0.150	5.3	TOO WEAK
 night3	Ponder	0.5	200	0.345	5.1	TOO WEAK
 night3	Devour	1	80	0.275	7.6	TOO WEAK
 night3	Devour	0.5	200	0.330	10.9	TOO WEAK
+night4	Channel	1	200	0.417	2.0	PASS
+night4	Regrow	0.75	120	0.308	151.8	TOO WEAK
+night4	Nurture	1	200	0.378	14.9	TOO WEAK
+night4	Nurture	0.5	200	0.425	14.9	PASS
+night4	Far Reach	1	40	0.037	0.0	TOO WEAK
+night4	Far Reach	0.5	40	0.050	0.0	TOO WEAK
+night4	Veteran	0.5	200	0.370	5.5	TOO WEAK
+night4	Shove	1	120	0.275	12.2	TOO WEAK
+night4	Shove	0.5	200	0.440	18.6	PASS
+night4	Sift	0.5	200	0.425	2.0	PASS
+night4	Ponder	0.5	200	0.500	10.9	PASS
+night4	Devour	1	80	0.287	3.5	TOO WEAK
+night4	Devour	0.5	200	0.350	4.5	TOO WEAK
+night5	Regrow	0.625	200	0.482	166.7	PASS
+night5	Rise	0.5	200	0.440	13.7	PASS
+night5	Veteran	0.5	200	0.465	10.4	PASS
+night5	Devour	1	200	0.400	2.0	PASS

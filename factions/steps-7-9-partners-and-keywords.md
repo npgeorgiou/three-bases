@@ -96,7 +96,9 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
       fits, cards Claude makes from the keyword's other concept, marked as Claude's, costed by summary/09. A keyword
       its faction puts on a few units only, or that ties its unit to a cell, goes on the costs that faction would give it
       ("costs": Guard on cost 5-6): on every unit of the deck it changes the deck, not the keyword (cheap units that
-      must stand behind an ally can't open round 1, so the deck loses). Both decks
+      must stand behind an ally can't open round 1, so the deck loses). A keyword that gives "+1 stat" is tested
+      with the stat its home faction's plan would get: defence for a faction that holds, strength for one that
+      removes. Both decks
       hold the same cards: only the keyword and its price differ. The test player counts the keyword as worth the stats
       its unit paid and is told where to place it; the test prints how often the keyword went off per game, and one that
       rarely goes off is a broken deck, fixed before judging. A try stops once it is sure to be outside 40% to 60%;
