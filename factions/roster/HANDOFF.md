@@ -17,21 +17,12 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work
-1. The game plays Kaptain's start (5 supply, 5 cards, 1 draw every round, round 1 included, after the redraws), with
-   the 15 old factions as test factions for the AI. The baseline of step 8.3 is two sets on today's game: plain units
-   played by the Benchmark, and the 15 test factions with the 2 best decks each from Kaptain's deck search
-   (`work/moments/deck_search.txt`), played by his network `work/moments/tabula_rasa_65.json`. Its report,
-   `work/moments/report.md`, is what step 8.3 reads.
-2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
-   idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
-   keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.
-   The keywords of 10 games are already in the library (`library/cards_db/input/<game>/keywords.jsonl`, 540 in all,
-   Runeterra and Faeria among them): the table starts from them, then Magic's from the web.
-   Kaptain: keywords must be varied, not "+stat" growth on every faction, and taken from these sources and changed
-   to fit, never made up from nothing.
-3. 8.3 again: 36 keywords by `../steps-7-9-partners-and-keywords.md` (no change of round or of control, at most one
-   giving stats per faction), given to Kaptain to agree before any test game; then priced by real games.
-4. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.
+1. 8.3 again: 36 keywords by `../steps-7-9-partners-and-keywords.md` (no change of round or of control, at most one
+   giving stats per faction), each started from a line of `../keyword-index.md` (726 keywords of 11 games, each with
+   the idea it gives this board), a real card pair, one of Kaptain's ideas or an old mechanism, and changed to fit.
+   The baseline is `work/moments/report.md` (today's game). The 36 go to Kaptain to agree before any test game; then
+   they are priced by real games.
+2. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.
 
 ## Open, for Kaptain to decide
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.
