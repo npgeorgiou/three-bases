@@ -9,39 +9,50 @@ let src = gameSrc;
 const LOG = opts.log || (s => console.log(s));
 // each hook is a small text change to the loaded rules; a change that no longer applies stops the tool
 const PATCH = [
-  ['const printedStr = u => cardOf(u).str;', 'const printedStr = u => Math.max(0, cardOf(u).str + (u.bs || 0));'],
-  ['const printedDef = u => cardOf(u).def;', 'const printedDef = u => cardOf(u).def + (u.bd || 0);'],
-  ["  log(s, `${unitName(u)} (${deckName(s, u.owner)}) dies${why ? ' — ' + why : ''}.`);", "  log(s, `${unitName(u)} (${deckName(s, u.owner)}) dies${why ? ' — ' + why : ''}.`);\n  __on(s, 'dies', u);"],
-  ["  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); return { killed: true, t: target }; }",
-   "  if (dies) { kill(s, target, 'hit by ' + source, { silent: true }); __on(s, 'kills', byId(s, sourceId), target, str - def); return { killed: true, t: target }; }"],
+  // group AD: hooks fitted to today's game rules (printed stats, deaths, kills, placing, spells, strikes, attack cost, moves, round reset)
+  ['const printedStr = u => (u.pS !== undefined ? u.pS : cardOf(u).str);', 'const printedStr = u => Math.max(0, (u.pS !== undefined ? u.pS : cardOf(u).str) + (u.bs || 0));'],
+  ['const printedDef = u => (u.pD !== undefined ? u.pD : cardOf(u).def);', 'const printedDef = u => (u.pD !== undefined ? u.pD : cardOf(u).def) + (u.bd || 0);'],
+  ["  log(s, `${unitName(u)} (${deckName(s, ctl(u))}) dies${why ? ' — ' + why : ''}.`);", "  log(s, `${unitName(u)} (${deckName(s, ctl(u))}) dies${why ? ' — ' + why : ''}.`);\n  __on(s, 'dies', u);"],
+  ["  if (dies) { kill(s, target, 'hit by ' + source, { killer: sourceId, silent: true }); return { killed: true, excess: str - def, t: target }; }",
+   "  if (dies) { const __cells = cellsOf(target); kill(s, target, 'hit by ' + source, { killer: sourceId, silent: true }); __on(s, 'kills', byId(s, sourceId), target, str - def, __cells); return { killed: true, excess: str - def, t: target }; }"],
   ['  const def = defenceOf(target), dies = str >= def;', '  if (cardOf(target).armor) { str -= 1; if (cardOf(target).kwcard) s.fires = (s.fires || 0) + 1; if (str <= 0) return null; }\n  const def = defenceOf(target), dies = str >= def;'],
   ['    const card = CARDS[k];\n', '    const card = CARDS[k];\n    if (card.spell) { __spellActs(s, p, k, hi, out); return; }\n'],
-  ['if (fits(s, p, lane, card.size, r, c, o)) out.push(', 'if (fits(s, p, lane, card.size, r, c, o) && __placeOk(s, p, card, lane, r, c, o)) out.push('],
+  ['if (deployFits(s, p, lane, k, r, c, o)) out.push(', 'if (deployFits(s, p, lane, k, r, c, o) && __placeOk(s, p, card, lane, r, c, o)) out.push('],
   ["  if (a.t === 'deploy') return CARDS[hand[a.hi]].cost;", "  if (a.t === 'deploy' || a.t === 'spell') return CARDS[hand[a.hi]].cost;"],
-  ["  if (a.t === 'pass' || a.t === 'deploy') return false;", "  if (a.t === 'pass' || a.t === 'deploy' || a.t === 'spell') return false;"],
-  ['const strike = (s, u, t, label) => hitUnit(s, strengthOf(u), t, label, u.id);', 'const strike = (s, u, t, label) => { if (cardOf(u).kwcard && cardOf(u).brace) s.fires = (s.fires || 0) + 1; return hitUnit(s, cardOf(u).brace ? defenceOf(u) : strengthOf(u), t, label, u.id); };'],
-  ['const attackCost = u => unitSupply(u);', 'const attackCost = u => (u.freeAtk ? 0 : unitSupply(u));'],
+  ["  if (a.t === 'pass' || a.t === 'deploy' || PENDING_STEPS.has(a.t)) return false;", "  if (a.t === 'pass' || a.t === 'deploy' || a.t === 'spell' || PENDING_STEPS.has(a.t)) return false;"],
+  ['  const c = cardOf(u), str = fixedStr !== undefined ? fixedStr : strengthOf(u), q = t.owner, lane = t.lane;', '  const c = cardOf(u), str = fixedStr !== undefined ? fixedStr : (c.brace ? defenceOf(u) : strengthOf(u)), q = t.owner, lane = t.lane;\n  if (c.kwcard && c.brace && fixedStr === undefined) s.fires = (s.fires || 0) + 1;'],
+  ["const attackCost = u => (kw(u, 'flurry') && (u.atk || 0) >= 1 ? 0 : unitSupply(u));", "const attackCost = u => (u.freeAtk ? 0 : kw(u, 'flurry') && (u.atk || 0) >= 1 ? 0 : unitSupply(u));"],
   ['  return reaches(a, t);\n}', '  if (!reaches(a, t)) return false;\n  return !(!cardOf(t).guard && s.units.some(g => g.owner === t.owner && g.lane === t.lane && cardOf(g).guard && reaches(a, g)));\n}'],
   ["  target.dmg = (target.dmg || 0) + str;", "  target.dmg = (target.dmg || 0) + str;\n  __on(s, 'hit', target, sourceId);"],
   ["    s.units.push(u);", "    s.units.push(u);\n    __on(s, 'placed', u);"],
   ["    strike(s, u, t, unitName(u));", "    if (cardOf(t).guard && cardOf(t).kwcard) s.fires = (s.fires || 0) + 1;\n    strike(s, u, t, unitName(u));\n    __on(s, 'attacks', byId(s, u.id));"],
-  ["    Object.assign(u, { r: a.r, c: a.c, o, moved: true });", "    const moved = a.r !== u.r || a.c !== u.c;\n    Object.assign(u, { r: a.r, c: a.c, o, moved: true });\n    if (moved) __on(s, 'moves', u);"],
+  ["    Object.assign(u, { lane, r: a.r, c: a.c, o, moved: u.mv >= maxMoves(u) });", "    const __moved = a.r !== u.r || a.c !== u.c || lane !== u.lane;\n    Object.assign(u, { lane, r: a.r, c: a.c, o, moved: u.mv >= maxMoves(u) });\n    if (__moved) __on(s, 'moves', u);"],
   ["    s.owner[lane] = o;", "    const was = s.owner[lane];\n    s.owner[lane] = o;\n    __on(s, 'base', lane, o, was);"],
   ["    log(s, deckName(s, p) + ' passes.');", "    log(s, deckName(s, p) + ' passes.');\n    __on(s, 'pass', p);"],
   ["  for (const [, n] of moved) P.reserve += n;", "  for (const [, n] of moved) P.reserve += n;\n  if (P.reserve > before) __on(s, 'carry', p);"],
   ["  log(s, `Both sides pass. Round ${s.round} ends.`);", "  log(s, `Both sides pass. Round ${s.round} ends.`);\n  __on(s, 'round_end');"],
-  ["  for (const u of s.units) { u.moved = false; u.attacked = false; }", "  for (const u of s.units) { u.moved = false; u.attacked = false; u.freeAtk = false; }\n  s.deaths = [[0, 0, 0], [0, 0, 0]];"],
+  ["  for (const u of s.units) { u.moved = false; u.attacked = false; u.atk = 0; u.mv = 0; u.armUsed = false; }", "  for (const u of s.units) { u.moved = false; u.attacked = false; u.atk = 0; u.mv = 0; u.armUsed = false; u.freeAtk = false; }\n  s.deaths = [[0, 0, 0], [0, 0, 0]];"],
 ];
+// group AD: cheaper (a unit card costs less to place while a spell of yours was cast this round), armorRow (a hit on
+// me deals 1 less while a row I stand in is full)
+PATCH.push(
+  ['      for (const lane of LANES) if (canPay(s, lane, card.cost))', '      for (const lane of LANES) if (canPay(s, lane, __cost(s, p, k)))'],
+  ['    pay(s, a.lane, card.cost);\n', '    { const __c = __cost(s, p, k); if (__c < card.cost && card.kwcard) s.fires = (s.fires || 0) + 1; pay(s, a.lane, __c); }\n'],
+  ["  if (a.t === 'deploy' || a.t === 'spell') return CARDS[hand[a.hi]].cost;", "  if (a.t === 'deploy') return __cost(s, s.cur, hand[a.hi]);\n  if (a.t === 'spell') return CARDS[hand[a.hi]].cost;"],
+  ['  return deployFits(s, p, lane, k, r, c, o) && canPay(s, lane, CARDS[k].cost);', '  return deployFits(s, p, lane, k, r, c, o) && canPay(s, lane, __cost(s, p, k));'],
+  ['  const def = defenceOf(target), dies = str >= def;', '  if (cardOf(target).armorRow && __rowFull(s, target)) { str -= 1; if (cardOf(target).kwcard) s.fires = (s.fires || 0) + 1; if (str <= 0) return null; }\n  const def = defenceOf(target), dies = str >= def;'],
+);
 if (opts.draws != null) PATCH.push(['DRAW_PER_ROUND = 2', 'DRAW_PER_ROUND = ' + opts.draws]);
 for (const [a, b] of PATCH) { if (!src.includes(a)) throw new Error('a hook no longer fits the game rules: ' + a.trim().slice(0, 70)); src = src.replace(a, b); }
 
 const harness = `
+// group AD: harness helpers renamed (__alliesOf, __touches, __targets) where today's game rules use the same names
 ;globalThis.__setRandom = f => { Math.random = f; };
 ;const FX = new Map();          // card key -> its effects
 let FXDEPTH = 0;
 const enemyOf = (s, u) => s.units.filter(t => t.owner !== u.owner && t.lane === u.lane);
-const alliesOf = (s, u) => s.units.filter(t => t.owner === u.owner && t.lane === u.lane && t.id !== u.id);
-const touches = (a, b) => cellsOf(a).some(([r, c]) => cellsOf(b).some(([R, C]) => Math.abs(r - R) <= 1 && Math.abs(c - C) <= 1));
+const __alliesOf = (s, u) => s.units.filter(t => t.owner === u.owner && t.lane === u.lane && t.id !== u.id);
+const __touches = (a, b) => cellsOf(a).some(([r, c]) => cellsOf(b).some(([R, C]) => Math.abs(r - R) <= 1 && Math.abs(c - C) <= 1));
 const myFront = p => (p === 0 ? 0 : ROWS - 1);
 function facingOf(s, u) {
   const cols = new Set(cellsOf(u).map(([, c]) => c)), f = myFront(1 - u.owner);
@@ -54,22 +65,22 @@ function behindOf(s, owner, lane, cells, not) {
   const want = new Set(cells.map(([r, c]) => (r + back1(owner)) + ',' + c));
   return s.units.filter(t => t.owner === owner && t.lane === lane && t.id !== not && cellsOf(t).some(([r, c]) => want.has(r + ',' + c)));
 }
-function targets(s, u, to, x) {
+function __targets(s, u, to, x) {
   if (to === 'me') return [u];
   if (to === 'target') return x && x.t && byId(s, x.t.id) ? [x.t] : [];
   if (to === 'behind') return behindOf(s, u.owner, u.lane, cellsOf(u), u.id);
   if (to === 'behind_target') return x && x.cells ? behindOf(s, x.t.owner, x.t.lane, x.cells, x.t.id) : [];
   if (to === 'facing') return facingOf(s, u);
   if (to === 'reach') return enemyOf(s, u).filter(t => reaches(u, t));
-  if (to === 'adjacent') return alliesOf(s, u).filter(t => touches(u, t));
-  if (to === 'beside') return alliesOf(s, u).filter(t => cellsOf(t).some(([r, c]) => cellsOf(u).some(([R, C]) => r === R && Math.abs(c - C) === 1)));
-  if (to === 'lane') return alliesOf(s, u);
+  if (to === 'adjacent') return __alliesOf(s, u).filter(t => __touches(u, t));
+  if (to === 'beside') return __alliesOf(s, u).filter(t => cellsOf(t).some(([r, c]) => cellsOf(u).some(([R, C]) => r === R && Math.abs(c - C) === 1)));
+  if (to === 'lane') return __alliesOf(s, u);
   return [];
 }
 function amount(s, u, n, x) {
   if (n === 'str') return strengthOf(u);
   if (n === 'def') return defenceOf(u);
-  if (n === 'beside') return targets(s, u, 'beside').length;
+  if (n === 'beside') return __targets(s, u, 'beside').length;
   if (n === 'excess') return x && x.n > 0 ? x.n : 0;
   if (n === 'deaths') return (s.deaths || [[0, 0, 0], [0, 0, 0]])[u.owner][u.lane];
   return n;
@@ -91,6 +102,7 @@ function runFx(s, u, e, x) {
     if (fitsCells(s, p, u.lane, offsetsOf(u, u.o), r, u.c)) s.units.push({ id: s.nid++, card: k, owner: p, lane: u.lane, r, c: u.c, o: u.o, dmg: 0, born: s.round });
     return;
   }
+  if (e.do === 'token_beside') { __tokenBeside(s, u); return; }   // group AD: token_beside
   if (e.do === 'token' && e.each) {
     const k = 'tok_1';
     if (!CARDS[k]) { CARDS[k] = { name: 'token', fac: 'test', sup: 0, cost: 0, str: 1, def: 1, size: 1, token: true }; CARD_MAP.set(k, CARDS[k]); }
@@ -104,7 +116,7 @@ function runFx(s, u, e, x) {
     if (fitsCells(s, p, u.lane, offsetsOf(u, u.o), u.r, u.c)) s.units.push({ id: s.nid++, card: k, owner: p, lane: u.lane, r: u.r, c: u.c, o: u.o, dmg: 0, born: s.round });
     return;
   }
-  for (const t of targets(s, u, e.to, x)) {
+  for (const t of __targets(s, u, e.to, x)) {
     if (!byId(s, t.id) && e.do !== 'token') continue;
     if (e.do === 'stat') { if (e.stat === 'str') t.bs = (t.bs || 0) + n; else t.bd = (t.bd || 0) + n; }
     else if (e.do === 'damage') hitUnit(s, n, t, 'effect', u.id);
@@ -137,10 +149,10 @@ function __on(s, ev, a, b, c) {
       s.deaths = s.deaths || [[0, 0, 0], [0, 0, 0]];
       s.deaths[a.owner][a.lane]++;
       fire(s, a, 'dies', { cells: cellsOf(a) });
-      for (const u of alliesOf(s, a)) fire(s, u, 'ally_dies');
+      for (const u of __alliesOf(s, a)) fire(s, u, 'ally_dies');
     } else if (ev === 'kills') { if (a && byId(s, a.id)) fire(s, a, 'kills', { t: b, n: c, cells: cellsOf(b) }); }
     else if (ev === 'hit') { const src = b != null && byId(s, b); if (byId(s, a.id)) fire(s, a, 'hit', src ? { t: src } : null); if (src && src.owner !== a.owner) fire(s, src, 'struck', { t: a }); }
-    else if (ev === 'placed' || ev === 'attacks' || ev === 'moves') { if (a && byId(s, a.id)) { if (ev === 'attacks') a.freeAtk = false; fire(s, a, ev); if (ev === 'placed') for (const u of alliesOf(s, a)) fire(s, u, 'ally_placed'); } }
+    else if (ev === 'placed' || ev === 'attacks' || ev === 'moves') { if (a && byId(s, a.id)) { if (ev === 'attacks') a.freeAtk = false; fire(s, a, ev); if (ev === 'placed') for (const u of __alliesOf(s, a)) fire(s, u, 'ally_placed'); } }
     else if (ev === 'base') { for (const u of s.units.filter(x => x.lane === a)) { if (u.owner === b) fire(s, u, 'base_mine'); else if (u.owner === c) fire(s, u, 'base_lost'); } }
     else if (ev === 'pass') { for (const u of s.units.filter(x => x.owner === a)) fire(s, u, 'pass'); }
     else if (ev === 'carry') { for (const u of s.units.filter(x => x.owner === a)) fire(s, u, 'carry'); }
@@ -170,6 +182,7 @@ function __spellActs(s, p, k, hi, out) {
 ACTIONS.spell = (s, p, a) => {
   const k = s.players[p].hand.splice(a.hi, 1)[0], card = CARDS[k], t = a.tid != null ? byId(s, a.tid) : null;
   pay(s, a.lane, card.cost);
+  s.__spellRound = (s.__spellRound || [-1, -1]).map((x, i) => (i === p ? s.round : x));   // group AD: cheaper
   s.players[p].discard.push(k);
   log(s, deckName(s, p) + ' casts ' + card.name + '.');
   for (const e of card.fx) {
@@ -180,7 +193,7 @@ ACTIONS.spell = (s, p, a) => {
     else if (e.do === 'heal') __heal(s, t, e.n === 'all' ? Infinity : e.n);
     else if (e.do === 'kill') kill(s, t, card.name);
     else if (e.do === 'back') { fire(s, t, 'returned'); s.units = s.units.filter(x => x.id !== t.id); s.players[t.owner].hand.push(t.card); }
-    else if (e.do === 'adjacent_stat') for (const u of alliesOf(s, t).filter(u => touches(u, t))) { u.bs = (u.bs || 0) + e.n; u.bd = (u.bd || 0) + e.n; }
+    else if (e.do === 'adjacent_stat') for (const u of __alliesOf(s, t).filter(u => __touches(u, t))) { u.bs = (u.bs || 0) + e.n; u.bd = (u.bd || 0) + e.n; }
   }
   if (t && t.owner === p && byId(s, t.id)) fire(s, t, 'spell_target');
   for (const u of s.units.filter(x => x.owner === p && x.lane === a.lane)) fire(s, u, 'cast');
@@ -193,11 +206,25 @@ function __placeOk(s, p, card, lane, r, c, o) {
   if (card.place === 'behind_ally') return behindOf(s, p, lane, cells, -1).length > 0;
   return true;
 }
+// group AD: cheaper, armorRow, token_beside
+function __cost(s, p, k) { const c = CARDS[k]; return c.cheaper && s.__spellRound && s.__spellRound[p] === s.round ? Math.max(1, c.cost - c.cheaper) : c.cost; }
+function __rowFull(s, u) {
+  const mine = new Set(); for (const t of s.units) if (t.owner === u.owner && t.lane === u.lane) for (const [r, c] of cellsOf(t)) mine.add(r + ',' + c);
+  return [...new Set(cellsOf(u).map(([r]) => r))].some(r => { for (let c = 0; c < COLS; c++) if (!mine.has(r + ',' + c)) return false; return true; });
+}
+function __tokenBeside(s, u) {
+  const k = 'tok_1';
+  if (!CARDS[k]) { CARDS[k] = { name: 'token', fac: 'test', sup: 0, cost: 0, str: 1, def: 1, size: 1, token: true }; CARD_MAP.set(k, CARDS[k]); }
+  for (const [r, c] of cellsOf(u)) for (const C of [c - 1, c + 1]) {
+    if (C < 0 || C >= COLS || s.units.some(t => t.owner === u.owner && t.lane === u.lane && cellsOf(t).some(([R, X]) => R === r && X === C))) continue;
+    s.units.push({ id: s.nid++, card: k, owner: u.owner, lane: u.lane, r, c: C, o: u.o, dmg: 0, born: s.round });
+  }
+}
 KW_RULES.push(['kwt', 'the tested keyword', KW_ALWAYS]);
-globalThis.__api = { __setRandom: globalThis.__setRandom, CARDS, CARD_MAP, DECKS, FX, newGame, aiMulligan, chooseIfelseAction, applyAction, BENCH_VALUES };
+globalThis.__api = { __setRandom: globalThis.__setRandom, CARDS, CARD_MAP, DECKS, FX, newGame, aiMulligan, chooseIfelseAction, applyAction, BENCH_VALUES, endRedraws };  // group AD: endRedraws given to the test player
 `;
 const api = evalCode(src + harness);
-const { CARDS, CARD_MAP, DECKS, FX, newGame, aiMulligan, chooseIfelseAction, applyAction, BENCH_VALUES } = api;
+const { CARDS, CARD_MAP, DECKS, FX, newGame, aiMulligan, chooseIfelseAction, applyAction, BENCH_VALUES, endRedraws } = api;
 let seed = 12345;
 api.__setRandom(() => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; });
 const B = [3, 5, 7, 8, 10, 12, 14, 16, 18, 20];               // summary/09: stat points by supply
@@ -258,7 +285,8 @@ function testCard(key) {
   }
   return k;
 }
-const flagsOf = (x, k) => ({ fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, brace: x.brace ? 1 : 0, tough: x.tough ? 1 : 0 });
+// group AD: armorRow and cheaper passed on as flags
+const flagsOf = (x, k) => ({ fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, brace: x.brace ? 1 : 0, tough: x.tough ? 1 : 0, armorRow: x.armorRow ? 1 : 0, cheaper: x.cheaper || 0 });
 // a keyword's test: the plain deck plus its test cards ("add"), and on the units of its costs ("costs", 2 to 6 if not
 // given) what both decks' units carry ("also": effects and flags); the keyword deck's units carry the keyword too, pay
 // its budget in stats, and are placed by its rule ("place")

@@ -7,5 +7,8 @@
   "marigold": {"name": "The Marigold Path", "src": "Wanderers (game of 4 November)", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "kill"}, {"do": "draw", "n": 1}]},
   "carrion": {"name": "Carrion Feast", "src": "Ashfang Horde (game of 3 November)", "spell": true, "cost": 2, "target": "ally", "fx": [{"do": "kill"}, {"do": "adjacent_stat", "n": 1}]},
   "recall": {"name": "Recall", "src": "Claude's: C's own units sent back to hand (return_from_board), no old card does it", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "back"}]},
-  "door_warden": {"name": "Door Warden", "src": "Arcanists (game of 4 November), its Bodyguard played as the roster's Guard", "cost": 2, "str": 1, "def": 3, "flags": {"guard": 1}}
+  "door_warden": {"name": "Door Warden", "src": "Arcanists (game of 4 November), its Bodyguard played as the roster's Guard", "cost": 2, "str": 1, "def": 3, "flags": {"guard": 1}},
+  "ad_mend": {"name": "Mend", "src": "Claude's (group AD): Menders' old mechanism Back-line healers as a cost-1 spell, no old card copied", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "heal", "n": 2}]},
+  "ad_insight": {"name": "Insight", "src": "Claude's (group AD): Arcanists' old mechanism Cantrips as a cost-2 draw spell, no old card copied", "spell": true, "cost": 2, "target": "none", "fx": [{"do": "draw", "n": 2}]},
+  "ad_recruit": {"name": "Recruit", "src": "Claude's (group AD): Legion's old mechanism Recruit (Place: 1|1 tokens in free cells beside me), no old card copied", "cost": 2, "str": 1, "def": 1, "fx": [{"when": "placed", "do": "token_beside", "to": "me"}]}
 }

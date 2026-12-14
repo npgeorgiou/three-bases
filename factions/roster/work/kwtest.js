@@ -25,7 +25,8 @@
    on both sides; it plays an effect out where its search reaches it, so a keyword that pays later is played less well.
    A keyword's fx (keywords_make.py): [{"when": "round_end", "do": "stat", "stat": "def", "n": 1, "to": "me"}], plus
    {"fixed": 1}, {"ranged": 1}, {"guard": 1} (enemies that can reach me must attack me), {"armor": 1} (each hit on
-   me deals 1 less damage) or {"brace": 1} (my strikes use my defence instead of my strength) as a flag. A card's stats are "strength|defence" from the
+   me deals 1 less damage) or {"brace": 1} (my strikes use my defence instead of my strength), {"armorRow": 1} (each hit on me deals 1 less while a row
+   I stand in is full) or {"cheaper": n} (I cost n less to place, never below 1, if a spell of yours was cast this round) as a flag. A card's stats are "strength|defence" from the
    budget (summary/09); its fx are its own text's effects, its keyword's are added.
    MENU (each effect: when, do, to, n; optional "if"):
      when: placed, ally_placed (an ally is placed in my lane), dies (me), ally_dies (an ally in my lane), hit (I'm hit
@@ -42,7 +43,7 @@
            target dies, I gain its strength; "both": 1, its defence too), copy_behind (a copy of my card with no
            keywords put in the cell behind me, if it fits), push (the target moves one row back in its camp; if that cell is taken
            or outside the camp, it takes n damage), discard (my cheapest card in hand to the discard pile);
-           token with "each": 1 puts a 1|1 in each of my cells
+           token with "each": 1 puts a 1|1 in each of my cells; token_beside puts a 1|1 in each free cell beside me in my row
      to:   me, facing (the enemy facing me), reach (each enemy I can reach), adjacent (each ally adjacent to me),
            beside (each ally beside me in my row), lane (each ally in my lane), owner (me as a player: supply, carry, draw),
            target (the enemy I hit or killed), behind (the ally behind me), behind_target (the enemy behind the one I killed)

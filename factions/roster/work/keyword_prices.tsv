@@ -1,1 +1,11 @@
 run	keyword	budget	games	win_rate	goes_off_a_game	verdict
+AD1	Twinned	1	40	0.200	1.3	TOO WEAK
+AD1	Twinned	0.5	200	0.420	1.5	PASS
+AD1	Muster	0.5	200	0.443	3.7	PASS
+AD1	Kindle	0.5	160	0.325	1.6	TOO WEAK
+AD1	Shieldwall	0.5	200	0.468	0.8	PASS
+AD1	Lectern	1	160	0.319	0.5	TOO WEAK
+AD1	Lectern	0.5	200	0.400	0.5	PASS
+AD1	Levy	0.5	200	0.647	2.5	TOO STRONG
+AD1	Overgrow	0.5	200	0.355	1.1	TOO WEAK
+AD1	Levy	2.5	200	0.403	3.2	PASS
