@@ -5,7 +5,7 @@ while the other is among the TOP concepts of its list (keywords_make.py); its so
 game's rules; no keyword of a forbidden kind (FORBID); every keyword says what it pays, what it gets, what three copies do over
 three rounds and what the enemy loses. The game plans (plans.tsv, ../steps-7-9-partners-and-keywords.md 8.3): every faction is home of exactly 3
 keywords; each does 2 or more of the jobs take, hold, remove; its 3 differ in moment and in jobs; one of its 3 is at a moment
-only this game has (MOMENTS_OWN); its value line passes value.py (what it gives over a unit's life is 1 to 2 times its
+no change of round or of control (MOMENTS_BANNED), at most one gives stats; its value line passes value.py (what it gives over a unit's life is 1 to 2 times its
 budget). Run with "8.3" after step 8.3 (skips step 8.4's strength or defence for "+1 stat"); with no argument after 8.4."""
 import csv, collections, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__))
@@ -69,13 +69,15 @@ CASES = ["When I die, each of my cells gets a Husk: 0 strength, defence equal to
 for c in CASES: assert any(re.search(rx, c.lower()) for rx, _ in FORBID), 'FORBID misses: ' + c
 BAD = ['move first', 'strikes first', 'placed at round end', 'player', 'random', 'another lane', 'nexus', 'hero']
 NEW = {'from your discard pile': 'placing from the discard pile'}
-MOMENTS_OWN = {'round end', 'carry-over is gained', 'carry-over is spent', 'a base changes owner', 'a player passes'}
+MOMENTS_BANNED = {'round end', 'round start', 'carry-over is gained', 'carry-over is spent', 'a base changes owner', 'a player passes'}
 # moments that must each be the moment of at least one keyword, so the keywords are not mostly hits
-MOMENTS_WANTED = {'a spell of mine targets my unit', 'a card is drawn', 'carry-over is gained'}
+MOMENTS_WANTED = {'a spell of mine targets my unit', 'a card is drawn'}
 # a keyword that deals damage or strikes: at most HITS of all, at most 2 of a faction's 3
 HIT = re.compile(r'takes? (\d+ )?damage|deals? (\d+ )?damage|strikes?\b|\battack (in|this)')
 assert HIT.search('the unit that hit me takes 2 damage.'), 'a number between the verb and damage is still a hit'
 HITS = 10
+STATS = re.compile(r'\+\d+ stat')
+ROUNDWORDS = re.compile(r'round (end|start)|carry-over|\bpass|base becomes')
 # moments that come about once every few rounds in one lane (baseline): their effect must be worth a cost-2 card
 RARE = {'a base changes owner', 'a unit returns to hand', 'a spell of mine targets my unit', 'carry-over is spent'}
 SMALL = re.compile(r'\+1 stat|gains 1 supply|\b1 supply\b')
@@ -91,6 +93,7 @@ for r in csv.DictReader(open(os.path.join(H, '..', 'keywords.tsv')), delimiter='
     rules[k] = rule
     sigof[k] = sig
     jobs = set(r['jobs'].split(','))
+    if r['moment'] in MOMENTS_BANNED or ROUNDWORDS.search(rule): bad.append(f'{k}: acts at a change of round or of control ({r["moment"]})')
     if len(jobs & JOBS) < 2 or jobs - JOBS: bad.append(f'{k}: jobs "{r["jobs"]}", 2 or more of take, hold, remove wanted')
     for L in r['home']:
         home[L].append((k, r['moment'], frozenset(jobs)))
@@ -132,7 +135,7 @@ for L in sorted(letters):
     if len(h) != 3: bad.append(f'{L}: home of {len(h)} keywords, 3 wanted')
     if len({m for _, m, _ in h}) < len(h): bad.append(f'{L}: two of its keywords share a moment')
     if len({j for _, _, j in h}) < len(h): bad.append(f'{L}: two of its keywords do the same jobs')
-    if not any(m in MOMENTS_OWN for _, m, _ in h): bad.append(f'{L}: none of its keywords is at a moment only this game has')
+    if sum(1 for k, _, _ in h if STATS.search(rules[k])) > 1: bad.append(f'{L}: more than one of its keywords gives stats')
 hits = [(k, L) for L, h in home.items() for k, m, j in h if HIT.search(rules[k])]
 if len(hits) > HITS: bad.append(f'{len(hits)} keywords deal damage or strike, at most {HITS}: ' + ', '.join(k for k, _ in hits))
 for L, n in collections.Counter(L for _, L in hits).items(): (n > 2) and bad.append(f'{L}: {n} of its keywords deal damage or strike, at most 2')

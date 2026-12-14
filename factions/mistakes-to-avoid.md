@@ -137,8 +137,12 @@ to follow; part two, "Never do", says why Claude made each big mistake and which
   last shield" means "when I die".
 - Most keywords are not hits: at most 10 of the 36 deal damage or strike, at most 2 of a faction's 3, and at most 2 of the keywords a
   faction carries as its signature. The others act at
-  the game's other moments: a spell of mine targets my unit, a card is drawn, carry-over is gained, a unit returns to
-  hand, a unit is placed, moves or dies, round end, passing.
+  the game's other moments: a spell of mine targets my unit, a card is drawn, a unit returns to hand, a unit is
+  placed, moves or dies, or always (a rule about reach, hits or costs).
+- No keyword acts at a change of round or of control: round end, round start, carry-over gained or spent, passing, a
+  base changing owner.
+- Keywords that only give stats make every faction play alike: at most one of a faction's 3 gives "+1 stat"; the others
+  change what units can do, with ideas from the keyword table of other games (`keyword-index.md`).
 - A keyword makes something happen that changes the game; a 1|1 put in a free cell when a base changes owner changes
   nothing and is cut.
 - A passive effect on enemy units from anywhere in the lane is too strong: a back-row unit that sets every hit enemy's

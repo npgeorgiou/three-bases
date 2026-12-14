@@ -13,16 +13,17 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The 12 factions | agreed by Kaptain (8 from the old ideas, 4 real factions kept by hand); 6.8 open, below | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.py` |
 | 7. Combos and partners | done: 5 partners each, Claude's verdict at Kaptain's word | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1 to 8.3 done: 36 keywords, 3 a faction, each priced by real games (checks PASS); 8.4 to 8.6 to do | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/keywords_make.py`, `work/keyword_prices.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
+| 8. Seven answers, game plan, keywords | 8.1 and 8.2 done; 8.3 to make again under the rules below | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/keywords_make.py`, `work/keyword_prices.tsv`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Next work: step 8.4
-1. Step 6, still open:
-   - 6.8: Menders and Ascendants have no deck style that stands out; it blocks nothing.
-2. 8.4 to 8.6 as `../steps-7-9-partners-and-keywords.md` says: which other factions carry each keyword
-   (`work/keywords_assign.py`), strength or defence for each "+1 stat", then the checks and a fresh agent's reading,
-   then the example cards of one faction.
+## Next work
+1. Rules Kaptain set: each player starts with 5 supply and 5 cards, and draws 1 card every round, round 1 included.
+   Change the game, then tune the Benchmark's values for these rules, then play the four sets of `work/moments/`
+   again with it and remake their report.
+2. `../keyword-index.md`: the keyword table of other card games (Legends of Runeterra, Faeria, Magic, others).
+3. 8.3 again: 36 keywords by `../steps-7-9-partners-and-keywords.md` (no change of round or of control, at most one
+   giving stats per faction), given to Kaptain to agree before any test game; then priced by real games.
+4. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.
 
 ## Open, for Kaptain to decide
-- Cards drawn each round: 2 now. With 1, plain decks hold about 4 cards at round end from round 3 on, instead of 6 to 8 (`kwtest.js hands --draws 1`), so a drawn card counts more.
 - `factions/7-ideas-kept-for-later.txt` and `factions/8-rejected-and-cut.txt` (old ideas): kept or deleted.

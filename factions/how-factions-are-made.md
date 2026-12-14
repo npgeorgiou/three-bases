@@ -28,7 +28,7 @@ written here.
       does against it, and which synergy does each job
    3. the keywords: real cards that really work together; a script proposes, and Claude chooses each faction's 3 with
       reasons (each works alone, does 2+ jobs of the plan, the 3 differ in moment and job, a partner can set each
-      off, one at a moment only this game has), plays each out like a player, then writes its rule
+      off, none at a change of round or of control, at most one giving stats; Kaptain agrees them before any test game), plays each out like a player, then writes its rule
    4. which factions carry each keyword
    5. the checks, then a separate agent reads the keywords against the design rules
    6. test cards for one faction's keywords, once; **Kaptain judges whether the method works**

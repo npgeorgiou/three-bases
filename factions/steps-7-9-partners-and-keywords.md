@@ -50,25 +50,30 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
       card pairs from 2 or more games: `work/keyword_pick.py` proposes, for each faction, its synergies with their
       factions (the synergy's two concepts linked by real cards, one card sets the other off, no other faction having
       it, its concepts in the kernel; never two stats only: a buff is no synergy), its moment and its real card pairs
-      (the rules: the script's header). Each faction's old mechanisms (6.3, 6.5) are proposed beside them. The script only proposes; Claude chooses each faction's 3 keywords and writes
+      (the rules: the script's header). Each faction's old mechanisms (6.3, 6.5) are proposed beside them. Beside them stands the keyword table of other card games (`keyword-index.md`:
+      Legends of Runeterra, Faeria, Magic and others), named as a source when a keyword takes its idea from there. The
+      script only proposes; Claude chooses each faction's 3 keywords, gives all 36 to Kaptain to agree, and only then
+      tests them in games; Claude writes
       why for each, and may reject any proposal by saying what is wrong with it. The 3 together:
       - each works alone: anything that does its moment sets it off (a death from my spell, the enemy or a partner's
         card), never only another keyword of the faction;
       - each does at least 2 jobs of the game plan (8.2), so it fits more than one way to play;
       - the 3 differ in moment and in job, so they open different ways to play, never one chain;
       - each can be set off by a partner's cards;
-      - one is at a moment only this game has (round end, carry-over gained or spent, a base changing owner, passing);
+      - none acts at a change of round or of control: never at round end or round start, when carry-over is gained
+        or spent, when a player passes or when a base changes owner;
+      - at most one of a faction's 3 gives stats ("+1 stat"); the others change what units can do (who they reach,
+        what a hit does, how they die, what they cost), as the keyword table of other games shows;
       - across all factions, at most 10 of the 36 keywords deal damage or strike (at most 2 of a faction's 3, and at
         most 2 of the keywords a faction carries as signature); the rest use the game's other moments, among them a
-        spell of mine targets my unit, a card is drawn and carry-over is gained, each on at least one faction; real
+        spell of mine targets my unit and a card is drawn, each on at least one faction; real
         cards seldom link through these, so the script rarely proposes them, and Claude makes that keyword from the
         nearest real cards, named as its sources.
       Each keyword happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and
       survives, is healed, kills, dies or returns to hand; a spell is cast; a spell of mine targets my unit; a card is
-      drawn, made, discarded or made cheaper; carry-over is gained or spent; an effect repeats; round end; a base
-      changes owner; a player passes. Nothing happens at round start. The script names the moment its real cards link
-      through; where they name none, or a moment only this game has fits better (real cards' "each turn" is round end
-      here), the rule takes that one. It stands on at least one of this game's own things above ("kill gives
+      drawn, made, discarded or made cheaper; an effect repeats; or always (a rule about reach, hits or costs). The
+      script names the moment its real cards link through; where they name none, or the moment is one this list leaves
+      out, the rule takes the nearest moment of this list. It stands on at least one of this game's own things above ("kill gives
       resource" becomes "my lane gains supply").
       Before a keyword is written, Claude plays it out like a player (`asking-the-card-library.md`, "Search wide"):
       when it is in hand, where it stands and what it reaches, what the enemy does with his one action, and whether it
