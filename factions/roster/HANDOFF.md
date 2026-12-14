@@ -25,7 +25,10 @@ below is updated, and this whole file is read again and every line that is false
 2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
    idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
    keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.
-   Kaptain: keywords must be varied, not "+stat" growth on every faction.
+   The keywords of 10 games are already in the library (`library/cards_db/input/<game>/keywords.jsonl`, 540 in all,
+   Runeterra and Faeria among them): the table starts from them, then Magic's from the web.
+   Kaptain: keywords must be varied, not "+stat" growth on every faction, and taken from these sources and changed
+   to fit, never made up from nothing.
 3. 8.3 again: 36 keywords by `../steps-7-9-partners-and-keywords.md` (no change of round or of control, at most one
    giving stats per faction), given to Kaptain to agree before any test game; then priced by real games.
 4. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.

@@ -69,6 +69,12 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
         spell of mine targets my unit and a card is drawn, each on at least one faction; real
         cards seldom link through these, so the script rarely proposes them, and Claude makes that keyword from the
         nearest real cards, named as its sources.
+      Every keyword starts from something that exists: a real card pair, a keyword of another game, one of Kaptain's
+      ideas or a faction's old mechanism, taken and changed to fit this board and the faction (a keyword of another game
+      that "returns a unit to hand when it dies" becomes "returns to hand when it dies in the front row"). Its line names
+      what it started from and what was changed. A keyword with no such source is the last resort: Claude says so to
+      Kaptain by name, with why nothing existing fitted. The 36 together are judged for variety before they go to Kaptain:
+      if most only add stats, deal damage or move units, those are remade from other sources.
       Each keyword happens at one of this game's moments: a unit is placed, moves, attacks or strikes, is hit and
       survives, is healed, kills, dies or returns to hand; a spell is cast; a spell of mine targets my unit; a card is
       drawn, made, discarded or made cheaper; an effect repeats; or always (a rule about reach, hits or costs). The
