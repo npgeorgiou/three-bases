@@ -67,8 +67,9 @@ const NET_PROPERTIES = [...new Set(NET_FEATURES.flatMap(m => [...m.keys()]))].so
    four piles: my deck, their unseen cards (hand and deck), my dealt starting hand, the cards I redrew (put back);
      each as its card count and the totals of its cards' printed values / 10 (e.g. how many Place damage effects
      are still in my deck).
-   CARDS: the unit anchored in each cell, then my hand (up to 10 cards, in card-list order); a card number only
-     picks the card's printed values (cardFeatures) for the cell layer and the hand slots: no card has weights.
+   CARDS: the unit anchored in each cell, then my hand (up to 10 cards, in card-list order); a card number picks the
+     card's printed values (cardFeatures) and its own 8 learned values (the card's memory, block D: what its printed
+     values miss about it) for the cell layer and the hand slots.
    Values with no firm limit use sq(x) = square root of x / 10 (x below 0 counts as 0): 1 -> 0.10, 2 -> 0.14,
    5 -> 0.22, 100 -> 1.00, 400 -> 2.00. Small everyday values stay clearly apart, large ones come through
    distinctly, and nothing is capped. Values with a firm rule limit are divided by that limit. All values are
@@ -87,7 +88,7 @@ const F3 = (() => {
   const cards = NET_CARD_KEYS.slice(), props = NET_PROPERTIES;
   const NCELL = 2 * LANES.length * ROWS * COLS, HS = HAND_LIMIT, CS = 20 + F3_UNIT_NOW.length;
   const LANEN = 17, PILES = 4, FIXED = LANES.length * LANEN + 8 + 8 + 4, NREST = FIXED + PILES * (1 + props.length);
-  return { version: 8, PILES, cards, props, DE: 0, CO: 16, CS, NCELL, HS, LANEN, FIXED, NREST, RECN: NCELL * CS + NREST, NK: NCELL + HS, hidden: [128, 64] };
+  return { version: 8, PILES, cards, props, DE: 8, CO: 16, CS, NCELL, HS, LANEN, FIXED, NREST, RECN: NCELL * CS + NREST, NK: NCELL + HS, hidden: [128, 64] };
 })();
 /** A card's printed values: abilities and effect parts as numbers on the square-root scale (true counts 1). */
 const F3_PRINTED = NET_FEATURES.map(m => F3.props.map(pk => sq(m.get(pk) || 0)));
@@ -239,7 +240,7 @@ const netsByName = {};
 function netNamed(name, data) {
   const cur = netsByName[name];
   if (cur && data && data.arch && data.arch.version === F3.version && cur.hidden.join() === data.arch.hidden.join()
-    && data.arch.props.join() === F3.props.join()) {
+    && data.arch.props.join() === F3.props.join() && (data.arch.de || 0) === F3.DE && (data.arch.cards || []).join() === F3.cards.join()) {
     if (cur.src !== data.weights) { cur.w.set(floatsOfB64(data.weights)); cur.src = data.weights; }
     return cur;
   }
@@ -255,19 +256,21 @@ function net3Valid(data, hidden) {
   try {
     if (!data || data.enc !== 3 || !data.arch || data.arch.version !== F3.version || !Array.isArray(data.arch.hidden)) return false;
     if (hidden && data.arch.hidden.join() !== hidden.join()) return false;
-    const L = net3Layout(data.arch.props.length, data.arch.hidden, 20 + (data.arch.unitNow || F3_UNIT_NAMES).length);
+    const a = data.arch, L = net3Layout(a.props.length, a.hidden, 20 + (a.unitNow || F3_UNIT_NAMES).length, (a.cards || []).length, a.de || 0);
     const w = data.weights, pad = w.endsWith('==') ? 2 : w.endsWith('=') ? 1 : 0;
     return (w.length * 3 / 4 - pad) / 4 === L.total;
   } catch (e) { return false; }
 }
 
-/** Weight layout of a format-3 network, as named blocks (for moving weights between printed-value lists or sizes). */
-function net3Layout(np, hidden, CS = F3.CS) {
-  const CIN = CS + np + 7, MIN = F3.NCELL * F3.CO + F3.HS * np + F3.FIXED + F3.PILES * (1 + np);
+/** Weight layout of a format-3 network, as named blocks (for moving weights between printed-value lists, card lists or
+ *  sizes): D the cards' memories (de values per card), then the cell layer, whose input per cell is the recorded values,
+ *  the card's memory, its printed values and its position; hand slots hold the memory, then the printed values. */
+function net3Layout(np, hidden, CS = F3.CS, nc = F3.cards.length, de = F3.DE) {
+  const CIN = CS + de + np + 7, MIN = F3.NCELL * F3.CO + F3.HS * (de + np) + F3.FIXED + F3.PILES * (1 + np);
   const sizes = [MIN, ...hidden, 1], blocks = [];
   let o = 0;
   const add = (name, n) => { blocks.push({ name, o, n }); o += n; };
-  add('WC', CIN * F3.CO); add('BC', F3.CO);
+  add('D', nc * de); add('WC', CIN * F3.CO); add('BC', F3.CO);
   for (let l = 0; l < sizes.length - 1; l++) { add('W' + l, sizes[l] * sizes[l + 1]); add('B' + l, sizes[l + 1]); }
   return { blocks: Object.fromEntries(blocks.map(b => [b.name, b])), total: o, CIN, MIN, sizes };
 }
@@ -286,6 +289,7 @@ function net3Create(hidden = F3.hidden) {
   };
   const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const fill = (b, sd) => { for (let i = 0; i < b.n; i++) w[b.o + i] = sd * gauss(); };
+  fill(B.D, 0.1);                                             // the cards' memories start small and random
   fill(B.WC, Math.sqrt(2 / L.CIN));
   for (let l = 0; l < L.sizes.length - 1; l++) fill(B['W' + l], Math.sqrt(2 / L.sizes[l]));
   return net;
@@ -302,7 +306,7 @@ const floatsOfB64 = s => { const b = atob(s), u = new Uint8Array(b.length); for 
 function net3Grow(data, hidden) {
   const np = F3.props.length, src = floatsOfB64(data.weights);
   const Lo = net3Layout(np, data.arch.hidden), Ln = net3Layout(np, hidden), net = net3Create(hidden), w = net.w;
-  for (const b of ['WC', 'BC']) w.set(src.subarray(Lo.blocks[b].o, Lo.blocks[b].o + Lo.blocks[b].n), Ln.blocks[b].o);
+  for (const b of ['D', 'WC', 'BC']) w.set(src.subarray(Lo.blocks[b].o, Lo.blocks[b].o + Lo.blocks[b].n), Ln.blocks[b].o);
   const deeper = Ln.sizes.length > Lo.sizes.length, layers = deeper ? Lo.sizes.length - 2 : Lo.sizes.length - 1;
   for (let l = 0; l < layers; l++) {
     const at = (i, o, nIn, nOut) => (l === 0 ? i * nOut + o : o * nIn + i);
@@ -317,41 +321,57 @@ function net3Grow(data, hidden) {
   return net3ToData(net);
 }
 function net3ToData(net, withMomentum = false) {
-  return { enc: 3, arch: { version: F3.version, props: F3.props, unitNow: F3_UNIT_NAMES, hidden: net.hidden }, weights: b64OfFloats(net.w),
+  return { enc: 3, arch: { version: F3.version, props: F3.props, unitNow: F3_UNIT_NAMES, cards: F3.cards, de: F3.DE, hidden: net.hidden }, weights: b64OfFloats(net.w),
     ...(withMomentum && net.train ? { m: b64OfFloats(net.m), v: b64OfFloats(net.v), step: net.step } : {}) };
 }
 /**
- * A saved format-3 network. If the printed values (keywords, effect parts) have changed since it was saved, its
- * weights are moved to the new layout by name: known values keep what they learned, new ones start at zero, and
- * the learning momentum starts over. Changed or new cards need nothing: the network never sees card names.
+ * A saved format-3 network. If the printed values (keywords, effect parts), the unit state or the card list have changed
+ * since it was saved, its weights are moved to the new layout by name: known values and cards keep what they learned,
+ * new values start at zero, new cards get a small random memory, and the learning momentum starts over. A network
+ * saved without card memories gets them with zero weights out of them, so it plays exactly as before until it learns.
  */
 function net3FromData(data, train = false) {
   if (!data.arch || data.arch.version !== F3.version) throw new Error('This network was made for an older version of the lab and cannot be used.');
   const a = data.arch, net = net3Instance(a.hidden, train), old = floatsOfB64(data.weights), un = a.unitNow || F3_UNIT_NAMES;
-  if (a.props.join() === F3.props.join() && un.join() === F3_UNIT_NAMES.join()) {
+  const cardsO = a.cards || [], deO = a.de || 0, deN = F3.DE;
+  if (a.props.join() === F3.props.join() && un.join() === F3_UNIT_NAMES.join() && deO === deN && cardsO.join() === F3.cards.join()) {
     if (old.length !== net.P) throw new Error('This network does not fit this version of the lab.');
     net.w.set(old);
     if (train && data.m && data.v) { net.m.set(floatsOfB64(data.m)); net.v.set(floatsOfB64(data.v)); net.step = data.step || 0; }
     return net;
   }
-  const csO = 20 + un.length, Lo = net3Layout(a.props.length, a.hidden, csO), Ln = net3Layout(F3.props.length, a.hidden);
+  const csO = 20 + un.length, Lo = net3Layout(a.props.length, a.hidden, csO, cardsO.length, deO), Ln = net3Layout(F3.props.length, a.hidden);
   if (old.length !== Lo.total) throw new Error('This network does not fit this version of the lab.');
   const w = net.w, propOld = new Map(a.props.map((k, i) => [k, i]));
   w.fill(0);
   const copyRow = (bo, bn, rowOld, rowNew, width) => w.set(old.subarray(bo.o + rowOld * width, bo.o + (rowOld + 1) * width), bn.o + rowNew * width);
   const byName = (bo, bn, offOld, offNew, width) => F3.props.forEach((k, i) => { if (propOld.has(k)) copyRow(bo, bn, offOld + propOld.get(k), offNew + i, width); });
-  // cell layer rows: recorded values, unit state by name, printed values by name, position
+  const sameDe = deO === deN;
+  // the cards' memories, by card name; a card without one gets a small random memory
+  const cardOld = new Map(cardsO.map((k, i) => [k, i]));
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+  F3.cards.forEach((k, i) => {
+    if (sameDe && cardOld.has(k)) copyRow(Lo.blocks.D, Ln.blocks.D, cardOld.get(k), i, deN);
+    else for (let t = 0; t < deN; t++) w[Ln.blocks.D.o + i * deN + t] = 0.1 * gauss();
+  });
+  // cell layer rows: recorded values, unit state by name, the card's memory, printed values by name, position
   const unOld = new Map(un.map((k, i) => [k, i]));
   for (let j = 0; j < 20; j++) copyRow(Lo.blocks.WC, Ln.blocks.WC, j, j, F3.CO);
   F3_UNIT_NAMES.forEach((k, i) => { if (unOld.has(k)) copyRow(Lo.blocks.WC, Ln.blocks.WC, 20 + unOld.get(k), 20 + i, F3.CO); });
-  byName(Lo.blocks.WC, Ln.blocks.WC, csO, F3.CS, F3.CO);
-  for (let j = 0; j < 7; j++) copyRow(Lo.blocks.WC, Ln.blocks.WC, csO + a.props.length + j, F3.CS + F3.props.length + j, F3.CO);
+  if (sameDe) for (let t = 0; t < deN; t++) copyRow(Lo.blocks.WC, Ln.blocks.WC, csO + t, F3.CS + t, F3.CO);
+  byName(Lo.blocks.WC, Ln.blocks.WC, csO + deO, F3.CS + deN, F3.CO);
+  for (let j = 0; j < 7; j++) copyRow(Lo.blocks.WC, Ln.blocks.WC, csO + deO + a.props.length + j, F3.CS + deN + F3.props.length + j, F3.CO);
   w.set(old.subarray(Lo.blocks.BC.o, Lo.blocks.BC.o + F3.CO), Ln.blocks.BC.o);
-  // first main layer rows: cell summaries, hand slots (printed values by name), the fixed values, piles (size, totals by name)
-  const H = a.hidden[0], cellRows = F3.NCELL * F3.CO, npO = a.props.length, npN = F3.props.length;
+  // first main layer rows: cell summaries, hand slots (memory, printed values by name), the fixed values, piles (size, totals by name)
+  const H = a.hidden[0], cellRows = F3.NCELL * F3.CO, slotO = deO + a.props.length, slotN = deN + F3.props.length;
   for (let j = 0; j < cellRows; j++) copyRow(Lo.blocks.W0, Ln.blocks.W0, j, j, H);
-  for (let sl = 0; sl < F3.HS; sl++) byName(Lo.blocks.W0, Ln.blocks.W0, cellRows + sl * npO, cellRows + sl * npN, H);
-  const restOld = cellRows + F3.HS * npO, restNew = cellRows + F3.HS * npN;
+  for (let sl = 0; sl < F3.HS; sl++) {
+    if (sameDe) for (let t = 0; t < deN; t++) copyRow(Lo.blocks.W0, Ln.blocks.W0, cellRows + sl * slotO + t, cellRows + sl * slotN + t, H);
+    byName(Lo.blocks.W0, Ln.blocks.W0, cellRows + sl * slotO + deO, cellRows + sl * slotN + deN, H);
+  }
+  const npO = a.props.length, npN = F3.props.length, restOld = cellRows + F3.HS * slotO, restNew = cellRows + F3.HS * slotN;
   for (let j = 0; j < F3.FIXED; j++) copyRow(Lo.blocks.W0, Ln.blocks.W0, restOld + j, restNew + j, H);
   for (let pl = 0; pl < F3.PILES; pl++) {
     const po = restOld + F3.FIXED + pl * (1 + npO), pn = restNew + F3.FIXED + pl * (1 + npN);
@@ -359,7 +379,7 @@ function net3FromData(data, train = false) {
     byName(Lo.blocks.W0, Ln.blocks.W0, po + 1, pn + 1, H);
   }
   w.set(old.subarray(Lo.blocks.B0.o, Lo.blocks.B0.o + H), Ln.blocks.B0.o);
-  for (const name of Object.keys(Lo.blocks)) if (!['WC', 'BC', 'W0', 'B0'].includes(name)) w.set(old.subarray(Lo.blocks[name].o, Lo.blocks[name].o + Lo.blocks[name].n), Ln.blocks[name].o);
+  for (const name of Object.keys(Lo.blocks)) if (!['D', 'WC', 'BC', 'W0', 'B0'].includes(name)) w.set(old.subarray(Lo.blocks[name].o, Lo.blocks[name].o + Lo.blocks[name].n), Ln.blocks[name].o);
   return net;
 }
 

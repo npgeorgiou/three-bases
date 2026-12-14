@@ -9,9 +9,11 @@ before coding (CLAUDE.md), and keep every speed or AI check to about a minute.
 - Files: `src/lab/js/engine/network-encode.js` (inputs, layout, saving and loading), `network-play.js` (choosing moves),
   `src/lab/js/ui/worker.js` (playing and learning in workers), `training-schedule.js`, `running.js`. Built into
   `three-bases-ai-lab.html` by `tools/build.py`; summary/16-ai-lab.txt describes the lab as it is.
-- Inputs (format 3, version 9): no card has weights of its own. A card is only its printed values (`cardFeatures`): its
-  numbers and keyword flags; card effects become parts of it (when + what, what + on whom, with amounts) once the
-  effect system is made (todo.md). Saved networks are moved to a new value list by name (new values start at zero).
+- Inputs (format 3, version 8): a card is its printed values (`cardFeatures`: numbers, keyword flags and effect parts,
+  when + what, what + on whom, with amounts) and its own memory of 8 learned values (block D, `F3.DE`), for what the
+  printed values miss; the cards are the 15 test factions' and stay as they are. Saved networks are moved to a new
+  value list and card list by name (new values start at zero, new cards get a small random memory; a network saved
+  without memories gets them with zero weights out of them, so it plays as before until it learns).
 - Per board cell (54): the unit anchored there (current strength, defence, damage, three values that stay 0, moved, attacked, orientation,
   and its printed values) or "covered by a unit anchored at ...". Each cell goes through one shared cell layer (16 numbers),
   then the 54 results go side by side into the first main layer (128, then 64, then the output: chance to win), with
@@ -70,8 +72,7 @@ before coding (CLAUDE.md), and keep every speed or AI check to about a minute.
 Kaptain in detail, in plain words with a card example (what changes, why, what it costs, how it is tested), and
 wait until he agrees. Step 1 is Kaptain's (he runs those tests in the lab).
 State: with 30% next-move lessons and the unit-state inputs (version 8) it wins 65-70% against the Benchmark.
-Every step must keep the network general: cards seen only by printed values and state, by name; nothing per card
-or per keyword. Each step is compared with the Lessons check or the size check (same games, same steps).
+Every step keeps cards seen by printed values, state and each card's memory, by name; nothing per keyword. Each step is compared with the Lessons check or the size check (same games, same steps).
 1. **Re-test what is cheap now that it is stronger.** Look-ahead when playing (its 4 best against every reply) gave
    no clear gain at 40%; it may at 65%. The Lessons check result (15% / 30% / 45%) decides the share. "Search in
    training" was never tested with next-move lessons.
