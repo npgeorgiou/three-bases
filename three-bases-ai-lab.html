@@ -356,7 +356,7 @@ svg.chart .ttl { fill: var(--ink); font: 17px var(--disp); }
     <label>Random moves while training (%) <input type="number" id="tExplore" min="0" max="50" step="any" value="5"></label>
     <label>Times each position is learned from <input type="number" id="tUses" min="1" max="50" value="8"></label>
     <label>Test against <select id="tTestOpp" aria-label="Test opponent"></select></label>
-    <label title="How far the Benchmark looks ahead as training opponent and in tests. 1 is about 60 times faster than 3 (its depth in the game and in tournaments) and picks the same move about 65% of the time">Benchmark depth in training and tests <select id="tBenchDepth"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label><input type="file" id="tTestFile" accept=".json,application/json" hidden>
+    <label title="How far the Benchmark looks ahead as training opponent and in tests. 1 is about 60 times faster than 3 (its depth in the game and in tournaments) and picks the same move about 65% of the time">Benchmark depth in training and tests <select id="tBenchDepth"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label><input type="file" id="tTestFile" accept=".json,application/json" hidden>
     <label>every <input type="number" id="tEvalEvery" min="100" step="100" value="1000"> games,</label>
     <label>with <input type="number" id="tEvalGames" min="4" step="2" value="100"> test games</label>
     <label title="Every lesson is also learned with lanes 1 and 3 swapped, half of the times it is used"><input type="checkbox" id="tMirror" checked> Learn mirrored positions too</label>
@@ -8387,7 +8387,7 @@ function cmaUpdate(cma, xs, rates) {
 }
 
 const TUNE_NAMES = TUNE_FIELDS.map(f => f[0]);
-const freshTune = (opps = ['bench']) => ({ v: 9, depth: NARROW_3, opps, fields: TUNE_NAMES, cma: cmaFresh(Array(TUNE_N).fill(0), LAMBDA0), best: { ...IFELSE_DEFAULTS },
+const freshTune = (opps = ['bench']) => ({ v: 9, depth: 2, opps, fields: TUNE_NAMES, cma: cmaFresh(Array(TUNE_N).fill(0), LAMBDA0), best: { ...IFELSE_DEFAULTS },
   gen: 0, restarts: 0, cand: null, hist: [] });
 try { indexedDB.deleteDatabase('threeBases.lab.lessons'); } catch (e) {}   // the store of the removed lessons tuning
 function tuneState() {
@@ -9329,6 +9329,11 @@ $('#exportLab').addEventListener('click', exportLab);
 renderTestOpp();
 const SETTING_INPUTS = ['#tThreads', '#tExplore', '#tUses', '#tEvalEvery', '#tEvalGames', '#tMirror', '#tBenchDepth'];
 if (!state.testGames100) { if (state.settings) delete state.settings['#tEvalGames']; state.testGames100 = true; save(); }   // once: test games go to the new default, 100
+if (!state.benchDepth2) {                                                     // once: tests, training and tuning look 2 moves ahead
+  if (state.settings) delete state.settings['#tBenchDepth'];
+  if (state.ifelse) { state.ifelse.depth = 2; state.ifelse.cand = null; }
+  state.benchDepth2 = true; save();
+}
 for (const sel of SETTING_INPUTS) {
   const el = $(sel), saved = (state.settings || {})[sel];
   if (saved !== undefined) { if (el.type === 'checkbox') el.checked = saved; else el.value = saved; }

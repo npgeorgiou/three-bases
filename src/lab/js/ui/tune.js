@@ -81,7 +81,7 @@ function cmaUpdate(cma, xs, rates) {
 }
 
 const TUNE_NAMES = TUNE_FIELDS.map(f => f[0]);
-const freshTune = (opps = ['bench']) => ({ v: 9, depth: NARROW_3, opps, fields: TUNE_NAMES, cma: cmaFresh(Array(TUNE_N).fill(0), LAMBDA0), best: { ...IFELSE_DEFAULTS },
+const freshTune = (opps = ['bench']) => ({ v: 9, depth: 2, opps, fields: TUNE_NAMES, cma: cmaFresh(Array(TUNE_N).fill(0), LAMBDA0), best: { ...IFELSE_DEFAULTS },
   gen: 0, restarts: 0, cand: null, hist: [] });
 try { indexedDB.deleteDatabase('threeBases.lab.lessons'); } catch (e) {}   // the store of the removed lessons tuning
 function tuneState() {

@@ -22,6 +22,11 @@ $('#exportLab').addEventListener('click', exportLab);
 renderTestOpp();
 const SETTING_INPUTS = ['#tThreads', '#tExplore', '#tUses', '#tEvalEvery', '#tEvalGames', '#tMirror', '#tBenchDepth'];
 if (!state.testGames100) { if (state.settings) delete state.settings['#tEvalGames']; state.testGames100 = true; save(); }   // once: test games go to the new default, 100
+if (!state.benchDepth2) {                                                     // once: tests, training and tuning look 2 moves ahead
+  if (state.settings) delete state.settings['#tBenchDepth'];
+  if (state.ifelse) { state.ifelse.depth = 2; state.ifelse.cand = null; }
+  state.benchDepth2 = true; save();
+}
 for (const sel of SETTING_INPUTS) {
   const el = $(sel), saved = (state.settings || {})[sel];
   if (saved !== undefined) { if (el.type === 'checkbox') el.checked = saved; else el.value = saved; }
