@@ -6241,6 +6241,7 @@ const $ = sel => document.querySelector(sel);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const STORE = 'threeBases.lab.v1', NET_STORE = id => `threeBases.lab.v1.net.${id}`;
 const ROUND_CAP = 40, ACTION_CAP = 500;          // a game still running then ends unfinished (a loss for both)
+const GAME_TIME_CAP = 5 * 60000;                 // so does a game still running after 5 minutes
 const CORES = Math.max(1, (navigator.hardwareConcurrency || 2) - 1);
 
 /** Trainers added with "+ New trainer": plain ones that learn like Tabula rasa. Read early, as NETS needs them. */
@@ -6908,39 +6909,27 @@ function newWorker() {
   return new Worker(workerUrl);
 }
 
-/* =====================================================================
-   Running games in the background
-   ===================================================================== */
-
-const MAX_PENDING = 12000;   // positions waiting to be learned from; above this, new training games wait for the learners
-
-/**
- * A pool of game workers. Each takes one job at a time from `nextJob` and hands the result to `onResult`;
- * a game that crashes is handed to `onFail` (never silently dropped), so callers can replace it.
- */
-/** While games run, the browser must not slow the page down when its tab is hidden: a held Web Lock keeps the tab from
- *  being frozen, and a near-silent sound keeps it counted as playing audio, which browsers run at full speed (the tab
- *  shows a speaker icon). The sound needs a click to start, so it starts with the Start buttons. */
-const awake = { n: 0, ctx: null, release: null };
-function keepAwake(on) {
-  awake.n = Math.max(0, awake.n + (on ? 1 : -1));
-  if (awake.n === 1 && on) {
-    try { if (navigator.locks) { const held = new Promise(r => { awake.release = r; }); navigator.locks.request('threeBases.lab.running', () => held); } } catch (e) { /* no Web Locks */ }
-    try {
-      const A = window.AudioContext || window.webkitAudioContext;
-      if (A) { awake.ctx = new A(); const o = awake.ctx.createOscillator(), g = awake.ctx.createGain(); g.gain.value = 0.0001; o.connect(g).connect(awake.ctx.destination); o.start(); }
-    } catch (e) { awake.ctx = null; }
-  } else if (awake.n === 0 && !on) {
-    if (awake.release) { awake.release(); awake.release = null; }
-    if (awake.ctx) { awake.ctx.close(); awake.ctx = null; }
-  }
-}
+/* ---------- game workers: a pool that plays games in parallel, with a time cap per game ---------- */
 class Pool {
   constructor(size, nets, nextJob, onResult, onFail) {
     this.nextJob = nextJob; this.onResult = onResult; this.onFail = onFail; this.workers = []; this.stopped = false;
     this.nets = nets; this.size = 0;
     this.awake = false;                                               // whether this pool keeps the tab awake (it has games running)
+    this.watch = setInterval(() => this.stopSlow(), 10000);
     this.resize(size);
+  }
+  /** A game still running after GAME_TIME_CAP ends unfinished, like one past the round or action cap (a loss for both):
+   *  its worker is replaced, and the game's decks and seed are reported so it can be played again to see why. */
+  stopSlow() {
+    if (this.stopped) return;
+    for (const w of this.workers.filter(x => x.job && Date.now() - x.since > GAME_TIME_CAP)) {
+      const job = w.job;
+      w.job = null; this.drop(w); if (!w.retiring) this.addWorker();
+      reportError(`A game ran over ${GAME_TIME_CAP / 60000} minutes and was ended unfinished: ${(job.decks || []).map(d => (DECKS[d] ? DECKS[d].name : d)).join(' against ')} (seed ${job.seed}). Tell Claude these decks and the seed.`);
+      console.error('Game ended unfinished after the time cap', JSON.stringify({ decks: job.decks, lists: job.lists, seed: job.seed, specs: job.specs }));
+      this.onResult({ type: 'game', key: job.key, winner: 'none', rounds: 0, randoms: 0, played: [[], []], asked: 0, same: 0, ms: [0, 0], timedOut: true }, job);
+    }
+    this.feed();
   }
   addWorker() {
     const w = newWorker();
@@ -6979,7 +6968,7 @@ class Pool {
       if (w.job || w.retiring || this.stopped) continue;
       const job = this.nextJob();
       if (!job) continue;
-      w.job = job;
+      w.job = job; w.since = Date.now();
       w.postMessage({ type: 'game', key: job.key, specs: job.specs, decks: job.decks, record: !!job.record,
         roundCap: ROUND_CAP, actionCap: ACTION_CAP, search: job.search || 0, next: job.next || null,
         replay: job.replay, seed: job.seed, lists: job.lists, agree: !!job.agree });
@@ -6996,7 +6985,34 @@ class Pool {
   setNets(nets) { this.nets = nets; for (const w of this.workers) w.postMessage({ type: 'nets', nets }); }
   /** Keep the tab awake exactly while this pool has games running. */
   wake(on) { if (on !== this.awake) { this.awake = on; keepAwake(on); } }
-  stop() { this.wake(false); this.stopped = true; for (const w of this.workers) w.terminate(); this.workers = []; }
+  stop() { clearInterval(this.watch); this.wake(false); this.stopped = true; for (const w of this.workers) w.terminate(); this.workers = []; }
+}
+/* =====================================================================
+   Running games in the background
+   ===================================================================== */
+
+const MAX_PENDING = 12000;   // positions waiting to be learned from; above this, new training games wait for the learners
+
+/**
+ * A pool of game workers. Each takes one job at a time from `nextJob` and hands the result to `onResult`;
+ * a game that crashes is handed to `onFail` (never silently dropped), so callers can replace it.
+ */
+/** While games run, the browser must not slow the page down when its tab is hidden: a held Web Lock keeps the tab from
+ *  being frozen, and a near-silent sound keeps it counted as playing audio, which browsers run at full speed (the tab
+ *  shows a speaker icon). The sound needs a click to start, so it starts with the Start buttons. */
+const awake = { n: 0, ctx: null, release: null };
+function keepAwake(on) {
+  awake.n = Math.max(0, awake.n + (on ? 1 : -1));
+  if (awake.n === 1 && on) {
+    try { if (navigator.locks) { const held = new Promise(r => { awake.release = r; }); navigator.locks.request('threeBases.lab.running', () => held); } } catch (e) { /* no Web Locks */ }
+    try {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (A) { awake.ctx = new A(); const o = awake.ctx.createOscillator(), g = awake.ctx.createGain(); g.gain.value = 0.0001; o.connect(g).connect(awake.ctx.destination); o.start(); }
+    } catch (e) { awake.ctx = null; }
+  } else if (awake.n === 0 && !on) {
+    if (awake.release) { awake.release(); awake.release = null; }
+    if (awake.ctx) { awake.ctx.close(); awake.ctx = null; }
+  }
 }
 
 /** The last message for the person, kept so it survives redraws of the cards. */

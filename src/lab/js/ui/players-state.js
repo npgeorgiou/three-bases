@@ -7,6 +7,7 @@ const $ = sel => document.querySelector(sel);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const STORE = 'threeBases.lab.v1', NET_STORE = id => `threeBases.lab.v1.net.${id}`;
 const ROUND_CAP = 40, ACTION_CAP = 500;          // a game still running then ends unfinished (a loss for both)
+const GAME_TIME_CAP = 5 * 60000;                 // so does a game still running after 5 minutes
 const CORES = Math.max(1, (navigator.hardwareConcurrency || 2) - 1);
 
 /** Trainers added with "+ New trainer": plain ones that learn like Tabula rasa. Read early, as NETS needs them. */
