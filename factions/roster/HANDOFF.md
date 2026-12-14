@@ -18,12 +18,12 @@ below is updated, and this whole file is read again and every line that is false
 
 ## Next work
 1. The game plays Kaptain's start (5 supply, 5 cards, 1 draw every round, round 1 included, after the redraws);
-   `work/moment_counts.js` gives the old versions the same start. Next: tune the Benchmark's values for these rules: only
-   the AI lab page tunes (`src/lab/js/ui/tune.js`, "Make this the Benchmark", then `tools/set_benchmark.py`), on the lab's
-   premade decks, and the game has no premade decks yet, so Kaptain chooses the decks it tunes on. Run it in headless
-   Chrome as `tools/playtest.js` does, time a short run first and tell Kaptain how long the whole tuning takes before
-   starting it. Then play the four sets of `work/moments/` (plain, three, five, seven) again with `work/moment_counts.js`
-   (about 100 minutes at 2 depth, as before) and remake their report.
+   `work/moment_counts.js` gives the old versions the same start. Next, Kaptain tunes in the AI lab page: he trains
+   the learning AI against the Benchmark until it beats it, tunes the Benchmark against that AI, then trains the AI
+   again against the better Benchmark, and gives Claude the AI. The lab plays only the game's premade decks, and the
+   game has none yet, so the decks it plays come first (Kaptain's choice). Then Claude plays the four sets of
+   `work/moments/` (plain, three, five, seven) again with Kaptain's AI through `work/moment_counts.js` and remakes their
+   report.
 2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
    idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
    keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.
