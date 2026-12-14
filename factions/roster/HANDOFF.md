@@ -18,8 +18,8 @@ below is updated, and this whole file is read again and every line that is false
 
 ## Next work
 1. 8.3 again: 36 keywords by `../steps-7-9-partners-and-keywords.md` (no change of round or of control, at most one
-   giving stats per faction), each started from a line of `../keyword-index.md` (726 keywords of 11 games, each with
-   the idea it gives this board), a real card pair, one of Kaptain's ideas or an old mechanism, and changed to fit.
+   giving stats per faction), each started from a line of `../keyword-index.md` (ideas from the keywords of 11 games,
+   grouped by when they act), a real card pair, one of Kaptain's ideas or an old mechanism, and changed to fit.
    The baseline is `work/moments/report.md` (today's game). The 36 go to Kaptain to agree before any test game; then
    they are priced by real games.
 2. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.

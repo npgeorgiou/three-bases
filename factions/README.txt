@@ -7,7 +7,8 @@ how-factions-are-made.md                52  start here: every step of making fac
 steps-1-6-making-the-factions.md   103  steps 1-6: the 12 factions made together from the old ideas and real card games
 steps-7-9-partners-and-keywords.md 141  steps 7-9: partners, the seven answers, game plans, keywords, faction pages
 steps-1-9-words-and-rules.md            70  the words the design docs use, each explained once, and the rules of steps 1-9
-keyword-index.md                        34  the keyword table of other card games: how to read it and its 11 parts, one per game (keyword-index/)
+keyword-index.md                       131  keyword ideas from 11 other card games that act at a moment, each with its sources
+keyword-index-always.md                 88  part 2: ideas that always hold, ideas for spells, new kinds of cards
 steps-10-19-making-one-faction.md      107  steps 10-19: one faction made in its own chat, from its plan to its 100 cards
 step-17-making-the-100-cards.md         36  step 17: the order in which the 100 cards are made
 game-rules-for-designers.md            148  who you are, what this game's rules mean for a card, what every faction must have
