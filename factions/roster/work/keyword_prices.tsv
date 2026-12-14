@@ -1,1 +1,6 @@
 run	keyword	budget	games	win_rate	goes_off_a_game	verdict
+eh1	Scarred	0.5	40	0.875	13.4	TOO STRONG
+eh1	Scarred	2.5	40	0.025	0.4	TOO WEAK
+eh1	Scarred	1.5	40	0.037	12.0	TOO WEAK
+eh1	Scarred	1	200	0.542	20.6	PASS
+eh1	Overreach	0.5	40	0.175	3.5	TOO WEAK

@@ -7,5 +7,7 @@
   "marigold": {"name": "The Marigold Path", "src": "Wanderers (game of 4 November)", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "kill"}, {"do": "draw", "n": 1}]},
   "carrion": {"name": "Carrion Feast", "src": "Ashfang Horde (game of 3 November)", "spell": true, "cost": 2, "target": "ally", "fx": [{"do": "kill"}, {"do": "adjacent_stat", "n": 1}]},
   "recall": {"name": "Recall", "src": "Claude's: C's own units sent back to hand (return_from_board), no old card does it", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "back"}]},
-  "door_warden": {"name": "Door Warden", "src": "Arcanists (game of 4 November), its Bodyguard played as the roster's Guard", "cost": 2, "str": 1, "def": 3, "flags": {"guard": 1}}
+  "door_warden": {"name": "Door Warden", "src": "Arcanists (game of 4 November), its Bodyguard played as the roster's Guard", "cost": 2, "str": 1, "def": 3, "flags": {"guard": 1}},
+  "eh_scout": {"name": "Lookout", "src": "Claude's: Thieves' look-at-cards unit (Kaptain's idea: units that on placement draw a card), for Pickpocket's test", "cost": 2, "str": 1, "def": 3, "fx": [{"when": "placed", "do": "draw", "n": 1, "to": "owner"}]},
+  "eh_mire_husk": {"name": "Mire Husk", "src": "Claude's: Rotborn's cheap body that leaves a 0|1 in its cell when it dies (old Remains), food for Devour's test", "cost": 1, "str": 1, "def": 1, "fx": [{"when": "dies", "do": "remains", "to": "me"}]}
 }
