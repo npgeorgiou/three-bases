@@ -27,14 +27,15 @@ below is updated, and this whole file is read again and every line that is false
      struck, kills, dies, ally_dies, ally_placed, healed, returned, spell_target, cast, drawn and do = stat, damage,
      heal, push, back, refresh, reattack, eat, token, copy, copy_behind, supply, carry, draw, discard, free;
    - "how often" in its value line only from `work/moments/report.md` counts (`work/value.py` TIMES), never Claude's guess;
-   - written by hand before the rule: a deck where every unit has it, on a cost-1 and a cost-6 unit, three copies over
-     three rounds, against the enemy's best answer. Thrown out at once if it breaks. Kaptain's failed cases: a drawn
+   - played out by hand before the rule, as 8.3 says (early, late, the enemy's best answer, a 2x2 unit, three copies
+     over three rounds, on the costs its faction gives it). Thrown out at once if it breaks. Kaptain's failed cases: a drawn
      card 1 cheaper (three on board make spells free), +2 stat per move (a cost-1 unit gains +2 per supply), a copy
      of an enemy card on every Place (a free card each play), a reward for dying in a faction that refuses to die,
      an extra attack on kill in a faction of many small bodies, swapping allies in a faction that pushes enemies.
-2. Then one test page with all 36 (`node factions/roster/work/kwtest_page.js`, given to Kaptain as a download): for
-   each, the faction's deck with it against the same deck without it (40-60%), and a deck where every unit has it
-   against a plain deck. Failures are remade, never only priced down. Kaptain gets only those that pass, with win rates.
+2. Then each keyword's test deck as 8.3 says (`TEST` in `work/keywords_make.py`: the deck that makes it go off as its
+   faction plays it, on the costs its faction gives it), and one test page with all 36 (`node
+   factions/roster/work/kwtest_page.js`, given to Kaptain as a download): the deck with the keyword against the same
+   deck without it, 40-60%. Failures are remade, never only priced down. Kaptain gets only those that pass, with win rates.
 3. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.
 
 ## Open, for Kaptain to decide
