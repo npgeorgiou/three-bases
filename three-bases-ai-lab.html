@@ -5725,7 +5725,7 @@ function cardFeatures(c) {
 }
 const NET_FEATURES = NET_CARD_KEYS.map(k => cardFeatures(CARDS[k]));
 const NET_PROPERTIES = [...new Set(NET_FEATURES.flatMap(m => [...m.keys()]))].sort();
-/* ---------- network format 3 (version 7): cards by what they are and do, shared cell layer, hand slots, pile totals ----------
+/* ---------- network format 3 (version 9): cards by what they are and do, shared cell layer for cells and hand cards, pile totals ----------
    A position is recorded as decimals (NUMS) and card numbers (CARDS: card + 1, 0 = none).
    NUMS: for each of the 54 cells (2 sides x 3 lanes x 3 rows from the front x 3 columns), 20 values:
      unit anchored here; its current strength, defence, damage, strength and defence build-up, temporary
@@ -5742,7 +5742,8 @@ const NET_PROPERTIES = [...new Set(NET_FEATURES.flatMap(m => [...m.keys()]))].so
      are still in my deck).
    CARDS: the unit anchored in each cell, then my hand (up to 10 cards, in card-list order); a card number picks the
      card's printed values (cardFeatures) and its own 8 learned values (the card's memory, block D: what its printed
-     values miss about it) for the cell layer and the hand slots.
+     values miss about it) for the cell layer. The 10 hand cards go through the same cell layer as 10 more cells, with
+     no recorded values and no position, so a card is understood the same way in hand and on the board.
    Values with no firm limit use sq(x) = square root of x / 10 (x below 0 counts as 0): 1 -> 0.10, 2 -> 0.14,
    5 -> 0.22, 100 -> 1.00, 400 -> 2.00. Small everyday values stay clearly apart, large ones come through
    distinctly, and nothing is capped. Values with a firm rule limit are divided by that limit. All values are
@@ -5761,7 +5762,8 @@ const F3 = (() => {
   const cards = NET_CARD_KEYS.slice(), props = NET_PROPERTIES;
   const NCELL = 2 * LANES.length * ROWS * COLS, HS = HAND_LIMIT, CS = 20 + F3_UNIT_NOW.length;
   const LANEN = 17, PILES = 4, FIXED = LANES.length * LANEN + 8 + 8 + 4, NREST = FIXED + PILES * (1 + props.length);
-  return { version: 8, PILES, cards, props, DE: 8, CO: 16, CS, NCELL, HS, LANEN, FIXED, NREST, RECN: NCELL * CS + NREST, NK: NCELL + HS, hidden: [128, 64] };
+  const NIN = NCELL + HS;                                     // what goes through the shared cell layer: 54 cells, then the 10 hand cards
+  return { version: 9, PILES, cards, props, DE: 8, CO: 16, CS, NCELL, HS, NIN, LANEN, FIXED, NREST, RECN: NIN * CS + NREST, NK: NIN, hidden: [128, 64] };
 })();
 /** A card's printed values: abilities and effect parts as numbers on the square-root scale (true counts 1). */
 const F3_PRINTED = NET_FEATURES.map(m => F3.props.map(pk => sq(m.get(pk) || 0)));
@@ -5795,7 +5797,7 @@ function encode3(s, me, into) {
       }
     }
   }
-  let i = F3.NCELL * F3.CS;
+  let i = F3.NIN * F3.CS;                                    // the hand cards' recorded values stay 0: a hand card is its card alone
   const put = v => { nums[i++] = v; };
   for (const lane of LANES) {
     const d = dotState(s, lane);
@@ -5844,8 +5846,11 @@ const F3_MIRROR = (() => {
     cards[to] = from;
     for (let t = 0; t < F3.CS; t++) nums[to * F3.CS + t] = from * F3.CS + t;
   }
-  for (let j = 0; j < F3.HS; j++) cards[F3.NCELL + j] = F3.NCELL + j;
-  const base = F3.NCELL * F3.CS;
+  for (let j = 0; j < F3.HS; j++) {
+    cards[F3.NCELL + j] = F3.NCELL + j;
+    for (let t = 0; t < F3.CS; t++) nums[(F3.NCELL + j) * F3.CS + t] = (F3.NCELL + j) * F3.CS + t;
+  }
+  const base = F3.NIN * F3.CS;
   for (let l = 0; l < L; l++) for (let t = 0; t < F3.LANEN; t++) nums[base + swapLane(l) * F3.LANEN + t] = base + l * F3.LANEN + t;
   for (let i = base + L * F3.LANEN; i < F3.RECN; i++) nums[i] = i;
   return { nums, cards };
@@ -5864,7 +5869,7 @@ function net3Instance(hidden, train = false) {
   if (!NET3.memory) NET3.memory = new WebAssembly.Memory({ initial: 16 });
   const x = new WebAssembly.Instance(NET3.module, { env: { memory: NET3.memory, abort() { throw new Error('network arithmetic failed'); } } }).exports;
   if (!NET3.top) NET3.top = x.heapBase();
-  const args = [F3.cards.length, F3.DE, F3.props.length, F3.CS, F3.CO, F3.NCELL, F3.HS, F3.NREST, hidden[0], hidden[1], hidden[2] || 0, train ? 1 : 0];
+  const args = [F3.cards.length, F3.DE, F3.props.length, F3.CS, F3.CO, F3.NIN, 0, F3.NREST, hidden[0], hidden[1], hidden[2] || 0, train ? 1 : 0];
   const base = NET3.top, end = x.setup(base, 0, ...args);
   const pages = Math.ceil(end / 65536) - NET3.memory.buffer.byteLength / 65536;
   if (pages > 0) { NET3.memory.grow(pages); for (const n of NET3.nets) n.views(); }
@@ -5884,7 +5889,7 @@ function net3Instance(hidden, train = false) {
   NET3.nets.push(net);
   const buf = NET3.memory.buffer;
   new Float32Array(buf, x.printedPtr(), F3.cards.length * F3.props.length).set(F3_PRINTED.flat());
-  const pos = new Float32Array(buf, x.posPtr(), F3.NCELL * 7);
+  const pos = new Float32Array(buf, x.posPtr(), F3.NIN * 7);   // a hand card has no position: all 0
   pos.fill(0);
   for (let k = 0; k < F3.NCELL; k++) {
     const mine = k < F3.NCELL / 2, fromFront = Math.floor((k % (ROWS * COLS)) / COLS), c = k % COLS;
@@ -5927,25 +5932,29 @@ function netNamed(name, data) {
  */
 function net3Valid(data, hidden) {
   try {
-    if (!data || data.enc !== 3 || !data.arch || data.arch.version !== F3.version || !Array.isArray(data.arch.hidden)) return false;
+    if (!data || data.enc !== 3 || !data.arch || !NET3_LOADS.includes(data.arch.version) || !Array.isArray(data.arch.hidden)) return false;
     if (hidden && data.arch.hidden.join() !== hidden.join()) return false;
-    const a = data.arch, L = net3Layout(a.props.length, a.hidden, 20 + (a.unitNow || F3_UNIT_NAMES).length, (a.cards || []).length, a.de || 0);
+    const a = data.arch, L = net3Layout(a.props.length, a.hidden, 20 + (a.unitNow || F3_UNIT_NAMES).length, (a.cards || []).length, a.de || 0, a.version);
     const w = data.weights, pad = w.endsWith('==') ? 2 : w.endsWith('=') ? 1 : 0;
     return (w.length * 3 / 4 - pad) / 4 === L.total;
   } catch (e) { return false; }
 }
 
+/** Versions a saved network can be loaded from: 9, or 8 (hand cards straight into the first main layer), moved over. */
+const NET3_LOADS = [8, 9];
 /** Weight layout of a format-3 network, as named blocks (for moving weights between printed-value lists, card lists or
  *  sizes): D the cards' memories (de values per card), then the cell layer, whose input per cell is the recorded values,
- *  the card's memory, its printed values and its position; hand slots hold the memory, then the printed values. */
-function net3Layout(np, hidden, CS = F3.CS, nc = F3.cards.length, de = F3.DE) {
-  const CIN = CS + de + np + 7, MIN = F3.NCELL * F3.CO + F3.HS * (de + np) + F3.FIXED + F3.PILES * (1 + np);
+ *  the card's memory, its printed values and its position. Version 9 passes the 10 hand cards through the cell layer
+ *  too; version 8 put each hand card's memory and printed values straight into the first main layer. */
+function net3Layout(np, hidden, CS = F3.CS, nc = F3.cards.length, de = F3.DE, ver = F3.version) {
+  const cells = ver >= 9 ? F3.NIN : F3.NCELL, slots = ver >= 9 ? 0 : F3.HS;
+  const CIN = CS + de + np + 7, MIN = cells * F3.CO + slots * (de + np) + F3.FIXED + F3.PILES * (1 + np);
   const sizes = [MIN, ...hidden, 1], blocks = [];
   let o = 0;
   const add = (name, n) => { blocks.push({ name, o, n }); o += n; };
   add('D', nc * de); add('WC', CIN * F3.CO); add('BC', F3.CO);
   for (let l = 0; l < sizes.length - 1; l++) { add('W' + l, sizes[l] * sizes[l + 1]); add('B' + l, sizes[l + 1]); }
-  return { blocks: Object.fromEntries(blocks.map(b => [b.name, b])), total: o, CIN, MIN, sizes };
+  return { blocks: Object.fromEntries(blocks.map(b => [b.name, b])), total: o, CIN, MIN, sizes, cells, slots };
 }
 /**
  * A new network. Its starting weights come from a fixed seed (one per network shape), so every AI starts from
@@ -6004,16 +6013,16 @@ function net3ToData(net, withMomentum = false) {
  * saved without card memories gets them with zero weights out of them, so it plays exactly as before until it learns.
  */
 function net3FromData(data, train = false) {
-  if (!data.arch || data.arch.version !== F3.version) throw new Error('This network was made for an older version of the lab and cannot be used.');
+  if (!data.arch || !NET3_LOADS.includes(data.arch.version)) throw new Error('This network was made for an older version of the lab and cannot be used.');
   const a = data.arch, net = net3Instance(a.hidden, train), old = floatsOfB64(data.weights), un = a.unitNow || F3_UNIT_NAMES;
   const cardsO = a.cards || [], deO = a.de || 0, deN = F3.DE;
-  if (a.props.join() === F3.props.join() && un.join() === F3_UNIT_NAMES.join() && deO === deN && cardsO.join() === F3.cards.join()) {
+  if (a.version === F3.version && a.props.join() === F3.props.join() && un.join() === F3_UNIT_NAMES.join() && deO === deN && cardsO.join() === F3.cards.join()) {
     if (old.length !== net.P) throw new Error('This network does not fit this version of the lab.');
     net.w.set(old);
     if (train && data.m && data.v) { net.m.set(floatsOfB64(data.m)); net.v.set(floatsOfB64(data.v)); net.step = data.step || 0; }
     return net;
   }
-  const csO = 20 + un.length, Lo = net3Layout(a.props.length, a.hidden, csO, cardsO.length, deO), Ln = net3Layout(F3.props.length, a.hidden);
+  const csO = 20 + un.length, Lo = net3Layout(a.props.length, a.hidden, csO, cardsO.length, deO, a.version), Ln = net3Layout(F3.props.length, a.hidden);
   if (old.length !== Lo.total) throw new Error('This network does not fit this version of the lab.');
   const w = net.w, propOld = new Map(a.props.map((k, i) => [k, i]));
   w.fill(0);
@@ -6037,14 +6046,12 @@ function net3FromData(data, train = false) {
   byName(Lo.blocks.WC, Ln.blocks.WC, csO + deO, F3.CS + deN, F3.CO);
   for (let j = 0; j < 7; j++) copyRow(Lo.blocks.WC, Ln.blocks.WC, csO + deO + a.props.length + j, F3.CS + deN + F3.props.length + j, F3.CO);
   w.set(old.subarray(Lo.blocks.BC.o, Lo.blocks.BC.o + F3.CO), Ln.blocks.BC.o);
-  // first main layer rows: cell summaries, hand slots (memory, printed values by name), the fixed values, piles (size, totals by name)
-  const H = a.hidden[0], cellRows = F3.NCELL * F3.CO, slotO = deO + a.props.length, slotN = deN + F3.props.length;
-  for (let j = 0; j < cellRows; j++) copyRow(Lo.blocks.W0, Ln.blocks.W0, j, j, H);
-  for (let sl = 0; sl < F3.HS; sl++) {
-    if (sameDe) for (let t = 0; t < deN; t++) copyRow(Lo.blocks.W0, Ln.blocks.W0, cellRows + sl * slotO + t, cellRows + sl * slotN + t, H);
-    byName(Lo.blocks.W0, Ln.blocks.W0, cellRows + sl * slotO + deO, cellRows + sl * slotN + deN, H);
-  }
-  const npO = a.props.length, npN = F3.props.length, restOld = cellRows + F3.HS * slotO, restNew = cellRows + F3.HS * slotN;
+  // first main layer rows: the summaries of the cells (and, from version 9, of the hand cards), the fixed values, piles
+  // (size, totals by name). A version-8 network's hand slots have no counterpart: the hand cards' rows start at 0, so it
+  // plays as if it saw no hand until it learns the hand again.
+  const H = a.hidden[0], slotO = deO + a.props.length;
+  for (let j = 0; j < Lo.cells * F3.CO; j++) copyRow(Lo.blocks.W0, Ln.blocks.W0, j, j, H);
+  const npO = a.props.length, npN = F3.props.length, restOld = Lo.cells * F3.CO + Lo.slots * slotO, restNew = Ln.cells * F3.CO;
   for (let j = 0; j < F3.FIXED; j++) copyRow(Lo.blocks.W0, Ln.blocks.W0, restOld + j, restNew + j, H);
   for (let pl = 0; pl < F3.PILES; pl++) {
     const po = restOld + F3.FIXED + pl * (1 + npO), pn = restNew + F3.FIXED + pl * (1 + npN);
@@ -7348,8 +7355,8 @@ function exportLab() {
   const ts = trainingSettings();
   const data = {
     exported: new Date().toISOString(),
-    lab: { networkFormat: 3, networkVersion: F3.version, cellSummary: F3.CO, cardMemory: F3.DE, cellInputs: F3.CS + F3.DE + F3.props.length + 7, handSlots: F3.HS,
-      mainInputs: F3.NCELL * F3.CO + F3.HS * (F3.DE + F3.props.length) + F3.NREST, hidden: F3.hidden },
+    lab: { networkFormat: 3, networkVersion: F3.version, cellSummary: F3.CO, cardMemory: F3.DE, cellInputs: F3.CS + F3.DE + F3.props.length + 7, handCardsThroughCellLayer: F3.HS,
+      mainInputs: F3.NIN * F3.CO + F3.NREST, hidden: F3.hidden },
     settings: { explore: ts.explore, uses: ts.uses, testEvery: ts.evalEvery, testGames: ts.evalGames, mirror: $('#tMirror').checked },
     ifelse: state.ifelse || null,
     stepSizeRule: { start: LR_START, floor: LR_FLOOR, peak: LR_PEAK, averageFast: EMA_FAST, averageSlow: EMA_SLOW, margin: EMA_MARGIN, confirm: EMA_CONFIRM, wait: EMA_WAIT },

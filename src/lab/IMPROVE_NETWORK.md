@@ -9,15 +9,15 @@ before coding (CLAUDE.md), and keep every speed or AI check to about a minute.
 - Files: `src/lab/js/engine/network-encode.js` (inputs, layout, saving and loading), `network-play.js` (choosing moves),
   `src/lab/js/ui/worker.js` (playing and learning in workers), `training-schedule.js`, `running.js`. Built into
   `three-bases-ai-lab.html` by `tools/build.py`; summary/16-ai-lab.txt describes the lab as it is.
-- Inputs (format 3, version 8): a card is its printed values (`cardFeatures`: numbers, keyword flags and effect parts,
+- Inputs (format 3, version 9): a card is its printed values (`cardFeatures`: numbers, keyword flags and effect parts,
   when + what, what + on whom, with amounts) and its own memory of 8 learned values (block D, `F3.DE`), for what the
   printed values miss; the cards are the 15 test factions' and stay as they are. Saved networks are moved to a new
   value list and card list by name (new values start at zero, new cards get a small random memory; a network saved
   without memories gets them with zero weights out of them, so it plays as before until it learns).
 - Per board cell (54): the unit anchored there (current strength, defence, damage, three values that stay 0, moved, attacked, orientation,
-  and its printed values) or "covered by a unit anchored at ...". Each cell goes through one shared cell layer (16 numbers),
-  then the 54 results go side by side into the first main layer (128, then 64, then the output: chance to win), with
-  separate weights for every cell. Hand: 10 slots of printed values. Piles (deck, the opponent's unseen cards, dealt hand,
+  and its printed values) or "covered by a unit anchored at ...". Each cell, and each of the 10 hand cards (its card
+  alone, no position), goes through one shared cell layer (16 numbers); the 64 results go side by side into the first
+  main layer (128, then 64, then the output: chance to win), with separate weights for every cell and hand slot. Piles (deck, the opponent's unseen cards, dealt hand,
   redrawn cards): card count plus totals of printed values. Lanes, supply, carry-over, round, passes.
 - The arithmetic (forward and learning, Adam) is a compiled WebAssembly block (`NET3_WASM`, base64) with **no source in the
   repo**; it takes the sizes as parameters (cards, values per card, cell values, cell layer size, cells, hand slots, other

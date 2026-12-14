@@ -52,8 +52,8 @@ function exportLab() {
   const ts = trainingSettings();
   const data = {
     exported: new Date().toISOString(),
-    lab: { networkFormat: 3, networkVersion: F3.version, cellSummary: F3.CO, cardMemory: F3.DE, cellInputs: F3.CS + F3.DE + F3.props.length + 7, handSlots: F3.HS,
-      mainInputs: F3.NCELL * F3.CO + F3.HS * (F3.DE + F3.props.length) + F3.NREST, hidden: F3.hidden },
+    lab: { networkFormat: 3, networkVersion: F3.version, cellSummary: F3.CO, cardMemory: F3.DE, cellInputs: F3.CS + F3.DE + F3.props.length + 7, handCardsThroughCellLayer: F3.HS,
+      mainInputs: F3.NIN * F3.CO + F3.NREST, hidden: F3.hidden },
     settings: { explore: ts.explore, uses: ts.uses, testEvery: ts.evalEvery, testGames: ts.evalGames, mirror: $('#tMirror').checked },
     ifelse: state.ifelse || null,
     stepSizeRule: { start: LR_START, floor: LR_FLOOR, peak: LR_PEAK, averageFast: EMA_FAST, averageSlow: EMA_SLOW, margin: EMA_MARGIN, confirm: EMA_CONFIRM, wait: EMA_WAIT },
