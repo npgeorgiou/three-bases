@@ -19,7 +19,7 @@ work/           concept_catch.py and concept_verdicts.tsv (step 2: the kinds, wi
                 keyword_cards_make.py and keyword_cards/<letter>.py (step 8.6: each faction's cards for its keywords -> keyword_cards.tsv and ../keyword_cards-<letter>.md, with the checks)
 Made by the steps: work/concepts.tsv and work/concepts.md (2), work/deck_scores.json (3), library/cards_db/roster/concept_links.tsv (4),
 factions/roster-map.html (5),
-work/kernel_factions.md, work/kernel_factions.tsv and work/lists/ (6), combos.tsv (7), answers.tsv, plans.tsv and keywords.tsv (8), keyword_cards-<letter>.md (8.6), agree-<letter>.md (9).
+work/kernel_factions.md, work/kernel_factions.tsv and work/lists/ (6), combos.tsv (7), answers.tsv, plans.tsv, keywords.tsv and keywords-to-agree.md (8.3: the 36 keywords on one page for Kaptain), keyword_cards-<letter>.md (8.6), agree-<letter>.md (9).
 Tools for later steps: work/concept_list.py (concept_list.Library scores a set of concepts in under a second);
 work/make_faction.py (one faction from concepts Kaptain gives, the way step 6 does); work/keywords_make.py holds the
 keyword pool (change a keyword there, run it, then work/keyword_check.py; work/synergy_cards.py takes 2 minutes).
