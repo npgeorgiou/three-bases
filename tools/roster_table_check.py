@@ -103,12 +103,12 @@ def check_numbers(L, r, best, fails):
     rs, rk = min(max(strong, 1), 8), min(max(kr, 1), 8)
     for c, start in PLAN_NUMBERS.items():
         b = row(best, start)
-        if b and need[c] > b.get(rs, 0):
+        if b and need[c] > round(b.get(rs, 0), 1):                 # real games are compared as printed, to one decimal
             fails.append(f"{L} plan {c}: needs {need[c]:g} in round {strong}; real games reach {b.get(rs, 0):g} at most")
     gave, lanes = row(best, "supply a lane gave"), row(best, "lanes with a unit")
     if gave and lanes:
         lane = gave.get(rk, 0) * 3 / max(lanes.get(rk, 1), 1)
-        if kc > lane:
+        if kc > round(lane, 1):
             fails.append(f"{L} plan key_cost: {kc:g} in round {kr}; a lane with units gives about {lane:.1f} then")
 
 

@@ -21,8 +21,7 @@ below is updated, and this whole file is read again and every line that is false
    the 15 old factions as test factions for the AI. The baseline of step 8.3 is two sets on today's game: plain units
    played by the Benchmark, and the 15 test factions with the 2 best decks each from Kaptain's deck search
    (`work/moments/deck_search.txt`), played by his network `work/moments/tabula_rasa_65.json`. Its report,
-   `work/moments/report.md`, is what step 8.3 reads. Against it, 19 lines of the game plans (`plans.tsv`, step 8.2) ask
-   for more than real games reach (`python3 tools/roster_table_check.py` fails them), so the plans are remade first.
+   `work/moments/report.md`, is what step 8.3 reads.
 2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
    idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
    keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.
