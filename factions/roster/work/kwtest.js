@@ -25,7 +25,8 @@
    on both sides; it plays an effect out where its search reaches it, so a keyword that pays later is played less well.
    A keyword's fx (keywords_make.py): [{"when": "round_end", "do": "stat", "stat": "def", "n": 1, "to": "me"}], plus
    {"fixed": 1}, {"ranged": 1}, {"guard": 1} (enemies that can reach me must attack me), {"armor": 1} (each hit on
-   me deals 1 less damage) or {"brace": 1} (my strikes use my defence instead of my strength) as a flag. A card's stats are "strength|defence" from the
+   me deals 1 less damage) {"brace": 1} (my strikes use my defence instead of my strength) or {"mirror": 1} (I also reach the enemy cell
+   of my column at my own depth: from my second row, his second row) as a flag. A card's stats are "strength|defence" from the
    budget (summary/09); its fx are its own text's effects, its keyword's are added.
    MENU (each effect: when, do, to, n; optional "if"):
      when: placed, ally_placed (an ally is placed in my lane), dies (me), ally_dies (an ally in my lane), hit (I'm hit
@@ -39,7 +40,8 @@
            up to 12), carry (+n, up to 5), draw (n), token (a 1|1 of my shape, no supply, where I was), back (to hand),
            refresh (move and attack again), reattack (attack again), free (my attack costs nothing until I attack, this
            round), copy (a copy of my card with no keywords to my hand; with "to": "target", of the target's card), eat (the
-           target dies, I gain its strength), push (the target moves one row back in its camp; if that cell is taken
+           target dies, I gain its strength; "both": 1, its defence too), copy_behind (a copy of my card with no
+           keywords put in the cell behind me, if it fits), push (the target moves one row back in its camp; if that cell is taken
            or outside the camp, it takes n damage), discard (my cheapest card in hand to the discard pile);
            token with "each": 1 puts a 1|1 in each of my cells
      to:   me, facing (the enemy facing me), reach (each enemy I can reach), adjacent (each ally adjacent to me),
@@ -47,6 +49,7 @@
            target (the enemy I hit or killed), behind (the ally behind me), front_ally (the ally in front of me), behind_target (the enemy behind the one I killed)
      n:    a number, "str" (my strength), "def" (my defence), "beside" (allies beside me in my row), "excess" (the rest
            of the hit that killed), or "deaths" (allies of mine that died in my lane this round)
+     x:    a whole number that multiplies n ("n": "beside", "x": 2 is 2 for each ally beside me)
      if:   attacked (I attacked this round), front (I'm in my front row), back (I'm not in my front row)
    Effects the menu lacks (a spell aimed at a unit, a card in hand changing) cannot be tested here: say so, never fake it. */
 'use strict';

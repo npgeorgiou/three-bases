@@ -93,7 +93,10 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
       the deck that makes it go off as its faction would play it (`TEST` in `keywords_make.py`): cards of the old
       factions copied as data into `work/kwtest_cards.json` (units and spells), the roster's other keywords, units that
       fit its faction's plan (tough units for keywords that pay when a unit is hit and survives), and, where nothing
-      fits, cards Claude makes from the keyword's other concept, marked as Claude's, costed by summary/09. Both decks
+      fits, cards Claude makes from the keyword's other concept, marked as Claude's, costed by summary/09. A keyword
+      its faction puts on a few units only, or that ties its unit to a cell, goes on the costs that faction would give it
+      ("costs": Guard on cost 5-6): on every unit of the deck it changes the deck, not the keyword (cheap units that
+      must stand behind an ally can't open round 1, so the deck loses). Both decks
       hold the same cards: only the keyword and its price differ. The test player counts the keyword as worth the stats
       its unit paid and is told where to place it; the test prints how often the keyword went off per game, and one that
       rarely goes off is a broken deck, fixed before judging. A try stops once it is sure to be outside 40% to 60%;
@@ -101,7 +104,8 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
       `work/keyword_prices.tsv`. A budget of 0 never passes: a keyword that wins only when it costs nothing is weak,
       played badly or missing cards that set it off; Claude says which, with the numbers, fixes the deck, then changes
       the amount (a rare moment gives more) or makes a new keyword from the faction's real card pairs where the idea
-      doesn't work on this board. Kaptain does not judge each keyword; Claude does this alone and reports results. A
+      doesn't work on this board. A price that lies between two steps (too strong at 1, too weak at 1.5) is tried once
+      at the middle (1.25), written as the budget in its value line. Kaptain does not judge each keyword; Claude does this alone and reports results. A
       keyword no budget passes is thrown out. A keyword whose effect the menu lacks gets a new menu entry and hook in
       `work/kwtest_core.js` (tested with `kwtest.js samples`), never a stand-in effect that plays differently. No
       earlier rule text is read first.

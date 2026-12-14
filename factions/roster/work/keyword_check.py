@@ -73,7 +73,8 @@ MOMENTS_OWN = {'round end', 'carry-over is gained', 'carry-over is spent', 'a ba
 # moments that must each be the moment of at least one keyword, so the keywords are not mostly hits
 MOMENTS_WANTED = {'a spell of mine targets my unit', 'a card is drawn', 'carry-over is gained'}
 # a keyword that deals damage or strikes: at most HITS of all, at most 2 of a faction's 3
-HIT = re.compile(r'takes? damage|deals? damage|strikes?\b|\battack (in|this)')
+HIT = re.compile(r'takes? (\d+ )?damage|deals? (\d+ )?damage|strikes?\b|\battack (in|this)')
+assert HIT.search('the unit that hit me takes 2 damage.'), 'a number between the verb and damage is still a hit'
 HITS = 10
 # moments that come about once every few rounds in one lane (baseline): their effect must be worth a cost-2 card
 RARE = {'a base changes owner', 'a unit returns to hand', 'a spell of mine targets my unit', 'carry-over is spent'}

@@ -19,7 +19,8 @@ const PATCH = [
   ['if (fits(s, p, lane, card.size, r, c, o)) out.push(', 'if (fits(s, p, lane, card.size, r, c, o) && __placeOk(s, p, card, lane, r, c, o)) out.push('],
   ["  if (a.t === 'deploy') return CARDS[hand[a.hi]].cost;", "  if (a.t === 'deploy' || a.t === 'spell') return CARDS[hand[a.hi]].cost;"],
   ["  if (a.t === 'pass' || a.t === 'deploy') return false;", "  if (a.t === 'pass' || a.t === 'deploy' || a.t === 'spell') return false;"],
-  ['const strike = (s, u, t, label) => hitUnit(s, strengthOf(u), t, label, u.id);', 'const strike = (s, u, t, label) => { if (cardOf(u).brace && cardOf(u).kwcard) s.fires = (s.fires || 0) + 1; return hitUnit(s, cardOf(u).brace ? defenceOf(u) : strengthOf(u), t, label, u.id); };'],
+  ['const strike = (s, u, t, label) => hitUnit(s, strengthOf(u), t, label, u.id);', 'const strike = (s, u, t, label) => { if (cardOf(u).kwcard && (cardOf(u).brace || (cardOf(u).mirror && !cellsOf(u).some(([r]) => r === (u.owner === 0 ? 0 : ROWS - 1))))) s.fires = (s.fires || 0) + 1; return hitUnit(s, cardOf(u).brace ? defenceOf(u) : strengthOf(u), t, label, u.id); };'],
+  ["function reachesCell(u, owner, r, c) {\n  if (kw(u, 'ranged')) return true;", "function reachesCell(u, owner, r, c) {\n  if (kw(u, 'ranged')) return true;\n  if (cardOf(u).mirror && owner !== u.owner && cellsOf(u).some(([ur, uc]) => uc === c && (u.owner === 0 ? ur : ROWS - 1 - ur) === (owner === 0 ? r : ROWS - 1 - r))) return true;"],
   ['const attackCost = u => unitSupply(u);', 'const attackCost = u => (u.freeAtk ? 0 : unitSupply(u));'],
   ['  return reaches(a, t);\n}', '  if (!reaches(a, t)) return false;\n  return !(!cardOf(t).guard && s.units.some(g => g.owner === t.owner && g.lane === t.lane && cardOf(g).guard && reaches(a, g)));\n}'],
   ["  target.dmg = (target.dmg || 0) + str;", "  target.dmg = (target.dmg || 0) + str;\n  __on(s, 'hit', target, sourceId);"],
@@ -79,13 +80,19 @@ function runFx(s, u, e, x) {
   if (e.if === 'attacked' && !u.attacked) return;
   if (e.if === 'front' && !cellsOf(u).some(([r]) => r === myFront(u.owner))) return;
   if (e.if === 'back' && cellsOf(u).some(([r]) => r === myFront(u.owner))) return;
-  const n = amount(s, u, e.n, x), p = u.owner;
+  const n = amount(s, u, e.n, x) * (e.x || 1), p = u.owner;
   if (e.do === 'free') { u.freeAtk = true; return; }
   if (e.do === 'discard') { const h = s.players[p].hand; if (h.length) { let i = 0; h.forEach((k, j) => { if (CARDS[k].cost < CARDS[h[i]].cost) i = j; }); s.players[p].discard.push(h.splice(i, 1)[0]); } return; }
   if (e.do === 'copy') { const src = e.to === 'target' ? x && x.t : u; if (!src) return; const k = 'nokw_' + src.card; if (!CARDS[k]) { CARDS[k] = { ...cardOf(src), name: k, kwcard: 0, kwt: 0 }; CARD_MAP.set(k, CARDS[k]); } if (s.players[p].hand.length < HAND_LIMIT) s.players[p].hand.push(k); return; }
   if (e.do === 'supply') { s.pool[p][u.lane] = Math.min(LANE_SUPPLY_MAX, s.pool[p][u.lane] + n); return; }
   if (e.do === 'carry') { s.players[p].reserve = Math.min(MAX_CARRY, s.players[p].reserve + n); __on(s, 'carry', p); return; }
   if (e.do === 'draw') { drawCards(s, p, n); return; }
+  if (e.do === 'copy_behind') {
+    const k = 'nokw_' + u.card, r = u.r + back1(p);
+    if (!CARDS[k]) { CARDS[k] = { ...cardOf(u), name: k, kwcard: 0, kwt: 0 }; CARD_MAP.set(k, CARDS[k]); }
+    if (fitsCells(s, p, u.lane, offsetsOf(u, u.o), r, u.c)) s.units.push({ id: s.nid++, card: k, owner: p, lane: u.lane, r, c: u.c, o: u.o, dmg: 0, born: s.round });
+    return;
+  }
   if (e.do === 'token' && e.each) {
     const k = 'tok_1';
     if (!CARDS[k]) { CARDS[k] = { name: 'token', fac: 'test', sup: 0, cost: 0, str: 1, def: 1, size: 1, token: true }; CARD_MAP.set(k, CARDS[k]); }
@@ -108,7 +115,7 @@ function runFx(s, u, e, x) {
     else if (e.do === 'back') { fire(s, t, 'returned'); s.units = s.units.filter(x => x.id !== t.id); s.players[t.owner].hand.push(t.card); }
     else if (e.do === 'refresh') { t.attacked = false; t.moved = false; }
     else if (e.do === 'reattack') t.attacked = false;
-    else if (e.do === 'eat') { const g = strengthOf(t); kill(s, t, 'eaten'); u.bs = (u.bs || 0) + g; }
+    else if (e.do === 'eat') { const g = strengthOf(t), d = defenceOf(t); kill(s, t, 'eaten'); u.bs = (u.bs || 0) + g; if (e.both) u.bd = (u.bd || 0) + d; }
   }
 }
 // heals a unit; "healed" happens when it had damage to lose
@@ -253,7 +260,7 @@ function testCard(key) {
   }
   return k;
 }
-const flagsOf = (x, k) => ({ fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, brace: x.brace ? 1 : 0, tough: x.tough ? 1 : 0 });
+const flagsOf = (x, k) => ({ fixed: x.fixed ? 1 : 0, ranged: x.ranged || SHAPES[k][2], guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, brace: x.brace ? 1 : 0, mirror: x.mirror ? 1 : 0, tough: x.tough ? 1 : 0 });
 // a keyword's test: the plain deck plus its test cards ("add"), and on the units of its costs ("costs", 2 to 6 if not
 // given) what both decks' units carry ("also": effects and flags); the keyword deck's units carry the keyword too, pay
 // its budget in stats, and are placed by its rule ("place")
@@ -286,7 +293,7 @@ function runOne(mode, x, games, depth, part) {
   else {
     d0 = deck('plain ' + x.name, (k, c) => plain(k, c));
     const k = 'card_' + x.name;
-    CARDS[k] = { name: x.name, fac: 'test', sup: x.cost, cost: x.cost, str: x.str, def: x.def, size: x.size, ranged: x.ranged ? 1 : 0, fixed: x.fixed ? 1 : 0, guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, brace: x.brace ? 1 : 0 };
+    CARDS[k] = { name: x.name, fac: 'test', sup: x.cost, cost: x.cost, str: x.str, def: x.def, size: x.size, ranged: x.ranged ? 1 : 0, fixed: x.fixed ? 1 : 0, guard: x.guard ? 1 : 0, armor: x.armor ? 1 : 0, brace: x.brace ? 1 : 0, mirror: x.mirror ? 1 : 0 };
     CARD_MAP.set(k, CARDS[k]); FX.set(k, x.fx || []);
     d1 = deck('with ' + x.name, (kind, c) => plain(kind, c));
     const kind = { 1: x.ranged ? 'r' : 'm', 2: 'l2', 3: 'l3', 4: 'q' }[x.size], swap = plain(kind, x.cost);
