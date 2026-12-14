@@ -18,9 +18,16 @@ below is updated, and this whole file is read again and every line that is false
 
 ## Next work
 1. Rules Kaptain set: each player starts with 5 supply and 5 cards, and draws 1 card every round, round 1 included.
-   Change the game, then tune the Benchmark's values for these rules, then play the four sets of `work/moments/`
-   again with it and remake their report.
-2. `../keyword-index.md`: the keyword table of other card games (Legends of Runeterra, Faeria, Magic, others).
+   In `src/game/js/rules/00-header.js`: START_CARRY 5, DRAW_PER_ROUND 1, and the round-1 draw in `rounds.js`; then
+   build, simtest, playtest, summary/05 and `../game-rules-for-designers.md`. Then tune the Benchmark's values for these
+   rules: only the AI lab page tunes (`src/lab/js/ui/tune.js`, "Make this the Benchmark", then `tools/set_benchmark.py`);
+   run it here in headless Chrome as `tools/playtest.js` does, time a short run first and tell Kaptain how long the
+   whole tuning takes before starting it. Then play the four sets of `work/moments/` (plain, three, five, seven) again
+   with `work/moment_counts.js` and remake their report.
+2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
+   idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
+   keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.
+   Kaptain: keywords must be varied, not "+stat" growth on every faction.
 3. 8.3 again: 36 keywords by `../steps-7-9-partners-and-keywords.md` (no change of round or of control, at most one
    giving stats per faction), given to Kaptain to agree before any test game; then priced by real games.
 4. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.
