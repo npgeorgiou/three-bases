@@ -230,7 +230,7 @@ function play(d0, d1, games, depth) {
     const s = newGame(a, b);
     s.noFx = true;
     for (const p of [0, 1]) aiMulligan(s, p);
-    s.redrawDone = true;
+    endRedraws(s);
     for (let i = 0; i < 3000 && s.winner === null && s.round <= 30; i++) applyAction(s, chooseIfelseAction(s, cfg));
     if (s.winner === 0 || s.winner === 1) w[(s.winner === 0) === (g % 2 === 0) ? 0 : 1]++; else draws++;
     fires += s.fires || 0;

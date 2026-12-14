@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const ROWS = 3, COLS = 3, LANES = [0, 1, 2];
-const MAX_CARRY = 5, START_CARRY = 4, START_HAND = 5, DRAW_PER_ROUND = 2, HAND_LIMIT = 10, MAX_REDRAW = 3;
+const MAX_CARRY = 5, START_CARRY = 5, START_HAND = 5, DRAW_PER_ROUND = 1, HAND_LIMIT = 10, MAX_REDRAW = 3;
 
 // A unit's supply is also its cost.
 for (const card of Object.values(CARDS)) card.cost = card.sup;

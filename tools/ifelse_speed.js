@@ -25,7 +25,7 @@ const harness = `
     const s = newGame(decks[(g * 3) % decks.length], decks[(g * 5 + 1) % decks.length]);
     s.noFx = true;
     for (const p of [0, 1]) aiMulligan(s, p);
-    s.redrawDone = true;
+    endRedraws(s);
     for (let i = 0; i < 400 && s.winner === null && out.length < n; i++) {
       if (i % 9 === 5) out.push(cloneState(s));
       applyAction(s, chooseIfelseAction(s, { ...BENCH_VALUES, depth: 1 }));

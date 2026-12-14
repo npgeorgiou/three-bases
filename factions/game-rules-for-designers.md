@@ -21,7 +21,7 @@ rules), 10 (keywords). If summary/ and the code disagree, the code wins: tell Ka
 
 **1b. What the rules mean for card design** (check every card, deck and plan against this list):
 - Supply comes only from your units in a lane (each gives its supply at round start) and is spent only there, plus
-  carry-over (start 4, at most 5, any lane). Round 1 has only the 4 carry-over: two or three cheap units in all. A lane
+  carry-over (start 5, at most 5, any lane). Round 1 has only the 5 carry-over: two or three cheap units in all. A lane
   with no unit earns nothing, so a lane gets a cheap unit the round before it is wanted. Killing an enemy unit cuts its
   lane's income. A lane never holds more than 12 supply. Check every plan with a supply sheet: per round and lane, what
   it earns, what is spent, what carries over (leftover fills carry-over from the owner's left lane).
@@ -54,7 +54,7 @@ rules), 10 (keywords). If summary/ and the code disagree, the code wins: tell Ka
   units die easily. A setup of two cards is dead if the first dies before the second arrives.
 - Passing does not end the round: it ends when both players pass in a row; a player who passed acts again after the
   enemy acts. Round-end effects happen when the enemy can answer nothing more; carry-over is filled then.
-- Hand: start 5, redraw up to 3, 2 draws per round (none in round 1), hand limit 10 (a card an effect sends to a full hand is destroyed). Decks 30-40 cards, at most 3
+- Hand: start 5, redraw up to 3, 1 draw per round (round 1 included, after the redraws), hand limit 10 (a card an effect sends to a full hand is destroyed). Decks 30-40 cards, at most 3
   copies. A card is rarely in hand exactly when wanted; a combo of two named cards is rare.
 - Units have no active abilities you press (summary/06). Counters and timers ("at 3 counters...") very sparingly. Round-end abilities, Place effects,
   Death effects, reactions and position bonuses are wanted.
@@ -103,7 +103,7 @@ Costing: `summary/09-card-design-rules.txt`. Ideas to use: `factions/4-kaptains-
   placed facing me arrive marked."
 - The two things every faction can do alone: hold dots (units with enough defence for the front row) and remove enemies
   (its own way, step 11.2). Extra supply and extra draw are strengths a faction may have or lack: placed units already
-  give supply and every player draws 2 cards a round.
+  give supply and every player draws 1 card a round.
 - Draw, when a faction has it: a plain "draw 1", or a condition the player makes happen with the faction's cards ("Place:
   if an ally died this round, draw 1"). Never a condition only the
   enemy decides (the enemy casting a spell, the enemy passing). Only on effects that happen once per card (a spell,

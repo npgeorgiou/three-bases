@@ -795,7 +795,7 @@ const ART = {
    ===================================================================== */
 
 const ROWS = 3, COLS = 3, LANES = [0, 1, 2];
-const MAX_CARRY = 5, START_CARRY = 4, START_HAND = 5, DRAW_PER_ROUND = 2, HAND_LIMIT = 10, MAX_REDRAW = 3;
+const MAX_CARRY = 5, START_CARRY = 5, START_HAND = 5, DRAW_PER_ROUND = 1, HAND_LIMIT = 10, MAX_REDRAW = 3;
 
 // A unit's supply is also its cost.
 for (const card of Object.values(CARDS)) card.cost = card.sup;
@@ -1113,11 +1113,22 @@ function startRound(s, first) {
   for (const u of s.units) { u.moved = false; u.attacked = false; }
   log(s, `Round ${s.round} begins. ${deckName(s, s.starter)} acts first.`);
   emit(s, { round: s.round, starter: s.starter });
-  if (first) return;
+  if (!first) roundDraws(s);
+}
+
+/** Each side draws its cards for the round, the side acting first first. */
+function roundDraws(s) {
   for (const p of [s.starter, other(s.starter)]) {
     const n = drawCards(s, p, DRAW_PER_ROUND);
     if (n) emit(s, { draw: p, n });
   }
+}
+
+/** The starting-hand redraws are over: round 1 starts with its draws. */
+function endRedraws(s) {
+  if (s.redrawDone) return;
+  s.redrawDone = true;
+  roundDraws(s);
 }
 
 /** Leftover supply fills carry-over lane by lane, from the owner's left, up to the cap. */
@@ -3254,9 +3265,9 @@ function startGame() {
 
 function beginBattle() {
   // both redraws are done: each side learns how many cards the other redrew
-  game.redrawDone = true;
   const n = p => game.players[p].redrawn.length;
   log(game, `${deckName(game, 0)} redrew ${n(0)} card${n(0) === 1 ? '' : 's'}; ${deckName(game, 1)} redrew ${n(1)} card${n(1) === 1 ? '' : 's'}.`);
+  endRedraws(game);
   const events = game.fx;
   game.fx = [];
   game.history = [];

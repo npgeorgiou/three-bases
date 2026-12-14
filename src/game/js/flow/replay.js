@@ -122,9 +122,9 @@ function startGame() {
 
 function beginBattle() {
   // both redraws are done: each side learns how many cards the other redrew
-  game.redrawDone = true;
   const n = p => game.players[p].redrawn.length;
   log(game, `${deckName(game, 0)} redrew ${n(0)} card${n(0) === 1 ? '' : 's'}; ${deckName(game, 1)} redrew ${n(1)} card${n(1) === 1 ? '' : 's'}.`);
+  endRedraws(game);
   const events = game.fx;
   game.fx = [];
   game.history = [];

@@ -37,7 +37,7 @@ function labWorker() {
       else if (sp.kind === 'random') randomRedraw(s, p);
       else aiMulligan(s, p);
     }
-    s.redrawDone = true;
+    endRedraws(s);
     const xs = [], sides = [], states = [], sv = [], time = [0, 0], moves = [0, 0];
     let randoms = 0;
     const played = [[], []];

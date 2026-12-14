@@ -17,13 +17,13 @@ below is updated, and this whole file is read again and every line that is false
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work
-1. Rules Kaptain set: each player starts with 5 supply and 5 cards, and draws 1 card every round, round 1 included.
-   In `src/game/js/rules/00-header.js`: START_CARRY 5, DRAW_PER_ROUND 1, and the round-1 draw in `rounds.js`; then
-   build, simtest, playtest, summary/05 and `../game-rules-for-designers.md`. Then tune the Benchmark's values for these
-   rules: only the AI lab page tunes (`src/lab/js/ui/tune.js`, "Make this the Benchmark", then `tools/set_benchmark.py`);
-   run it here in headless Chrome as `tools/playtest.js` does, time a short run first and tell Kaptain how long the
-   whole tuning takes before starting it. Then play the four sets of `work/moments/` (plain, three, five, seven) again
-   with `work/moment_counts.js` and remake their report.
+1. The game plays Kaptain's start (5 supply, 5 cards, 1 draw every round, round 1 included, after the redraws);
+   `work/moment_counts.js` gives the old versions the same start. Next: tune the Benchmark's values for these rules: only
+   the AI lab page tunes (`src/lab/js/ui/tune.js`, "Make this the Benchmark", then `tools/set_benchmark.py`), on the lab's
+   premade decks, and the game has no premade decks yet, so Kaptain chooses the decks it tunes on. Run it in headless
+   Chrome as `tools/playtest.js` does, time a short run first and tell Kaptain how long the whole tuning takes before
+   starting it. Then play the four sets of `work/moments/` (plain, three, five, seven) again with `work/moment_counts.js`
+   (about 100 minutes at 2 depth, as before) and remake their report.
 2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
    idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
    keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.

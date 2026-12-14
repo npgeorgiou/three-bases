@@ -671,7 +671,7 @@ const ART = {
    ===================================================================== */
 
 const ROWS = 3, COLS = 3, LANES = [0, 1, 2];
-const MAX_CARRY = 5, START_CARRY = 4, START_HAND = 5, DRAW_PER_ROUND = 2, HAND_LIMIT = 10, MAX_REDRAW = 3;
+const MAX_CARRY = 5, START_CARRY = 5, START_HAND = 5, DRAW_PER_ROUND = 1, HAND_LIMIT = 10, MAX_REDRAW = 3;
 
 // A unit's supply is also its cost.
 for (const card of Object.values(CARDS)) card.cost = card.sup;
@@ -989,11 +989,22 @@ function startRound(s, first) {
   for (const u of s.units) { u.moved = false; u.attacked = false; }
   log(s, `Round ${s.round} begins. ${deckName(s, s.starter)} acts first.`);
   emit(s, { round: s.round, starter: s.starter });
-  if (first) return;
+  if (!first) roundDraws(s);
+}
+
+/** Each side draws its cards for the round, the side acting first first. */
+function roundDraws(s) {
   for (const p of [s.starter, other(s.starter)]) {
     const n = drawCards(s, p, DRAW_PER_ROUND);
     if (n) emit(s, { draw: p, n });
   }
+}
+
+/** The starting-hand redraws are over: round 1 starts with its draws. */
+function endRedraws(s) {
+  if (s.redrawDone) return;
+  s.redrawDone = true;
+  roundDraws(s);
 }
 
 /** Leftover supply fills carry-over lane by lane, from the owner's left, up to the cap. */
@@ -2521,7 +2532,7 @@ function labWorker() {
       else if (sp.kind === 'random') randomRedraw(s, p);
       else aiMulligan(s, p);
     }
-    s.redrawDone = true;
+    endRedraws(s);
     const xs = [], sides = [], states = [], sv = [], time = [0, 0], moves = [0, 0];
     let randoms = 0;
     const played = [[], []];
@@ -5157,7 +5168,7 @@ async function watchGame(sides, factions) {
     else if (x.spec.kind === 'random') randomRedraw(s, p);
     else aiMulligan(s, p);
   });
-  s.redrawDone = true;
+  endRedraws(s);
   watch.game = s; watch.names = sides.map(x => x.name); watch.last = null; watch.sides = sides;
   $('#wTitle').textContent = `${sides[0].name} (${DECKS[factions[0]].name}) v ${sides[1].name} (${DECKS[factions[1]].name})`;
   $('#wLog').innerHTML = '';

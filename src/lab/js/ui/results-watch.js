@@ -118,7 +118,7 @@ async function watchGame(sides, factions) {
     else if (x.spec.kind === 'random') randomRedraw(s, p);
     else aiMulligan(s, p);
   });
-  s.redrawDone = true;
+  endRedraws(s);
   watch.game = s; watch.names = sides.map(x => x.name); watch.last = null; watch.sides = sides;
   $('#wTitle').textContent = `${sides[0].name} (${DECKS[factions[0]].name}) v ${sides[1].name} (${DECKS[factions[1]].name})`;
   $('#wLog').innerHTML = '';

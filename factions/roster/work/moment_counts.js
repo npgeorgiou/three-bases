@@ -24,7 +24,14 @@ const ROUNDS = 8;
 function engineOf(commit) {
   const read = n => commit ? execSync(`git show ${commit}:src/game/${n}`, { cwd: ROOT, maxBuffer: 1 << 26 }).toString()
     : fs.readFileSync(path.join(ROOT, 'src', 'game', n), 'utf8');
-  return read('parts.txt').split('\n').map(s => s.trim()).filter(n => /^js\/(00-intro|cards\/|rules\/|ai\/)/.test(n)).map(read).join('');
+  const code = read('parts.txt').split('\n').map(s => s.trim()).filter(n => /^js\/(00-intro|cards\/|rules\/|ai\/)/.test(n)).map(read).join('');
+  return commit ? todaysStart(code) : code;
+}
+/** An old version plays with today's start: today's carry-over, starting hand and draws per round. */
+function todaysStart(code) {
+  const now = fs.readFileSync(path.join(ROOT, 'src', 'game', 'js', 'rules', '00-header.js'), 'utf8');
+  for (const k of ['START_CARRY', 'START_HAND', 'DRAW_PER_ROUND']) code = code.replace(new RegExp(k + ' = \\d+'), now.match(new RegExp(k + ' = \\d+'))[0]);
+  return code;
 }
 
 const harness = `
@@ -76,7 +83,8 @@ const harness = `
     const s = newGame(d0, d1);
     s.noFx = true;
     for (const p of [0, 1]) aiMulligan(s, p);
-    s.redrawDone = true;
+    if (typeof endRedraws === 'function') endRedraws(s);
+    else { s.redrawDone = true; for (const p of [s.starter, 1 - s.starter]) drawCards(s, p, DRAW_PER_ROUND); }   // an old version: round 1's draw
     gC = {}; gR = {};
     let i = 0, acts = 0, picks = 0;
     try { for (; i < 4000 && s.winner === null && s.round <= 30; i++) {

@@ -27,7 +27,7 @@ const harness = `
     const s = newGame(me === 0 ? keyOf(d) : keyOf(opp), me === 0 ? keyOf(opp) : keyOf(d));
     s.noFx = true;
     for (const p of [0, 1]) aiMulligan(s, p);
-    s.redrawDone = true;
+    endRedraws(s);
     const seen = new Set();
     for (let i = 0; i < 3000 && s.winner === null && s.round <= 30; i++) {
       const a = chooseIfelseAction(s, { ...BENCH_VALUES, depth: 1 });

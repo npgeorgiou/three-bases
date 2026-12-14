@@ -25,7 +25,7 @@ const harness = `
     const s = newGame(decks[g % decks.length], decks[(g * 7 + 3) % decks.length]);
     s.noFx = true;
     for (const p of [0, 1]) bench ? aiMulligan(s, p) : randomRedraw(s, p);
-    s.redrawDone = true;
+    endRedraws(s);
     for (let i = 0; i < 3000 && s.winner === null && s.round <= 30; i++) {
       const a = bench ? chooseIfelseAction(s, { ...BENCH_VALUES, depth: 1 }) : randomMove(listActions(s).map(a => ({ a }))).a;
       mix(JSON.stringify(a)); applyAction(s, a);
