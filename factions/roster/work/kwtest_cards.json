@@ -7,5 +7,7 @@
   "marigold": {"name": "The Marigold Path", "src": "Wanderers (game of 4 November)", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "kill"}, {"do": "draw", "n": 1}]},
   "carrion": {"name": "Carrion Feast", "src": "Ashfang Horde (game of 3 November)", "spell": true, "cost": 2, "target": "ally", "fx": [{"do": "kill"}, {"do": "adjacent_stat", "n": 1}]},
   "recall": {"name": "Recall", "src": "Claude's: C's own units sent back to hand (return_from_board), no old card does it", "spell": true, "cost": 1, "target": "ally", "fx": [{"do": "back"}]},
-  "door_warden": {"name": "Door Warden", "src": "Arcanists (game of 4 November), its Bodyguard played as the roster's Guard", "cost": 2, "str": 1, "def": 3, "flags": {"guard": 1}}
+  "door_warden": {"name": "Door Warden", "src": "Arcanists (game of 4 November), its Bodyguard played as the roster's Guard", "cost": 2, "str": 1, "def": 3, "flags": {"guard": 1}},
+  "il_survey": {"name": "Reed Survey", "src": "Claude's: a cheap draw spell of the Reedstalkers (draw, 22 of 100 cards), costed by summary/09", "spell": true, "cost": 2, "target": "none", "fx": [{"do": "draw", "n": 2}]},
+  "il_storm": {"name": "Ice Storm", "src": "Claude's: the Frostborn storm on every enemy of a lane (aoe_damage, 10 of 100 cards), costed by summary/09", "spell": true, "cost": 3, "target": "none", "fx": [{"do": "damage_lane", "n": 1}]}
 }

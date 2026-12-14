@@ -35,6 +35,7 @@
            moves (I move to another cell), returned (I go back to hand),
            drawn (a card of mine makes me draw), spell_target (my spell targets me), base_mine (my lane's base becomes mine), base_lost (becomes the enemy's),
            pass (I pass), carry (my carry-over gains), round_end
+           group IL: drawn_lane (a card of mine cast in my lane makes me draw)
      do:   stat (+n to "stat": str or def), damage (n, or "str" for my strength), heal (n, or "all"), supply (my lane +n,
            up to 12), carry (+n, up to 5), draw (n), token (a 1|1 of my shape, no supply, where I was), back (to hand),
            refresh (move and attack again), reattack (attack again), free (my attack costs nothing until I attack, this
@@ -43,13 +44,20 @@
            keywords put in the cell behind me, if it fits), push (the target moves one row back in its camp; if that cell is taken
            or outside the camp, it takes n damage), discard (my cheapest card in hand to the discard pile);
            token with "each": 1 puts a 1|1 in each of my cells
+           group IL: banish (the target leaves the board without dying: no death effects), root (the target can't move or
+           attack while I live), grow_hand (each unit card in my hand of cost "min" or more gains n to "stat"), grow_top (the
+           top card of my deck, if it is a unit card, gains n to "stat")
      to:   me, facing (the enemy facing me), reach (each enemy I can reach), adjacent (each ally adjacent to me),
            beside (each ally beside me in my row), lane (each ally in my lane), owner (me as a player: supply, carry, draw),
            target (the enemy I hit or killed), behind (the ally behind me), behind_target (the enemy behind the one I killed)
      n:    a number, "str" (my strength), "def" (my defence), "beside" (allies beside me in my row), "excess" (the rest
-           of the hit that killed), or "deaths" (allies of mine that died in my lane this round)
+           of the hit that killed), or "deaths" (allies of mine that died in my lane this round),
+           group IL: "enemy_deaths" (enemies that died in my lane this round)
      x:    a whole number that multiplies n ("n": "beside", "x": 2 is 2 for each ally beside me)
-     if:   attacked (I attacked this round), front (I'm in my front row), back (I'm not in my front row)
+     if:   attacked (I attacked this round), front (I'm in my front row), back (I'm not in my front row),
+           group IL: no_stronger (only a target with no more strength than mine)
+   A spell's fx (kwtest_cards.json): draw, damage, stat, heal, kill, back, adjacent_stat; group IL: damage_lane (n damage to
+   each enemy in the lane it is cast in, target "none").
    Effects the menu lacks (a spell aimed at a unit, a card in hand changing) cannot be tested here: say so, never fake it. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
