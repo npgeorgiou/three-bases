@@ -718,7 +718,7 @@ The Ember Cult: fire-worshippers who feed their own to the furnace for power.
 
 ## Growers
 
-Strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards.
+Strengthens and toughens its units, roots the enemies facing them and improves its cards.
 
 ### Who they are
 

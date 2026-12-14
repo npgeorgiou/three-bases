@@ -13,14 +13,13 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The 12 factions | agreed by Kaptain (8 from the old ideas, 4 real factions kept by hand); 6.8 open, below | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.py` |
 | 7. Combos and partners | done: 5 partners each, Claude's verdict at Kaptain's word | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | to do again from 8.1; the baseline played and the price test of 8.3 built stay | `answers.tsv`, `plans.tsv`, `work/moments/report.md`, `tools/roster_table_check.py`, `work/kwtest_core.js`, `work/kwtest_page.js`, `work/kwtest_cards.json` |
+| 8. Seven answers, game plan, keywords | 8.1 and 8.2 done (checks PASS); 8.3 to 8.6 to do; the baseline played and the price test of 8.3 built stay | `answers.tsv`, `plans.tsv`, `work/moments/report.md`, `tools/roster_table_check.py`, `work/kwtest_core.js`, `work/kwtest_page.js`, `work/kwtest_cards.json` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
-## Next work: step 8
+## Next work: step 8.3
 1. Step 6, still open:
    - 6.8: Menders and Ascendants have no deck style that stands out; it blocks nothing.
-2. 8.1 and 8.2 (`answers.tsv`, `plans.tsv` remade, checked by `tools/roster_table_check.py`).
-3. 8.3 to 8.6 as `../steps-7-9-partners-and-keywords.md` says: the 36 keywords from nothing, with each faction's old
+2. 8.3 to 8.6 as `../steps-7-9-partners-and-keywords.md` says: the 36 keywords from nothing, with each faction's old
    mechanisms proposed beside the script's; run `node factions/roster/work/kwtest.js samples` once first (must print
    "all PASS"); a new rule a keyword needs gets its effect in `work/kwtest_core.js` before it is priced.
 

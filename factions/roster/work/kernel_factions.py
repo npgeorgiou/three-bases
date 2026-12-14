@@ -104,7 +104,7 @@ NAMED = {  # per faction: (name, what it does, its people in Veyl, the real-worl
         'mend in the cold and then march out with giants. Through the winter they store everything in their ice vaults '
         'and spend it all on the spring march (Treasury)', 'the Sami reindeer herders'),
     ('faeria', 'Green'): ('Growers',
-        'strengthens and toughens its units, roots them where they stand, shapes the board and improves its cards',
+        'strengthens and toughens its units, roots the enemies facing them and improves its cards',
         'The Terrace Growers: island farmers who raise living walls and plant their guards on them like crops. Their '
         'oldest guards turn to standing stone where they are planted and never move again, strike down their whole line '
         'of sight and root every foe in the valley (Monoliths)', 'the hill-fort builders of Iron Age Britain'),
