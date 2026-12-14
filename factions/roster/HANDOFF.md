@@ -22,9 +22,10 @@ below is updated, and this whole file is read again and every line that is false
    - each from a line of `../keyword-index.md` or `../keyword-index-always.md`, or one of Kaptain's ideas, and it must
      fit the faction's "does" sentence; the faction's own kernel concepts make its trigger happen often (a keyword
      whose trigger only the faction's added concepts make, like "when I go back to hand" for Arcanists, is out);
-   - only effects the test tool already has (`work/kwtest_core.js`: when = placed, attacks, moves, hit, struck,
-     kills, dies, ally_dies, ally_placed, healed, returned, spell_target, cast, drawn; do = stat, damage, heal, push,
-     back, refresh, reattack, eat, token, copy, copy_behind, supply, carry, draw, discard, free);
+   - new effects are wanted, never held back by the test tool: an effect the tool lacks gets its menu entry and hook
+     in `work/kwtest_core.js` (tested with `kwtest.js samples`); the tool has when = placed, attacks, moves, hit,
+     struck, kills, dies, ally_dies, ally_placed, healed, returned, spell_target, cast, drawn and do = stat, damage,
+     heal, push, back, refresh, reattack, eat, token, copy, copy_behind, supply, carry, draw, discard, free;
    - "how often" in its value line only from `work/moments/report.md` counts (`work/value.py` TIMES), never Claude's guess;
    - written by hand before the rule: a deck where every unit has it, on a cost-1 and a cost-6 unit, three copies over
      three rounds, against the enemy's best answer. Thrown out at once if it breaks. Kaptain's failed cases: a drawn
