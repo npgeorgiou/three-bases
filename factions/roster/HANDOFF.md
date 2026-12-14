@@ -13,18 +13,27 @@ below is updated, and this whole file is read again and every line that is false
 | 5. The map | done (a page only; made after step 6) | `factions/roster-map.html` |
 | 6. The 12 factions | agreed by Kaptain (8 from the old ideas, 4 real factions kept by hand); 6.8 open, below | `work/kernel_factions.md`, `.tsv`, `work/lists/`, `work/old_ideas.py` |
 | 7. Combos and partners | done: 5 partners each, Claude's verdict at Kaptain's word | `combos.tsv` |
-| 8. Seven answers, game plan, keywords | 8.1 and 8.2 done; 8.3: the 36 keywords made and checked (keyword_check 8.3 OK), waiting for Kaptain to agree | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `keywords-to-agree.md`, `work/keywords_make.py`, `work/moments/report.md`, `tools/roster_table_check.py` |
+| 8. Seven answers, game plan, keywords | 8.1 and 8.2 done; 8.3 to make again: Kaptain threw out all 36 (not played out, spammable, not fitting), plan below | `answers.tsv`, `plans.tsv`, `keywords.tsv`, `work/keywords_make.py`, `work/moments/report.md`, `tools/roster_table_check.py` |
 | 9. Kaptain agrees the 12 factions | to do | |
 
 ## Next work
-1. Kaptain reads `keywords-to-agree.md` and agrees or changes the 36 keywords. A change is made in
-   `work/keywords_make.py`, then `keywords_make.py` and `keyword_check.py 8.3` run again.
-2. Then each keyword is priced by real games (8.3, the end): its deck in `TEST` of `keywords_make.py`, then
-   `kwtest.js keyword <name> --price`. Most keywords need new effects in `work/kwtest_core.js` first (their `fx` names
-   them: copy_spell, cheaper, card, armor_beside, taunt, toll, step_back, swap_move, pull_strike, copy_enemy_hand,
-   place_enemy_back, burden, enemy_supply, place_cheaper, freeze, hand_drawn, ally_dies_row, banish, hand_cheaper,
-   struck_survives, enemy_placed_facing, discarded, excess, beside_target, dealt, taken), each tested with
-   `kwtest.js samples`.
+1. 8.3 again, all 36 in one pass, fast (Kaptain: about 2-3 hours). Delete the 36 in `work/keywords_make.py` and
+   `keywords-to-agree.md` first; read none of them. For each faction, 3 keywords:
+   - each from a line of `../keyword-index.md` or `../keyword-index-always.md`, or one of Kaptain's ideas, and it must
+     fit the faction's "does" sentence; the faction's own kernel concepts make its trigger happen often (a keyword
+     whose trigger only the faction's added concepts make, like "when I go back to hand" for Arcanists, is out);
+   - only effects the test tool already has (`work/kwtest_core.js`: when = placed, attacks, moves, hit, struck,
+     kills, dies, ally_dies, ally_placed, healed, returned, spell_target, cast, drawn; do = stat, damage, heal, push,
+     back, refresh, reattack, eat, token, copy, copy_behind, supply, carry, draw, discard, free);
+   - "how often" in its value line only from `work/moments/report.md` counts (`work/value.py` TIMES), never Claude's guess;
+   - written by hand before the rule: a deck where every unit has it, on a cost-1 and a cost-6 unit, three copies over
+     three rounds, against the enemy's best answer. Thrown out at once if it breaks. Kaptain's failed cases: a drawn
+     card 1 cheaper (three on board make spells free), +2 stat per move (a cost-1 unit gains +2 per supply), a copy
+     of an enemy card on every Place (a free card each play), a reward for dying in a faction that refuses to die,
+     an extra attack on kill in a faction of many small bodies, swapping allies in a faction that pushes enemies.
+2. Then one test page with all 36 (`node factions/roster/work/kwtest_page.js`, given to Kaptain as a download): for
+   each, the faction's deck with it against the same deck without it (40-60%), and a deck where every unit has it
+   against a plain deck. Failures are remade, never only priced down. Kaptain gets only those that pass, with win rates.
 3. 6.8, still open: Menders and Ascendants have no deck style that stands out; it blocks nothing.
 
 ## Open, for Kaptain to decide
