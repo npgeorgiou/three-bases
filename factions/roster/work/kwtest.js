@@ -24,26 +24,30 @@
    both sides (who starts alternates). The player is the game's computer player (Benchmark search) at DEPTH, the same
    on both sides; it plays an effect out where its search reaches it, so a keyword that pays later is played less well.
    A keyword's fx (keywords_make.py): [{"when": "round_end", "do": "stat", "stat": "def", "n": 1, "to": "me"}], plus
-   {"fixed": 1}, {"ranged": 1}, {"guard": 1} (enemies that can reach me must attack me) or {"armor": 1} (each hit on
-   me deals 1 less damage) as a flag. A card's stats are "strength|defence" from the
+   {"fixed": 1}, {"ranged": 1}, {"guard": 1} (enemies that can reach me must attack me), {"armor": 1} (each hit on
+   me deals 1 less damage) or {"brace": 1} (my strikes use my defence instead of my strength) as a flag. A card's stats are "strength|defence" from the
    budget (summary/09); its fx are its own text's effects, its keyword's are added.
    MENU (each effect: when, do, to, n; optional "if"):
-     when: placed, dies (me), ally_dies (an ally in my lane), hit (I'm hit and survive), struck (I hit an enemy and it
-           survives), kills (I kill), attacks (I attack),
+     when: placed, ally_placed (an ally is placed in my lane), dies (me), ally_dies (an ally in my lane), hit (I'm hit
+           and survive; "target" is the unit that hit me), struck (I hit an enemy and it survives), kills (I kill),
+           attacks (I attack), healed (I'm healed of damage), cast (a spell of mine is cast in my lane),
+           hand_round_end (at round end while my card is in hand: "stat" only, the card in hand grows),
            moves (I move to another cell), returned (I go back to hand),
            drawn (a card of mine makes me draw), spell_target (my spell targets me), base_mine (my lane's base becomes mine), base_lost (becomes the enemy's),
            pass (I pass), carry (my carry-over gains), round_end
      do:   stat (+n to "stat": str or def), damage (n, or "str" for my strength), heal (n, or "all"), supply (my lane +n,
            up to 12), carry (+n, up to 5), draw (n), token (a 1|1 of my shape, no supply, where I was), back (to hand),
            refresh (move and attack again), reattack (attack again), free (my attack costs nothing until I attack, this
-           round), copy (a copy of my card with no keywords to my hand), eat (the target dies, I gain its strength);
+           round), copy (a copy of my card with no keywords to my hand; with "to": "target", of the target's card), eat (the
+           target dies, I gain its strength), push (the target moves one row back in its camp; if that cell is taken
+           or outside the camp, it takes n damage), discard (my cheapest card in hand to the discard pile);
            token with "each": 1 puts a 1|1 in each of my cells
      to:   me, facing (the enemy facing me), reach (each enemy I can reach), adjacent (each ally adjacent to me),
            beside (each ally beside me in my row), lane (each ally in my lane), owner (me as a player: supply, carry, draw),
-           target (the enemy I hit or killed), behind (the ally behind me), behind_target (the enemy behind the one I killed)
+           target (the enemy I hit or killed), behind (the ally behind me), front_ally (the ally in front of me), behind_target (the enemy behind the one I killed)
      n:    a number, "str" (my strength), "def" (my defence), "beside" (allies beside me in my row), "excess" (the rest
            of the hit that killed), or "deaths" (allies of mine that died in my lane this round)
-     if:   attacked (I attacked this round), front (I'm in my front row)
+     if:   attacked (I attacked this round), front (I'm in my front row), back (I'm not in my front row)
    Effects the menu lacks (a spell aimed at a unit, a card in hand changing) cannot be tested here: say so, never fake it. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
