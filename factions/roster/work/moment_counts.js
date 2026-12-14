@@ -1,42 +1,35 @@
 #!/usr/bin/env node
-/* Step 8.3, the baseline: how often each moment of the game happens in real play, in four sets played apart:
-     plain   plain units of today's game: every cost 1-10, every shape (1 cell, line of 2, line of 3, 2x2) and Ranged,
-             no text; stats are the budget of summary/09 (defence gets the odd point); four decks with different curves
-     three   Tagma, Ashfang Horde and Exanimati, their 9 premade decks, on the game as it was on 3 November (0e626ac^)
-     five    Siegeworks, Arcanists, Wanderers, Echoes, Monoliths, their 10 premade decks, on the game of 4 November (52399da^)
-     seven   Horologers, Sunfeeders, Impi, Hospice Knights, Star Priests, Rootkin, The Long Guns, their 14 premade
-             decks, on the game of 4 November (52399da^)
-   Each set plays every pair of its decks (a deck against itself too) GAMES times; both sides are that version's own
-   Benchmark at DEPTH. Every action is compared with the state before it, so the counts mean the same in every version.
+/* Step 8.3, the baseline: how often each moment of the game happens in real play, in two sets played apart, both on
+   today's game:
+     plain    plain units: every cost 1-10, every shape (1 cell, line of 2, line of 3, 2x2) and Ranged, no text; stats are
+              the budget of summary/09 (defence gets the odd point); four decks with different curves; both sides are the
+              Benchmark at DEPTH
+     fifteen  the 15 test factions, each with its 2 best decks from the AI lab's deck search (moments/deck_search.txt: the
+              highest share won against the pool); both sides are the network moments/tabula_rasa_65.json, playing as in
+              its tests (it scores the board after each of its moves and plays the best)
+   Each set plays every pair of its decks (a deck against itself too) GAMES times, on both cores. Every action is
+   compared with the state before it.
      node factions/roster/work/moment_counts.js <set> [games per pair] [depth]   -> factions/roster/work/moments/<set>.tsv
      node factions/roster/work/moment_counts.js report                            -> factions/roster/work/moments/report.md */
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm'), { execSync } = require('child_process');
-const ROOT = path.join(__dirname, '..', '..', '..'), OUT = path.join(__dirname, 'moments');
+const fs = require('fs'), path = require('path'), vm = require('vm'), { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+const ROOT = path.join(__dirname, '..', '..', '..'), OUT = path.join(__dirname, 'moments'), THREADS = 2;
 const SETS = {
-  plain: { commit: null, decks: 'plain', what: 'plain units of every cost and shape, today\'s game' },
-  three: { commit: '0e626ac^', decks: /^p-[thx]/, what: 'Tagma, Ashfang Horde, Exanimati (game of 3 November)' },
-  five: { commit: '52399da^', decks: /^p-[grwem]\d/, what: 'Siegeworks, Arcanists, Wanderers, Echoes, Monoliths (game of 4 November)' },
-  seven: { commit: '52399da^', decks: /^p-[cdabsol]\d/, what: 'Horologers, Sunfeeders, Impi, Hospice Knights, Star Priests, Rootkin, The Long Guns (game of 4 November)' },
+  plain: { decks: 'plain', what: 'plain units of every cost and shape, played by the Benchmark' },
+  fifteen: { decks: 'search', net: 'tabula_rasa_65.json', what: 'the 15 test factions, their 2 best decks of the deck search, played by the network Tabula rasa 65' },
 };
 const ROUNDS = 8;
 
-function engineOf(commit) {
-  const read = n => commit ? execSync(`git show ${commit}:src/game/${n}`, { cwd: ROOT, maxBuffer: 1 << 26 }).toString()
-    : fs.readFileSync(path.join(ROOT, 'src', 'game', n), 'utf8');
-  const code = read('parts.txt').split('\n').map(s => s.trim()).filter(n => /^js\/(00-intro|cards\/|rules\/|ai\/)/.test(n)).map(read).join('');
-  return commit ? todaysStart(code) : code;
-}
-/** An old version plays with today's start: today's carry-over, starting hand and draws per round. */
-function todaysStart(code) {
-  const now = fs.readFileSync(path.join(ROOT, 'src', 'game', 'js', 'rules', '00-header.js'), 'utf8');
-  for (const k of ['START_CARRY', 'START_HAND', 'DRAW_PER_ROUND']) code = code.replace(new RegExp(k + ' = \\d+'), now.match(new RegExp(k + ' = \\d+'))[0]);
-  return code;
+/** Today's game (cards, rules, computer) and, for a network player, the lab's network code. */
+function engineOf(net) {
+  const read = f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8');
+  const game = read('game/parts.txt').split('\n').map(s => s.trim()).filter(n => /^js\/(00-intro|cards\/|rules\/|ai\/)/.test(n)).map(n => read('game/' + n)).join('');
+  return net ? game + ['decks.js', 'benchmark-v1.js', 'known.js', 'ifelse-fields.js', 'network-encode.js', 'network-play.js'].map(n => read('lab/js/engine/' + n)).join('\n') : game;
 }
 
 const harness = `
-;globalThis.__run = function (which, games, depth, ROUNDS) {
-  let seed = 12345;
+;globalThis.__run = function (which, games, depth, ROUNDS, part, parts, searchText, netData) {
+  let seed = 12345 + part;
   Math.random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   let decks;
   if (which === 'plain') {
@@ -62,11 +55,24 @@ const harness = `
       deck('plain mixed', [['m', range(1, 10), 1], ['r', range(2, 10), 1], ['l2', range(2, 10), 1], ['q', range(4, 10), 1], ['l3', range(5, 7), 1]]),
     ];
   } else {
-    const rx = new RegExp(which);
-    decks = PREMADE.filter(d => rx.test(d.id)).map(d => { DECKS['m_' + d.id] = { name: d.name, fac: CARDS[Object.keys(d.cards)[0]].fac, list: Object.entries(d.cards) }; return 'm_' + d.id; });
+    // the deck search's export: a faction line, then one line per deck: "  name (NN% against the pool): 3x Card, 2x Card"
+    const facOf = {}; for (const d of Object.values(DECKS)) facOf[d.name] = d.fac;
+    const byFac = {}; let fac = null;
+    for (const line of searchText.split('\\n')) {
+      const f = line.match(/^(\\S.*):$/); if (f && facOf[f[1]]) { fac = facOf[f[1]]; byFac[fac] = []; continue; }
+      const m = line.match(/^  (.+) \\((\\d+)% against the pool\\): (.+)$/); if (!m || !fac) continue;
+      const list = m[3].split(', ').map(x => { const [, n, name] = x.match(/^(\\d+)x (.+)$/); const k = Object.keys(CARDS).find(k => CARDS[k].fac === fac && CARDS[k].name === name && !CARDS[k].token); if (!k) throw new Error('no card ' + name); return [k, +n]; });
+      byFac[fac].push({ name: m[1], won: +m[2], list });
+    }
+    decks = [];
+    for (const f of Object.keys(byFac)) for (const d of byFac[f].sort((a, b) => b.won - a.won).slice(0, 2)) { const k = 'm_' + decks.length; DECKS[k] = { name: d.name, fac: f, list: d.list }; decks.push(k); }
   }
+  const net = netData ? net3FromData(netData) : null;
+  if (net && net.views) net.views();
+  const choose = s => (net ? chooseNetActionEx(s, net, { replies: false, explore: 0 }).a : chooseIfelseAction(s, cfg));
+  const redraw = (s, p) => (net ? netRedraw(s, p, net) : aiMulligan(s, p));
   const C = {}, R = {}, reached = new Array(ROUNDS + 2).fill(0), G = { failed: 0, games: 0, rounds: 0, wins: 0, noWinner: 0, bothLose: 0, cap: 0, actions: 0, picks: 0 };
-  // a game's counts are kept apart and added only when it ends without an error (an old version can fail on a card)
+  // a game's counts are kept apart and added only when it ends without an error
   let gC, gR;
   const add = (m, r, n = 1) => { if (!n) return; gC[m] = gC[m] || {}; gC[m][r] = (gC[m][r] || 0) + n; };
   const state = (name, r, v) => { gR[name] = gR[name] || {}; const x = gR[name][r] = gR[name][r] || [0, 0]; x[0] += v; x[1]++; };
@@ -79,16 +85,17 @@ const harness = `
   const pairs = [];
   for (let i = 0; i < decks.length; i++) for (let j = i; j < decks.length; j++) pairs.push([decks[i], decks[j]]);
   const cfg = { ...BENCH_VALUES, depth };
+  let job = -1;
   for (let g = 0; g < games; g++) for (const [d0, d1] of pairs) {
-    const s = newGame(d0, d1);
+    if (++job % parts !== part) continue;                     // this thread's share of the games
+    const s = newGame(g % 2 ? d1 : d0, g % 2 ? d0 : d1);
     s.noFx = true;
-    for (const p of [0, 1]) aiMulligan(s, p);
-    if (typeof endRedraws === 'function') endRedraws(s);
-    else { s.redrawDone = true; for (const p of [s.starter, 1 - s.starter]) drawCards(s, p, DRAW_PER_ROUND); }   // an old version: round 1's draw
+    for (const p of [0, 1]) redraw(s, p);
+    endRedraws(s);
     gC = {}; gR = {};
     let i = 0, acts = 0, picks = 0;
     try { for (; i < 4000 && s.winner === null && s.round <= 30; i++) {
-      const a = chooseIfelseAction(s, cfg), me = s.cur, r = Math.min(s.round, ROUNDS), b = look(s);
+      const a = choose(s), me = s.cur, r = Math.min(s.round, ROUNDS), b = look(s);
       if (a.t === 'pass' && s.passed !== null) {   // this pass ends the round: what the board holds at round end
         state('units on the board, each player', r, s.units.length / 2);
         state('front cells filled, each player (of 9; a cancelled dot counts)', r, [0, 1].reduce((n, p) => n + LANES.reduce((m, l) => m + dotState(s, l).filter(d => d === p || d === 'x').length, 0), 0) / 2);
@@ -144,10 +151,11 @@ const harness = `
         if (!end) for (const l of LANES) if (n.pool[p][l] > b.pool[p][l]) add('a lane gains supply from a card, ' + mine(p), r, n.pool[p][l] - b.pool[p][l]);
       }
       b.owner.forEach((o, l) => { if (o !== n.owner[l]) add('a base changes owner' + at, r); });
-    } } catch (e) { G.failed++; continue; }
+    } } catch (e) { G.failed++; if (!G.error) G.error = String(e.stack).split('\\n').slice(0, 3).join(' | '); continue; }
     G.games++; G.actions += acts; G.picks += picks;
     for (const m in gC) for (const r in gC[m]) { C[m] = C[m] || {}; C[m][r] = (C[m][r] || 0) + gC[m][r]; }
     for (const m in gR) for (const r in gR[m]) { R[m] = R[m] || {}; const x = R[m][r] = R[m][r] || [0, 0]; x[0] += gR[m][r][0]; x[1] += gR[m][r][1]; }
+    if (s.fxLooped && !G.loop) G.loop = DECKS[d0].name + ' / ' + DECKS[d1].name + ' g' + g + ': ' + s.log.slice(0, 14).reverse().map(x => x.m).join(' | ');
     if (i >= 4000 || s.round > 30) G.cap++;
     if (s.winner === 0 || s.winner === 1) G.wins++; else if (s.winner === 'lost') G.bothLose++; else G.noWinner++;
     G.rounds += Math.min(s.round, 30);
@@ -157,14 +165,36 @@ const harness = `
   return { C, R, G, reached, decks: decks.map(d => DECKS[d].name), pairs: pairs.length };
 };`;
 
-function run(set, games, depth) {
-  const S = SETS[set], ctx = { console, performance: { now: () => 0 }, structuredClone };
+/** One thread's share of a set's games. */
+function playPart(set, games, depth, part, parts) {
+  const S = SETS[set], ctx = { console, performance, structuredClone, atob, btoa, WebAssembly };
   vm.createContext(ctx);
-  vm.runInContext(engineOf(S.commit) + harness, ctx, { filename: set + '.js' });
-  const t = Date.now(), { C, R, G, reached, decks, pairs } = ctx.__run(S.decks === 'plain' ? 'plain' : S.decks.source, games, depth, ROUNDS);
+  vm.runInContext(engineOf(S.net) + harness, ctx, { filename: set + '.js' });
+  const searchText = S.decks === 'search' ? fs.readFileSync(path.join(OUT, 'deck_search.txt'), 'utf8') : null;
+  const netData = S.net ? JSON.parse(fs.readFileSync(path.join(OUT, S.net), 'utf8')).network : null;
+  return ctx.__run(S.decks, games, depth, ROUNDS, part, parts, searchText, netData);
+}
+/** Adds one thread's counts into the total. */
+function merge(T, P) {
+  if (!T) return P;
+  for (const m in P.C) for (const r in P.C[m]) { T.C[m] = T.C[m] || {}; T.C[m][r] = (T.C[m][r] || 0) + P.C[m][r]; }
+  for (const m in P.R) for (const r in P.R[m]) { T.R[m] = T.R[m] || {}; const x = T.R[m][r] = T.R[m][r] || [0, 0]; x[0] += P.R[m][r][0]; x[1] += P.R[m][r][1]; }
+  for (const k in P.G) if (typeof P.G[k] === 'number') T.G[k] = (T.G[k] || 0) + P.G[k]; else T.G[k] = T.G[k] || P.G[k];
+  P.reached.forEach((n, i) => { T.reached[i] += n; });
+  return T;
+}
+async function run(set, games, depth) {
+  const S = SETS[set], t = Date.now();
+  const results = await Promise.all(Array.from({ length: THREADS }, (_, part) => new Promise((ok, fail) => {
+    const w = new Worker(__filename, { workerData: { set, games, depth, part, parts: THREADS } });
+    w.on('message', ok); w.on('error', fail);
+  })));
+  const { C, R, G, reached, decks, pairs } = results.reduce(merge, null);
+  if (G.error) console.log('first error:', G.error);
+  if (G.loop) console.log('first effect loop:', G.loop);
   const head = ['moment', 'per game', 'per round', ...Array.from({ length: ROUNDS }, (_, i) => 'r' + (i + 1) + (i + 1 === ROUNDS ? '+' : ''))];
   const L = [`# set\t${set}\t${S.what}`, `# decks\t${decks.join(', ')}`,
-    `# games\t${G.games} (${pairs} deck pairs x ${games}; ${G.failed} stopped by an error of that version and left out), Benchmark depth ${depth}, ${((Date.now() - t) / 1000).toFixed(0)} s`,
+    `# games\t${G.games} (${pairs} deck pairs x ${games}; ${G.failed} stopped by an error and left out), ${S.net ? 'played by the network ' + S.net : 'Benchmark depth ' + depth}, ${((Date.now() - t) / 1000).toFixed(0)} s`,
     `# ends\t${G.wins} won, ${G.bothLose} both lose, ${G.noWinner} no winner, ${G.cap} stopped at round 30 or 4000 actions; rounds per game ${(G.rounds / G.games).toFixed(1)}; actions per game ${(G.actions / G.games).toFixed(1)}, choices inside cards per game ${(G.picks / G.games).toFixed(1)}`,
     `# games reaching round 1 to ${ROUNDS - 1}, then rounds played from ${ROUNDS} on\t${reached.slice(1, ROUNDS + 1).join(' ')}`,
     `# per game and per round: both players together; r1-r${ROUNDS - 1}: per game that reached that round; r${ROUNDS}+: per round played from round ${ROUNDS} on`,
@@ -196,8 +226,8 @@ function report() {
     }
   }
   const sets = Object.keys(info);
-  const out = ['# How often each moment happens in play: the four sets',
-    'Made by `node factions/roster/work/moment_counts.js report` from the four files in this folder. For the chat that makes the',
+  const out = ['# How often each moment happens in play: the two sets',
+    'Made by `node factions/roster/work/moment_counts.js report` from the two files in this folder. For the chat that makes the',
     'keywords (step 8.3): a keyword is made only at a moment that happens often in these games, or that the faction\'s own',
     'cards make happen often. Each set\'s file has the same counts per round (r1 to r8+).', ''];
   for (const s of sets) out.push(`## ${s}`, ...info[s].map(x => '- ' + x), '');
@@ -209,6 +239,7 @@ function report() {
 }
 
 const [set, games, depth] = process.argv.slice(2);
-if (set === 'report') report();
+if (!isMainThread) parentPort.postMessage(playPart(workerData.set, workerData.games, workerData.depth, workerData.part, workerData.parts));
+else if (set === 'report') report();
 else if (SETS[set]) run(set, +(games || 3), +(depth || 3));
 else console.log('sets: ' + Object.keys(SETS).join(', ') + ', report');

@@ -12,7 +12,7 @@ Each answer cell ends with the faction's concepts it stands on, in brackets: "ki
 The plans: every faction has every column filled; its jobs (take, hold, remove) are three different synergies of the
 faction (work/synergies.tsv, written "a+b"), none of them two stats only (a buff is no synergy); each column's words
 differ from every other faction's; no words that break the game's rules. Each plan's numbers stay within what the
-board holds in real games (factions/roster/work/moments/<set>.tsv, the best of the four sets in that round): front
+board holds in real games (factions/roster/work/moments/<set>.tsv, the best of the two sets in that round): front
 cells filled, bases held and cards in hand in the round it is strong from (strong_from), and the supply of a lane with
 units in the round its key cards are played (key_round), which must pay for them (key_cost). That supply is the
 supply all lanes gave at round start times 3, divided by the lanes with a unit.
@@ -66,7 +66,7 @@ def bad_words(text):
 
 
 def board():
-    """For each row of the board at round end: the best of the four sets, by round (index 1-8; 8 = round 8 and later)."""
+    """For each row of the board at round end: the best of the two sets, by round (index 1-8; 8 = round 8 and later)."""
     best = {}
     folder = os.path.join(ROSTER, "work", "moments")
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:

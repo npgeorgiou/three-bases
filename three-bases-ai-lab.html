@@ -4533,6 +4533,11 @@ function fxRun(s, c, ops) {
 function fxFire(s, on, u, extra = {}) {
   const card = cardOf(u);
   if (!card || !card.fx) return;
+  if ((s.fxDepth || 0) > 40) { if (!s.fxLooped) { s.fxLooped = true; log(s, 'Effects keep setting each other off: the chain stops here.'); } return; }   // a runaway loop of effects stops here
+  s.fxDepth = (s.fxDepth || 0) + 1;
+  try { fxFireAll(s, on, u, extra, card); } finally { s.fxDepth--; }
+}
+function fxFireAll(s, on, u, extra, card) {
   card.fx.forEach((f, i) => {
     if (f.on !== on) return;
     if (extra.ev && f.of && !(cardOf(extra.ev)[f.of] || (extra.ev.kw && extra.ev.kw[f.of]))) return;

@@ -35,4 +35,6 @@ const fr = p => frontRow(p), bk = p => backRow(p);
   ok('High Priestess of the Moon: Place makes the allies\' Omens happen', strengthOf(u) === 2, strengthOf(u)); }
 { const s = fresh(), p = s.cur, q = 1 - p; put(s, p, 'd_victim', 0, fr(p), 0); put(s, p, 'd_victim', 0, fr(p), 2); const e = put(s, q, 'b_spearman', 0, bk(q), 1); e.pd = 10;
   put(s, p, 'd_pyramid', 0, bk(p), 0); ok('Temple Pyramid: 2 damage per other ally, then they die', e.dmg >= 4 && !s.units.some(x => x.card === 'd_victim'), e.dmg); }
+{ const s = fresh(), p = s.cur, q = 1 - p; const a = put(s, p, 'w_khan', 2, fr(p), 0); put(s, p, 'w_khan', 1, fr(p), 1); put(s, q, 'w_khan', 0, fr(q), 0); put(s, q, 'w_sweeper', 2, fr(q), 1); let err = null;
+  try { fxRelocate(s, a, 'is sent away'); } catch (e) { err = e.message; } ok('Khans of the Roads and a Plains Sweeper sending each other away in a circle: the chain stops instead of looping forever', !err && s.fxLooped, err || 'no stop'); }
 return out.join('\n') + '\n' + (fails ? fails + ' failed' : 'all passed');

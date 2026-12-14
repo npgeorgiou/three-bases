@@ -18,14 +18,10 @@ below is updated, and this whole file is read again and every line that is false
 
 ## Next work
 1. The game plays Kaptain's start (5 supply, 5 cards, 1 draw every round, round 1 included, after the redraws), with
-   the 15 old factions as test factions (2 premade decks each) for the AI; every keyword on their units has its line in
-   `js/ai/keyword-worth.js`, so the lab tunes a value for each. `work/moment_counts.js` gives the old versions the same
-   start. Claude's own checks of the Benchmark on 2 cores (400 games each at depth 1: keyword values from the card
-   budget, the worth of a card in hand doubled, the worth of carry-over halved) all came out even, so its values stay
-   as they are. Next, Kaptain in the AI lab page: he trains the learning AI against the Benchmark until it beats it,
-   tunes the Benchmark against that AI, trains the AI again against the better Benchmark, and makes good decks per
-   faction in the Decks tab; then gives Claude the AI. Then Claude plays the four sets of `work/moments/` (plain, three,
-   five, seven) again with Kaptain's AI through `work/moment_counts.js` and remakes their report.
+   the 15 old factions as test factions for the AI. The baseline of step 8.3 is two sets on today's game: plain units
+   played by the Benchmark, and the 15 test factions with the 2 best decks each from Kaptain's deck search
+   (`work/moments/deck_search.txt`), played by his network `work/moments/tabula_rasa_65.json`. Its report,
+   `work/moments/report.md`, is what step 8.3 reads.
 2. `../keyword-index.md`: the keyword table of other card games, one line per keyword (game, name, what it does, the
    idea it gives this board). Kaptain's sources: https://wiki.leagueoflegends.com/en-us/LoR:Keywords (negative
    keywords too), https://www.faeria.com/the-hub/guide/443-keyword-rulings, Magic's keywords, and other card games.

@@ -20,9 +20,9 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
       cares about most. A script written at this step (`tools/roster_table_check.py`) checks each answer against the
       faction's concepts and fails on words that break the game's rules ("move first", "strikes first", "placed at
       round end").
-   2. The baseline comes first, read whole: `work/moments/report.md`, made by `work/moment_counts.js`, which plays four
-      sets of games apart, each on its own version of the game: plain units of every cost and shape; Tagma, Ashfang
-      Horde and Exanimati; the five factions of 3 November; the seven of 4 November. It counts per game and per round
+   2. The baseline comes first, read whole: `work/moments/report.md`, made by `work/moment_counts.js`, which plays two
+      sets of games apart on today's game: plain units of every cost and shape, played by the Benchmark; the 15 test
+      factions with the 2 best decks each from the AI lab's deck search, played by Kaptain's trained network. It counts per game and per round
       how often each moment happens (a unit moves, 2 or more units die in one action, a base changes owner, a unit is
       hit and survives, a unit returns to hand, a card is drawn by a card...) and what the board holds at each round
       end (units, front cells filled, lanes with a unit, supply, hand, deck, bases held). The old factions show what
@@ -35,7 +35,7 @@ rules every step follows; the words are in `steps-1-9-words-and-rules.md`.
       faction. Its timings and what it needs on the board are what real games show: six number columns, the round it is
       strong from (strong_from) with the front cells filled, bases held and cards in hand it needs then (front, bases,
       hand), and the round its key cards are played (key_round) with their cost (key_cost); `tools/roster_table_check.py`
-      fails a plan that needs more than the best of the four sets holds in that round, or key cards a lane with units
+      fails a plan that needs more than the best of the two sets holds in that round, or key cards a lane with units
       can't pay for then (in round 2 a lane gives about 2: "its spells in round 2" fails for spells of 4). A walk on the board, cell by cell with the enemy's one action between, comes last and only checks the
       plan, with a supply sheet (`game-rules-for-designers.md`, 1b).
    Steps 8.3 to 8.6 split the work three ways: 8.3 makes the keywords (what each does and what it is worth), 8.4
