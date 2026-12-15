@@ -1,8 +1,0 @@
-==================================================================
-1. EXPEDITION AND ROOMS
-==================================================================
-- Two players on one screen. Each player controls one hero.
-- No walking and no stress. An expedition is a series of rooms.
-- Each room is a fight. When the fight ends, the players explore the room, then go on to the next room.
-- Monsters leave loot.
-- The last room of an expedition is a boss. After it the heroes return to town and are upgraded.

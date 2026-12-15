@@ -1,8 +1,0 @@
-==================================================================
-3. ITEMS, GOLD AND SCORE
-==================================================================
-- Some killed tiles drop an item. The sidebar holds three items.
-- Killed tiles pay gold.
-- Gold carries over to the next level. At the start of a level the hero buys items with it.
-- A run ends when the hero's health reaches 0.
-- The score is the gold collected during the run.

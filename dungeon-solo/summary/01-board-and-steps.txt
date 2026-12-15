@@ -1,8 +1,0 @@
-==================================================================
-1. BOARD AND STEPS
-==================================================================
-- One player. The board is a 3x3 grid of tiles. There are no cards.
-- The hero stands on one tile. A step moves the hero onto a tile next to it: up, down, left or right, never diagonally and never to any of the 9.
-- The tile the hero leaves is refilled at once with a random tile.
-- The hero's strength, defence, health and items are shown in a sidebar.
-- The hero does not level up.

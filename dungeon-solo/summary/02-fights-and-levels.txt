@@ -1,7 +1,0 @@
-==================================================================
-2. FIGHTS AND LEVELS
-==================================================================
-- A step onto a monster tile starts a mutual strike: the hero and the tile strike each other at the same time, each with its own strength.
-- A level ends when the boss tile is killed.
-- The boss comes through the refill: after a fixed number of killed tiles, the next refilled tile is the boss. It stays on the grid until the hero kills it.
-- Each level is harder than the one before: the random refill draws more dangerous tiles.
