@@ -55,6 +55,7 @@ Game source is `src/game/`, joined in `src/game/parts.txt` order by `python3 too
 - `python3 tools/find.py card <name>` — the card's data line and its summary lines.
 - `python3 tools/find.py where <identifier>` — definition and uses in the game code.
 - `python3 tools/find.py doc <text>` — matching lines in summary/ and factions/.
+- `python3 library/cards_db/keyword_lift.py <faction letter or name> [concept ...]` — run from `library/cards_db`: the keywords that the cards of each concept also carry, compared with the average of their game (a faction's kernel concepts when none are given).
 - `python3 factions/roster/work/make_faction.py "<concept>" ["<concept>" ...] [--alone]` — one faction made from the concepts given, the way step 6 makes the roster's factions; it fits in with the roster's factions unless `--alone`; written to `factions/roster/work/made/`.
 - `node factions/roster/work/kwtest.js keyword <name> --price` / `card <letter> <name>` — real games (computer player one move ahead, both cores) that test a roster keyword or test card written as data; `samples` tests the tool. The same games on every core of Kaptain's computer: `factions/roster/kwtest.html`, made by `node factions/roster/work/kwtest_page.js` (given to him as a download).
 - `python3 tools/network_check.py factions/designs/<faction>.txt` — the network check of a faction design (synergies, cards, decks: setups per cash-in, cards in two synergies, needs with no maker, twins). Format in the tool's header.

@@ -37,6 +37,7 @@ game has 10 or fewer (`--texts` for all). Each game counts the same in rankings,
 | Ideas for a card that does X and Y | `both <X> <Y>` (cards that do both, with texts) |
 | How do two cards work together? | `<game> combo "<A>" "<B>"`, `<game> partners "<card>"` |
 | Is a set of cards a working deck or faction? | `<game> analyze "<card>, <card>, ..."` (plan, what feeds what, what is missing) |
+| Which keywords go with a concept? | `python3 keyword_lift.py <faction letter or name> [concept ...]` (keywords the concept's cards carry more often than their game's average) |
 | Which values can I ask for? | `list concepts`, `list happenings` |
 
 ## Known gaps
