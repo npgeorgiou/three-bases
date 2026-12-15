@@ -1,0 +1,6 @@
+==================================================================
+2. ROUNDS, RANKS AND ABILITIES
+==================================================================
+- In every round every character, friendly and enemy, acts once.
+- Every character, hero or enemy, has 3 abilities.
+- Characters stand in ranks, which are line positions. Each ability names the ranks it can be used from and the ranks it can hit.

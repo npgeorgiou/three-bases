@@ -1,0 +1,5 @@
+==================================================================
+3. HOW ABILITIES ARE MADE
+==================================================================
+- Every ability of a hero, tile or item is a mechanic family taken from the 12 factions of the Three Bases roster (factions/roster/work/kernel_factions.md) and the card library (library/README.md).
+- Only mechanics are taken, never names or wording from other games.

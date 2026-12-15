@@ -1,0 +1,17 @@
+IDEAS (Claude's suggestions, not agreed)
+
+Ranks
+- 3 ranks per side, because Three Bases camps have 3 rows.
+- Example of an ability tied to ranks: usable only from rank 1, hits only ranks 1 and 2 of the enemy. A second ability of the same character works from rank 3 and hits any enemy rank. A third moves an ally one rank back.
+
+Loot
+- Gold: spent in town to upgrade a hero (more strength, more defence, or a better ability).
+- Items: carried by a hero during one expedition; each adds a fixed bonus.
+- Potions: heal a hero during an expedition.
+
+Exploring a room after a fight
+- The room offers a few things, for example a chest, a trapped chest, a place to rest.
+- The two players choose one together. Each choice has a cost: health or risk.
+
+Heroes and enemies
+- Each hero and enemy is built from one mechanic family of the 12 factions, with 3 abilities that differ in which ranks they use and hit.
