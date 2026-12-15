@@ -1,9 +1,7 @@
 # Open work
 
-- Which neighbours count for a step: the four sides only, or the diagonals too.
-- How many killed tiles before the boss.
-- How the next level gets harder when the hero does not level up.
-- What items are, where they come from, how many fit in the sidebar.
-- The heroes: how many, and what each does.
-- What ends a run and what the score is.
-- What each kind of tile pays.
+- How many killed tiles before the boss (to be found in play).
+- How many heroes, and what each does.
+- What each kind of tile is and pays; whether traps exist (see ideas.txt).
+- What items do and what they cost.
+- The idea, the fantasy and the look of the game (a design doc is not written).
