@@ -2,6 +2,7 @@
 
 A line joins two cards of one deck when a player would say "A does this for B". These rules decide, with their exceptions,
 not taste. A case in cases/network.tsv written by Kaptain ("Kaptain <date>" in its source) is his decision.
+The reasons quoted in these rules are the wording network.py gives a line; links.sqlite stores each with the second card's side added (LINKS_PLAN.md, `with_b_side`).
 
 - L1 A line comes from what a card's TEXT does, never from what every card does or is. Every card can be played, drawn,
   discarded, can attack and has Life: none of these makes a line (Chump Whump -> Get Excited!: no, any card can be discarded;

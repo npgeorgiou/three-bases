@@ -1,10 +1,10 @@
 letter	a	b	cards	games	level	in_kernel	text
-A	aoe_damage	draw	1.59	6	3.0	2	waits: makes enemy units die
+A	aoe_damage	draw	1.59	6	3.0	2	waits: makes enemy units die, which sets off {B}
 A	draw	repeat_trigger	1.6	5	3.0	2	repeats: repeats its On Reveal effects
-A	cost_reduction	generate_cards	1.4	5	3.0	2	type: creates cards: more different cards to play
+A	cost_reduction	generate_cards	1.4	5	3.0	2	type: creates cards: more different cards to play, which {B} needs
 A	generate_cards	repeat_trigger	1.35	3	3.0	2	repeats: repeats its On Reveal effects
-A	cost_reduction	draw	1.34	3	3.0	2	cheaper: makes you draw cards
-A	aoe_damage	spell_power	1.28	3	2.88	2	waits: damages enemy units or players
+A	cost_reduction	draw	1.34	3	3.0	2	cheaper: makes you draw cards, which makes {B} cheaper
+A	aoe_damage	spell_power	1.28	3	2.88	2	waits: damages enemy units or players, which sets off {B}
 A	cost_reduction	repeat_trigger	1.88	2	3.0	2	repeats: repeats its On Reveal effects
 A	generate_cards	spell_power	1.29	2	3.0	2	stronger: makes the Create it gives stronger
 A	cost_reduction	high_cost	8.79	7	3.0	1	cheaper: can make it cheaper
@@ -13,7 +13,7 @@ A	copy	draw	3.19	6	3.0	1	waits: puts it into play: its summon effect goes off
 A	copy	generate_cards	3.07	6	3.0	1	waits: puts it into play: its summon effect goes off
 A	draw	free_play	6.21	5	3.0	1	waits: plays it: its effect goes off
 A	aoe_damage	free_play	1.2	5	3.0	1	waits: plays it: its effect goes off
-A	free_play	repeat_trigger	3.03	4	3.0	1	waits: is played
+A	free_play	repeat_trigger	3.03	4	3.0	1	waits: is played, which sets off {B}
 A	draw	return_from_board	4.55	3	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 A	generate_cards	return_from_board	4.44	3	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 A	aoe_damage	return_from_board	3.39	3	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
@@ -22,16 +22,16 @@ A	free_play	spell_power	3.17	3	3.0	1	waits: plays it: its effect goes off
 A	high_cost	spell_power	3.03	3	3.0	1	type: is a spell it needs played for its count
 A	cost_reduction	return_from_board	3.02	3	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 A	repeat_trigger	return_from_board	2.81	3	2.79	1	waits: returns it to hand: its Play or summon effect goes off again
-A	cost_reduction	free_play	2.8	3	3.0	1	cheaper: is played
+A	cost_reduction	free_play	2.8	3	3.0	1	cheaper: is played, which makes {B} cheaper
 A	copy	repeat_trigger	1.94	3	3.0	1	repeats: repeats its On Reveal effects
-A	copy	cost_reduction	1.71	3	3.0	1	type: creates cards: more different cards to play
+A	copy	cost_reduction	1.71	3	3.0	1	type: creates cards: more different cards to play, which {B} needs
 A	bounce_enemy	draw	5.49	2	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 A	bounce_enemy	generate_cards	3.59	2	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 A	repeat_trigger	silence	3.09	2	2.85	1	repeats: repeats its On Reveal effects
 A	bounce_enemy	cost_reduction	2.55	2	2.9	1	waits: returns it to hand: its Play or summon effect goes off again
 A	aoe_damage	bounce_enemy	2.38	2	2.57	1	waits: returns it to hand: its Play or summon effect goes off again
-A	cost_reduction	multi_target_attack	1.76	2	3.0	1	cheaper: damages the enemy player
-A	aoe_damage	silence	1.63	2	2.73	1	type: damages enemy units or players
+A	cost_reduction	multi_target_attack	1.76	2	3.0	1	cheaper: damages the enemy player, which makes {B} cheaper
+A	aoe_damage	silence	1.63	2	2.73	1	type: damages enemy units or players, which {B} needs
 A	junk_cards	repeat_trigger	1.3	2	2.45	1	repeats: repeats its On Reveal effects
 A	free_play	return_from_board	7.75	4	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 A	copy	high_cost	1.46	4	3.0	0	waits: is a spell whose playing sets off its effect
@@ -48,39 +48,39 @@ A	bounce_enemy	silence	0.0	2	1.95	0	waits: returns it to hand: its Play or summo
 B	cheat_death	revive	3.45	5	3.0	2	type: dies, comes back and dies again: {B} brings them back
 B	cheat_death	ping	1.37	5	2.9	2	waits: kills it for its death effect
 B	ping	revive	3.29	4	3.0	2	type: makes your units die: {B} brings them back
-B	heal	ping	1.85	4	3.0	2	type: damages the enemy player
+B	heal	ping	1.85	4	3.0	2	type: damages the enemy player, which {B} needs
 B	revive	stat_loss	1.82	4	3.0	1	type: {A} puts your units there, and {B} acts on units in its lane
-B	permanent_growth	revive	1.76	4	3.0	1	type: puts your units into play
-B	discard	revive	3.97	3	3.0	1	type: makes you discard cards
-B	resource_gain	revive	1.67	3	3.0	1	type: lets you gain the second resource (Bones)
-B	heal	permanent_growth	1.32	3	3.0	1	waits: more health or protection: survives damage
-B	discard	ping	2.01	2	3.0	1	type: damages enemy units or players
-B	permanent_growth	resource_gain	1.31	5	3.0	0	type: lets you gain the second resource (Bones)
-B	discard	permanent_growth	1.8	3	3.0	0	type: makes you discard cards
-B	block_armor	resource_gain	1.41	2	3.0	0	type: lets you gain the second resource (Bones)
-C	attack_gain	summon	1.96	7	3.0	2	waits: puts your units into play
-C	attack_gain	buff	2.34	6	3.0	2	stronger: more health
+B	permanent_growth	revive	1.76	4	3.0	1	type: puts your units into play, which {B} needs
+B	discard	revive	3.97	3	3.0	1	type: makes you discard cards, which {B} needs
+B	resource_gain	revive	1.67	3	3.0	1	type: lets you gain the second resource (Bones), which {B} needs
+B	heal	permanent_growth	1.32	3	3.0	1	waits: more health or protection: survives damage, which sets off {B}
+B	discard	ping	2.01	2	3.0	1	type: damages enemy units or players, which {B} needs
+B	permanent_growth	resource_gain	1.31	5	3.0	0	type: lets you gain the second resource (Bones), which {B} needs
+B	discard	permanent_growth	1.8	3	3.0	0	type: makes you discard cards, which {B} needs
+B	block_armor	resource_gain	1.41	2	3.0	0	type: lets you gain the second resource (Bones), which {B} needs
+C	attack_gain	summon	1.96	7	3.0	2	waits: puts your units into play, which sets off {B}
+C	attack_gain	buff	2.34	6	3.0	2	stronger: more health, which {B} uses
 C	attack_gain	fight_enemy	5.22	4	3.0	2	stronger: more power: its text uses the damage it deals
-C	buff	summon	2.44	4	3.0	2	waits: puts your units into play
-C	buff	temporary_buff	6.97	3	3.0	2	stronger: more health
-C	summon	temporary_buff	1.82	3	3.0	2	waits: puts your units into play
-C	damage_reduction	summon	1.71	3	2.81	2	waits: more health or protection: survives damage
+C	buff	summon	2.44	4	3.0	2	waits: puts your units into play, which sets off {B}
+C	buff	temporary_buff	6.97	3	3.0	2	stronger: more health, which {B} uses
+C	summon	temporary_buff	1.82	3	3.0	2	waits: puts your units into play, which sets off {B}
+C	damage_reduction	summon	1.71	3	2.81	2	waits: more health or protection: survives damage, which sets off {B}
 C	attack_gain	damage_reduction	1.36	3	3.0	2	type: changes its stats for its effect
 C	fight_enemy	temporary_buff	2.98	2	3.0	2	waits: makes it attack or strike again: its own effect goes off
 C	friendly_fire	summon	3.01	9	3.0	1	waits: kills it for its death effect
-C	attack_gain	sacrifice	1.97	8	3.0	1	stronger: more health
-C	attack_gain	friendly_fire	1.38	8	3.0	1	type: makes your units die
+C	attack_gain	sacrifice	1.97	8	3.0	1	stronger: more health, which {B} uses
+C	attack_gain	friendly_fire	1.38	8	3.0	1	type: makes your units die, which {B} needs
 C	sacrifice	summon	4.92	7	3.0	1	waits: kills it for its death effect
-C	attack_gain	stat_multiply	6.61	6	3.0	1	stronger: more health
-C	ping	summon	1.27	6	3.0	1	waits: puts your units into play
-C	attack_gain	attack_now	1.92	5	3.0	1	stronger: more health
+C	attack_gain	stat_multiply	6.61	6	3.0	1	stronger: more health, which {B} uses
+C	ping	summon	1.27	6	3.0	1	waits: puts your units into play, which sets off {B}
+C	attack_gain	attack_now	1.92	5	3.0	1	stronger: more health, which {B} uses
 C	buff	sacrifice	4.24	4	3.0	1	waits: kills it for its death effect
-C	stat_multiply	temporary_buff	16.14	3	3.0	1	stronger: more health
-C	buff	stat_multiply	6.9	3	3.0	1	stronger: more health
+C	stat_multiply	temporary_buff	16.14	3	3.0	1	stronger: more health, which {B} uses
+C	buff	stat_multiply	6.9	3	3.0	1	stronger: more health, which {B} uses
 C	buff	friendly_fire	2.23	3	3.0	1	waits: kills it for its death effect
-C	sacrifice	temporary_buff	1.76	3	3.0	1	stronger: more health
+C	sacrifice	temporary_buff	1.76	3	3.0	1	stronger: more health, which {B} uses
 C	attack_gain	excess_damage	1.55	3	3.0	1	type: changes its stats for its effect
-C	attack_now	summon	1.29	3	3.0	1	waits: another attack
+C	attack_now	summon	1.29	3	3.0	1	waits: another attack, which sets off {B}
 C	buff	excess_damage	3.92	2	3.0	1	keyword: gives it Overwhelm, which it passes to its allies
 C	attack_now	temporary_buff	3.38	2	3.0	1	stronger: can give it more power and health
 C	damage_reduction	friendly_fire	3.08	2	3.0	1	waits: damages it for its effect
@@ -90,34 +90,34 @@ C	fight_enemy	ping	1.49	2	3.0	1	stronger: its damage gets 1 more
 C	attack_now	ping	2.76	5	3.0	0	stronger: its damage gets 1 more
 C	sacrifice	stat_multiply	1.71	5	3.0	0	waits: kills it for its death effect
 C	attack_now	friendly_fire	3.83	4	3.0	0	clears: clears its line of fire
-C	ping	stat_multiply	1.74	3	3.0	0	type: damages the enemy player
+C	ping	stat_multiply	1.74	3	3.0	0	type: damages the enemy player, which {B} needs
 C	merge_attach	sacrifice	1.31	3	2.92	0	waits: kills it for its death effect
-C	merge_attach	stat_multiply	1.54	2	2.96	0	stronger: more health
-D	defence_gain	strikes_with_defence	7.71	4	3.0	2	stronger: more health
+C	merge_attach	stat_multiply	1.54	2	2.96	0	stronger: more health, which {B} uses
+D	defence_gain	strikes_with_defence	7.71	4	3.0	2	stronger: more health, which {B} uses
 D	cant_attack	defence_gain	4.72	4	3.0	2	stronger: can give it more power and health
 D	cant_attack	shield	4.36	4	3.0	2	stronger: keeps it alive in the fights it takes on
 D	defence_gain	regeneration	1.6	4	3.0	2	type: changes its stats for its effect
 D	defence_gain	shield	1.24	3	3.0	2	type: changes its stats for its effect
 D	shield	taunt	0.0	3	3.0	2	stronger: keeps it alive in the fights it takes on
 D	defence_gain	taunt	9.03	2	3.0	2	stronger: can give it more power and health
-D	defence_gain	stat_gain	1.42	6	3.0	1	stronger: more health
+D	defence_gain	stat_gain	1.42	6	3.0	1	stronger: more health, which {B} uses
 D	cant_attack	stat_gain	2.06	5	3.0	1	stronger: can give it more power and health
 D	cant_attack	forced_movement	1.96	5	3.0	1	type: {A} moves {B}, and {B} acts on units behind its target
 D	defence_gain	forced_movement	1.77	5	3.0	1	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
 D	regeneration	stat_gain	1.55	5	3.0	1	type: changes its stats for its effect
-D	stat_gain	strikes_with_defence	6.92	4	3.0	1	stronger: more health
-D	defence_gain	self_destruct	2.68	4	3.0	1	stronger: more health
+D	stat_gain	strikes_with_defence	6.92	4	3.0	1	stronger: more health, which {B} uses
+D	defence_gain	self_destruct	2.68	4	3.0	1	stronger: more health, which {B} uses
 D	shield	stat_gain	1.23	4	3.0	1	type: changes its stats for its effect
 D	forced_movement	shield	1.75	3	3.0	1	type: {A} moves units, and {B} acts on units next to it
 D	stat_gain	taunt	5.48	2	3.0	1	stronger: can give it more power and health
 D	forced_movement	regeneration	2.19	2	3.0	1	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
 D	forced_movement	stat_gain	1.71	8	3.0	0	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
-D	self_destruct	stat_gain	2.49	5	3.0	0	stronger: more health
+D	self_destruct	stat_gain	2.49	5	3.0	0	stronger: more health, which {B} uses
 D	forced_movement	stat_loss	3.01	3	3.0	0	type: {A} moves enemy units, and {B} acts on units in its lane
-E	attack_gain	stat_gain	1.26	7	3.0	2	stronger: more health
+E	attack_gain	stat_gain	1.26	7	3.0	2	stronger: more health, which {B} uses
 E	damage_reduction	stat_gain	1.45	4	3.0	2	type: changes its stats for its effect
 E	shield	stat_gain	1.23	4	3.0	2	type: changes its stats for its effect
-E	damage_reduction	permanent_growth	2.15	3	3.0	2	waits: more health or protection: survives damage
+E	damage_reduction	permanent_growth	2.15	3	3.0	2	waits: more health or protection: survives damage, which sets off {B}
 E	attack_gain	damage_reduction	1.36	3	3.0	2	type: changes its stats for its effect
 E	movement	stat_gain	2.21	9	3.0	1	type: {A} moves your units, and {B} acts on units in its lane
 E	attack_gain	movement	2.2	8	3.0	1	type: {A} moves your units, and {B} acts on units in its lane
@@ -126,8 +126,8 @@ E	forced_movement	stat_gain	1.71	8	3.0	1	type: {A} moves {B}, and {B} acts on un
 E	forced_movement	permanent_growth	1.62	7	3.0	1	type: {A} moves enemy units, and {B} acts on units in its lane
 E	attack_gain	forced_movement	1.55	7	3.0	1	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
 E	attack_gain	copy	1.21	7	3.0	1	waits: puts it into play: its summon effect goes off
-E	attack_gain	stat_fixed	2.52	6	3.0	1	stronger: more power
-E	stat_fixed	stat_gain	2.42	6	3.0	1	stronger: more power
+E	attack_gain	stat_fixed	2.52	6	3.0	1	stronger: more power, which {B} uses
+E	stat_fixed	stat_gain	2.42	6	3.0	1	stronger: more power, which {B} uses
 E	return_from_board	stat_gain	2.06	4	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 E	attack_gain	return_from_board	1.9	4	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 E	forced_movement	shield	1.75	3	3.0	1	type: {A} moves units, and {B} acts on units next to it
@@ -141,12 +141,12 @@ E	damage_reduction	return_from_board	2.32	2	2.83	1	waits: returns it to hand: it
 E	movement	ranged	1.64	2	2.76	1	moves: moves it without using its move
 E	immobilize	shield	0.0	2	2.95	1	stronger: keeps it alive in the fights it takes on
 E	forced_movement	movement	2.74	7	3.0	0	type: {A} moves units, and {B} acts on units in a line from it
-E	movement	temporary_buff	1.88	5	3.0	0	stronger: more health
+E	movement	temporary_buff	1.88	5	3.0	0	stronger: more health, which {B} uses
 E	movement	return_from_board	3.21	4	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 E	forced_movement	temporary_buff	1.62	4	2.9	0	type: {A} moves your units, and {B} acts on units next to a card it picks
 E	copy	return_from_board	3.96	3	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 E	immunity	movement	1.62	3	3.0	0	type: {A} moves units, and {B} acts on units next to it
-E	stat_fixed	temporary_buff	7.12	2	3.0	0	stronger: more power
+E	stat_fixed	temporary_buff	7.12	2	3.0	0	stronger: more power, which {B} uses
 E	excess_damage	return_from_board	3.69	2	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 E	excess_damage	temporary_buff	3.0	2	3.0	0	type: changes its stats for its effect
 E	return_from_board	temporary_buff	2.48	2	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
@@ -156,10 +156,10 @@ F	forced_movement	positional	4.38	8	3.0	2	type: {A} moves units, and {B} acts on
 F	movement	positional	3.7	8	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
 F	damage	movement	3.69	8	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
 F	friendly_fire	positional	1.7	8	3.0	2	waits: kills it for its death effect
-F	damage	friendly_fire	1.2	8	3.0	2	type: damages enemy units or players
+F	damage	friendly_fire	1.2	8	3.0	2	type: damages enemy units or players, which {B} needs
 F	damage	forced_movement	5.9	7	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
 F	forced_movement	movement	2.74	7	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
-F	damage	positional	1.76	7	3.0	2	type: damages enemy units or players
+F	damage	positional	1.76	7	3.0	2	type: damages enemy units or players, which {B} needs
 F	forced_movement	friendly_fire	3.91	6	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
 F	friendly_fire	movement	2.14	6	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
 F	damage	swap	2.85	4	3.0	2	type: {A} moves units, and {B} acts on units in a line from it
@@ -175,18 +175,18 @@ F	destroy	forced_movement	3.31	6	3.0	1	type: {A} moves enemy units, and {B} acts
 F	attack_now	movement	3.24	6	3.0	1	type: {A} moves enemy units, and {B} acts on units next to a card it picks
 F	forced_movement	ping	2.95	6	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
 F	destroy	movement	1.78	6	3.0	1	type: {A} moves {B}, and {B} acts on units in the back row or in the front row
-F	damage	heal	1.66	6	3.0	1	type: damages the enemy player
+F	damage	heal	1.66	6	3.0	1	type: damages the enemy player, which {B} needs
 F	positional	steal	1.5	6	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
-F	damage	draw	1.4	6	3.0	1	type: damages the enemy player
-F	damage	destroy	1.39	6	3.0	1	waits: damages units or players (for the ability it gives)
+F	damage	draw	1.4	6	3.0	1	type: damages the enemy player, which {B} needs
+F	damage	destroy	1.39	6	3.0	1	waits: damages units or players (for the ability it gives), which sets off {B}
 F	ping	positional	1.38	6	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
 F	attack_now	forced_movement	5.12	5	3.0	1	type: {A} moves enemy units, and {B} acts on units next to a card it picks
-F	damage	damage_over_time	4.21	5	3.0	1	type: damages enemy units or players
+F	damage	damage_over_time	4.21	5	3.0	1	type: damages enemy units or players, which {B} needs
 F	forced_movement	steal	3.36	5	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
 F	attack_now	damage	2.94	5	3.0	1	clears: clears its line of fire
 F	attack_now	positional	1.99	5	3.0	1	clears: clears its line of fire
 F	cant_attack	forced_movement	1.96	5	3.0	1	type: {A} moves {B}, and {B} acts on units behind its target
-F	draw	movement	1.96	5	3.0	1	waits: makes you draw cards
+F	draw	movement	1.96	5	3.0	1	waits: makes you draw cards, which sets off {B}
 F	draw	friendly_fire	1.88	5	3.0	1	waits: kills it for its death effect
 F	destroy	friendly_fire	1.37	5	3.0	1	type: damages enemy units or players: {B} kills them
 F	cant_attack	movement	1.35	5	3.0	1	type: {A} moves {B}, and {B} acts on units behind its target
@@ -197,14 +197,14 @@ F	movement	silence	3.01	4	3.0	1	type: {A} moves {B}, and {B} acts on units in th
 F	movement	multi_target_attack	2.58	4	3.0	1	type: {A} moves enemy units, and {B} acts on units in a line from it
 F	damage_over_time	movement	2.54	4	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
 F	friendly_fire	heal	2.26	4	3.0	1	type: damages your units or players: {B} heals them
-F	friendly_fire	repeat_trigger	2.2	4	3.0	1	type: makes units die
+F	friendly_fire	repeat_trigger	2.2	4	3.0	1	type: makes units die, which {B} needs
 F	ping	swap	1.74	4	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
 F	damage_over_time	positional	1.49	4	3.0	1	type: {A} moves units, and {B} acts on units in a line from it
 F	cant_attack	damage	1.42	4	3.0	1	clears: clears its line of fire
 F	positional	silence	1.2	4	3.0	1	type: {A} moves enemy units, and {B} acts on units in its lane
-F	draw	swap	2.59	3	3.0	1	type: makes you draw cards
+F	draw	swap	2.59	3	3.0	1	type: makes you draw cards, which {B} needs
 F	cant_attack	swap	1.95	3	2.57	1	type: {A} moves {B}, and {B} acts on units behind its target
-F	damage	silence	1.87	3	3.0	1	type: damages enemy units or players
+F	damage	silence	1.87	3	3.0	1	type: damages enemy units or players, which {B} needs
 F	multi_target_attack	positional	1.65	3	3.0	1	type: {A} moves enemy units, and {B} acts on units in a line from it
 F	cant_attack	friendly_fire	1.43	3	3.0	1	clears: clears its line of fire
 F	forced_movement	multi_target_attack	3.73	2	3.0	1	type: {A} moves enemy units, and {B} acts on units in a line from it
@@ -213,22 +213,22 @@ F	damage_reduction	friendly_fire	3.08	2	3.0	1	waits: damages it for its effect
 F	movement	repeat_trigger	2.76	2	3.0	1	type: {A} moves your units, and {B} acts on units in its lane
 F	damage_reduction	movement	2.58	2	3.0	1	type: {A} moves units, and {B} acts on units next to it
 F	positional	ranged	2.3	2	3.0	1	clears: clears its line of fire
-F	damage	steal	2.29	2	3.0	1	type: damages the enemy player
+F	damage	steal	2.29	2	3.0	1	type: damages the enemy player, which {B} needs
 F	forced_movement	repeat_trigger	2.06	2	3.0	1	repeats: repeats its On Reveal effects
 F	movement	ranged	1.64	2	2.76	1	moves: moves it without using its move
 F	attack_now	ping	2.76	5	3.0	0	stronger: its damage gets 1 more
 F	destroy	ping	1.72	5	3.0	0	type: damages enemy units or players: {B} kills them
 F	draw	repeat_trigger	1.6	5	3.0	0	repeats: repeats its On Reveal effects
-F	heal	ping	1.85	4	3.0	0	type: damages the enemy player
+F	heal	ping	1.85	4	3.0	0	type: damages the enemy player, which {B} needs
 F	destroy	heal	1.21	4	3.0	0	waits: kills it for its death effect
 F	attack_now	destroy	4.56	3	3.0	0	clears: clears its line of fire
 F	attack_now	heal	1.87	3	3.0	0	type: damages your units or players: {B} heals them
-F	cant_attack	ping	1.25	3	3.0	0	waits: fills your hand
-F	ping	steal	5.82	2	3.0	0	type: damages the enemy player
+F	cant_attack	ping	1.25	3	3.0	0	waits: fills your hand, which sets off {B}
+F	ping	steal	5.82	2	3.0	0	type: damages the enemy player, which {B} needs
 F	repeat_trigger	silence	3.09	2	2.85	0	repeats: repeats its On Reveal effects
 F	cant_attack	multi_target_attack	2.23	2	2.52	0	clears: clears its line of fire
-F	destroy	repeat_trigger	1.73	2	3.0	0	type: makes units die
-F	ping	silence	1.3	2	2.82	0	type: damages enemy units or players
+F	destroy	repeat_trigger	1.73	2	3.0	0	type: makes units die, which {B} needs
+F	ping	silence	1.3	2	2.82	0	type: damages enemy units or players, which {B} needs
 G	copy	free_play	3.27	3	3.0	1	waits: plays it: its effect goes off
 G	free_play	junk_cards	2.61	3	3.0	1	waits: plays it: its effect goes off
 G	board_clog	destroy	1.63	3	2.79	1	waits: kills it for its death effect
@@ -239,10 +239,10 @@ G	placement_rules	summon	1.67	2	2.89	1	type: stops cards being played, but a sum
 G	copy	merge_attach	1.33	2	3.0	1	waits: puts it into play: its summon effect goes off
 G	bounce_enemy	steal	0.0	2	1.9	1	waits: returns it to hand: its Play or summon effect goes off again
 G	destroy	summon	2.11	8	3.0	0	waits: kills it for its death effect
-G	self_destruct	summon	4.39	6	3.0	0	waits: puts your units into play
-G	banish	summon	5.93	4	3.0	0	type: puts units into play
+G	self_destruct	summon	4.39	6	3.0	0	waits: puts your units into play, which sets off {B}
+G	banish	summon	5.93	4	3.0	0	type: puts units into play, which {B} needs
 G	free_play	summon	2.16	4	3.0	0	waits: plays it: its effect goes off
-G	free_play	self_destruct	2.92	3	3.0	0	waits: is played
+G	free_play	self_destruct	2.92	3	3.0	0	waits: is played, which sets off {B}
 G	destroy	free_play	1.34	3	3.0	0	waits: plays it: its effect goes off
 G	free_play	selection	3.42	2	3.0	0	waits: plays it: its effect goes off
 G	banish	free_play	3.05	2	3.0	0	waits: plays it: its effect goes off
@@ -250,123 +250,123 @@ G	bounce_enemy	summon	2.25	2	3.0	0	waits: returns it to hand: its Play or summon
 G	merge_attach	summon	1.92	2	3.0	0	type: {A} puts your units there, and {B} acts on units in its lane
 G	banish	bounce_enemy	0.0	2	2.18	0	waits: returns it to hand: its Play or summon effect goes off again
 H	destroy	summon	2.11	8	3.0	2	waits: kills it for its death effect
-H	destroy	resource_gain	1.58	8	3.0	2	type: lets you gain the second resource (Bones)
+H	destroy	resource_gain	1.58	8	3.0	2	type: lets you gain the second resource (Bones), which {B} needs
 H	sacrifice	summon	4.92	7	3.0	2	waits: kills it for its death effect
-H	permanent_growth	sacrifice	1.74	7	3.0	2	type: makes your units die
-H	permanent_growth	summon	1.49	7	3.0	2	type: puts your units into play
-H	resource_gain	sacrifice	1.77	5	3.0	2	type: lets you gain the second resource (Bones)
-H	permanent_growth	resource_gain	1.31	5	3.0	2	type: lets you gain the second resource (Bones)
+H	permanent_growth	sacrifice	1.74	7	3.0	2	type: makes your units die, which {B} needs
+H	permanent_growth	summon	1.49	7	3.0	2	type: puts your units into play, which {B} needs
+H	resource_gain	sacrifice	1.77	5	3.0	2	type: lets you gain the second resource (Bones), which {B} needs
+H	permanent_growth	resource_gain	1.31	5	3.0	2	type: lets you gain the second resource (Bones), which {B} needs
 H	positional	sacrifice	1.96	8	3.0	1	waits: kills it for its death effect
-H	damage	resource_gain	1.43	8	3.0	1	type: lets you gain the second resource (Bones)
-H	board_wipe	summon	3.6	7	3.0	1	type: puts units into play
-H	defence_gain	sacrifice	2.53	7	3.0	1	stronger: more health
+H	damage	resource_gain	1.43	8	3.0	1	type: lets you gain the second resource (Bones), which {B} needs
+H	board_wipe	summon	3.6	7	3.0	1	type: puts units into play, which {B} needs
+H	defence_gain	sacrifice	2.53	7	3.0	1	stronger: more health, which {B} uses
 H	base_resource_gain	destroy	1.81	7	3.0	1	waits: kills it for its death effect
 H	positional	summon	1.79	7	3.0	1	type: {A} puts your units there, and {B} acts on units in its lane
 H	damage	summon	1.77	7	3.0	1	waits: kills it for its death effect
-H	defence_gain	destroy	1.34	7	3.0	1	waits: makes units die
+H	defence_gain	destroy	1.34	7	3.0	1	waits: makes units die, which sets off {B}
 H	destroy	positional	1.31	7	3.0	1	waits: kills it for its death effect
-H	defence_gain	summon	2.1	6	3.0	1	waits: puts your units into play
-H	damage	destroy	1.39	6	3.0	1	waits: damages units or players (for the ability it gives)
+H	defence_gain	summon	2.1	6	3.0	1	waits: puts your units into play, which sets off {B}
+H	damage	destroy	1.39	6	3.0	1	waits: damages units or players (for the ability it gives), which sets off {B}
 H	damage	sacrifice	1.32	6	3.0	1	waits: kills it for its death effect
-H	board_wipe	resource_gain	1.26	6	3.0	1	type: lets you gain the second resource (Bones)
+H	board_wipe	resource_gain	1.26	6	3.0	1	type: lets you gain the second resource (Bones), which {B} needs
 H	base_resource_gain	sacrifice	1.67	4	3.0	1	waits: kills it for its death effect
-H	fight_enemy	resource_gain	1.77	2	3.0	1	waits: makes units strike
-H	destroy	fight_enemy	1.32	2	2.79	1	waits: damages units or players (for the ability it gives)
+H	fight_enemy	resource_gain	1.77	2	3.0	1	waits: makes units strike, which sets off {B}
+H	destroy	fight_enemy	1.32	2	2.79	1	waits: damages units or players (for the ability it gives), which sets off {B}
 H	board_wipe	positional	2.03	7	3.0	0	type: {A} puts your units there, and {B} acts on units next to it
-H	damage	positional	1.76	7	3.0	0	type: damages enemy units or players
-H	base_resource_gain	damage	1.41	7	3.0	0	type: damages the enemy player
+H	damage	positional	1.76	7	3.0	0	type: damages enemy units or players, which {B} needs
+H	base_resource_gain	damage	1.41	7	3.0	0	type: damages the enemy player, which {B} needs
 H	defence_gain	positional	1.71	6	3.0	0	stronger: can give it more power and health
 H	board_wipe	defence_gain	1.4	6	3.0	0	stronger: raises my units to the power it counts
 H	defence_gain	fight_enemy	1.88	4	3.0	0	stronger: can give it more power and health
 H	fight_enemy	positional	3.28	3	3.0	0	type: {A} puts your units there, and {B} acts on units around it
-H	defence_gain	information	3.29	2	3.0	0	stronger: more power
-H	base_resource_gain	fight_enemy	1.81	2	3.0	0	waits: makes units strike
-I	aoe_damage	draw	1.59	6	3.0	2	waits: makes enemy units die
-I	discard	draw	1.44	3	2.97	2	waits: makes you discard cards
-I	aoe_damage	multi_attack	1.24	3	2.82	2	waits: makes your units die
-I	aoe_damage	discard	1.42	2	2.81	2	type: damages enemy units or players
-I	aoe_damage	damage	1.34	8	3.0	1	type: damages enemy units or players
-I	damage	draw	1.4	6	3.0	1	type: damages the enemy player
-I	damage	damage_over_time	4.21	5	3.0	1	type: damages enemy units or players
+H	defence_gain	information	3.29	2	3.0	0	stronger: more power, which {B} uses
+H	base_resource_gain	fight_enemy	1.81	2	3.0	0	waits: makes units strike, which sets off {B}
+I	aoe_damage	draw	1.59	6	3.0	2	waits: makes enemy units die, which sets off {B}
+I	discard	draw	1.44	3	2.97	2	waits: makes you discard cards, which sets off {B}
+I	aoe_damage	multi_attack	1.24	3	2.82	2	waits: makes your units die, which sets off {B}
+I	aoe_damage	discard	1.42	2	2.81	2	type: damages enemy units or players, which {B} needs
+I	aoe_damage	damage	1.34	8	3.0	1	type: damages enemy units or players, which {B} needs
+I	damage	draw	1.4	6	3.0	1	type: damages the enemy player, which {B} needs
+I	damage	damage_over_time	4.21	5	3.0	1	type: damages enemy units or players, which {B} needs
 I	damage	debuff	2.08	4	3.0	1	stronger: removes their Block: its damage gets through
-I	aoe_damage	spell_power	1.28	3	2.88	1	waits: damages enemy units or players
-I	aoe_damage	board_clog	3.97	2	2.92	1	type: damages enemy units or players
-I	damage	discard	1.86	2	3.0	1	type: damages enemy units or players
-I	damage	spell_power	1.29	4	3.0	0	waits: damages enemy units or players
-I	damage	hand_disruption	2.55	2	3.0	0	type: damages the enemy player
-I	board_clog	damage	2.22	2	3.0	0	type: damages enemy units or players
+I	aoe_damage	spell_power	1.28	3	2.88	1	waits: damages enemy units or players, which sets off {B}
+I	aoe_damage	board_clog	3.97	2	2.92	1	type: damages enemy units or players, which {B} needs
+I	damage	discard	1.86	2	3.0	1	type: damages enemy units or players, which {B} needs
+I	damage	spell_power	1.29	4	3.0	0	waits: damages enemy units or players, which sets off {B}
+I	damage	hand_disruption	2.55	2	3.0	0	type: damages the enemy player, which {B} needs
+I	board_clog	damage	2.22	2	3.0	0	type: damages enemy units or players, which {B} needs
 J	base_resource_gain	high_cost	15.31	6	3.0	2	cheaper: pays for it: more mana or a lower cost
-J	aoe_damage	base_resource_gain	1.53	6	3.0	2	waits: makes enemy units die
+J	aoe_damage	base_resource_gain	1.53	6	3.0	2	waits: makes enemy units die, which sets off {B}
 J	high_cost	in_hand_buff	6.56	5	3.0	2	cheaper: can make it cheaper
 J	high_cost	regeneration	6.04	2	3.0	2	type: is a card it asks for
 J	in_hand_buff	regeneration	1.28	2	2.81	2	type: changes its stats for its effect
 J	high_cost	resource_gain	10.82	7	3.0	1	cheaper: pays for it: more mana or a lower cost
-J	aoe_damage	resource_gain	1.44	7	3.0	1	type: lets you gain the second resource (Bones)
+J	aoe_damage	resource_gain	1.44	7	3.0	1	type: lets you gain the second resource (Bones), which {B} needs
 J	cant_attack	in_hand_buff	1.91	5	3.0	1	stronger: can give it more power and health
 J	friendly_fire	in_hand_buff	1.28	5	3.0	1	waits: kills it for its death effect
 J	aoe_damage	free_play	1.2	5	3.0	1	waits: plays it: its effect goes off
-J	base_resource_gain	free_play	2.19	3	2.76	1	type: is played
+J	base_resource_gain	free_play	2.19	3	2.76	1	type: is played, which {B} needs
 J	free_play	in_hand_buff	2.04	3	3.0	1	waits: plays it: its effect goes off
 J	aoe_damage	cant_attack	1.9	3	3.0	1	clears: clears its line of fire
-J	aoe_damage	multi_attack	1.24	3	2.82	1	waits: makes your units die
+J	aoe_damage	multi_attack	1.24	3	2.82	1	waits: makes your units die, which sets off {B}
 J	bounce_enemy	in_hand_buff	3.4	2	2.88	1	waits: returns it to hand: its Play or summon effect goes off again
 J	aoe_damage	bounce_enemy	2.38	2	2.57	1	waits: returns it to hand: its Play or summon effect goes off again
 J	aoe_damage	block_armor	1.35	2	3.0	1	type: damages it for its effect
 J	friendly_fire	regeneration	1.2	2	2.69	1	type: damages your units or players: {B} heals them
-J	board_wipe	resource_gain	1.26	6	3.0	0	type: lets you gain the second resource (Bones)
+J	board_wipe	resource_gain	1.26	6	3.0	0	type: lets you gain the second resource (Bones), which {B} needs
 J	free_play	resource_gain	2.0	4	3.0	0	waits: plays it: its effect goes off
 J	cant_attack	friendly_fire	1.43	3	3.0	0	clears: clears its line of fire
-J	friendly_fire	multi_attack	2.51	2	3.0	0	waits: makes your units die
+J	friendly_fire	multi_attack	2.51	2	3.0	0	waits: makes your units die, which sets off {B}
 J	block_armor	free_play	1.7	2	3.0	0	waits: plays it: its effect goes off
 J	board_wipe	cant_attack	1.44	2	2.6	0	clears: clears its line of fire
-J	block_armor	resource_gain	1.41	2	3.0	0	type: lets you gain the second resource (Bones)
-J	cant_attack	multi_attack	1.31	2	2.81	0	type: damages the enemy player
+J	block_armor	resource_gain	1.41	2	3.0	0	type: lets you gain the second resource (Bones), which {B} needs
+J	cant_attack	multi_attack	1.31	2	2.81	0	type: damages the enemy player, which {B} needs
 J	board_wipe	free_play	1.3	2	3.0	0	waits: plays it: its effect goes off
 K	positional	sacrifice	1.96	8	3.0	2	waits: kills it for its death effect
 K	revive	sacrifice	15.68	6	3.0	2	type: makes your units die: {B} brings them back
 K	positional	revive	2.37	5	3.0	2	type: {A} puts your units there, and {B} acts on units in its lane
 K	sacrifice	stat_multiply	1.71	5	3.0	2	waits: kills it for its death effect
-K	banish	positional	2.09	4	3.0	2	waits: puts your units into play
-K	positional	stat_multiply	1.67	4	3.0	2	stronger: more power
+K	banish	positional	2.09	4	3.0	2	waits: puts your units into play, which sets off {B}
+K	positional	stat_multiply	1.67	4	3.0	2	stronger: more power, which {B} uses
 K	revive	stat_multiply	1.3	3	2.81	2	waits: brings it back: its summon effect goes off
-K	sacrifice	stat_gain	2.01	8	3.0	1	stronger: more health
-K	positional	stat_gain	1.34	8	3.0	1	stronger: more power
+K	sacrifice	stat_gain	2.01	8	3.0	1	stronger: more health, which {B} uses
+K	positional	stat_gain	1.34	8	3.0	1	stronger: more power, which {B} uses
 K	board_wipe	positional	2.03	7	3.0	1	type: {A} puts your units there, and {B} acts on units next to it
 K	cheat_death	sacrifice	10.86	6	3.0	1	waits: kills it for its death effect
-K	stat_gain	stat_multiply	6.68	6	3.0	1	stronger: more health
+K	stat_gain	stat_multiply	6.68	6	3.0	1	stronger: more health, which {B} uses
 K	buff	positional	1.72	6	3.0	1	waits: kills it for its death effect
 K	positional	self_destruct	1.45	6	3.0	1	type: {A} puts your units there, and {B} acts on units in its lane
 K	board_wipe	revive	9.68	5	3.0	1	type: makes your units die: {B} brings them back
 K	revive	self_destruct	6.01	5	3.0	1	type: dies by its own effect: {B} brings them back
 K	cheat_death	revive	3.45	5	3.0	1	type: dies, comes back and dies again: {B} brings them back
 K	attack_now	positional	1.99	5	3.0	1	clears: clears its line of fire
-K	revive	stat_gain	1.92	5	3.0	1	waits: puts your units into play
+K	revive	stat_gain	1.92	5	3.0	1	waits: puts your units into play, which sets off {B}
 K	buff	sacrifice	4.24	4	3.0	1	waits: kills it for its death effect
 K	return_from_board	revive	3.12	4	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 K	positional	return_from_board	2.56	4	3.0	1	waits: returns it to hand: its Play or summon effect goes off again (when in its lane)
 K	positional	swap	2.53	4	3.0	1	type: {A} moves your units, and {B} acts on units in its lane
-K	self_destruct	stat_multiply	2.48	4	3.0	1	stronger: more health
+K	self_destruct	stat_multiply	2.48	4	3.0	1	stronger: more health, which {B} uses
 K	base_resource_gain	sacrifice	1.67	4	3.0	1	waits: kills it for its death effect
-K	return_on_leave	sacrifice	8.59	3	3.0	1	waits: makes cards leave play
-K	buff	stat_multiply	6.9	3	3.0	1	stronger: more health
+K	return_on_leave	sacrifice	8.59	3	3.0	1	waits: makes cards leave play, which sets off {B}
+K	buff	stat_multiply	6.9	3	3.0	1	stronger: more health, which {B} uses
 K	banish	return_from_board	6.09	3	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
-K	buff	revive	2.66	3	3.0	1	waits: puts your units into play
+K	buff	revive	2.66	3	3.0	1	waits: puts your units into play, which sets off {B}
 K	return_from_board	stat_multiply	2.18	3	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 K	positional	return_on_leave	1.97	3	3.0	1	waits: kills it for its death effect
 K	heal	sacrifice	1.47	3	3.0	1	waits: kills it for its death effect
 K	return_from_board	sacrifice	4.54	2	3.0	1	waits: returns it to hand: its Play or summon effect goes off again
 K	attack_now	revive	3.48	2	3.0	1	type: makes your units die: {B} brings them back
-K	heal	stat_multiply	2.48	2	2.79	1	stronger: more health
+K	heal	stat_multiply	2.48	2	2.79	1	stronger: more health, which {B} uses
 K	sacrifice	swap	1.3	2	2.48	1	type: {A} moves your units, and {B} acts on units in its lane
 K	revive	swap	1.23	2	2.43	1	waits: brings it back: its summon effect goes off
 K	board_wipe	stat_gain	1.22	7	3.0	0	stronger: raises my units to the power it counts
-K	buff	stat_gain	2.35	6	3.0	0	stronger: more health
+K	buff	stat_gain	2.35	6	3.0	0	stronger: more health, which {B} uses
 K	board_wipe	cheat_death	0.0	6	2.93	0	waits: kills it for its death effect
-K	self_destruct	stat_gain	2.49	5	3.0	0	stronger: more health
-K	heal	stat_gain	1.8	5	3.0	0	stronger: more health
-K	attack_now	stat_gain	1.76	5	3.0	0	stronger: more health
+K	self_destruct	stat_gain	2.49	5	3.0	0	stronger: more health, which {B} uses
+K	heal	stat_gain	1.8	5	3.0	0	stronger: more health, which {B} uses
+K	attack_now	stat_gain	1.76	5	3.0	0	stronger: more health, which {B} uses
 K	return_from_board	stat_gain	2.06	4	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
-K	attack_now	base_resource_gain	1.65	4	3.0	0	waits: makes units strike
+K	attack_now	base_resource_gain	1.65	4	3.0	0	waits: makes units strike, which sets off {B}
 K	base_resource_gain	return_from_board	7.11	3	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 K	buff	return_from_board	3.48	3	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 K	board_wipe	return_from_board	2.87	3	2.81	0	waits: returns it to hand: its Play or summon effect goes off again
@@ -379,35 +379,35 @@ K	return_from_board	self_destruct	3.12	2	3.0	0	waits: returns it to hand: its Pl
 K	attack_now	return_from_board	2.67	2	3.0	0	waits: returns it to hand: its Play or summon effect goes off again
 K	cheat_death	return_from_board	2.28	2	2.79	0	waits: returns it to hand: its Play or summon effect goes off again
 K	attack_now	cheat_death	1.56	2	2.86	0	waits: kills it for its death effect
-L	attack_gain	stat_multiply	6.61	6	3.0	2	stronger: more health
-L	attack_gain	defence_gain	1.73	6	3.0	2	stronger: more health
-L	defence_gain	stat_multiply	7.42	5	3.0	2	stronger: more health
-L	in_hand_buff	stat_multiply	5.28	5	3.0	2	stronger: more health
+L	attack_gain	stat_multiply	6.61	6	3.0	2	stronger: more health, which {B} uses
+L	attack_gain	defence_gain	1.73	6	3.0	2	stronger: more health, which {B} uses
+L	defence_gain	stat_multiply	7.42	5	3.0	2	stronger: more health, which {B} uses
+L	in_hand_buff	stat_multiply	5.28	5	3.0	2	stronger: more health, which {B} uses
 L	in_hand_buff	taunt	4.31	3	3.0	2	stronger: can give it more power and health
 L	defence_gain	immobilize	13.79	2	3.0	2	stronger: can give it more power and health
 L	defence_gain	taunt	9.03	2	3.0	2	stronger: can give it more power and health
 L	attack_gain	immobilize	4.89	2	3.0	2	stronger: can give it more power and health
 L	attack_gain	taunt	4.79	2	3.0	2	stronger: can give it more power and health
 L	immobilize	in_hand_buff	4.56	2	3.0	2	stronger: can give it more power and health
-L	attack_gain	stat_fixed	2.52	6	3.0	1	stronger: more power
-L	attack_gain	buff	2.34	6	3.0	1	stronger: more health
+L	attack_gain	stat_fixed	2.52	6	3.0	1	stronger: more power, which {B} uses
+L	attack_gain	buff	2.34	6	3.0	1	stronger: more health, which {B} uses
 L	attack_gain	high_cost	1.23	6	3.0	1	waits: is a spell whose playing sets off its effect
 L	high_cost	in_hand_buff	6.56	5	3.0	1	cheaper: can make it cheaper
-L	buff	defence_gain	3.0	5	3.0	1	stronger: more health
-L	defence_gain	stat_fixed	2.64	5	3.0	1	stronger: more health
-L	buff	in_hand_buff	2.09	5	3.0	1	stronger: more health
-L	attack_gain	revive	1.89	5	3.0	1	waits: puts your units into play
-L	defence_gain	strikes_with_defence	7.71	4	3.0	1	stronger: more health
-L	attack_gain	strikes_with_defence	6.44	4	3.0	1	stronger: more health
+L	buff	defence_gain	3.0	5	3.0	1	stronger: more health, which {B} uses
+L	defence_gain	stat_fixed	2.64	5	3.0	1	stronger: more health, which {B} uses
+L	buff	in_hand_buff	2.09	5	3.0	1	stronger: more health, which {B} uses
+L	attack_gain	revive	1.89	5	3.0	1	waits: puts your units into play, which sets off {B}
+L	defence_gain	strikes_with_defence	7.71	4	3.0	1	stronger: more health, which {B} uses
+L	attack_gain	strikes_with_defence	6.44	4	3.0	1	stronger: more health, which {B} uses
 L	defence_gain	revive	1.68	4	3.0	1	waits: brings it back: its summon effect goes off
 L	high_cost	stat_multiply	1.29	4	3.0	1	stronger: turns the Power it grows into Power
-L	buff	stat_multiply	6.9	3	3.0	1	stronger: more health
-L	in_hand_buff	stat_fixed	2.52	3	3.0	1	stronger: more health
+L	buff	stat_multiply	6.9	3	3.0	1	stronger: more health, which {B} uses
+L	in_hand_buff	stat_fixed	2.52	3	3.0	1	stronger: more health, which {B} uses
 L	revive	stat_multiply	1.3	3	2.81	1	waits: brings it back: its summon effect goes off
 L	in_hand_buff	revive	1.2	3	3.0	1	waits: brings it back: its summon effect goes off
-L	stat_fixed	stat_multiply	4.19	2	3.0	1	stronger: more health
+L	stat_fixed	stat_multiply	4.19	2	3.0	1	stronger: more health, which {B} uses
 L	attack_gain	multi_attack	1.26	2	3.0	1	type: changes its stats for its effect
-L	stat_multiply	strikes_with_defence	0.0	2	2.66	1	stronger: more power
-L	revive	stat_fixed	3.13	4	3.0	0	waits: puts your units into play
-L	buff	revive	2.66	3	3.0	0	waits: puts your units into play
+L	stat_multiply	strikes_with_defence	0.0	2	2.66	1	stronger: more power, which {B} uses
+L	revive	stat_fixed	3.13	4	3.0	0	waits: puts your units into play, which sets off {B}
+L	buff	revive	2.66	3	3.0	0	waits: puts your units into play, which sets off {B}
 L	buff	multi_attack	2.5	3	3.0	0	keyword: gives it Scout, which it passes to its allies
