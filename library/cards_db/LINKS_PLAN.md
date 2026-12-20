@@ -35,6 +35,8 @@ Kaptain's design questions ("a faction that attacks again and again") are answer
   `help_kind()` names a help's kind from its reason's first words.
 - `one_link()` joins a pair's reasons into one line, its kind the first of `KIND_ORDER`, every reason said once; a bare "can aim
   at it" is never shown (L16). A reason uses {A} and {B}; network() fills in the names.
+- `links.py` `with_b_side()`: a stored `waits` reason ends with "which sets off {B}" and a `type` reason with "which {B} needs", unless it
+  already names B ("kills it for its death effect"); every stored phrase of those two kinds says what A does and what B does with it.
 Every reason's code line is noted in `SITE` (class `Out`): `pair.py <game> "A" "B"` shows a pair's reasons with their lines,
 and links.sqlite stores the line as `link.site`. To change a line:
 1. Find the code line with pair.py and the rows of both cards (`flat_ref`, `flat_do`); fix the rule there, never a card name.

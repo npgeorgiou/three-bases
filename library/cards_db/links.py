@@ -2,8 +2,9 @@
 from cards.sqlite; kept in git zipped as links.sqlite.gz, written at the end of each build). Tables: phrase(id, kind, text) with the two cards' names as {A} and {B}; link(game, a, b, phrase, weight, site, a_ab, b_ab): site = the
 network.py line of the rule that made it (one sentence can come from several rules); a_ab, b_ab = what of each card made it
 (effect rows 'ability.seq', ability ids, 'kw<keyword id>', 'c:<concept>', 'type', 'rule'; several joined by ';').
+A phrase of kind waits or type names both cards' sides: what A does, then what B does with it (with_b_side).
 Usage: links.py [game ...]   (no game: all; a game's old rows are replaced; then the cases of cases/links.tsv)"""
-import gzip, collections, csv, os, random, sqlite3, sys, time
+import gzip, collections, csv, os, random, re, sqlite3, sys, time
 import network, deck_analysis
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,6 +13,15 @@ OWNED = ("select id from card where game=? and is_keyword=0 and is_stub=0 and co
          "and not (coalesce(category,'')='terrain' and game not in ('inscryption'))")  # map tiles; Inscryption's Terrain cards are creatures
 WORD_KIND = {w: k for k, w in network.KIND_WORD.items()}
 NO_STORE = ('carries',)  # Into the Breach: a mech and what it carries comes from a deck's order, not from two cards
+
+
+B_NAMED = re.compile(r"\{Bc?\}|\bit\b|\bits\b(?! own)")  # words that already name card B's side ("kills it for its death effect")
+
+
+def with_b_side(kind, text):
+    """a waits / type reason says what B does with it too: a card that reacts ("sets off") or needs it (the reason's kind says which)"""
+    if kind not in ('waits', 'type') or B_NAMED.search(text.replace(' (for the ability it gives)', '')): return text
+    return text + (', which sets off {B}' if kind == 'waits' else ', which {B} needs')
 
 
 def reasons(kind, why):
@@ -128,7 +138,7 @@ def build(c, L, game):
         kind, weight, why = ls[0]; got = False
         for k, part in reasons(kind, why):
             if k in NO_STORE: continue
-            key = (k, as_phrase(part, names[a], names[b]))
+            key = (k, with_b_side(k, as_phrase(part, names[a], names[b])))
             if key not in phr:
                 phr[key] = L.execute('insert into phrase(kind, text) values (?, ?)', key).lastrowid
             site = min(network.SITE.get((a, b, part)) or network.SITE.get((a, b, why)) or {0})

@@ -412,3 +412,7 @@ lk413	runeterra	Brightsteel Protector	Desperate Husk	line	which it passes to its
 lk414	duelyst	Malice (Bloodbound Spell)	Nightmare Operant	line	kills it for its death effect	links fix 20 Nov 2026: destroying the minion sets off its Dying Wish (kept: the trigger is what the kill feeds); the 2 damage to the General kills nothing	sacrifice !friendly_fire	death_trigger
 lk415	runeterra	Crawling Viperwyrm	Anivia	line	kills it for its death effect	links fix 20 Nov 2026: the strike on an ally kills Anivia and sets off her Last Breath (kept); the 3 to the Nexus kills nothing	attack_now !life_payment	death_trigger revive
 lk416	gwent	Smuggle	The Scoundrel	line	lets you gain the second resource	links fix 20 Nov 2026: a cost (Fee 1) is a condition: the side is what the coins pay for (damage the enemy with a Bounty), not the payment alone	resource_gain	damage
+lk417	marvel_snap	Adam Warlock	Punisher War Machine	line	makes you draw cards, which sets off {B}	links 20 Dec 2026: a reaction line names B's side: A's act, then the card it sets off		
+lk418	faeria	Djinn's Lamp	Gemshell Tortoise	line	creates cards, which {B} needs	links 20 Dec 2026: a count or need line names B's side: A's act, then the card that needs it		
+lk419	runeterra	Darkness	Twisted Catalyzer	line	(for the ability it gives), which sets off {B}	links 20 Dec 2026: an act done for an ability A gives still names B's side (that "it" is A)		
+lk420	inscryption	Hammer	Ouroboros	none	kills it for its death effect, which	links 20 Dec 2026: a reason that already names B's own effect gets no second B ending		
