@@ -2,7 +2,7 @@
 from cards.sqlite; kept in git zipped as links.sqlite.gz, written at the end of each build). Tables: phrase(id, kind, text) with the two cards' names as {A} and {B}; link(game, a, b, phrase, weight, site, a_ab, b_ab): site = the
 network.py line of the rule that made it (one sentence can come from several rules); a_ab, b_ab = what of each card made it
 (effect rows 'ability.seq', ability ids, 'kw<keyword id>', 'c:<concept>', 'type', 'rule'; several joined by ';').
-A phrase of kind waits, type or cheaper names both cards' sides: what A does, then what B does with it (with_b_side).
+A phrase of kind waits, type, cheaper or stronger names both cards' sides: what A does, then what B does with it (with_b_side).
 Usage: links.py [game ...]   (no game: all; a game's old rows are replaced; then the cases of cases/links.tsv)"""
 import gzip, collections, csv, os, random, re, sqlite3, sys, time
 import network, deck_analysis
@@ -19,10 +19,10 @@ B_NAMED = re.compile(r"\{Bc?\}|\bit\b|\bits\b(?! own)")  # words that already na
 
 
 def with_b_side(kind, text):
-    """a waits / type / cheaper reason says what B does with it too: a card that reacts ("sets off"), needs it or costs less for it
-    (the reason's kind says which)"""
-    if kind not in ('waits', 'type', 'cheaper') or B_NAMED.search(text.replace(' (for the ability it gives)', '')): return text
-    return text + {'waits': ', which sets off {B}', 'type': ', which {B} needs', 'cheaper': ', which makes {B} cheaper'}[kind]
+    """a waits / type / cheaper / stronger reason says what B does with it too: a card that reacts ("sets off"), needs it, costs less
+    for it or reads the stat it raises (the reason's kind says which)"""
+    if kind not in ('waits', 'type', 'cheaper', 'stronger') or B_NAMED.search(text.replace(' (for the ability it gives)', '')): return text
+    return text + {'waits': ', which sets off {B}', 'type': ', which {B} needs', 'cheaper': ', which makes {B} cheaper', 'stronger': ', which {B} uses'}[kind]
 
 
 def reasons(kind, why):
