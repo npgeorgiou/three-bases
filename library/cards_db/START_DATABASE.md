@@ -151,7 +151,7 @@ pair that must or must not count for two concepts.
   keyword given to a space is on the unit there and on the space itself (refs.py; Rain -> Rioghan the Undying, n706); a
   card moved only inside a pile puts no unit where another card acts by place (network.py pile_movers; lk397, lk399-lk402).
   Runeterra's Flow is "2+ spells or skills played last round" on every Flow card (fixes/runeterra/v65.py; wc39, n705).
-- Lines: links.sqlite rows per game (counts change with every rebuild; `status.py`). The next case ids are n710, lk403, wc75.
+- Lines: links.sqlite rows per game (counts change with every rebuild; `status.py`). The next case ids are n710, lk426, wc75.
 - Known gaps with no fix planned: Runeterra Anaakca's "follower or non-champion Darkin" has no OR filter; "if it
   survived" for one step of a card (Blood for Blood, Heroic Charge) has no form; 89 cards say "instead" with no OR or IF
   in their rows (not checked); Adaptive Mutation's stat swap has no line; Monster Train has no full decks as text (ask Kaptain);
