@@ -36,7 +36,8 @@ Kaptain's design questions ("a faction that attacks again and again") are answer
 - `one_link()` joins a pair's reasons into one line, its kind the first of `KIND_ORDER`, every reason said once; a bare "can aim
   at it" is never shown (L16). A reason uses {A} and {B}; network() fills in the names.
 - `links.py` `with_b_side()`: a stored `waits` reason ends with "which sets off {B}", a `type` reason with "which {B} needs" and a `cheaper`
-  reason with "which makes {B} cheaper", a `stronger` reason with "which {B} uses", unless it already names B ("kills it for its death effect"); every stored phrase of those
+  reason with "which makes {B} cheaper", a `stronger` reason with "which {B} uses" (a reason that only says what A does to B, "summons", "silence", "levels into", is
+  written out with {B} in `B_OBJECT`), unless it already names B ("kills it for its death effect"); every stored phrase of those
   kinds says what A does and what B does with it.
 Every reason's code line is noted in `SITE` (class `Out`): `pair.py <game> "A" "B"` shows a pair's reasons with their lines,
 and links.sqlite stores the line as `link.site`. To change a line:

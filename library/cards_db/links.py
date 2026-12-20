@@ -2,7 +2,7 @@
 from cards.sqlite; kept in git zipped as links.sqlite.gz, written at the end of each build). Tables: phrase(id, kind, text) with the two cards' names as {A} and {B}; link(game, a, b, phrase, weight, site, a_ab, b_ab): site = the
 network.py line of the rule that made it (one sentence can come from several rules); a_ab, b_ab = what of each card made it
 (effect rows 'ability.seq', ability ids, 'kw<keyword id>', 'c:<concept>', 'type', 'rule'; several joined by ';').
-A phrase of kind waits, type, cheaper or stronger names both cards' sides: what A does, then what B does with it (with_b_side).
+Every phrase names both cards' sides: what A does, then what B does with it (with_b_side).
 Usage: links.py [game ...]   (no game: all; a game's old rows are replaced; then the cases of cases/links.tsv)"""
 import gzip, collections, csv, os, random, re, sqlite3, sys, time
 import network, deck_analysis
@@ -18,9 +18,16 @@ NO_STORE = ('carries',)  # Into the Breach: a mech and what it carries comes fro
 B_NAMED = re.compile(r"\{Bc?\}|\bit\b|\bits\b(?! own)")  # words that already name card B's side ("kills it for its death effect")
 
 
+B_OBJECT = {('puts', 'creates'): 'creates {B}', ('puts', 'summons'): 'summons {B}', ('puts', 'plays'): 'plays {B}', ('puts', 'plants'): 'plants {B}',
+            ('puts', 'casts its own spell'): 'casts {B}, its own spell', ('rules', 'transform'): 'transforms {B}', ('rules', 'silence'): 'silences {B}',
+            ('rules', 'give random keyword'): 'gives {B} a random keyword', ('rules', 'stat set'): 'sets the stats of {B}', ('levelsinto', 'levels into'): 'levels into {B}',
+            ('moves', 'moves my units or land forward: they reach enemy ground'): 'moves my units or land forward: they reach enemy ground, which {B} needs'}  # reasons that say only what A does: B is what it is done to, or needs
+
+
 def with_b_side(kind, text):
     """a waits / type / cheaper / stronger reason says what B does with it too: a card that reacts ("sets off"), needs it, costs less
     for it or reads the stat it raises (the reason's kind says which)"""
+    if (kind, text) in B_OBJECT: return B_OBJECT[(kind, text)]
     if kind not in ('waits', 'type', 'cheaper', 'stronger') or B_NAMED.search(text.replace(' (for the ability it gives)', '')): return text
     return text + {'waits': ', which sets off {B}', 'type': ', which {B} needs', 'cheaper': ', which makes {B} cheaper', 'stronger': ', which {B} uses'}[kind]
 
