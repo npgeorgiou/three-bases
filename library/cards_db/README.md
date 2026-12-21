@@ -25,6 +25,7 @@ equal mechanics of different games share one concept of the concept tree (Stun a
 | `build_input.py` | Reader input batches (`--add` for cards new to the source); keyword-only cards get empty records |
 | `check.py`, `normalize.py` | Records against shapes and values; one canonical form for equal meanings (rules N1-N9) |
 | `load.py`, `flat.py`, `refs.py` | Build `cards.sqlite`; the query layer (keywords expanded, concepts, flat_ref) |
+| `proven_asks.py` | Pairs and chains of cards proven in real decks, asked through `ask.py`: `ideas`, `pairs`, `threes`, `around`, `cards`, `proven` |
 | `deck_analysis.py` | A deck explained in plain words from the rows: plan, level-ups, control, support, card flow, key cards, weak spots (`ask.py <game> analyze`) |
 | `network_page.py`, `decks.tsv`, `network.html` | Decks from the web (with source; and cases/decks.tsv) drawn as networks in one page that opens offline, by game; a right click copies a card's or a line's terse text |
 | `deck_lines.py <game\|all> [deck]` | The same networks as terse text (what the right click copies): how decks are read |

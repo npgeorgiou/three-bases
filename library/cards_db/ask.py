@@ -38,6 +38,14 @@ Real decks (deck_asks.py; the decks of decks.tsv, each deck once):
   ask.py <games> deckmates <card>                 cards most often in the same decks, with how much more than chance (xN)
   ask.py <games> deckconcepts <faction>           its mechanics by how much players pick them (share of deck plays /
                                                   share of its cards)
+Proven pairs (proven_asks.py: a line between two cards AND both in the same real decks, more often than chance; plain words
+such as push, stun, poison work as concepts; --generic leaves out cards and reasons about hands, decks, costs and resources):
+  ask.py <games> ideas [word]                     reasons two cards work together, those proven in most games first
+  ask.py <games> pairs <A> <B>                    proven pairs: the first card does A and sets off the second, which does B
+  ask.py <games> threes [concept|roster faction ...]  proven chains of three cards: A sets off B, B sets off C
+  ask.py <games> around <card>                    proven cards it sets off and that set it off, with the reasons
+  ask.py <games> cards <concept> [...]            cards that do all of these, simplest first, with texts and real deck counts
+  ask.py <games> proven                           the concepts of proven pairs, by how many pairs have them
   --texts: every card found with its short text (a game with 10 or fewer cards always shows them)
 Cards that make a card with it count too, named "Zed (via Living Shadow)". The game's enemies, bosses and run events are
 left out unless --enemies is given. An unknown concept says so and names the nearest ones.
@@ -46,7 +54,7 @@ one concept: Stun and Freeze are disable, round_start and turn_start are turn_st
 import os, sqlite3, subprocess, sys
 NOT_FACTION = ('neutral', 'boss', 'any', 'colorless', 'curse', 'status', 'token', 'event', 'shared', 'universal', '(none)')  # no faction of its own
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import connections, mechanics, deck_analysis, network, faction_asks, deck_asks
+import connections, mechanics, deck_analysis, network, faction_asks, deck_asks, proven_asks
 c = sqlite3.connect(os.path.join(HERE, 'cards.sqlite'))
 
 
@@ -106,6 +114,8 @@ def known(x):
 
 TEXTS = '--texts' in sys.argv
 if TEXTS: sys.argv.remove('--texts')
+GENERIC = '--generic' in sys.argv
+if GENERIC: sys.argv.remove('--generic')
 LIB = []
 
 
@@ -220,6 +230,12 @@ def main():
     elif q in deck_asks.ASKS:
         if not args: print(__doc__); return
         deck_asks.ASKS[q](faction_asks.Ctx(c, games, short_text, SUB), args)
+    elif q in proven_asks.ASKS:
+        if len(args) < proven_asks.NEEDS.get(q, 0): print(__doc__); return
+        if q in proven_asks.CONCEPTS:
+            args = proven_asks.words_to_concepts(args)
+            if not all(known(a) for a in args if q != 'threes' or a.lower() not in proven_asks.roster()): return
+        proven_asks.ASKS[q](proven_asks.Proven(faction_asks.Ctx(c, games, short_text, SUB), GENERIC, WITH_ENEMIES), args)
     elif q == 'card': subprocess.run([sys.executable, os.path.join(HERE, 'rows.py')] + args)
     elif q == 'list':
         sql = "select value from vocab where field='event'" if args[0] == 'happenings' else 'select distinct concept from flat_concept'

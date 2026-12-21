@@ -123,7 +123,7 @@ pair that must or must not count for two concepts.
   discussions, wikis, guide sites), most of them core cards. The deck sites are reached in the built-in browser; a page's
   data comes back as one script result of 150-250 thousand characters (padded with "a"), which the tools save to a file
   and never show in the chat; it is checked with a checksum; larger results are split. Questions over the real decks: ask.py
-  played / deckmates / deckconcepts (deck_asks.py; factions/asking-the-card-library.md).
+  played / deckmates / deckconcepts (deck_asks.py), ideas / pairs / threes / around / cards / proven (proven_asks.py; factions/asking-the-card-library.md).
 - lk96 (Monster Train, Vinemother -> Wyldenten) fixed 16 Nov 2026: a single made card that costs 0 counts as more cards to play.
 - Concepts by whom a row acts on (16 Nov 2026, Kaptain; flat.py derive, cases wc01-wc17): a heal, block, shield, immunity,
   strength or defence on the player is player_<concept>, the player hurt is player_damaged (a game whose rules give the
