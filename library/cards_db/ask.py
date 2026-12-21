@@ -39,11 +39,13 @@ Real decks (deck_asks.py; the decks of decks.tsv, each deck once):
   ask.py <games> deckconcepts <faction>           its mechanics by how much players pick them (share of deck plays /
                                                   share of its cards)
 Proven pairs (proven_asks.py: a line between two cards AND both in the same real decks, more often than chance; plain words
-such as push, stun, poison work as concepts; --generic leaves out cards and reasons about hands, decks, costs and resources):
+such as push, stun, poison work as concepts; --generic leaves out cards and reasons about hands, decks, costs and resources; --all prints
+every answer in place of the best ones):
   ask.py <games> ideas [word]                     reasons two cards work together, those proven in most games first
   ask.py <games> pairs <A> <B>                    proven pairs: the first card does A and sets off the second, which does B
   ask.py <games> threes [concept|roster faction ...]  proven chains of three cards: A sets off B, B sets off C
   ask.py <games> around <card>                    proven cards it sets off and that set it off, with the reasons
+  ask.py <games> same_decks "<card>" "<card>" [...]  real decks that hold all these cards, and the lines between each two
   ask.py <games> cards <concept> [...]            cards that do all of these, simplest first, with texts and real deck counts
   ask.py <games> proven                           the concepts of proven pairs, by how many pairs have them
   --texts: every card found with its short text (a game with 10 or fewer cards always shows them)
@@ -109,6 +111,7 @@ def known(x):
     if x in have: return True
     import difflib
     print(f'unknown concept or happening "{x}"; nearest: ' + ', '.join(difflib.get_close_matches(x, have, 6, 0.4) or sorted(v for v in have if x.split('_')[0] in v)[:6]))
+    if x.lower() in proven_asks.roster() or (near := difflib.get_close_matches(x.lower(), proven_asks.roster(), 1, 0.7)): print(f'our roster has the faction {x if x.lower() in proven_asks.roster() else near[0]} (threes takes it)')
     return False
 
 
@@ -116,6 +119,8 @@ TEXTS = '--texts' in sys.argv
 if TEXTS: sys.argv.remove('--texts')
 GENERIC = '--generic' in sys.argv
 if GENERIC: sys.argv.remove('--generic')
+ALL = '--all' in sys.argv
+if ALL: sys.argv.remove('--all')
 LIB = []
 
 
@@ -153,6 +158,7 @@ def side_sql(side):
 
 def main():
     games, q, args = games_of(sys.argv[1]), sys.argv[2], sys.argv[3:]
+    if not games: print(f'unknown game "{sys.argv[1]}"; the games: ' + ', '.join(games_of('all'))); return
     if q in ('cares', 'makes', 'concept', 'together', 'feeds', 'fed', 'chains', 'factions') and args and not known(args[0]): return
     if q in ('both', 'compare') and not all(known(x) for x in args): return
     col = 'happening' if args and c.execute("select 1 from vocab where field='event' and value=?", (args[0],)).fetchone() else 'concept'
@@ -235,7 +241,9 @@ def main():
         if q in proven_asks.CONCEPTS:
             args = proven_asks.words_to_concepts(args)
             if not all(known(a) for a in args if q != 'threes' or a.lower() not in proven_asks.roster()): return
-        proven_asks.ASKS[q](proven_asks.Proven(faction_asks.Ctx(c, games, short_text, SUB), GENERIC, WITH_ENEMIES), args)
+        asked = [] if q not in proven_asks.NAMES else [' '.join(args)] if q == 'around' else args
+        p = proven_asks.Proven(faction_asks.Ctx(c, games, short_text, SUB), GENERIC, WITH_ENEMIES, asked); p.all = ALL
+        proven_asks.ASKS[q](p, args)
     elif q == 'card': subprocess.run([sys.executable, os.path.join(HERE, 'rows.py')] + args)
     elif q == 'list':
         sql = "select value from vocab where field='event'" if args[0] == 'happenings' else 'select distinct concept from flat_concept'

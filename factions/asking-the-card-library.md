@@ -57,12 +57,14 @@ sources.
 | Proven pairs: the first card does A and sets off the second, which does B, with texts | `ask.py all pairs <A> <B>` |
 | Proven chains of three cards around a concept or one of our roster's factions | `ask.py all threes [concept or faction ...]` |
 | What a card is proven to set off and what sets it off | `ask.py all around "<card>"` |
+| Whether these cards are played together, and the lines between each two | `ask.py all same_decks "<card>" "<card>" [...]` |
 | Cards that do all of these, simplest first, with texts and how many real decks play them | `ask.py all cards <concept> [...]` |
 | The concepts found most on proven pairs | `ask.py all proven` |
 | The values you can ask for | `ask.py all list concepts`, `ask.py all list happenings` |
 | Mechanics real factions keep apart (opposite sides of the roster) and together (neighbours) | `python3 apart.py [top]` |
 The proven questions (proven_asks.py) take plain words too (push, stun, poison, guard ...: `WORDS` there). Add `--generic` to
-leave out cards and reasons about hands, decks, costs and resources: what is left can be copied into any game with units.
+leave out cards and reasons about hands, decks, costs and resources: what is left can be copied into any game with units. Answers show the best ones and say how
+many there are; `--all` prints every one. A card is found by its name or by the start of it.
 Example answers: QUERIES.md. Kaptain's standing questions with their current answers: library/design_questions/
 (made by design_questions.py). The full list of questions the database must answer: QUESTION_BANK.md.
 Known weakness: `kit` shows a faction's most-tagged cards, not cards that show the asked mix, and a broad concept

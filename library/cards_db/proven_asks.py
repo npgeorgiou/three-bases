@@ -3,17 +3,17 @@ players put both in the same real decks of decks.tsv, more often than chance. "8
 often as chance. Only games with decks in decks.tsv have proven pairs. Every question takes plain words too (WORDS: push, stun,
 poison ...). --generic leaves out what holds only in a card game: cards about hands, decks, costs or resources, and lines
 about a named card or a kind of card; what is left can be copied into any game with units."""
-import collections, csv, gzip, math, os, re, shutil, sqlite3
+import collections, csv, difflib, gzip, itertools, math, os, re, shutil, sqlite3
 import mechanics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MIN_DECKS, MIN_LIFT, SHOWN = 3, 1.5, 12
+MIN_DECKS, MIN_LIFT, SHOWN = 3, 1.5, 12  # SHOWN: answers printed; --all prints every one
 WORDS = dict(push='forced_movement', pull='forced_movement', move='movement', stun='disable', freeze='disable', root='immobilize',
              poison='damage_over_time', burn='damage_over_time', wound='damage_over_time', guard='taunt', armour='damage_reduction',
              armor='damage_reduction', strength='attack_gain', defence='defence_gain', grow='permanent_growth', double='stat_multiply',
              again='repeat_trigger', drain='lifesteal', weaken='stat_loss', hide='stealth', thorns='counterattack', eat='sacrifice',
              helper='summon', neighbour='adjacency', rank='positional', ground='row_effects', hurt='on_damaged', survive='cheat_death',
-             everyone='aoe_damage', mark='mark_target')
+             everyone='aoe_damage', mark='mark_target', shove='forced_movement', front='positional', back='positional')
 CARD_GAME = set('''draw generate_cards resource_gain cost_reduction free_play selection tutor discard mill junk_cards cost_set
 cost_increase base_resource_gain hand_disruption in_hand_buff recycle retain return_to_hand return_from_board return_on_leave
 direct_damage player_heal spell_power counter_spell transform upgrade'''.split())
@@ -42,15 +42,26 @@ def unpacked():
 
 
 class Proven:
-    def __init__(self, x, generic, enemies):
+    def __init__(self, x, generic, enemies, asked=()):
+        """asked: names of cards the question is about, which --generic never leaves out"""
         self.x, marks = x, ','.join('?' * len(x.games))
         self.game = dict(x.c.execute(f"select id, game from card where game in ({marks}) and is_keyword=0 and is_stub=0" +
                                      ('' if enemies else " and coalesce(category,'') not in ('boss','monster','event','modifier')"), x.games))
         self.concepts, self.does = collections.defaultdict(set), collections.defaultdict(set)
         for i, k in x.c.execute('select card, concept from flat_concept'): self.concepts[i].add(k)
         for i, k in x.c.execute('select card, concept from flat_do'): self.does[i] |= set(re.findall(r'\w+', k or ''))
-        if generic: self.game = {i: g for i, g in self.game.items() if self.does[i] and not self.does[i] & CARD_GAME}
-        self.read_decks(); self.read_lines(generic)
+        kept = {i for a in asked for i in self.named(a)}
+        if generic: self.game = {i: g for i, g in self.game.items() if i in kept or (self.does[i] and not self.does[i] & CARD_GAME)}
+        self.all = False; self.read_decks(); self.read_lines(generic)
+
+    def named(self, name):
+        """the cards with this name; else those whose name starts with it ("Eloth" finds Eloth the Ignited)"""
+        low = {i: bare(self.name(i)) for i in self.game}; q = bare(name)
+        return [i for i, n in low.items() if n == q] or [i for i, n in low.items() if q and n.startswith(q + ' ')]
+
+    def unknown(self, name):
+        near = difflib.get_close_matches(name, {self.name(i) for i in self.game}, 5, 0.6)
+        print(f'No card "{name}" in {", ".join(self.x.games)}' + (f'; nearest: {" | ".join(near)}' if near else ''))
 
     def read_decks(self):
         """card -> the real decks that hold it (every deck of the chosen games read in one pass)"""
@@ -94,10 +105,14 @@ class Proven:
         used, games, k = set(), collections.Counter(), 0
         for r in sorted(rows, reverse=True):
             i = ids(r); g = self.game[i[0]]
-            if used & set(i) or (len(self.x.games) > 1 and games[g] >= max(3, limit // 3)) or not all(self.x.text(j, 230) for j in i): continue
+            if not self.all and (used & set(i) or (len(self.x.games) > 1 and games[g] >= max(3, limit // 3))): continue
+            if not all(self.x.text(j, 230) for j in i): continue
             used |= set(i); games[g] += 1; k += 1
             yield r
-            if k == limit: return
+            if k == limit and not self.all: print(f'\n({k} of {len(rows)} shown, one per card and spread over the games; --all shows every one)'); return
+
+
+def bare(name): return ' '.join(re.sub(r'[^\w ]', '', name.lower()).split())  # a name without capitals, commas and apostrophes
 
 
 def plain(reason): return reason.replace('{A}', 'the first').replace('{B}', 'the second')
@@ -114,10 +129,11 @@ def ideas(p, args):
     by = collections.defaultdict(list)
     for (a, b), (w, why, n, lift) in p.lines.items():
         if not args or args[0].lower() in why.lower(): by[why].append((score(n, lift, w), a, b, n, lift))
-    for why, v in sorted(by.items(), key=lambda k: (-games_in(p, k[1]), -len(k[1]), k[0]))[:40]:
+    for why, v in sorted(by.items(), key=lambda k: (-games_in(p, k[1]), -len(k[1]), k[0]))[:None if p.all else 40]:
         _, a, b, n, lift = max(v)
         print(f'{plain(why)} | {games_in(p, v)} games, {len(v)} pairs | {p.name(a)} + {p.name(b)} ({p.game[a]}, {n} decks, x{lift:.0f})')
-    if not by: print('no proven pair')
+    if len(by) > 40 and not p.all: print(f'(40 of {len(by)} shown; --all shows every one)')
+    if not by: print('no proven pair has this word in its reason; the reasons use words such as moves, damages, heals, grows, dies, shield, poison')
 
 
 def pairs(p, args):
@@ -149,13 +165,33 @@ def threes(p, args):
 
 def around(p, args):
     """ask.py <games> around <card>: the proven cards it sets off and those that set it off, with the reasons"""
-    name = ' '.join(args).lower(); found = [i for i in p.game if p.name(i).lower() == name]
+    found = p.named(' '.join(args))
     for i in found:
         print(f'[{p.game[i]}, in {len(p.holds[i])} decks] {p.show(i)}')
         for title, end in (('sets off', 0), ('is set off by', 1)):
             rows = [(score(n, lift, w), ab[1 - end], ab, n, lift) for ab, (w, _, n, lift) in p.lines.items() if ab[end] == i]
-            for _, o, ab, n, lift in sorted(rows, reverse=True)[:8]: print(f' {title} ({n} decks, x{lift:.0f}) {p.show(o)}\n     {p.why(*ab)}')
-    if not found: print(f'No card "{" ".join(args)}" in {", ".join(p.x.games)}')
+            for _, o, ab, n, lift in sorted(rows, reverse=True)[:None if p.all else 8]: print(f' {title} ({n} decks, x{lift:.0f}) {p.show(o)}\n     {p.why(*ab)}')
+            if len(rows) > 8 and not p.all: print(f' (8 of {len(rows)} shown; --all shows every one)')
+    if not found: p.unknown(' '.join(args))
+
+
+def same_decks(p, args):
+    """ask.py <games> same_decks "<card>" "<card>" [...]: in how many real decks all these cards are together, for the group and
+    each two of it, and the lines between them"""
+    found = [p.named(a) for a in args]
+    for a, f in zip(args, found):
+        if not f: p.unknown(a)
+    if not all(found): return
+    groups = [ids for ids in itertools.product(*found) if len({p.game[i] for i in ids}) == 1]
+    if not groups: print('these cards are not of one game'); return
+    ids = max(groups, key=lambda g: p.together(*g)[0]); n, lift = p.together(*ids)
+    print(f'[{p.game[ids[0]]}] all {len(ids)} in {n} decks, x{lift:.0f}')
+    for i in ids: print(f' {p.show(i)}')
+    for a, b in itertools.combinations(ids, 2):
+        n, lift = p.together(a, b); print(f' {p.name(a)} + {p.name(b)}: {n} decks, x{lift:.0f}')
+        for s, t in ((a, b), (b, a)):
+            if (s, t) in p.lines: why = p.lines[s, t][1]; print('     ' + (why if '{A}' in why else '{A} ' + why).replace('{A}', p.name(s)).replace('{B}', p.name(t)))
+        if (a, b) not in p.lines and (b, a) not in p.lines: print('     no proven line between them')
 
 
 def cards(p, args):
@@ -167,11 +203,13 @@ def cards(p, args):
 
 
 def proven(p, args):
-    """ask.py <games> proven: the concepts of proven pairs, by how many pairs have them (the values pairs and threes find most on)"""
+    """ask.py <games> proven: the concepts of proven pairs, by how many pairs have them (the values pairs and threes find most on), and the plain words"""
     count = collections.Counter(k for ab in p.lines for i in ab for k in p.concepts[i])
     print(', '.join(f'{k} {n}' for k, n in count.most_common()))
+    print('plain words that work too: ' + ', '.join(sorted(WORDS)))
 
 
-ASKS = {'ideas': ideas, 'pairs': pairs, 'threes': threes, 'around': around, 'cards': cards, 'proven': proven}
-NEEDS = {'pairs': 2, 'around': 1, 'cards': 1}  # how many values a question takes at least
+ASKS = {'ideas': ideas, 'pairs': pairs, 'threes': threes, 'around': around, 'same_decks': same_decks, 'cards': cards, 'proven': proven}
+NEEDS = {'pairs': 2, 'around': 1, 'same_decks': 2, 'cards': 1}  # how many values a question takes at least
+NAMES = ('around', 'same_decks')  # questions whose values are card names
 CONCEPTS = ('pairs', 'threes', 'cards')  # questions whose values are concepts
